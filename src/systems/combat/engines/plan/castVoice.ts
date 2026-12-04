@@ -68,6 +68,13 @@ const SPREAD = [
   '{a} let{a.s} {what} loose all around.',
   '{a} gather{a.s} {a.themself} and release{a.s} {what}.',
 ];
+/** A hand laid on the target: a seal pressed on, a medic's palm. */
+const TOUCH = ['{a} reach{a.es} out with {what}.', '{a.poss} hand comes up with {what} in it.'];
+/** Chakra threads or wire, run out from the hands. */
+const THREADS = [
+  '{a} send{a.s} {what} out along the threads.',
+  'Threads run from {a.poss} fingers, and {what} goes with them.',
+];
 const CALLED = ['{a} call{a.s} up {what}.', '{a} bring{a.s} {what} into the fight.'];
 const SELF = ['{a} draw{a.s} {what} around {a.themself}.', '{a} call{a.s} on {what}.'];
 
@@ -77,9 +84,9 @@ const BY_DELIVERY: Readonly<Record<Delivery, readonly string[]>> = {
   charge: CHARGE,
   weapon: WEAPON,
   thrown: THROWN,
-  threads: THROWN,
+  threads: THREADS,
   placed: SEAL,
-  touch: SEAL,
+  touch: TOUCH,
   breath: BREATH,
   gas: BREATH,
   'eye-contact': MIND,
@@ -101,13 +108,29 @@ const SIGNS = [
   '{a} mould{a.s} chakra into {what}.',
 ];
 
-const BY_ELEMENT: Readonly<Record<Element, string>> = {
-  fire: '{a} draw{a.s} a deep breath and let{a.s} {what} go.',
-  water: '{a} pull{a.s} the water up into {what}.',
-  lightning: 'Lightning crackles in {a.poss} hand as {what} gathers.',
-  wind: '{a} send{a.s} {what} howling out.',
-  earth: '{a} drive{a.s} {a.their} chakra into the ground, and {what} answers.',
+/** Deliveries a body carries in itself: a blow, a hold, a charge, a blade, a hand laid on. */
+const BODILY: readonly Delivery[] = ['strike', 'grapple', 'charge', 'weapon', 'touch'];
+const ANY_BUT_BODILY = (d: Delivery) => !BODILY.includes(d);
+
+/** An element's own line, and the deliveries it can be said of. */
+const BY_ELEMENT: Readonly<Record<Element, { line: string; of: (d: Delivery) => boolean }>> = {
+  fire: {
+    line: '{a} draw{a.s} a deep breath and let{a.s} {what} go.',
+    of: (d) => d === 'breath' || d === 'gas',
+  },
+  water: { line: '{a} pull{a.s} the water up into {what}.', of: ANY_BUT_BODILY },
+  lightning: { line: 'Lightning crackles in {a.poss} hand as {what} gathers.', of: () => true },
+  wind: { line: '{a} send{a.s} {what} howling out.', of: ANY_BUT_BODILY },
+  earth: {
+    line: '{a} drive{a.s} {a.their} chakra into the ground, and {what} answers.',
+    of: (d) => d === 'from-ground' || d === 'along-ground',
+  },
 };
+
+function elementLines(t: CombatTechnique, delivery: Delivery): string[] {
+  const own = t.element ? BY_ELEMENT[t.element] : null;
+  return own?.of(delivery) ? [own.line] : [];
+}
 
 /**
  * Someone uses a technique: in the words of how it reaches, its hand signs and its element.
@@ -124,7 +147,7 @@ export function castLine(
   const lines = [
     ...BY_DELIVERY[delivery],
     ...(tags.execution.handSigns ? SIGNS : []),
-    ...(t.element ? [BY_ELEMENT[t.element]] : []),
+    ...elementLines(t, delivery),
   ];
   const id = `cast-${delivery}${tags.execution.handSigns ? '-signs' : ''}-${t.element ?? 'plain'}`;
   const low = (moment.facts?.low?.[actor.id] ?? []).filter((p) => p === 'health' || p === pays);

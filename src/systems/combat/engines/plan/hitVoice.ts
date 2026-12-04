@@ -157,7 +157,7 @@ const SENTENCES: Readonly<Record<HitWeight, readonly Template[]>> = {
     claimed('{a.poss} {what} {verb} {t} cleanly{again}{guard}.', { unguarded: true }),
     '{a} land{a.s} {a.their} {what} on {t}{again}{guard}.',
     '{a} catch{a.es} {t} with {a.their} {what}{again}{guard}.',
-    '{a} get{a.s} {a.their} {what} in on {t}{again}{guard}.',
+    '{a} put{a.s} {a.their} {what} into {t}{again}{guard}.',
   ],
   heavy: [
     '{a.poss} {what} {verb} {t}{again}{guard}.',

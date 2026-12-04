@@ -12,32 +12,36 @@ import { RUNNING_IN, THROWN_BACK, VANISHING } from './voiceScenes';
  * being traced, a swap out of harm. Picked fresh by the moment, never the dice; no numbers.
  */
 
+/** Lines that say the one knocked (`{t}`) moved: a knock is told only where it moved them. */
+const KNOCKED: Claims = { moved: 't' };
+const knocked = (lines: readonly string[]) => lines.map((line) => claimed(line, KNOCKED));
+
 const DRAGGED: Bank = {
   id: 'dragged',
-  lines: [
+  lines: knocked([
     '{t} {t.is} dragged in close.',
     '{t} {t.is} hauled in, face to face.',
     '{t} {t.is} yanked off {t.their} feet and into reach.',
-  ],
+  ]),
 };
 
 const THROWN: Bank = {
   id: 'thrown',
-  lines: [
+  lines: knocked([
     '{t} {t.is} thrown back to {where} range.',
     '{t} {t.is} sent skidding back to {where} range.',
     '{t} tumble{t.s} away to {where} range.',
-  ],
+  ]),
   scene: THROWN_BACK,
 };
 
-/** Someone thrown back to a distance, or dragged in close. */
+/** Someone thrown back to a distance, or dragged in close (told only where it moved them). */
 export function knockLine(moment: Moment, target: Told, where: string, closer: boolean): string {
-  return told(moment, closer ? DRAGGED : THROWN, { t: target, where });
+  return told(knowing(moment, { moving: true }), closer ? DRAGGED : THROWN, { t: target, where });
 }
 
 /** An illusionist's hit that brought their illusion in with it (`react.ts`). */
-const RODE: Claims = { cause: ['carried-illusion'] };
+const RODE: Claims = { cause: ['carried-illusion'], pointsBack: true };
 
 const CONFUSED: Bank = {
   id: 'confused',
@@ -45,6 +49,9 @@ const CONFUSED: Bank = {
     claimed('{a.poss} illusion rides in on the blow, and {t.poss} senses swim.', RODE),
     claimed('The blow carries {a.poss} illusion with it, and {t} lose{t.s} the field.', RODE),
     claimed('With the blow comes {a.poss} illusion, folding the world around {t}.', RODE),
+    claimed('{a.poss} illusion takes hold of {t}, and the field swims.', {
+      cause: ['carried-illusion'],
+    }),
   ],
 };
 
@@ -119,7 +126,7 @@ const TRACED: Bank = {
   id: 'traced',
   lines: [
     '{v} trace{v.s} the illusion back to {a}.',
-    '{v} follow{v.s} the blow back to {a}.',
+    claimed('{v} follow{v.s} the blow back to {a}.', { pointsBack: true }),
     '{v} catch{v.es} the thread of the illusion and find{v.s} {a}.',
   ],
 };

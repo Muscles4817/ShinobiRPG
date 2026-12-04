@@ -13,12 +13,12 @@ import type { LowPool, NarrationCause, ToldClaims } from '../../storyContract';
  */
 
 export interface Claims {
-  readonly moved?: true;
+  /** The fighter in this slot moved: their distance from someone changed. */
+  readonly moved?: string;
   readonly unguarded?: true;
   /** A pool running low, of the fighter in slot `of` (`a` when unsaid). */
   readonly low?: { readonly pool: LowPool; readonly of?: string };
   readonly cause?: readonly NarrationCause[];
-  readonly pov?: 'second' | 'third';
   readonly pointsBack?: true;
   readonly fallen?: true;
   /** The fighter in this slot is still on their feet. */
@@ -45,12 +45,11 @@ export function claimsOf(template: Template): Claims {
 
 /**
  * What the moment knows that a template may claim: each fighter's pools running low, whether
- * the story speaks to a "you", whether the hit met a guard, the stamped cause, and whether the
- * beat moves someone. A fact left unsaid bears out no claim.
+ * the hit met a guard, the stamped cause, whether the beat moves someone, and who is down. A
+ * fact left unsaid bears out no claim.
  */
 export interface Facts {
   readonly low?: Readonly<Record<string, readonly LowPool[]>>;
-  readonly second?: boolean;
   readonly guarded?: boolean;
   readonly cause?: NarrationCause | null;
   readonly moving?: boolean;
@@ -77,10 +76,6 @@ function causeHolds(claims: Claims, facts: Facts): boolean {
   return !claims.cause || (!!facts.cause && claims.cause.includes(facts.cause));
 }
 
-function povHolds(claims: Claims, facts: Facts): boolean {
-  return !claims.pov || (claims.pov === 'second') === (facts.second ?? false);
-}
-
 function standingHolds(claims: Claims, cast: Cast, facts: Facts): boolean {
   if (!claims.standing) return true;
   const who = slotOf(cast, claims.standing);
@@ -95,24 +90,30 @@ export function fits(template: Template, cast: Cast, facts: Facts): boolean {
     (!claims.unguarded || facts.guarded === false) &&
     lowHolds(claims, cast, facts) &&
     causeHolds(claims, facts) &&
-    povHolds(claims, facts) &&
     standingHolds(claims, cast, facts)
   );
 }
 
 /** A template's claims, about the fighters the cast fills its slots with. */
 function resolved(claims: Claims, cast: Cast): ToldClaims {
-  const { low, standing, ...rest } = claims;
+  const { low, standing, moved, ...rest } = claims;
   const who = low ? slotOf(cast, low.of ?? 'a') : null;
   const up = standing ? slotOf(cast, standing) : null;
+  const mover = moved ? slotOf(cast, moved) : null;
   return {
     ...rest,
     ...(low && who ? { low: { pool: low.pool, who: who.id } } : {}),
     ...(up ? { standing: up.id } : {}),
+    ...(mover ? { moved: mover.id } : {}),
   };
 }
 
-/** A told line, with what its template claims. */
-export function withClaims(line: string, template: Template, cast: Cast): string {
-  return typeof template === 'string' ? line : claimLine(line, resolved(template.claims, cast));
+/**
+ * A told line, with what its template claims; `unfit` when no template of its bank fit the
+ * moment, so the honesty check fails on it rather than a false claim going by unseen.
+ */
+export function withClaims(line: string, template: Template, cast: Cast, unfit = false): string {
+  const claims = typeof template === 'string' ? {} : resolved(template.claims, cast);
+  const told = unfit ? { ...claims, unfit: true as const } : claims;
+  return Object.keys(told).length === 0 ? line : claimLine(line, told);
 }

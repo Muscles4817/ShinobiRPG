@@ -15,16 +15,15 @@ import type { PlanState } from '@/systems/combat/engines/plan/state';
  * carries them; this holds each against the events around it, after every act the benches and
  * the golden fights already play, so it costs no fights of its own:
  *
- * - a line that says someone moved is told in a turn that changed a distance;
+ * - a line that says someone moved is told in a turn that changed their distance from a foe;
+ * - no line is told with a template that didn't fit the moment (`unfit`);
  * - a line that says a hit came clean has no guard on it;
  * - a line that says someone is low on a pool is told while that pool is low;
  * - a line that says why carries that cause on its stamp;
- * - a line that speaks to "you" is told only in a story that has a "you", and one in the third
- *   person only in a story that hasn't;
  * - a line that points back at the one before is told in the same turn as it;
  * - a line that says someone is on their feet is told while they are;
- * - nothing is told of a fighter already down, but their fall, the fight's close, and the line
- *   that tells the blow that put them down.
+ * - nothing is told of a fighter already down, but their fall, the fight's close, and the lines
+ *   told with the blow that put them down, before their fall is told.
  *
  * A broken claim throws, naming the line.
  */
@@ -37,7 +36,9 @@ function fail(what: string, line: ToldEvent, before?: ToldEvent | null): never {
 /** What a pool tops out at for a fighter, as far as the fight's end still knows them. */
 function maxOf(plan: PlanState, who: string, pool: string): number | null {
   const f = plan.fighters.find((x) => x.id === who);
-  if (!f) return null;
+  // One who has left the field (a clone popped, a summons gone home) is known by the cast.
+  const cast = plan.cast?.find((c) => c.id === who);
+  if (!f) return pool === 'health' && cast ? (cast.maxHealth ?? null) : null;
   if (pool === 'health') return f.maxHealth;
   if (pool === 'chakra') return f.maxChakra;
   return pool === 'breath' ? maxBreath(f.attributes) : null;
@@ -62,7 +63,11 @@ function lowHolds(t: Telling, line: ToldEvent): void {
   if (!low) return;
   const now = t.standing.pools[low.who]?.[low.pool];
   const max = maxOf(t.plan, low.who, low.pool);
-  if (now === undefined || max === null) return;
+  const gone = !t.plan.fighters.some((f) => f.id === low.who);
+  // A body gone from the field by the act's end (a clone, a summons) took its chakra and breath
+  // tops with it: those can't be weighed, so they are let be. Anything else unknown fails.
+  if (max === null && gone && now !== undefined) return;
+  if (now === undefined || max === null) fail(`says ${low.who} is low, of a pool unknown`, line);
   if (now >= max * LOW_BELOW) fail(`says ${low.who} is low on ${low.pool}`, line);
 }
 
@@ -76,22 +81,23 @@ function pointsBackHolds(t: Telling, line: ToldEvent): void {
 function blowHolds(line: ToldEvent): void {
   const claims = line.claims ?? {};
   const reactions = (line.reactions ?? []).map((r) => r.reaction);
-  if (claims.moved && !line.moved) fail('says someone moved, and no distance changed', line);
+  if (claims.unfit) fail('was told with no template that fit the moment', line);
+  if (claims.moved && !(line.moved ?? []).includes(claims.moved))
+    fail(`says ${claims.moved} moved, and their distance didn’t change`, line);
   if (claims.unguarded && (reactions.includes('guarded') || reactions.includes('guard-broken')))
     fail('says a guarded hit came clean', line);
   if (claims.cause && !claims.cause.some((c) => c === line.cause?.cause))
     fail(`says why, and is stamped ${line.cause?.cause ?? 'with no cause'}`, line);
 }
 
-/** What the line says of the fighters: whom it speaks to, who is low, who is standing. */
+/** What the line says of the fighters: who is low, who is standing. */
 function fightersHold(t: Telling, line: ToldEvent): void {
-  const claims = line.claims ?? {};
+  const standing = line.claims?.standing;
   lowHolds(t, line);
-  const second = t.plan.fighters.some((f) => f.grammar === 'you');
-  if (claims.pov && (claims.pov === 'second') !== second)
-    fail(`speaks in the ${claims.pov} person in a story that doesn’t`, line);
-  if (claims.standing && (healthOf(t, claims.standing) ?? 1) <= 0)
-    fail(`says ${claims.standing} is on their feet`, line);
+  if (standing === undefined) return;
+  const health = healthOf(t, standing);
+  if (health === undefined) fail(`says ${standing} is on their feet, and isn’t known`, line);
+  if (health <= 0) fail(`says ${standing} is on their feet`, line);
 }
 
 function claimsHold(t: Telling, line: ToldEvent): void {
@@ -130,7 +136,9 @@ export function checkHonesty(plan: PlanState, from: number): void {
     }
     // A change after a line starts a new batch: the lines told with it come next.
     const fresh = e.kind !== 'told' && story[start + i - 1]?.kind === 'told';
-    const since = fresh ? [] : t.fellSince;
+    // Once a line has told someone's fall, the grace for them is over.
+    const told = e.kind === 'told' && e.claims?.fallen ? (e.named ?? []) : [];
+    const since = (fresh ? [] : t.fellSince).filter((who) => !told.includes(who));
     t = {
       ...t,
       standing: foldEvent(t.standing, e),

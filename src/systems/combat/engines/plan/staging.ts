@@ -84,18 +84,23 @@ function standing(round: Round, id: string, aimedAt: string | undefined): RangeB
   return foe ? distanceBetween(round, id, foe.id) : bandOf(round, fighter);
 }
 
-/** Whether a turn changed how far apart any two fighters stand. */
-function movedAnyone(before: Round, after: Round): boolean {
-  if (before.range !== after.range) return true;
-  const was = before.distances ?? {};
-  const now = after.distances ?? {};
-  const pairs = new Set([...Object.keys(was), ...Object.keys(now)]);
-  return [...pairs].some((pair) => (was[pair] ?? before.range) !== (now[pair] ?? after.range));
+/** Those whose distance from a foe the turn changed, by id. */
+function whoMoved(before: Round, after: Round): string[] {
+  const moved = new Set<string>();
+  for (const a of after.fighters) {
+    for (const b of after.fighters) {
+      if (a.side === b.side || a.id > b.id) continue;
+      if (distanceBetween(before, a.id, b.id) === distanceBetween(after, a.id, b.id)) continue;
+      moved.add(a.id);
+      moved.add(b.id);
+    }
+  }
+  return [...moved];
 }
 
 interface TurnTags {
   readonly id: string;
-  readonly moved: boolean;
+  readonly moved: readonly string[];
   readonly force: NarrationForce | null;
   readonly first: number;
   readonly last: number;
@@ -114,7 +119,7 @@ function tagged(e: ToldEvent, i: number, tags: TurnTags): ToldEvent {
     ...(range && e.range === undefined ? { range } : {}),
     ...(tags.force && e.force === undefined ? { force: tags.force } : {}),
     ...(i === tags.first && tags.offPlan ? { offPlan: tags.offPlan } : {}),
-    ...(tags.moved ? { moved: true as const } : {}),
+    ...(tags.moved.length > 0 ? { moved: tags.moved } : {}),
   };
 }
 
@@ -131,7 +136,7 @@ export function staged(before: Round, after: Round, id: string): Round {
   const told = added.flatMap((e, i) => (e.kind === 'told' ? [i] : []));
   const tags: TurnTags = {
     id,
-    moved: movedAnyone(before, turn),
+    moved: whoMoved(before, turn),
     force: actor ? turnForce(actor, played) : null,
     first: told[0] ?? -1,
     last: told.at(-1) ?? -1,

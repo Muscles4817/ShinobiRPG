@@ -20,11 +20,10 @@ export const SEEN: Bank = {
     '{a.poss} {what} misses {t}.',
     because('{t} see{t.s} {a.poss} {what} coming, and it misses.', ...READ),
     because('{t} read{t.s} the first sign of {a.poss} {what} and {t.is} clear of it.', ...READ),
-    because(
-      '{t} {t.was} waiting for exactly that, and {a.poss} {what} finds nothing.',
-      'read-it',
-      'ready-for-it',
-    ),
+    claimed('{t} {t.was} waiting for exactly that, and {a.poss} {what} finds nothing.', {
+      cause: ['read-it', 'ready-for-it'],
+      pointsBack: true,
+    }),
     because('{t.poss} eyes are a step ahead of {a.poss} {what}, and it finds nothing.', 'foresaw'),
     because('{t} {t.has} seen {a.poss} {what} too often now, and it misses.', 'familiar'),
     because('{t} {t.is} simply quicker than {a.poss} {what}.', 'quicker'),
@@ -56,5 +55,6 @@ export const SEEN_THROUGH: Bank = {
       ...READ,
     ),
     because('{t} {t.was} braced for an illusion, and {a.poss} {what} slides off.', 'ready-for-it'),
+    because('{t} {t.is} too quick for {a.poss} {what} to settle on.', 'quicker'),
   ],
 };

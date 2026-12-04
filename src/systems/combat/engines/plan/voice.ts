@@ -30,7 +30,7 @@ const bank = (
 ): Bank => ({ id, lines, ...(again ? { again } : {}), ...(scene ? { scene } : {}) });
 
 /** Lines that say someone moved: told only where a step or a knock came off. */
-const MOVED: Claims = { moved: true };
+const MOVED: Claims = { moved: 'a' };
 const moving = (lines: readonly string[]): Claimed[] => lines.map((l) => claimed(l, MOVED));
 
 /** Who slipped what: the one it was aimed at, whose attack, and what it was. */

@@ -1,4 +1,5 @@
 import { alive } from '../../rules/body';
+import { claimLine } from '../../rules/claims';
 import { tell } from '../../rules/telling';
 import { strikeWith, throwWith, volleyWith, type Attack } from '../../rules/weapons';
 import { react, type Blow } from './react';
@@ -49,7 +50,8 @@ function dazeOnHit(round: Round, { target, rng }: Turn, chance: number): Round {
   if (!rng.chance(chance)) return round;
   return say(
     { ...round, fighters: patch(round.fighters, struck.id, dazeIn(round.number)) },
-    tell('{t} reel{t.s} from the blow.', { t: struck }),
+    // Of the blow just told, in this same turn.
+    claimLine(tell('{t} reel{t.s} from the blow.', { t: struck }), { pointsBack: true }),
   );
 }
 

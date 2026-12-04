@@ -58,7 +58,6 @@ export function momentOf(round: Round, who: string): Moment {
     earlier: said,
     facts: {
       low: Object.fromEntries(round.fighters.map((f) => [f.id, lowOf(f)])),
-      second: round.fighters.some((f) => f.grammar === 'you'),
       down: round.fighters.filter((f) => f.health <= 0).map((f) => f.id),
     },
   };
@@ -179,6 +178,8 @@ export interface Chosen {
   readonly id: string;
   readonly index: number;
   readonly template: Template;
+  /** No template of the bank fit the moment's facts: this one is a fallback (`claims.ts`). */
+  readonly unfit?: true;
 }
 
 /**
@@ -216,17 +217,20 @@ export function choose(moment: Moment, bank: Bank, cast: Cast = {}): Chosen {
   const voices = recentVoices(moment);
   const id = again ? `${bank.id}-again` : bank.id;
   const lines = again ?? bank.lines;
-  // A bank keeps a template that claims nothing (held to by `claims.test.ts`), so some fit.
+  // Some template must fit: a bank whose every line claims something is told only where its
+  // caller knows that holds. If none does, the first is told and marked unfit, which the
+  // honesty check fails on (`banks.test.ts` holds every bank to it).
   const allowed = fitting(moment, lines, cast);
   const index = freshAmong(moment, usedIn(voices, id), { allowed, size: lines.length });
   const template = lines[index];
   if (template === undefined) throw new Error(`Narration bank ${bank.id} is empty`);
-  return { id, index, template };
+  return { id, index, template, ...(allowed.length === 0 ? { unfit: true as const } : {}) };
 }
 
 /** A chosen template told with the cast, marked with where it came from and what it claims. */
-export function toldChosen({ id, index, template }: Chosen, cast: Cast): string {
-  return withClaims(voiceLine(tell(textOf(template), cast), `${id}.${index}`), template, cast);
+export function toldChosen({ id, index, template, unfit }: Chosen, cast: Cast): string {
+  const line = voiceLine(tell(textOf(template), cast), `${id}.${index}`);
+  return withClaims(line, template, cast, unfit === true);
 }
 
 /** A fresh template from the bank, told with the cast and marked with where it came from. */

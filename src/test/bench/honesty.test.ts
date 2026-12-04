@@ -55,8 +55,9 @@ describe('the honesty check', () => {
   it('holds a cause to the stamp, and a move to a distance changed', () => {
     const read = line({ claims: { cause: ['read-it'] } });
     expect(check({ ...read, cause: { cause: 'quicker', kind: 'slipped' } })).toThrow(/says why/);
-    expect(check(line({ claims: { moved: true } }))).toThrow(/moved/);
-    expect(check(line({ claims: { moved: true }, moved: true }))).not.toThrow();
+    expect(check(line({ claims: { moved: 'neji' } }))).toThrow(/moved/);
+    expect(check(line({ claims: { moved: 'neji' }, moved: ['you'] }))).toThrow(/moved/);
+    expect(check(line({ claims: { moved: 'neji' }, moved: ['you', 'neji'] }))).not.toThrow();
   });
 
   it('tells nothing of the fallen but the blow, their fall and the close', () => {
@@ -70,6 +71,22 @@ describe('the honesty check', () => {
     expect(check(...down, blow, { kind: 'status', who: 'you', statuses: [] }, later)).toThrow(
       /already down/,
     );
+  });
+
+  it('ends the grace for the fallen once their fall is told, with no event between', () => {
+    const down: CombatEvent[] = [
+      { kind: 'health', who: 'neji', to: 0, cause: 'hit', by: 'you' },
+      { kind: 'fall', who: 'neji' },
+    ];
+    const fell = line({ named: ['neji'], claims: { fallen: true } });
+    const keeps = line({ named: ['neji'], text: 'Neji keeps his feet.' });
+    expect(check(...down, line({ named: ['you', 'neji'] }), fell, keeps)).toThrow(/already down/);
+  });
+
+  it('fails a line told with no template that fit, and claims it can’t weigh', () => {
+    expect(check(line({ claims: { unfit: true } }))).toThrow(/no template/);
+    expect(check(line({ claims: { low: { pool: 'chakra', who: 'nobody' } } }))).toThrow(/unknown/);
+    expect(check(line({ claims: { standing: 'nobody' } }))).toThrow(/isn’t known/);
   });
 
   it('holds a line that points back to the turn it follows', () => {

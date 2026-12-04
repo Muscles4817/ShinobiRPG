@@ -17,7 +17,7 @@ import {
 
 const CLAIMS_MARKER = /\s*⟦k:([^⟧]*)⟧/g;
 
-const FLAGS = ['moved', 'unguarded', 'pointsBack', 'fallen'] as const;
+const FLAGS = ['unguarded', 'pointsBack', 'fallen', 'unfit'] as const;
 type Flag = (typeof FLAGS)[number];
 
 function isFlag(word: string): word is Flag {
@@ -33,13 +33,13 @@ function isCause(word: string): word is NarrationCause {
 }
 
 function written(claims: ToldClaims): string[] {
-  const { low, cause, pov, standing } = claims;
+  const { low, cause, standing, moved } = claims;
   return [
     ...FLAGS.filter((flag) => claims[flag]),
+    ...(moved ? [`moved=${moved}`] : []),
     ...(standing ? [`standing=${standing}`] : []),
     ...(low ? [`low=${low.pool}|${low.who}`] : []),
     ...(cause ? [`cause=${cause.join('+')}`] : []),
-    ...(pov ? [`pov=${pov}`] : []),
   ];
 }
 
@@ -52,7 +52,7 @@ export function claimLine(text: string, claims: ToldClaims): string {
 function readPart(claims: ToldClaims, part: string): ToldClaims {
   const [key = '', value = ''] = part.split('=');
   if (isFlag(key)) return { ...claims, [key]: true };
-  if (key === 'pov' && (value === 'second' || value === 'third')) return { ...claims, pov: value };
+  if (key === 'moved' && value) return { ...claims, moved: value };
   if (key === 'cause') return { ...claims, cause: value.split('+').filter(isCause) };
   if (key === 'standing' && value) return { ...claims, standing: value };
   const [pool, who] = value.split('|');

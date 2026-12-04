@@ -157,22 +157,25 @@ export type LowPool = (typeof LOW_POOLS)[number];
  * (`src/test/bench/honesty.ts`) can hold each claim against the events around it.
  */
 export interface ToldClaims {
-  /** Someone moved: the turn changed how far apart two fighters stand. */
-  readonly moved?: true;
+  /** This fighter (an id) moved: the turn changed how far they stand from someone. */
+  readonly moved?: string;
   /** The hit met no guard. */
   readonly unguarded?: true;
   /** This fighter (an id) is running low on this pool. */
   readonly low?: { readonly pool: LowPool; readonly who: string };
   /** Why it went as it did: one of these, and the line is stamped with it. */
   readonly cause?: readonly NarrationCause[];
-  /** Speaks to the player as "you" (second), or of everyone by name (third). */
-  readonly pov?: 'second' | 'third';
   /** Points back at the line before it ("the blow", "it"), told in the same turn. */
   readonly pointsBack?: true;
   /** Tells a fall or the fight's close, so it may speak of the fallen. */
   readonly fallen?: true;
   /** This fighter (an id) is still on their feet. */
   readonly standing?: string;
+  /**
+   * No template of its bank fit the moment's facts, so its words may claim what isn't so: the
+   * honesty check fails on it.
+   */
+  readonly unfit?: true;
 }
 
 /** A line of the story, with everything the screen says beside it. */
@@ -204,8 +207,8 @@ export interface ToldEvent {
   readonly read?: true;
   /** What its words claim (`ToldClaims`), declared on the template they came from. */
   readonly claims?: ToldClaims;
-  /** The turn it was told in changed how far apart two fighters stand. */
-  readonly moved?: true;
+  /** Those (by id) whose distance from someone the turn it was told in changed. */
+  readonly moved?: readonly string[];
 }
 
 /** One fighter's health and pools, by pool ("health", "chakra", "breath", "will", "hive"…). */

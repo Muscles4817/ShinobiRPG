@@ -38,27 +38,30 @@ export const FORM_VERBS: Readonly<Record<Exclude<CombatForm, 'person'>, Verbs>> 
   },
 };
 
-/** Where a heavy hit throws its target, by the ground. */
+/**
+ * What a heavy hit does to the ground around its target. It moves no one (a hit that changes a
+ * distance is a knock, told as one), so these are the ground shaking, never a body thrown.
+ */
 const HEAVY_GROUND: SceneLines = {
   room: [
-    "{a.poss} {what} {verb} {t}{again}{guard}, and {t.they}{t.'s} driven back into the wall.",
+    '{a.poss} {what} {verb} {t}{again}{guard}, and the wall behind {t.them} shudders with it.',
     '{a.poss} {what} {verb} {t}{again}{guard}, and the floorboards crack under {t.them}.',
   ],
   forest: [
-    "{a.poss} {what} {verb} {t}{again}{guard}, and {t.they}{t.'s} thrown back against a trunk.",
-    '{a.poss} {what} {verb} {t}{again}{guard}, and {t.they} fall{t.ps} back through the undergrowth.',
+    '{a.poss} {what} {verb} {t}{again}{guard}, and the trunk behind {t.them} shudders with it.',
+    '{a.poss} {what} {verb} {t}{again}{guard}, and leaves come down all around {t.them}.',
   ],
   town: [
-    "{a.poss} {what} {verb} {t}{again}{guard}, and {t.they}{t.'s} knocked into a shuttered stall.",
-    '{a.poss} {what} {verb} {t}{again}{guard}, and tiles slide off the roof under {t.them}.',
+    '{a.poss} {what} {verb} {t}{again}{guard}, and a shutter behind {t.them} rattles with it.',
+    '{a.poss} {what} {verb} {t}{again}{guard}, and tiles slide off the roof above {t.them}.',
   ],
   lake: [
-    '{a.poss} {what} {verb} {t}{again}{guard}, and {t.they} skid{t.ps} back across the water.',
-    '{a.poss} {what} {verb} {t}{again}{guard}, and spray goes up behind {t.them}.',
+    '{a.poss} {what} {verb} {t}{again}{guard}, and the water around {t.them} jumps.',
+    '{a.poss} {what} {verb} {t}{again}{guard}, and spray goes up around {t.them}.',
   ],
   desert: [
-    '{a.poss} {what} {verb} {t}{again}{guard}, and {t.they} slide{t.ps} back down the face of a dune.',
-    '{a.poss} {what} {verb} {t}{again}{guard}, and sand sprays up where {t.they} land{t.ps}.',
+    '{a.poss} {what} {verb} {t}{again}{guard}, and the sand around {t.them} jumps.',
+    '{a.poss} {what} {verb} {t}{again}{guard}, and the dune shifts under {t.their} feet.',
   ],
 };
 

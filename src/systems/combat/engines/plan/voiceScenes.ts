@@ -14,6 +14,10 @@ import type { SceneLines } from './fresh';
 /** Health running low, of the fighter in slot `of`. */
 const HURT = (of: string): Claims => ({ low: { pool: 'health', of } });
 
+/** Lines that say the fighter in slot `of` moved: told only where a step or knock came off. */
+const moved = (of: string, lines: readonly string[]) =>
+  lines.map((line) => claimed(line, { moved: of }));
+
 /** Someone using a technique, wherever it is. */
 const CASTING: SceneLines = {
   hurt: [claimed('Hurt and running short of time, {a} reach{a.es} for {what}.', HURT('a'))],
@@ -80,27 +84,30 @@ export const MISSING: SceneLines = {
 /** Closing in. */
 export const CLOSING_IN: SceneLines = {
   hurt: [
-    claimed('{a} throw{a.s} {a.themself} in close, with nothing left to wait for.', HURT('a')),
+    claimed('{a} throw{a.s} {a.themself} in close, with nothing left to wait for.', {
+      ...HURT('a'),
+      moved: 'a',
+    }),
   ],
-  opening: ['{a} close{a.s} in at once.'],
-  beast: ['{a} lunge{a.s} in close.'],
-  swarm: ['{a} boil{a.s} in close around {f}.'],
-  spirit: ['{a} drift{a.s} in close, too smoothly for anything with feet.'],
-  forest: ['{a} come{a.s} in through the trees.'],
-  room: ['{a} cross{a.es} the floor in two strides.'],
-  town: ['{a} cut{a.s} across the street and into {f.poss} reach.'],
-  lake: ['{a} skim{a.s} across the water and in close.'],
-  desert: ['{a} come{a.s} down the face of the dune in a slide of sand.'],
+  opening: moved('a', ['{a} close{a.s} in at once.']),
+  beast: moved('a', ['{a} lunge{a.s} in close.']),
+  swarm: moved('a', ['{a} boil{a.s} in close around {f}.']),
+  spirit: moved('a', ['{a} drift{a.s} in close, too smoothly for anything with feet.']),
+  forest: moved('a', ['{a} come{a.s} in through the trees.']),
+  room: moved('a', ['{a} cross{a.es} the floor in two strides.']),
+  town: moved('a', ['{a} cut{a.s} across the street and into {f.poss} reach.']),
+  lake: moved('a', ['{a} skim{a.s} across the water and in close.']),
+  desert: moved('a', ['{a} come{a.s} down the face of the dune in a slide of sand.']),
 };
 
 /** Getting back out of reach. */
 export const FALLING_BACK: SceneLines = {
-  beast: ['{a} back{a.s} off, wary.'],
-  spirit: ['{a} drift{a.s} back out of reach.'],
-  forest: ['{a} fall{a.s} back among the trees.'],
-  town: ['{a} take{a.s} to the rooftops, out of reach.'],
-  lake: ['{a} slide{a.s} back across the water, out of reach.'],
-  desert: ['{a} fall{a.s} back over the crest of a dune, out of reach.'],
+  beast: moved('a', ['{a} back{a.s} off, wary.']),
+  spirit: moved('a', ['{a} drift{a.s} back out of reach.']),
+  forest: moved('a', ['{a} fall{a.s} back among the trees.']),
+  town: moved('a', ['{a} take{a.s} to the rooftops, out of reach.']),
+  lake: moved('a', ['{a} slide{a.s} back across the water, out of reach.']),
+  desert: moved('a', ['{a} fall{a.s} back over the crest of a dune, out of reach.']),
 };
 
 /** A search that finds no one. */
@@ -133,10 +140,10 @@ export const DAZING: SceneLines = {
 
 /** Someone thrown back across the ground. */
 export const THROWN_BACK: SceneLines = {
-  room: ['{t} {t.is} thrown back across the room.'],
-  forest: ['{t} {t.is} thrown back through the brush to {where} range.'],
-  lake: ['{t} {t.is} sent skidding across the water to {where} range.'],
-  desert: ['{t} {t.is} sent tumbling down the dune to {where} range.'],
+  room: moved('t', ['{t} {t.is} thrown back across the room.']),
+  forest: moved('t', ['{t} {t.is} thrown back through the brush to {where} range.']),
+  lake: moved('t', ['{t} {t.is} sent skidding across the water to {where} range.']),
+  desert: moved('t', ['{t} {t.is} sent tumbling down the dune to {where} range.']),
 };
 
 /** Someone getting through a hold-off. */
