@@ -1,8 +1,8 @@
 import type { CombatTechnique } from '../../contract';
 import { alive } from '../../rules/body';
 import { maxBreath } from '../../rules/breath';
-import { chainLength, chainProblem, defaultChains, reachesAfter } from '../../rules/chains';
-import { techniquePower } from '../../rules/verbs';
+import { chainLength, chainProblem, defaultChains } from '../../rules/chains';
+import { hasVerb, techniquePower } from '../../rules/verbs';
 import { playable, type Card } from './cards';
 import { canTarget } from './gate';
 import { breakLine, type ChainBreak } from './chainVoice';
@@ -12,7 +12,6 @@ import { jutsu, strikeScore, styleArt } from './repertoire';
 import { opponentsOf, type Turn } from './senses';
 import { fighterIn, say, type PlanFighter, type Round } from './state';
 import { momentOf } from './voice';
-import { distanceBetween } from './distance';
 
 /**
  * Chains in a fight (`rules/chains.ts`): when a strike plays, a chain whose opener suits the
@@ -100,7 +99,11 @@ function breakOf({ prev, now, actor, target }: Link, link: CombatTechnique): Cha
   const self = fighterIn(prev, actor.id);
   if (self && actor.health < self.health) return 'countered';
   if (!landed(prev, now, target.id)) return 'missed';
-  if (!reachesAfter(link, distanceBetween(now, actor.id, target.id), actor)) return 'out-of-reach';
+  // The gate, as for any card (`gate.ts`); a link that carries its thrower in may follow from
+  // out of reach (`reachesAfter`).
+  const barred = canTarget(now, actor, jutsu(link), target);
+  const carried = barred === 'out-of-reach' && hasVerb(link, 'move');
+  if (barred && !carried) return barred === 'out-of-reach' ? 'out-of-reach' : 'barred';
   return playable(actor, jutsu(link)) ? null : 'winded';
 }
 
