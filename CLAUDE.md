@@ -708,7 +708,8 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
     graduate a blade). Validation holds every fighter to a weapon that can work all their arts
     (`validateMeans.ts`). A blade art's attack reaches as far as the weapon held, the same reach as
     its plain cut (`rules/reach.ts`, `reachIn`: a sword up close, a spear or a chain at mid too),
-    unless it names its own (a leap, a dash, a cut run on past the tip, thrown steel); a blade's
+    unless it names its own (a leap, a dash, a cut run on past the tip, thrown steel), which
+    replaces the weapon's, never adds to it; a blade's
     guard or parry is ready at any distance; ask `reachIn` with the fighter, and `reachOf` only where there is
     none (a sheet, the finder). Every hit
     has a **hit type** (`rules/hits.ts`: blunt, cut, pierce, raw chakra, an element, or mind,

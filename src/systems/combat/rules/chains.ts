@@ -145,7 +145,6 @@ export function defaultChains(
     return moves
       .filter((t) => setsUp(t) && reachesAfter(t, CHAIN_OPENS_AT, by))
       .map((opener) => builtFrom(opener, moves, { length, by }))
-
       .filter((chain) => chain.length >= 2)
       .sort((a, b) => power(b) - power(a))
       .slice(0, CHAINS_KEPT)

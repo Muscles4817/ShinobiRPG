@@ -160,7 +160,7 @@ export interface Learner {
   readonly clanId: string;
   /** Null until the chakra paper has told them (nothing that needs a nature can be learned). */
   readonly nature: Element | null;
-  /** The held weapon's shape (null: empty hands); absent when gear isn't known. */
+  /** The held weapon's shape (null: empty hands); absent, their hand isn't asked. */
   readonly held?: string | null;
 }
 

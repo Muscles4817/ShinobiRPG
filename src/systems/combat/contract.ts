@@ -203,7 +203,10 @@ export interface CombatantSetup {
    * the engine builds them from their moves (`rules/chains.ts`).
    */
   readonly chains?: readonly (readonly string[])[];
-  /** Equipped gear (see `gearContract.ts`); absent is empty hands and no armour: the game arms every fighter it sets up (`game/carried.ts`). */
+  /**
+   * Equipped gear (`gearContract.ts`); absent is empty hands and no armour. The game arms every
+   * fighter it sets up (`game/carried.ts`).
+   */
   readonly gear?: CombatGear;
   /** What today's meal brings into the fight (the player's). */
   readonly provisions?: readonly CombatProvision[];

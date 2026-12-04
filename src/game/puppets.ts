@@ -4,7 +4,6 @@ import { MAX_HEALTH } from '@/systems/vitals';
 
 import { armed } from './carried';
 import { attributesOf } from './combatants';
-
 import type { GameContext } from './context';
 import { personDust } from './dust/dust';
 

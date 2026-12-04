@@ -20,7 +20,6 @@ import { enemyStatLine } from './enemyStats';
 import { foeCalled, foeGrammar } from './foeNames';
 import { enemyWalking, playerWalking } from './footing';
 import { armed, carriedInto, pouchFrom } from './carried';
-
 import { combatGear, combatStats } from './gear';
 import type { GameState } from './state';
 import { clanSize } from './bodySize';

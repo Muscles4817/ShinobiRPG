@@ -81,6 +81,5 @@ export function setupPlay(self: PlanFighter, { round, foes }: SetupMoment): Setu
   const hold = self.hidden && target ? ready(self, { round, at: target }, holding) : undefined;
   if (hold) return { card: hold, target };
   const hide = self.hidden ? undefined : ready(self, { round, at: undefined }, hiding);
-
   return hide ? { card: hide, target: undefined } : undefined;
 }

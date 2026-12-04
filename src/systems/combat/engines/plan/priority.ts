@@ -104,7 +104,6 @@ function changeUp(self: PlanFighter, round: Round, play: Play): Play {
   const others = self.loadout[bandOf(round, self)].filter(
     (s) => !leansOn(self, s.card, streak.card) && !urgent(s),
   );
-
   const other = firstPlay(self, round, others);
   return other && isOffence(other.card) ? other : play;
 }

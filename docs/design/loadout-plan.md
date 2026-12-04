@@ -8,7 +8,8 @@ blade in hand (the combat eligibility gate, stage 1 of the combat restructure).
 Gear now decides what a fighter can do, not just how hard they hit:
 
 - a blade art needs a blade in hand, and a technique reaches only as far as the weapon held,
-  unless the technique names its own reach (a leap, a flying slash);
+  unless the technique names its own reach (a leap, a flying slash), which replaces the
+  weapon's rather than adding to it;
 - a longer weapon (a polearm, a chain) strikes at mid;
 - armour trades protection for speed, and a focus sharpens a verb or an art;
 - tools (kunai, shuriken, tags, smoke) ride into a fight as `CombatantSetup.items`.

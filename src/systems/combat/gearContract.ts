@@ -113,9 +113,9 @@ export interface CombatFocus {
 }
 
 /**
- * Everything a fighter wears into a fight. Present (even empty) for fighters whose gear is
- * known, which is what makes kenjutsu techniques need a blade; absent for foes and teammates,
- * who are armed as their techniques suggest.
+ * Everything a fighter wears into a fight. Gear is always known in a fight: empty is empty
+ * hands, and the game arms every fighter it sets up for what their techniques need
+ * (`game/carried.ts`).
  */
 export interface CombatGear {
   /** A blade or knuckles. */
@@ -125,8 +125,8 @@ export interface CombatGear {
   readonly armour?: CombatArmour;
   readonly focus?: CombatFocus;
   /**
-   * How well the wearer knows each class of weapon. Known with their gear; absent, they are at
-   * home with whatever they carry (foes and teammates are armed as their techniques suggest).
+   * How well the wearer knows each class of weapon; absent, they are at home with whatever they
+   * carry (a foe or teammate whose kit names no mastery).
    */
   readonly mastery?: WeaponMastery;
 }
