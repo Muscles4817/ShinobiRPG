@@ -908,3 +908,52 @@ B / C / A (worn).
 - Puppets don't tire (no breath), like clones.
 - Re-read frame bodies against the new scale; give the original pack authored puppets beyond the
   lantern doll.
+
+## Content review: techniques' body needs (to review ?)
+
+### What a technique may ask of the body
+
+`TechniqueNeeds` (`systems/techniques/techniques.ts`) has four fields: an element `nature`,
+`minReserves`, a chakra `control` grade and a `weapon`. **Nothing asks for strength, speed or
+stamina.** Beyond needs, a technique asks only that its rank sits at or below the user's grade in
+its art (`canPerform`, `learnBlocker`).
+
+| Pack     | Techniques | No needs | nature | reserves | control | weapon | body |
+| -------- | ---------- | -------- | ------ | -------- | ------- | ------ | ---- |
+| fan      | 801        | 569      | 114    | 35       | 45      | 77     | 0    |
+| original | 411        | 298      | 40     | 3        | 15      | 63     | 0    |
+
+**Problem.** Under "the body is born", a body move is gated only by skill. A slow taijutsu
+specialist at grade can master a move built on speed, and anyone at grade can open the Gates,
+which in the setting are survivable only for a body conditioned for years. The body counts only
+inside the fight (speed drives pace and slipping; strength drives blow power).
+
+**Proposed (?).** Add a body need (`needs.body`: a stat and a grade), used only where the body
+truly can't (CLAUDE.md: only real prerequisites lock): the Gates and other ladders that tax the
+body (stamina, perhaps strength), heavy weapon forms (strength: a greatsword or a polearm's big
+cuts), a body flicker or speed form (speed). Everywhere else, let the body drive the effect
+instead of locking it (a speed move driven partly by speed, as pace already is). Read the needs
+on technique cards and in the finder, so the player sees why.
+
+### What techniques do to the body: power-ups
+
+Power-ups (`empower`, `rules/verbs/empower.ts`) raise the boosted stats by a **share** of the
+user's own value: up to 60% for an ordinary empower (from its power and the user's art), and by
+step for a ladder (`rules/verbs/ladders.ts`): the Gates 15%, 25%, 40%, 55%, 70%, 90%, 115% and
+160%; Sage Mode 30% and 45%; the original pack's wicks a little under the Gates.
+
+**What reads right.**
+
+- **A share, not points, is the born model in action**: the fast get faster, the slow stay
+  relatively slow. Lee (speed 20) reaches A at the third gate and S at the seventh; Gai (28)
+  reaches S at the fourth. S comes from boosts, as decided.
+- **Shares survive a rescale.** If bodies move up a grade, power-ups need no retuning.
+- The price is the body's: health or breath each exchange, eased by willpower, and injuries to
+  strength or stamina after the fight for the Gates.
+
+**Questions.**
+
+- With chakra users superhuman from about C/B, check that an ordinary empower (up to +60%) on a
+  B body doesn't reach S too easily; the Gates should stay the main road there.
+- Which empowers would need a body need under the proposal above (the Gates certainly; a
+  jinchūriki's cloak no, the beast pays; Sage Mode perhaps stamina).
