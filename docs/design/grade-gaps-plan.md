@@ -1003,3 +1003,81 @@ body comes in (`rules/armour.ts`, `rules/weapons.ts`, `rules/weaponClasses.ts`):
 - Armour costs breath first and speed a little, eased by stamina and strength.
 - Each weapon class mixes the body its own way (speed for light blades, strength for heavy).
 - Heavy weapons ask for strength, or punish a wielder who lacks it.
+
+## Content review: summons' and companions' techniques (to review ?)
+
+Read from both packs' contracts and companion kinds (`ContractDef` summons' `techniqueIds`,
+`CompanionKindDef.techniques`). Neither is checked against anything about the creature.
+
+**What the game does today.**
+
+- **Companions** know a kind's techniques by **bond stage** alone (`knowsTechnique` in
+  `game/companions/arts.ts`), and a `handler` one once a clinic teaches it. Nothing reads the
+  animal's art grade, its body, its age or its size: a pup too young to fight still "knows"
+  them the day the bond opens them.
+- **Summons** fight with a fixed list. No `canPerform`, no rank against grade, no `needs`.
+  A summon's nature need is also not checked (Gamabunta's water gun asks no nature; the
+  reanimated Second's water dragon does, and nothing checks it).
+- No technique anywhere can ask for strength, speed, stamina or size (see the techniques
+  review above), so the body never enters it either.
+
+**Companions.** Every kind's techniques are E–D taijutsu (fang rush, flanking bite, hamstring,
+baying howl) or D genjutsu (the mist fox), plus one C (the thunder kite's dive). The ranks are
+modest and fit a beast partner's skill grade, so they are not wrong today. Problems:
+
+- **The same three moves for every dog-like kind** (ninken, stray, kennel, sand hound, desert
+  fox, wolf), in both packs. A desert fox and a war dog bite the same way. Each kind's body
+  should give it a move of its own: a wolf's pack hamstring (it has one), a fox's quickness, a
+  big dog's weight to bowl a foe over.
+- **Body-shaped moves with no body behind them.** A flanking bite or hamstring works by speed; a
+  takedown (if added) by weight. With a body need, these should ask the animal's grown body
+  (`CompanionBody`) and its size, not the bond, so a pup grows into them.
+- **Bond gates trust, not ability.** Keep the bond as what opens the _order_, and the body and
+  skill grade as what makes the move possible: a close bond with a pup gives a pup's bite.
+- **The thunder kite's dive is C on a chick.** Fine if it's read as the grown bird's move; it
+  should wait for the body to grow (speed, size) rather than the bond alone.
+
+**Summons.** Ranks against the summon's own art grade (from its stats):
+
+| Summon                   | Art grade    | Technique                 | Rank | Fits?                      |
+| ------------------------ | ------------ | ------------------------- | ---- | -------------------------- |
+| Gamakichi                | ninjutsu D   | oil bullet                | E    | yes                        |
+| Gamaken                  | taijutsu C   | jitte strike              | C    | yes                        |
+| Gamahiro                 | taijutsu C   | twin blades               | B    | a grade over (?)           |
+| Gamabunta                | ninjutsu A   | water gun                 | A    | yes; no nature need        |
+| Bull (ninken)            | taijutsu C   | ninken hold (pin)         | D    | yes                        |
+| Great snake              | taijutsu C   | coil, strike              | D    | yes                        |
+| Reanimated First         | ninjutsu A   | Deep Forest               | S    | a grade over (canon, fine) |
+| Human Path               | ninjutsu A   | soul removal              | S    | a grade over (canon, fine) |
+| Doki                     | B / C        | spirit eating, blow       | B, C | yes                        |
+| Katsuyu (the split slug) | ninjutsu B   | acid slime                | B    | yes                        |
+| Kakuzu's masks           | ninjutsu A   | their element's technique | A, B | yes                        |
+| Kiln newt / salamander   | ninjutsu D/C | ember spit                | E    | yes                        |
+| Kiln mother              | B            | kiln breath, coal crush   | B, D | yes                        |
+| Undercroft rat           | taijutsu E   | rat bite                  | E    | yes                        |
+
+Ranks mostly fit. What's missing is the body:
+
+- **A summon's size should drive its moves.** Gamabunta and the kiln mother are huge, and their
+  blows should be the weight of a huge body (the size rules already exist, `rules/size.ts`), but
+  summons carry only `healthScale`, no `size` (noted in the companions/summons stats review).
+  Once they have a size, a crushing blow or a coil should ask for it (a newt can't coil a
+  person), and a huge body's blow reaches mid on its own.
+- **Gamahiro's twin blades are B on a C body.** Either raise its taijutsu (it is a sword
+  fighter) or lower the move; kenjutsu would be the honest art for a sword.
+- **Nature needs aren't checked on summons.** Either check them like a person's, or say a
+  summon's element is its kind's (a toad's water) and give it a `nature`.
+- **S techniques on A users** (the First's Deep Forest, the Human Path) are canon and read as
+  "unstable until their grade catches up" for a person; summons have no such rule. Either let
+  it stand as canon, or raise their ninjutsu to S where the fan pack means them to be at full
+  strength.
+
+**Proposed direction.**
+
+- One rule for every body that fights: a technique's `needs` (nature, control, and the proposed
+  body needs: strength, speed, size) are checked against whoever performs it, a person, a
+  companion or a summon. A creature that can't meet them doesn't play it.
+- Companions: bond opens the order; the grown body and skill grade make the move possible.
+- Give each companion kind one move its body suggests, in both packs, before adding more shared
+  ones.
+- Give summons a `size` and, where they have an element, a `nature`; then check their lists.
