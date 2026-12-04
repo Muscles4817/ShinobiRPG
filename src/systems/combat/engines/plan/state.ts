@@ -34,7 +34,7 @@ import type { Hive } from './hive';
 import type { ShroudMemory } from '../../rules/shrouds';
 import { withOneMind } from './oneMind';
 import { sizedBody } from './sizing';
-import type { SlotTrace } from './traceShape';
+import type { GateBreach, SlotTrace } from './traceShape';
 import type { CallTrigger, Calls } from './roundCallShape';
 import type { Decision } from './whyShape';
 import type { Reads } from './readShape';
@@ -254,6 +254,8 @@ export interface PlanState extends RoundOpened {
   readonly toTheLast?: true;
   /** Traced (`CombatSetup.trace`): every choice so far, oldest first (`decisionLog.ts`). */
   readonly decisions?: readonly Decision[];
+  /** The first attack of the fight resolution turned back at the gate (`gate.ts`), if any. */
+  readonly breach?: GateBreach;
 }
 
 /** A hit with an element that landed this exchange, for element combos (`combo.ts`). */
@@ -299,6 +301,8 @@ export interface Round extends Pick<PlanState, 'decisions' | 'toTheLast'>, Excha
   readonly cast?: PlanState['cast'];
   /** Where everyone's health and pools stood as of the last line told (`say`); unset: none told. */
   readonly toldPools?: Pools;
+  /** An attack resolution turned back at the gate this exchange (`gate.ts`): never, soundly. */
+  readonly breach?: GateBreach;
 }
 
 export const EMPTY_LOADOUT: Loadout = { close: [], mid: [], far: [] };

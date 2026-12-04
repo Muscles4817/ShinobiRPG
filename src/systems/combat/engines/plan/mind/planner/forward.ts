@@ -27,7 +27,8 @@ const SEED_STRIDE = 7919;
 
 function forcedLoadout(fighter: PlanFighter, id: CardId): Loadout {
   const card = findCard(fighter, id);
-  const slots = (band: RangeBand) => (card && fitsBand(card, band) ? plainSlots([id]) : []);
+  const slots = (band: RangeBand) =>
+    card && fitsBand(card, band, fighter) ? plainSlots([id]) : [];
   return { close: slots('close'), mid: slots('mid'), far: slots('far') };
 }
 

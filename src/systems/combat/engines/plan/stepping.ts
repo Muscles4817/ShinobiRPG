@@ -114,7 +114,7 @@ export function improvise(self: PlanFighter, band: RangeBand): Card {
   if (band !== home && (!reaches || better)) return footworkTowards(self, band, home);
   const strike = strikeCard(self);
   // A long weapon in hand is the fighter's own; at mid it beats a kunai.
-  return fitsBand(strike, band) ? strike : { kind: 'throw' };
+  return fitsBand(strike, band, self) ? strike : { kind: 'throw' };
 }
 
 /**

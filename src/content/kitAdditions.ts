@@ -16,6 +16,12 @@ export interface KitAdditions {
   readonly kept?: Readonly<Record<string, readonly string[]>>;
   /** Technique ids each teacher now teaches. */
   readonly teaches?: Readonly<Record<string, readonly string[]>>;
+  /**
+   * Gear ids each person now carries into a fight (`PersonArsenal.gearIds`), when their kit
+   * names none: the weapon their blade arts are worked through. Without it they are handed the
+   * pack's plain one (`game/carried.ts`).
+   */
+  readonly gear?: Readonly<Record<string, readonly string[]>>;
 }
 
 export interface ShelfAdditions {
@@ -27,13 +33,22 @@ function joined(first: readonly string[], more: readonly string[]): string[] {
   return [...first, ...more.filter((id) => !first.includes(id))];
 }
 
+/** A person's arsenal with the kit's techniques and gear laid over it. */
+/*#__NO_SIDE_EFFECTS__*/
+function arsenalWith(person: PersonDef, kit: KitAdditions): PersonDef['arsenal'] {
+  const adds = kit.adds[person.id];
+  const gear = person.arsenal?.gearIds ? undefined : kit.gear?.[person.id];
+  const held = person.arsenal?.techniqueIds ?? kit.kept?.[person.id] ?? [];
+  const fights = adds ? { ...person.arsenal, techniqueIds: joined(held, adds) } : person.arsenal;
+  return gear ? { techniqueIds: held, ...fights, gearIds: gear } : fights;
+}
+
 /*#__NO_SIDE_EFFECTS__*/
 function withKit(person: PersonDef, kit: KitAdditions): PersonDef {
-  const adds = kit.adds[person.id];
   const teaches = kit.teaches?.[person.id];
-  if (!adds && !teaches) return person;
-  const held = person.arsenal?.techniqueIds ?? kit.kept?.[person.id] ?? [];
-  const arsenal = adds ? { ...person.arsenal, techniqueIds: joined(held, adds) } : person.arsenal;
+  const gear = person.arsenal?.gearIds ? undefined : kit.gear?.[person.id];
+  if (!kit.adds[person.id] && !teaches && !gear) return person;
+  const arsenal = arsenalWith(person, kit);
   const teacher =
     teaches && person.teacher
       ? { ...person.teacher, teaches: joined(person.teacher.teaches, teaches) }

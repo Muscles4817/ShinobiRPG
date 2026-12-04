@@ -56,10 +56,10 @@ function fighter(over: Partial<CombatAttributes> = {}, kit: Partial<Fighter> = {
 const swordsman = fighter({ kenjutsu: 15 }, { gear: blade });
 
 describe('a blade in hand', () => {
-  it('is the one equipped, or for a foe without known gear, a blade art they know', () => {
+  it('is the one held: a blade art is no blade, and no gear is empty hands', () => {
     expect(bladeInHand(swordsman)).toBe(true);
     expect(bladeInHand(fighter({}, { gear: {} }))).toBe(false);
-    expect(bladeInHand(fighter({}, { techniques: [slash] }))).toBe(true);
+    expect(bladeInHand(fighter({}, { techniques: [slash] }))).toBe(false);
     expect(bladeInHand(fighter({}, { gear: {}, techniques: [slash] }))).toBe(false);
   });
 });

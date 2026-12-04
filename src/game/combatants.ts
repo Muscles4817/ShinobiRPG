@@ -19,7 +19,8 @@ import type { GameContext } from './context';
 import { enemyStatLine } from './enemyStats';
 import { foeCalled, foeGrammar } from './foeNames';
 import { enemyWalking, playerWalking } from './footing';
-import { carriedInto, pouchFrom } from './carried';
+import { armed, carriedInto, pouchFrom } from './carried';
+
 import { combatGear, combatStats } from './gear';
 import type { GameState } from './state';
 import { clanSize } from './bodySize';
@@ -147,18 +148,22 @@ export function enemyCombatantId(enemyId: string, index: number): string {
 /** A summon's body as it answers its caller. */
 function summonBody(summon: SummonDef, ctx: GameContext): CombatantSetup {
   const health = Math.max(1, Math.round(MAX_HEALTH * summon.healthScale));
-  return {
-    id: summon.id,
-    name: summon.name,
-    tag: 'Summon',
-    attributes: attributesOf(summon.stats),
-    health,
-    maxHealth: health,
-    chakra: summon.maxChakra,
-    maxChakra: summon.maxChakra,
-    techniques: summon.techniqueIds.map((id) => ctx.content.techniques.require(id)),
-    ...(summon.traits ? { traits: summon.traits } : {}),
-  };
+  // Armed as its techniques ask, like anyone the game sets up (`carried.ts`).
+  return armed(
+    {
+      id: summon.id,
+      name: summon.name,
+      tag: 'Summon',
+      attributes: attributesOf(summon.stats),
+      health,
+      maxHealth: health,
+      chakra: summon.maxChakra,
+      maxChakra: summon.maxChakra,
+      techniques: summon.techniqueIds.map((id) => ctx.content.techniques.require(id)),
+      ...(summon.traits ? { traits: summon.traits } : {}),
+    },
+    ctx,
+  );
 }
 
 /** A summon as a call its caller carries into a fight. */
@@ -219,6 +224,7 @@ function enemyPerks(def: EnemyDef): CombatPerk[] {
 function enemyBody(def: EnemyDef, index: number, ctx: GameContext): CombatantSetup {
   const perks = enemyPerks(def);
   const id = enemyCombatantId(def.id, index);
+  const techniques = def.techniqueIds.map((t) => ctx.content.techniques.require(t));
   return {
     id,
     name: def.name,
@@ -232,13 +238,13 @@ function enemyBody(def: EnemyDef, index: number, ctx: GameContext): CombatantSet
     maxHealth: enemyMaxHealth(def),
     chakra: def.maxChakra,
     maxChakra: def.maxChakra,
-    techniques: def.techniqueIds.map((id) => ctx.content.techniques.require(id)),
+    techniques,
     ...(def.nature ? { nature: def.nature } : {}),
     ...(def.traits ? { traits: def.traits } : {}),
     ...(perks.length > 0 ? { perks } : {}),
     ...(def.size ? { size: def.size } : {}),
     ...enemyPools(def, ctx),
-    ...carriedInto(def.carries, ctx),
+    ...carriedInto(def.carries, techniques, ctx),
   };
 }
 

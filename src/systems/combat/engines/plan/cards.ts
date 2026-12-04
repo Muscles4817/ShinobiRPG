@@ -10,13 +10,14 @@ import { statTier, type StatGrade } from '@/systems/stats';
 import type { CombatItem, CombatTechnique, RangeBand } from '../../contract';
 import { DISPEL_CHAKRA } from '../../rules/conditions';
 import { carried, itemAttacks } from '../../rules/items';
-import { inReach, reachOf, STRIKE_REACH, THROW_REACH } from '../../rules/range';
+import { inReach, STRIKE_REACH, THROW_REACH } from '../../rules/range';
+import { reachIn } from '../../rules/reach';
+import { bladeInHand } from '../../rules/blades';
 import { trumpSpent } from '../../rules/trumps';
 import { COUNTER_IDS, type CounterWaits } from '../../rules/counters';
-import { shapeOf } from '../../gearContract';
 import { recovering } from './recovery';
 import { strikeReach } from '../../rules/weaponClasses';
-import { weaponMissing } from '../../rules/weapons';
+import { NEEDS_WEAPON, weaponMissing } from '../../rules/weapons';
 import { hasVerb, isHarmful, isOpenFor } from '../../rules/verbs';
 import type { CardId, PlanFighter } from './state';
 
@@ -144,7 +145,15 @@ export function playsAnywhere(card: Card): card is Anywhere {
   return ANYWHERE_KINDS.includes(card.kind);
 }
 
-export function fitsBand(card: Card, band: RangeBand): boolean {
+/** Whose hands a card is in: a blade art reaches as far as the weapon held (`rules/reach.ts`). */
+export type Wielder = Pick<PlanFighter, 'gear'>;
+
+/**
+ * Whether a card works at a distance in this fighter's hands. Ask it of the distance to the one
+ * it is aimed at (`gate.ts`); of the distance a fighter stands at (`bandOf`) only for what they
+ * slot there and for cards aimed at no one.
+ */
+export function fitsBand(card: Card, band: RangeBand, by: Wielder): boolean {
   // From far there is no further to spring back to.
   if (card.kind === 'dodge' && card.clear) return band !== 'far';
   if (playsAnywhere(card)) return true;
@@ -158,7 +167,7 @@ export function fitsBand(card: Card, band: RangeBand): boolean {
     case 'counter':
       return counterFits(card.waits, band);
     case 'jutsu':
-      return inReach(reachOf(card.technique), band);
+      return inReach(reachIn(by, card.technique), band);
   }
 }
 
@@ -176,11 +185,11 @@ function basicFor(fighter: Kit, card: Card): Card {
 /** Every card this fighter's kit holds at a distance, of any kind: basics, jutsu, tools. */
 export function kitCards(fighter: Kit, band: RangeBand): Card[] {
   const basics = BASIC_CARDS.map((b) => basicFor(fighter, b.card)).filter((c) =>
-    hasMeans(fighter, c),
+    meansFor(fighter, c),
   );
   const jutsu = fighter.techniques.map((technique): Card => ({ kind: 'jutsu', technique }));
   const tools = fighter.items.map((item): Card => ({ kind: 'item', item }));
-  return [...basics, ...jutsu, ...tools].filter((c) => fitsBand(c, band));
+  return [...basics, ...jutsu, ...tools].filter((c) => fitsBand(c, band, fighter));
 }
 
 /**
@@ -191,12 +200,20 @@ function counterFits(waits: CounterWaits, band: RangeBand): boolean {
   return waits === 'thrown' || band === 'close';
 }
 
-/** Whether the fighter has what a card needs: a blade counter needs a blade in hand. */
-function hasMeans(fighter: Pick<Kit, 'gear' | 'techniques'>, card: Card): boolean {
-  if (card.kind !== 'counter' || card.waits !== 'blade') return true;
-  const held = fighter.gear?.held;
-  if (fighter.gear !== undefined) return held !== undefined && shapeOf(held) === 'blade';
-  return fighter.techniques.some((t) => t.needs?.weapon === 'blade');
+/**
+ * Why the fighter lacks what a card needs, or null: a blade art (or a blade counter) a blade in
+ * hand, a fist art its knuckles. The one answer to "can they use this at all": gear is always
+ * known, so empty hands are empty (`rules/weapons.ts`).
+ */
+export function meansMissing(fighter: Wielder, card: Card): string | null {
+  if (card.kind === 'jutsu') return weaponMissing(fighter, card.technique);
+  if (card.kind !== 'counter' || card.waits !== 'blade') return null;
+  return bladeInHand(fighter) ? null : NEEDS_WEAPON.blade;
+}
+
+/** Whether a basic card belongs in the fighter's kit at all: a blade counter needs a blade. */
+function meansFor(fighter: Wielder, card: Card): boolean {
+  return meansMissing(fighter, card) === null;
 }
 
 /** Footwork: a step, or a technique that does nothing but move its user. */
@@ -227,7 +244,7 @@ export function reactionsFor(fighter: Kit, band: RangeBand): Card[] {
 
 export function findCard(fighter: Kit, id: CardId): Card | null {
   const basic = BASIC_CARDS.find((b) => b.id === id);
-  if (basic) return hasMeans(fighter, basic.card) ? basicFor(fighter, basic.card) : null;
+  if (basic) return meansFor(fighter, basic.card) ? basicFor(fighter, basic.card) : null;
   if (id.startsWith(ITEM_PREFIX)) {
     const item = carried(fighter, id.slice(ITEM_PREFIX.length));
     return item ? { kind: 'item', item } : null;
@@ -243,14 +260,14 @@ export function findCard(fighter: Kit, id: CardId): Card | null {
 export function keepsInLoadout(fighter: Kit, band: RangeBand, id: CardId): boolean {
   if (id.startsWith(ITEM_PREFIX)) return true;
   const card = findCard(fighter, id);
-  return card !== null && isAction(card) && fitsBand(card, band);
+  return card !== null && isAction(card) && fitsBand(card, band, fighter);
 }
 
 /** The cards slotted at a distance, resolved, in priority order. */
 export function slotted(fighter: PlanFighter, band: RangeBand): Card[] {
   return fighter.loadout[band].flatMap(({ card: id }) => {
     const card = findCard(fighter, id);
-    return card && fitsBand(card, band) ? [card] : [];
+    return card && fitsBand(card, band, fighter) ? [card] : [];
   });
 }
 
@@ -289,11 +306,6 @@ export function needsAim(card: Card): boolean {
   return isOffence(card);
 }
 
-/** Why the fighter can't use this card at all, whatever the moment: a blade art with no blade. */
-export function cardBlocked(fighter: Pick<PlanFighter, 'gear'>, card: Card): string | null {
-  return card.kind === 'jutsu' ? weaponMissing(fighter, card.technique) : null;
-}
-
 /** Footwork, attacks and tools the fighter can actually use this exchange. */
 /** Spent for the fight, resting from its last use, or waiting on a step not yet open. */
 function unready(fighter: PlanFighter, t: CombatTechnique): boolean {
@@ -301,7 +313,7 @@ function unready(fighter: PlanFighter, t: CombatTechnique): boolean {
 }
 
 export function playable(fighter: PlanFighter, card: Card): boolean {
-  if (cardBlocked(fighter, card)) return false;
+  if (meansMissing(fighter, card)) return false;
   if (card.kind === 'dispel') return fighter.chakra >= DISPEL_CHAKRA;
   if (card.kind === 'evade' || card.kind === 'brace') return canCommit(fighter, card.kind);
   if (card.kind === 'counter') return canCommit(fighter, COUNTER_IDS[card.waits]);

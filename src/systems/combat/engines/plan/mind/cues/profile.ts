@@ -1,9 +1,9 @@
 import { STAT_GRADES } from '@/systems/stats';
 
 import { isBodyMove } from '../../../../rules/breath';
-import { reachOf } from '../../../../rules/range';
+import { reachIn } from '../../../../rules/reach';
 import { hasVerb, isHarmful } from '../../../../rules/verbs';
-import { cardId, type Card } from '../../cards';
+import { cardId, type Card, type Wielder } from '../../cards';
 import type { PlanFighter } from '../../state';
 
 /**
@@ -132,24 +132,24 @@ function handsFor(art: string): string {
 }
 
 /** Where the body leans as a technique is readied: in for close work, square for range. */
-function lean(card: Extract<Card, { kind: 'jutsu' }>): [string, number] {
+function lean(card: Extract<Card, { kind: 'jutsu' }>, actor: Wielder): [string, number] {
   const t = card.technique;
   // Coiled: settled and waiting, the weight ready to go the moment a blow comes.
   if (hasVerb(t, 'counter')) return ['coiled', 0.8];
   if (hasVerb(t, 'shroud') || hasVerb(t, 'empower')) return ['settle', 0.5];
   if (hasVerb(t, 'conceal') || hasVerb(t, 'heal')) return ['settle', 0.4];
   if (hasVerb(t, 'move')) return ['forward', 0.6];
-  const reach = reachOf(t);
+  const reach = reachIn(actor, t);
   if (!isHarmful(t)) return ['square', 0.3];
   return reach.includes('close') && !reach.includes('far') ? ['forward', 0.6] : ['square', 0.45];
 }
 
-function jutsuProfile(card: Extract<Card, { kind: 'jutsu' }>): CueProfile {
+function jutsuProfile(card: Extract<Card, { kind: 'jutsu' }>, actor: Wielder): CueProfile {
   const t = card.technique;
   const rank = rankIndex(t.rank);
   const art = t.discipline as CueArt;
   const quiet = art === 'genjutsu' ? GENJUTSU_QUIET : 1;
-  const body = lean(card);
+  const body = lean(card, actor);
   if (isBodyMove(t)) {
     return profile(art, rank, {
       body: [body[0], (body[1] + 0.2) * quiet],
@@ -170,7 +170,7 @@ function jutsuProfile(card: Extract<Card, { kind: 'jutsu' }>): CueProfile {
 
 /** The art a basic card is readied in, for the actor's concealment of it. */
 function basicArt(actor: Pick<PlanFighter, 'gear'>): CueArt {
-  return actor.gear?.held ? 'kenjutsu' : 'taijutsu';
+  return actor.gear.held ? 'kenjutsu' : 'taijutsu';
 }
 
 type Given = Partial<Record<Channel, [string, number]>>;
@@ -193,7 +193,7 @@ const FIXED: Readonly<Record<FixedKind, readonly [CueArt, Given]>> = {
 
 /** What a card gives off as it is readied (step 1). */
 export function cueProfile(card: Card, actor: Pick<PlanFighter, 'gear'>): CueProfile {
-  if (card.kind === 'jutsu') return jutsuProfile(card);
+  if (card.kind === 'jutsu') return jutsuProfile(card, actor);
   if (card.kind === 'step') {
     return profile('body', 0, { body: [card.direction === 'in' ? 'forward' : 'back', 0.85] });
   }
@@ -203,7 +203,7 @@ export function cueProfile(card: Card, actor: Pick<PlanFighter, 'gear'>): CuePro
   if (card.kind === 'strike') {
     return profile(basicArt(actor), 0, {
       body: ['forward', 0.75],
-      hands: [actor.gear?.held ? 'blade' : 'fist', 0.45],
+      hands: [actor.gear.held ? 'blade' : 'fist', 0.45],
       eyes: ['fixed', 0.3],
     });
   }

@@ -118,7 +118,8 @@ function instinctFor(
 /** A set-up from the kit (`setups.ts`): hide, hold, finish. */
 function setupCard(self: PlanFighter, moment: Moment): Card | undefined {
   const foes = opponentsOf(moment.fighters ?? [], self);
-  return setupPlay(self, { band: moment.band, foes })?.card;
+  const round = { fighters: moment.fighters ?? [], range: moment.band };
+  return setupPlay(self, { round, foes })?.card;
 }
 
 /**

@@ -5,7 +5,7 @@ import { escapeChance, rescueChance } from '../../rules/escape';
 import { isOffence, type Card } from './cards';
 import { breakHold } from './holding';
 import { readsInTheMoment } from './judgement';
-import { canHit } from './rows';
+import { canTarget } from './gate';
 import { say, type PlanFighter, type Round } from './state';
 import { tell } from '../../rules/telling';
 
@@ -76,7 +76,7 @@ export function aid(
   const held = inNeed(round, actor);
   if (!held?.grip) return { kind: 'none' };
   const holder = holderOf(round, held.id);
-  if (holder && isOffence(card) && canHit(card, holder, round.fighters)) {
+  if (holder && isOffence(card) && canTarget(round, actor, card, holder) === null) {
     return { kind: 'strike', at: holder };
   }
   const chance = rescueChance(actor, held.grip, holder !== undefined);

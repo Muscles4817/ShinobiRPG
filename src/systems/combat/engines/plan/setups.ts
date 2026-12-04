@@ -1,10 +1,12 @@
 import { fightingPower } from '@/systems/stats';
 
-import type { CombatTechnique, RangeBand } from '../../contract';
+import type { CombatTechnique } from '../../contract';
 import { alive } from '../../rules/body';
 import { hasVerb } from '../../rules/verbs';
 import { fitsBand, playable, type Card } from './cards';
+import { bandOf, type FieldSpacing } from './distance';
 import { isOpen } from './finishers';
+import { canTarget } from './gate';
 import { readsInTheMoment } from './judgement';
 import type { PlanFighter } from './state';
 
@@ -22,7 +24,7 @@ export const SETUP_MATCH_RATIO = 0.8;
 
 /** Where the set-up is played, and against whom. */
 export interface SetupMoment {
-  readonly band: RangeBand;
+  readonly round: FieldSpacing;
   readonly foes: readonly PlanFighter[];
 }
 
@@ -36,12 +38,21 @@ const killing = (t: CombatTechnique) => t.lethal === true;
 const holding = (t: CombatTechnique) => !killing(t) && (hasVerb(t, 'daze') || hasVerb(t, 'pin'));
 const hiding = (t: CombatTechnique) => hasVerb(t, 'conceal');
 
-/** The first of the kit's techniques of a kind that can be played here now. */
-function ready(self: PlanFighter, band: RangeBand, kind: (t: CombatTechnique) => boolean) {
+/**
+ * The first of the kit's techniques of a kind that can be played now: on the foe it is for, as
+ * the gate allows (`gate.ts`), or, aimed at no one (a conceal), where the fighter stands.
+ */
+function ready(
+  self: PlanFighter,
+  { round, at }: { round: FieldSpacing; at: PlanFighter | undefined },
+  kind: (t: CombatTechnique) => boolean,
+) {
+  const usable = (card: Card) =>
+    at ? canTarget(round, self, card, at) === null : fitsBand(card, bandOf(round, self), self);
   return self.techniques
     .filter(kind)
     .map((technique): Card => ({ kind: 'jutsu', technique }))
-    .find((card) => fitsBand(card, band) && playable(self, card));
+    .find((card) => usable(card) && playable(self, card));
 }
 
 /** Whether a fighter's kit holds a whole set-up, and their mind would play it. */
@@ -56,7 +67,7 @@ export function setsUp(self: PlanFighter): boolean {
 }
 
 /** The set-up's next move against a match, if there is one to play now. */
-export function setupPlay(self: PlanFighter, { band, foes }: SetupMoment): SetupPlay | undefined {
+export function setupPlay(self: PlanFighter, { round, foes }: SetupMoment): SetupPlay | undefined {
   if (!setsUp(self)) return undefined;
   const own = Math.max(1, fightingPower(self.attributes));
   const matches = foes.filter(
@@ -64,11 +75,12 @@ export function setupPlay(self: PlanFighter, { band, foes }: SetupMoment): Setup
   );
   if (matches.length === 0) return undefined;
   const open = matches.find(isOpen);
-  const kill = open ? ready(self, band, killing) : undefined;
+  const kill = open ? ready(self, { round, at: open }, killing) : undefined;
   if (kill) return { card: kill, target: open };
   const target = matches.find((f) => !f.hidden);
-  const hold = self.hidden && target ? ready(self, band, holding) : undefined;
+  const hold = self.hidden && target ? ready(self, { round, at: target }, holding) : undefined;
   if (hold) return { card: hold, target };
-  const hide = self.hidden ? undefined : ready(self, band, hiding);
+  const hide = self.hidden ? undefined : ready(self, { round, at: undefined }, hiding);
+
   return hide ? { card: hide, target: undefined } : undefined;
 }

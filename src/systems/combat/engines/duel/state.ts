@@ -10,6 +10,7 @@ import type {
   CombatTechnique,
   CombatTrait,
 } from '../../contract';
+import type { CombatGear } from '../../gearContract';
 import { upgradeTechnique } from '../../rules/verbs';
 import { startsHidden } from '../../rules/conditions';
 import { hasTrait } from '../../rules/kit';
@@ -47,10 +48,13 @@ export interface Fighter {
   readonly distant: boolean;
   /** Tools still in the pouch (only the player carries any). */
   readonly items: readonly CombatItem[];
+  /** Equipped gear: none is empty hands. */
+  readonly gear: CombatGear;
 }
 
 /** Fields that saves from before allies (side), combat kits or fight tools lack. */
-type AddedLater = 'side' | 'perks' | 'traits' | 'hidden' | 'confused' | 'distant' | 'items';
+type AddedLater =
+  'side' | 'perks' | 'traits' | 'hidden' | 'confused' | 'distant' | 'items' | 'gear';
 type StoredFighter = Omit<Fighter, AddedLater> & Partial<Pick<Fighter, AddedLater>>;
 
 export interface DuelState {
@@ -75,6 +79,7 @@ function toFighter(setup: CombatantSetup, side: CombatSide, isPlayer = false): F
     confused: 0,
     distant: hasTrait({ traits }, 'archer'),
     items: setup.items ?? [],
+    gear: setup.gear ?? {},
   };
 }
 
@@ -89,6 +94,7 @@ function withDefaults(f: StoredFighter): Fighter {
     confused: f.confused ?? 0,
     distant: f.distant ?? false,
     items: f.items ?? [],
+    gear: f.gear ?? {},
     techniques: f.techniques.map(upgradeTechnique),
   };
 }

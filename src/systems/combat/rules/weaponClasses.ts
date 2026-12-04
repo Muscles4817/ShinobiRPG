@@ -135,14 +135,23 @@ export function classRule(weaponClass: WeaponClass): ClassRule {
 }
 
 /**
- * Where a fighter's strike reaches: further with a long weapon in hand, else up close. Only a
- * held weapon of known gear lengthens it (foes are armed as their techniques suggest).
+ * Where a fighter's strike reaches: further with a long weapon in hand (or fists grown huge),
+ * else up close.
  */
 export function strikeReach(
   f: { readonly gear?: CombatGear } & Parameters<typeof reachesWithFists>[0],
 ): readonly RangeBand[] {
   // A body grown huge reaches past arm's length with its fists (`size.ts`).
   if (reachesWithFists(f)) return LONG;
+  return heldReach(f);
+}
+
+/**
+ * Where the weapon in hand reaches: a spear or a chain at mid as well as close, anything else
+ * (and empty hands) up close. A strike and a technique worked through the weapon both reach as
+ * far as it does (`reach.ts`).
+ */
+export function heldReach(f: { readonly gear?: CombatGear }): readonly RangeBand[] {
   const held = f.gear?.held;
   if (!held || !HELD_SHAPES.includes(shapeOf(held))) return STRIKE_REACH;
   return CLASS_RULES[held.weaponClass].reach ?? STRIKE_REACH;

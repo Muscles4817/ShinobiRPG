@@ -6,7 +6,7 @@ import {
   holdTurns,
   RANGE_BANDS,
   RANGE_LABEL,
-  reachOf,
+  reachIn,
 } from '@/systems/combat';
 import type { CombatantSetup, Effort } from '@/systems/combat';
 import { STAT_INFO } from '@/systems/stats';
@@ -276,7 +276,7 @@ export interface SheetReading {
 
 /** A technique's sheet for any reader, a game or not (the academy file reads one before). */
 export function sheetFor({ ctx, def, you, unstable }: SheetReading): TechniqueSheet {
-  const reach = reachOf(def);
+  const reach = reachIn(you, def);
   const wounding = def.effects.filter((e) => WOUNDING.has(e.verb));
   const power = wounding.reduce((sum, e) => sum + e.power, 0);
   const share = equalHitShare(you, def);

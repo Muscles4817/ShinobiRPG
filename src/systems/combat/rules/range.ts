@@ -1,6 +1,6 @@
 import type { Discipline } from '@/systems/techniques';
 
-import type { CombatTechnique, CombatantSetup, RangeBand } from '../contract';
+import type { CombatTechnique, RangeBand } from '../contract';
 import { isHarmful } from './verbs';
 
 /**
@@ -12,7 +12,8 @@ export const RANGE_BANDS: readonly RangeBand[] = ['close', 'mid', 'far'];
 
 const REACH: Readonly<Record<Discipline, readonly RangeBand[]>> = {
   taijutsu: ['close'],
-  kenjutsu: ['close', 'mid'],
+  // A blade reaches as far as the weapon in the hand (`reach.ts`); a plain one, up close.
+  kenjutsu: ['close'],
   fuuinjutsu: ['close', 'mid'],
   ninjutsu: ['mid', 'far'],
   genjutsu: ['close', 'mid', 'far'],
@@ -52,17 +53,4 @@ export function stepTowards(band: RangeBand, goal: RangeBand): RangeBand {
   const to = RANGE_BANDS.indexOf(goal);
   if (from === to) return band;
   return from < to ? stepBack(band) : stepIn(band);
-}
-
-/**
- * Where a fighter would rather be: wherever most of their offence reaches. Brawlers with no
- * techniques want to be close.
- */
-export function preferredRange(setup: Pick<CombatantSetup, 'techniques'>): RangeBand {
-  const offensive = setup.techniques.filter(isHarmful);
-  const votes = RANGE_BANDS.map(
-    (band) => offensive.filter((t) => inReach(reachOf(t), band)).length,
-  );
-  const best = Math.max(...votes, 0);
-  return best === 0 ? 'close' : (RANGE_BANDS[votes.indexOf(best)] ?? 'close');
 }

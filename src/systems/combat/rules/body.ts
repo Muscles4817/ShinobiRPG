@@ -63,8 +63,8 @@ export interface Body {
   readonly chains?: readonly (readonly string[])[];
   /** Tools still in the pouch (only the player carries any). */
   readonly items: readonly CombatItem[];
-  /** Equipped gear; absent for fighters armed as their kit suggests (`gearContract.ts`). */
-  readonly gear?: CombatGear;
+  /** Equipped gear (`gearContract.ts`): always known, none being empty hands and no armour. */
+  readonly gear: CombatGear;
   /** A body bigger or smaller than a human's (`size.ts`); absent for human-sized. */
   readonly size?: BodySize;
   /** What a meal brought into the fight (`provisions.ts`); absent for most. */
@@ -91,10 +91,11 @@ export function bodyFrom(setup: CombatantSetup, side: CombatSide, isPlayer = fal
     hidden: startsHidden({ traits }) || setup.mind?.source === true,
     confused: 0,
     items: setup.items ?? [],
+    gear: setup.gear ?? {},
   };
 }
 
-type KitField = 'traits' | 'hidden' | 'confused' | 'items';
+type KitField = 'traits' | 'hidden' | 'confused' | 'items' | 'gear';
 
 /** Bodies from saves made before traits and tools existed lack those fields; fill them in. */
 export function withKit<B extends Omit<Body, KitField>>(
@@ -106,6 +107,7 @@ export function withKit<B extends Omit<Body, KitField>>(
     hidden: b.hidden ?? false,
     confused: b.confused ?? 0,
     items: b.items ?? [],
+    gear: b.gear ?? {},
   };
 }
 

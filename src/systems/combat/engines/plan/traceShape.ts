@@ -32,3 +32,28 @@ export interface SlotTally {
 
 /** Each slot's tally by distance and card id. */
 export type SlotTrace = Readonly<Partial<Record<RangeBand, Readonly<Record<string, SlotTally>>>>>;
+
+/**
+ * Why a card can't be used on a target as things stand: the gate's verdicts (`gate.ts`), kept
+ * here so the fight's state can keep a breach.
+ */
+export type Barred =
+  /** The fighter lacks what it needs: a blade art with no blade in hand. */
+  | 'no-means'
+  /** The target stands further off (or nearer) than the card reaches from this fighter. */
+  | 'out-of-reach'
+  /** A blow up close can't get past the target's front row (`rules/rows.ts`). */
+  | 'behind-the-line'
+  /** The technique can't work on this target (`rules/tags/fits.ts`). */
+  | 'unfit';
+
+/**
+ * An attack that reached resolution with the gate against it: a chooser that went round the
+ * gate. Never made in a sound fight; the first is kept so the benches can name it.
+ */
+export interface GateBreach {
+  readonly actor: string;
+  readonly card: string;
+  readonly target: string;
+  readonly barred: Barred;
+}

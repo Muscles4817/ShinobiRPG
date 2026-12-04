@@ -199,9 +199,9 @@ describe('eyes that see the threads', () => {
       fighters: r.fighters.map((f) => (f.id === 'master' ? { ...f, row: 'back' as const } : f)),
     });
     const up = behind(unsealed());
-    expect(canHit(blow, master(up), up.fighters)).toBe(false);
+    expect(canHit(seer(up), blow, master(up), up.fighters)).toBe(false);
     const cut = threadsCutBy(up, seer(up), crow(up));
-    expect(canHit(blow, master(cut), cut.fighters)).toBe(true);
+    expect(canHit(seer(cut), blow, master(cut), cut.fighters)).toBe(true);
   });
 
   it('cost the master a turn for fresh threads, from the next exchange, and the next is clear', () => {

@@ -1,6 +1,6 @@
 import type { RangeBand } from '../../../../contract';
 import { RANGE_BANDS } from '../../../../rules/range';
-import { fitsBand, type Card } from '../../cards';
+import { fitsBand, type Card, type Wielder } from '../../cards';
 import { isOpen } from '../../finishers';
 import type { PlanFighter, PlanState } from '../../state';
 
@@ -46,7 +46,7 @@ export function makes(card: Card, range: RangeBand): Set<Fact> {
 }
 
 /** The ways a card's precondition can be met: any one set of facts. */
-export function needs(card: Card): Fact[][] {
+export function needs(card: Card, by: Wielder): Fact[][] {
   const ways: Fact[][] = [];
   if (card.kind === 'jutsu') {
     const t = card.technique;
@@ -54,7 +54,7 @@ export function needs(card: Card): Fact[][] {
     if (t.lethal) ways.push(['open'], ['unseen']);
     if (t.effects.some((e) => WOUNDS.has(e.verb))) ways.push(['boosted']);
   }
-  const reach = RANGE_BANDS.filter((b) => fitsBand(card, b));
+  const reach = RANGE_BANDS.filter((b) => fitsBand(card, b, by));
   if (reach.length < RANGE_BANDS.length) for (const b of reach) ways.push([`at:${b}`]);
   return ways;
 }
@@ -76,8 +76,9 @@ export function enabledBy(
   card: Card,
   made: readonly Fact[],
   now: ReadonlySet<Fact>,
+  by: Wielder,
 ): Fact[] | null {
-  for (const way of needs(card)) {
+  for (const way of needs(card, by)) {
     if (way.every((f) => made.includes(f) || now.has(f)) && way.some((f) => made.includes(f))) {
       return way.filter((f) => made.includes(f));
     }

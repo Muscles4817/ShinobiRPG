@@ -18,6 +18,7 @@ import { inSight, opponentsOf, type Turn } from './senses';
 import { fighterIn, patch, say, type PlanFighter, type Round } from './state';
 import { momentOf } from './voice';
 import { distanceBetween } from './distance';
+import { canTarget } from './gate';
 import { causeLine } from '../../rules/causes';
 
 /**
@@ -50,7 +51,9 @@ export function holdOffChoices(fighter: PlanFighter, band: RangeBand): Card[] {
 export function holdOffAt(fighter: PlanFighter, band: RangeBand): Card | null {
   const id = fighter.holdOff?.[band] ?? null;
   const card = id === null ? null : findCard(fighter, id);
-  return card && fitsBand(card, band) && holdOffChoices(fighter, band).length > 0 ? card : null;
+  return card && fitsBand(card, band, fighter) && holdOffChoices(fighter, band).length > 0
+    ? card
+    : null;
 }
 
 function strongest(cards: readonly Card[]): JutsuCard | undefined {
@@ -88,7 +91,10 @@ function holderFor(round: Round, closer: PlanFighter): { holder: PlanFighter; ca
   for (const f of opponentsOf(round.fighters, closer)) {
     const card = holdOffAt(f, distanceBetween(round, f.id, closer.id));
     const ready = alive(f) && f.stunned === 0 && !isDazed(f) && !round.acted?.includes(f.id);
-    if (card && ready && playable(f, card) && inSight(f, closer)) return { holder: f, card };
+    const reaches = card && canTarget(round, f, card, closer) === null;
+    if (card && reaches && ready && playable(f, card) && inSight(f, closer)) {
+      return { holder: f, card };
+    }
   }
   return null;
 }

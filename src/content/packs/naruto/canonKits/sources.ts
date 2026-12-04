@@ -47,3 +47,18 @@ export const KIT_KEPT: Readonly<Record<string, readonly string[]>> = {
   shikamaru: ['shuriken-jutsu', 'clone-jutsu', 'phoenix-flower', 'shadow-possession', 'gale-palm'],
   tenten: ['shuriken-jutsu', 'clone-jutsu', 'iaido-draw', 'twin-rising-dragons'],
 };
+
+/**
+ * The weapons canon blade users carry, for those whose kit names none: their blade arts are
+ * worked through these. Anyone else with a blade art is handed the pack's plain one.
+ */
+export const CANON_GEAR: Readonly<Record<string, readonly string[]>> = {
+  danzo: ['tanto'],
+  hayate: ['katana'],
+  masaru: ['katana'],
+  orochimaru: ['katana'],
+  raido: ['ninjato'],
+  sasuke: ['katana'],
+  tenten: ['ninjato'],
+  yugao: ['ninjato'],
+};

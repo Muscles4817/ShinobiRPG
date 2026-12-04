@@ -16,6 +16,8 @@ import { checkHonesty } from './honesty';
  *   that tells it, so the watch screen never moves a bar after the story has moved on, and each
  *   was recorded by the writer that made it, never only found by the levelling;
  * - the fight ends on its closing line: nothing moves after it;
+ * - nothing lands that the gate refused (`plan/gate.ts`): every attack played was one its
+ *   fighter could use on its target at that moment, so resolution turned none back;
  * - every line's declared claims hold of the fight as it was told (`honesty.ts`).
  *
  * The levelling (`plan/storyLevel.ts`) says whatever the fold lacks, so the first check alone
@@ -97,6 +99,11 @@ function closedLast(plan: PlanState): void {
   if (plan.result !== null && after.length > 0) fail('changes after the closing line', after);
 }
 
+/** Every attack played passed the gate as it was played: no chooser went round it. */
+function gateHeld(plan: PlanState): void {
+  if (plan.breach) fail('an attack was played that the gate refused', plan.breach);
+}
+
 /** Checks a planned fight's story after an act; `before` is the state the act was played from. */
 export function checkStory(state: CombatState, before?: CombatState): void {
   const plan = decode(state);
@@ -110,5 +117,6 @@ export function checkStory(state: CombatState, before?: CombatState): void {
   healthTold(fresh);
   healthRecorded(fresh);
   closedLast(plan);
+  gateHeld(plan);
   checkHonesty(plan, freshFrom);
 }

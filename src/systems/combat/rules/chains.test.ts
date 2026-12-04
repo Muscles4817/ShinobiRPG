@@ -37,19 +37,19 @@ describe('chains', () => {
   });
 
   it('follow only where the last link leaves the fight', () => {
-    expect(chainProblem([sweep, heel], skills(14))).toBeNull();
-    expect(chainProblem([launch, heel], skills(14))).toMatch(/launch leaves them at mid/);
-    expect(chainProblem([launch, rush], skills(14))).toBeNull();
+    expect(chainProblem([sweep, heel], skills(14), {})).toBeNull();
+    expect(chainProblem([launch, heel], skills(14), {})).toMatch(/launch leaves them at mid/);
+    expect(chainProblem([launch, rush], skills(14), {})).toBeNull();
   });
 
   it('hold only body moves, as many as the grade allows', () => {
-    expect(chainProblem([sweep, gale], skills(14))).toMatch(/gale isn’t a body move/);
-    expect(chainProblem([sweep, heel, rush], skills(14))).toMatch(/2 moves at most/);
-    expect(chainProblem([sweep, heel], skills(10))).toMatch(/taijutsu come at grade C/);
+    expect(chainProblem([sweep, gale], skills(14), {})).toMatch(/gale isn’t a body move/);
+    expect(chainProblem([sweep, heel, rush], skills(14), {})).toMatch(/2 moves at most/);
+    expect(chainProblem([sweep, heel], skills(10), {})).toMatch(/taijutsu come at grade C/);
   });
 
   it('are built from moves that set a foe up, strongest first', () => {
-    const chains = defaultChains([sweep, heel, launch, rush, gale], skills(14));
+    const chains = defaultChains([sweep, heel, launch, rush, gale], skills(14), {});
     expect(chains).toContainEqual(['sweep', 'heel']);
     expect(chains).toContainEqual(['launch', 'rush']);
     expect(chains.every((c) => !c.includes('gale'))).toBe(true);
@@ -58,10 +58,10 @@ describe('chains', () => {
   it('keep to one art, each at its own grade', () => {
     const cut = { ...heel, id: 'cut', name: 'cut', discipline: 'kenjutsu' as const };
     const notch = { ...sweep, id: 'notch', name: 'notch', discipline: 'kenjutsu' as const };
-    expect(chainProblem([sweep, cut], skills(16, 16))).toMatch(/keeps to one art/);
-    expect(chainProblem([notch, cut], skills(16, 5))).toMatch(/kenjutsu come at grade C/);
-    expect(chainProblem([notch, cut], skills(5, 16))).toBeNull();
-    expect(defaultChains([sweep, heel, notch, cut], skills(16, 16))).toEqual([
+    expect(chainProblem([sweep, cut], skills(16, 16), {})).toMatch(/keeps to one art/);
+    expect(chainProblem([notch, cut], skills(16, 5), {})).toMatch(/kenjutsu come at grade C/);
+    expect(chainProblem([notch, cut], skills(5, 16), {})).toBeNull();
+    expect(defaultChains([sweep, heel, notch, cut], skills(16, 16), {})).toEqual([
       ['sweep', 'heel'],
       ['notch', 'cut'],
     ]);

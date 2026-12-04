@@ -95,7 +95,7 @@ export function assess(self: PlanFighter, round: Round): Assessment {
     climbs: nextOpening(self) !== undefined,
     canFight: self.techniques.some((t) => {
       const card = { kind: 'jutsu' as const, technique: t };
-      return isWounding(t) && playable(self, card) && fitsBand(card, band);
+      return isWounding(t) && playable(self, card) && fitsBand(card, band, self);
     }),
     outclassed: lastDitch(self) || outmatched(self, seen),
   };

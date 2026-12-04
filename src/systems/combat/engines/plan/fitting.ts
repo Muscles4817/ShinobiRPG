@@ -1,11 +1,8 @@
-import type { Rng } from '@/core';
-
 import type { CombatTechnique } from '../../contract';
 import { tell } from '../../rules/telling';
 import { UNMET_LINE, unmetNeed } from '../../rules/tags';
-import { isOffence, type Card } from './cards';
-import { canHit, hittable } from './rows';
-import { distanceBetween } from './distance';
+import type { Card } from './cards';
+import { distanceBetween, type FieldSpacing } from './distance';
 import { say, type PlanFighter, type Round } from './state';
 
 /**
@@ -17,7 +14,7 @@ import { say, type PlanFighter, type Round } from './state';
 
 /** Whether a card can work on this target as things stand. Cards that aren't techniques can. */
 export function fitsTarget(
-  round: Round,
+  round: FieldSpacing,
   user: PlanFighter,
   card: Card,
   target: PlanFighter,
@@ -45,25 +42,4 @@ export function fittingTargets(
     return false;
   });
   return { round: told, targets: fit };
-}
-
-/**
- * Where a card is aimed: the foe chosen, if the card reaches past their front row and works on
- * them; else one of the open foes it can reach and work on, at random; else no one.
- */
-export function aimFitting(
-  round: Round,
-  aiming: {
-    actor: PlanFighter;
-    card: Card;
-    aim: PlanFighter | undefined;
-    open: readonly PlanFighter[];
-    rng: Rng;
-  },
-): PlanFighter | undefined {
-  const { actor, card, aim, open, rng } = aiming;
-  const fits = (f: PlanFighter) => fitsTarget(round, actor, card, f);
-  if (!aim || !isOffence(card) || (canHit(card, aim, round.fighters) && fits(aim))) return aim;
-  const reachable = hittable(card, open, round.fighters).filter(fits);
-  return reachable.length === 0 ? undefined : rng.pick(reachable);
 }

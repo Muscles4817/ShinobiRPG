@@ -8,6 +8,7 @@ export { deepRegion, type DeepWildsDef, type DepthDays, type WayFinding } from '
 export { REGISTERS, TONES, TOPIC_KINDS } from './people';
 export { TEACHING_QUIRKS } from './teachers';
 export { FISH_FAMILIES, GEAR_SLOTS, gearSlot } from './items';
+export { issuedWeapon, type Armoury } from './issuedGear';
 export { MAP_SIZE } from './art';
 export type { QuirkDef } from './quirks';
 export {

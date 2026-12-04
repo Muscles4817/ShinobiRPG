@@ -6,13 +6,14 @@ import { isBodyMove, maxBreath, type BodyArt } from '../../rules/breath';
 import { familiarScale, repeatWeight } from '../../rules/familiarity';
 import { hasVerb, techniquePower } from '../../rules/verbs';
 import { beats, seenDefence, walksInto } from './adapt';
-import { cardId, fitsBand, playable, type Card } from './cards';
+import { cardId, playable, type Card } from './cards';
+import { canTarget } from './gate';
 import { breathOf, effortOf } from './effort';
 import { beatsWeight, readsInTheMoment } from './judgement';
 import { styleOf } from './reads';
 import { opponentsOf, type Turn } from './senses';
 import type { PlanFighter, Round } from './state';
-import { bandOf, distanceBetween } from './distance';
+import { distanceBetween } from './distance';
 
 /**
  * A trained fighter's style: the body moves their plain strike plays from. Nobody past the
@@ -99,7 +100,7 @@ export function jutsu(technique: CombatTechnique): Card {
 }
 
 function armed(f: PlanFighter): boolean {
-  const held = f.gear?.held;
+  const held = f.gear.held;
   return held !== undefined && shapeOf(held) !== 'knuckles';
 }
 
@@ -175,11 +176,13 @@ export function styled(round: Round, turn: Turn, card: Card): Card {
   if (card.kind !== 'strike') return card;
   const foe = turn.target ?? opponentsOf(round.fighters, actor)[0];
   const winded = breathOf(actor) < maxBreath(actor.attributes) * WINDED_SHARE;
-  const band = foe ? distanceBetween(round, actor.id, foe.id) : bandOf(round, actor);
   const moves = styleMoves(actor)
     .filter((t) => !winded || effortOf(actor, t).amount <= CHEAP_BREATH)
     .map(jutsu)
-    .filter((c) => fitsBand(c, band) && playable(actor, c));
+    // Only a move the gate lets at this foe (`gate.ts`).
+    .filter(
+      (c) => foe !== undefined && canTarget(round, actor, c, foe) === null && playable(actor, c),
+    );
   if (!foe || moves.length === 0) return card;
   const score = (c: Card) => strikeScore(round, actor, foe, c);
   const best = moves.reduce((a, b) => (score(b) > score(a) ? b : a));

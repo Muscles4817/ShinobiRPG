@@ -71,6 +71,25 @@ describe('mimicry', () => {
     expect(told.actor).toBe('copier');
   });
 
+  it('copies no blade art into empty hands: the eyes take the movement, not the blade', () => {
+    const draw: CombatTechnique = {
+      id: 'draw',
+      name: 'Draw',
+      discipline: 'kenjutsu',
+      needs: { weapon: 'blade' },
+      effects: [{ verb: 'damage', power: 14 }],
+      chakraCost: 0,
+    };
+    const bare = round();
+    expect(copier(watchedBy(bare, user(bare), draw)).techniques).toEqual([]);
+    const held = { name: 'Katana', weaponClass: 'sword', rank: 'D' } as const;
+    const armed = {
+      ...bare,
+      fighters: bare.fighters.map((f) => (f.id === 'copier' ? { ...f, gear: { held } } : f)),
+    };
+    expect(copier(watchedBy(armed, user(armed), draw)).copied).toEqual(['draw']);
+  });
+
   it('copies nothing without the perk, or while dazed', () => {
     const plain = round(['insight']);
     expect(textOf(watchedBy(plain, user(plain), bullet).story)).toEqual([]);

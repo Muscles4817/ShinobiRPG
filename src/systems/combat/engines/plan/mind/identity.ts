@@ -6,7 +6,8 @@ import {
 } from '../../../fightingContract';
 import { isBodyMove } from '../../../rules/breath';
 import { attackBands, hasTrait, homeBand } from '../../../rules/kit';
-import { inReach, reachOf } from '../../../rules/range';
+import { inReach } from '../../../rules/range';
+import { reachIn } from '../../../rules/reach';
 import { isTrump } from '../../../rules/trumps';
 import { hasVerb, isHarmful, isHindering, isWounding } from '../../../rules/verbs';
 import type { Verb } from '@/systems/techniques';
@@ -77,7 +78,7 @@ function pullOf(f: PlanFighter, home: RangeBand): number {
   const bands = attackBands(f).length;
   if (attacks.length === 0) return clamp01((3 - bands) / 2);
   const onlyHome = attacks.filter((t) => {
-    const reach = reachOf(t);
+    const reach = reachIn(f, t);
     return inReach(reach, home) && reach.length === 1;
   }).length;
   return clamp01(Math.max(share(onlyHome, attacks.length), (3 - bands) / 2));

@@ -1,5 +1,12 @@
 import { round1 } from '@/core';
-import { gearSlot, type ContentDb, type GearDef, type GearSlot } from '@/content';
+import {
+  gearSlot,
+  issuedWeapon,
+  type Armoury,
+  type ContentDb,
+  type GearDef,
+  type GearSlot,
+} from '@/content';
 import { shapeOf, type CombatGear, type CombatWeapon } from '@/systems/combat';
 import { addGear, equip, type Inventory } from '@/systems/inventory';
 import { RANKS, type Rank } from '@/systems/standing';
@@ -24,7 +31,7 @@ export function equippedIn(state: GameState, ctx: GameContext, slot: GearSlot): 
   return def && gearSlot(def) === slot ? def : null;
 }
 
-function weaponOf(def: GearDef | null): CombatWeapon | undefined {
+export function weaponOf(def: GearDef | null): CombatWeapon | undefined {
   if (def?.kind !== 'weapon') return undefined;
   const { name, weaponClass, rank, effects, boosts, blades } = def;
   return {
@@ -75,14 +82,15 @@ export function gearRankBlocker(state: GameState, def: GearDef): string | null {
     : 'B-rank gear is sold to chūnin and above.';
 }
 
-/** The blade the academy issues: the cheapest D-rank blade the start location sells. */
+/** The armoury a content db keeps: its gear, its places and where everyone starts. */
+export function armouryOf(content: ContentDb): Armoury {
+  const { gear, locations, startLocationId } = content;
+  return { gear: gear.all, locations: locations.all, startLocationId };
+}
+
+/** The blade the academy issues: the pack's plain blade (`issuedWeapon`). */
 function issuedBlade(content: ContentDb): GearDef | null {
-  const start = content.locations.get(content.startLocationId);
-  const sold = (start?.places ?? []).flatMap((p) => (p.kind === 'gear' ? p.gearIds : []));
-  const blades = sold
-    .map((id) => content.gear.require(id))
-    .filter((g) => g.kind === 'weapon' && shapeOf(g) === 'blade' && g.rank === 'D');
-  return [...blades].sort((a, b) => a.cost - b.cost)[0] ?? null;
+  return issuedWeapon(armouryOf(content), 'blade');
 }
 
 function isBlade(def: GearDef | undefined): boolean {

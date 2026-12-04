@@ -23,12 +23,15 @@ export const NO_REACTIONS: Reactions = { close: null, mid: null, far: null };
 /** Where a fighter fights: a distance to make for, or null to fight wherever they stand. */
 export type KeepAt = RangeBand | null;
 
-type Ready = Pick<PlanFighter, 'loadout' | 'techniques' | 'items' | 'reactions' | 'attributes'>;
+type Ready = Pick<
+  PlanFighter,
+  'loadout' | 'techniques' | 'items' | 'reactions' | 'attributes' | 'gear'
+>;
 
 function fitting(fighter: Ready, id: CardId | null, band: RangeBand): Card | null {
   if (id === null) return null;
   const card = findCard(fighter, id);
-  return card && isReaction(card) && fitsBand(card, band) ? card : null;
+  return card && isReaction(card) && fitsBand(card, band, fighter) ? card : null;
 }
 
 /** The defence this fighter has ready at this distance, if any. */

@@ -121,15 +121,15 @@ describe('weapons', () => {
     expect(weaponNumbers(weapon('sword', 'A'))).toMatchObject({ drain: 0, daze: 0, pierce: 0 });
   });
 
-  it('a technique that needs a blade needs one in hand, for fighters whose gear is known', () => {
+  it('a technique that needs a blade needs one in hand, whoever holds it', () => {
     expect(weaponMissing({ gear: {} }, kenjutsuCut)).toBe(NEEDS_WEAPON.blade);
     expect(weaponMissing({ gear: { held: weapon('knuckles') } }, kenjutsuCut)).toBe(
       NEEDS_WEAPON.blade,
     );
     expect(weaponMissing({ gear: { held: weapon('sword') } }, kenjutsuCut)).toBeNull();
     expect(weaponMissing({ gear: {} }, sealing)).toBeNull();
-    // Foes and teammates are armed as their techniques suggest.
-    expect(weaponMissing({}, kenjutsuCut)).toBeNull();
+    // No gear is empty hands: the game arms everyone it sets up (`game/carried.ts`).
+    expect(weaponMissing({}, kenjutsuCut)).toBe(NEEDS_WEAPON.blade);
   });
 });
 

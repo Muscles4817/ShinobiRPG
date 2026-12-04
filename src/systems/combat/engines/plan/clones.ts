@@ -55,7 +55,7 @@ export function cloneFollowUp(round: Round, { actor, target, rng }: Turn, card: 
   if (!self || !alive(self) || !self.clones?.strikes || clonesLeft(self) === 0) return round;
   if (!foe || !alive(foe) || !isOffence(card)) return round;
   const thrown = distanceBetween(round, self.id, foe.id) !== 'close';
-  if (!canHit({ kind: thrown ? 'throw' : 'strike' }, foe, round.fighters)) return round;
+  if (!canHit(self, { kind: thrown ? 'throw' : 'strike' }, foe, round.fighters)) return round;
   const blow: Blow = {
     raw: strikeDamage(self, foe, rng.next()) * cloneBlowScale(self.clones),
     what: 'clone',

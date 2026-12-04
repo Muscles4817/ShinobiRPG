@@ -196,15 +196,15 @@ describe('plan & watch weapons', () => {
     const [sword] = duel({ held: weapon('sword') });
     expect(improvise(spear, 'mid')).toMatchObject({ kind: 'strike' });
     expect(improvise(sword, 'mid')).toEqual({ kind: 'step', direction: 'in' });
-    expect(fitsBand(strikeCard(duel({ held: weapon('chain') })[0]), 'mid')).toBe(true);
-    expect(fitsBand(strikeCard(spear), 'far')).toBe(false);
+    expect(fitsBand(strikeCard(duel({ held: weapon('chain') })[0]), 'mid', spear)).toBe(true);
+    expect(fitsBand(strikeCard(spear), 'far', spear)).toBe(false);
   });
 
   it('a spear reaches past the front row, as a kunai does', () => {
     const [spear] = duel({ held: weapon('polearm') });
     const [sword] = duel({ held: weapon('sword') });
-    expect(attackOf(strikeCard(spear)).reach).toContain('mid');
-    expect(attackOf(strikeCard(sword)).reach).toEqual(['close']);
+    expect(attackOf(strikeCard(spear), spear).reach).toContain('mid');
+    expect(attackOf(strikeCard(sword), sword).reach).toEqual(['close']);
   });
 
   it('twin blades strike as a flurry that a Guard meets only once', () => {

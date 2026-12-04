@@ -12,7 +12,7 @@ import { triesNow } from './keepTrying';
 import { stepOdds } from './stepOdds';
 import { readsInTheMoment } from './judgement';
 import { styleOf } from './reads';
-import { hittable } from './rows';
+import { targetsFor } from './gate';
 import { improvise, makingFor, readiesTheCharge } from './stepping';
 import { inSight, opponentsOf } from './senses';
 import { aimAt, fromSlot, useful, type Chosen, type Play } from './slots';
@@ -129,7 +129,7 @@ function kitPlay(self: PlanFighter, round: Round): Chosen | null {
   if (climb) return { ...climb, why: 'climb' };
   // A set-up from the kit, against a match (`setups.ts`): hide, hold, finish.
   const foes = opponentsOf(round.fighters, self);
-  const found = setupPlay(self, { band: bandOf(round, self), foes });
+  const found = setupPlay(self, { round, foes });
   const setup = found ? { ...found, why: 'setup' as const } : null;
   // A killer coming: the set-up is its own answer, else play for time (`survival.ts`).
   const survival = survivalPlay(self, round);
@@ -193,6 +193,6 @@ export function plannedPlay(self: PlanFighter, round: Round): Chosen {
     return { card: { kind: 'search' }, target: undefined, offPlan: 'looking', why: 'looking' };
   }
   const card = improvise(self, bandOf(round, self));
-  const target = aimAt(hittable(card, seen, round.fighters), 'marked', self, round);
+  const target = aimAt(targetsFor(round, self, card, seen), 'marked', self, round);
   return { card, target, offPlan: 'improvised', why: 'improvised' };
 }

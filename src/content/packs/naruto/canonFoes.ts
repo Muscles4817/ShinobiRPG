@@ -210,6 +210,8 @@ export const CANON_FOES: readonly EnemyDef[] = [
       'lightning-strike-armour',
       'rock-avalanche',
     ],
+    // Kiba, the twin lightning swords his techniques are worked through.
+    carries: { gearIds: ['kiba-blades'] },
     traits: ['armoured'],
     nature: 'lightning',
   },

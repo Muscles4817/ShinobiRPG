@@ -95,6 +95,9 @@ export function companionCombatant(
     { clan, dustId: person.arsenal?.dust, vessel: person.arsenal?.dustVessel },
     ctx,
   );
+  const techniques = companionTechniques(person, state, ctx).map((id) =>
+    ctx.content.techniques.require(id),
+  );
   const fighter: CombatantSetup = {
     id: `${PERSON_PREFIX}${person.id}`,
     name: person.name,
@@ -107,12 +110,11 @@ export function companionCombatant(
     maxChakra: hive.chakra,
     ...(hive.swarm ? { swarm: hive.swarm } : {}),
     ...(dust ? { dust } : {}),
-    techniques: companionTechniques(person, state, ctx).map((id) =>
-      ctx.content.techniques.require(id),
-    ),
+    techniques,
     traits: companionTraits(person),
     ...perksOf(person, clan),
-    ...carriedInto(person.arsenal, ctx),
+    ...carriedInto(person.arsenal, techniques, ctx),
+
     ...clanSize(person.clanId, ctx),
   };
   // A summoner brings their summons (`arsenal.summons`), called from the kit in the fight.
