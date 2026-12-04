@@ -58,10 +58,16 @@ const blast = technique('blast', 'damage');
 const daze = technique('daze', 'daze');
 const mend = technique('mend', 'heal');
 
-/** A hero (with blast, daze and mend) against foes, with these mid-range slots. */
+/**
+ * A hero (with blast, daze and mend) against foes, with these mid-range slots: a jutsu user, whose
+ * blast clearly outdoes their fists, so they are at home at range (`fighterModel.ts`).
+ */
 function table(mid: readonly Slot[], foes = [fighter('foe')]): PlanFighter[] {
   const [hero, ...rest] = initialFighters({
-    player: fighter('hero', { techniques: [blast, daze, mend] }),
+    player: fighter('hero', {
+      attributes: { ...attributes, ninjutsu: 10 },
+      techniques: [blast, daze, mend],
+    }),
     allies: [],
     enemies: foes,
     canFlee: true,

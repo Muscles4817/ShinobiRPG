@@ -13,7 +13,7 @@ import { hittable } from './rows';
 import { reachesAnyone, targetsFor } from './gate';
 import { mindsMark } from './sharedMind';
 import type { PlanFighter, Round, Slot, TargetRule } from './state';
-import { attacksFrom } from './stepping';
+import { attacksFrom } from './attacking';
 import type { PassReason } from './traceShape';
 import type { Odds, Reason, Why } from './whyShape';
 import { bestTarget } from './targeting';

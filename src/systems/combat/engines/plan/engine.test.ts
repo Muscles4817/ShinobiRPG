@@ -60,7 +60,18 @@ const blast: CombatTechnique = {
   chakraCost: 6,
 };
 
-function bodies(player = fighter('hero', { techniques: [daze, blast] })): PlanFighter[] {
+/**
+ * The hero: a jutsu user, with a tank that pays for the blast more than once (a fighter is read
+ * by what a card costs them from a full tank, `fighterModel.ts`: a blast that takes most of the
+ * tank is worth less than a fist).
+ */
+const CASTER: Partial<CombatantSetup> = {
+  techniques: [daze, blast],
+  chakra: 60,
+  maxChakra: 60,
+};
+
+function bodies(player = fighter('hero', CASTER)): PlanFighter[] {
   return initialFighters({ player, allies: [], enemies: [fighter('bandit')], canFlee: true });
 }
 
@@ -113,7 +124,10 @@ describe('plan & watch cards', () => {
       kind: 'step',
       direction: 'in',
     });
-    const [caster, foe] = bodies();
+    // A jutsu user: their blast clearly outdoes their fists.
+    const [caster, foe] = bodies(
+      fighter('hero', { ...CASTER, attributes: { ...attributes, ninjutsu: 10 } }),
+    );
     const plan = defaultLoadout(caster!);
     // The best attack leads and the daze follows it.
     expect(plan.mid).toEqual([
@@ -130,7 +144,7 @@ describe('plan & watch cards', () => {
 
   it('every distance keeps a defence ready, and brings a way to find a foe that hides', () => {
     const [hero, shade] = initialFighters({
-      player: fighter('hero', { techniques: [daze, blast] }),
+      player: fighter('hero', CASTER),
       allies: [],
       enemies: [fighter('shade', { traits: ['illusionist'] })],
       canFlee: false,
@@ -186,7 +200,7 @@ describe('plan & watch cards', () => {
 
 describe('plan & watch engine', () => {
   const engine = createPlanEngine();
-  const start = (player = fighter('hero', { techniques: [daze, blast] })) =>
+  const start = (player = fighter('hero', CASTER)) =>
     engine.start({ player, allies: [], enemies: [fighter('bandit')], canFlee: true }, createRng(1));
 
   it('opens at the card table with cards grouped by distance', () => {
@@ -325,7 +339,7 @@ describe('plan & watch engine', () => {
   });
 
   it('starts from the plan you had last time, cleaned up, and hands it back at the end', () => {
-    const begin = (plan: unknown, player = fighter('hero', { techniques: [daze, blast] })) =>
+    const begin = (plan: unknown, player = fighter('hero', CASTER)) =>
       engine.start(
         { player, allies: [], enemies: [fighter('bandit')], canFlee: true, plan },
         createRng(1),

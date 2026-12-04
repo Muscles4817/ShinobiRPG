@@ -58,9 +58,11 @@ function planning(foe: CombatantSetup, keepAt?: 'far', keepTrying?: 'always'): P
       createRng(1),
     ),
   );
-  const [you, ...rest] = state.fighters;
+  // You fight where you stand unless told where to fight: the default's own distance is set aside.
+  const [first, ...rest] = state.fighters;
+  const { keepAt: _default, ...you } = first!;
   const planned = {
-    ...you!,
+    ...you,
     loadout: { close: [], mid: plainSlots(['jutsu:fireball', 'throw']), far: [] },
     ...(keepAt ? { keepAt } : {}),
     ...(keepTrying ? { keepTrying } : {}),

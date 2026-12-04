@@ -46,16 +46,24 @@
  * fights the mist blade beats the rusher 34 in a hundred (38 before), inside the band; on the
  * matrix's eight it wins one, where it won two: noise at eight fights, re-measured after the
  * review's fixes and unchanged.
+ * Where a fighter fights is read from what every card does against an equal (`fighterModel.ts`),
+ * never one effect's power. The foreseer and the mimic (taijutsu at their peak) are read as close
+ * fighters (Gale Heel worth 1.25 times their Ember Breath) and now close in where they used to
+ * stand at mid: they run down the casters and are met on their own ground by the close
+ * specialists. Over 40 fights a pair (before, then after): the illusionist beats them 10 in a
+ * hundred (42), they beat the summoner 82 (60 and 70), the gate opener beats them 95 (88 and
+ * 85), and the powerhouse 82 and 85 (80), past the band on the matrix's eight; their fights end
+ * in about half the exchanges they did.
  */
 const OUTLIERS_BY_BUILD: Readonly<Record<string, string>> = {
   rusher:
     'powerhouse versatile stalker sealer sensor cloner summoner puppeteer hive dust gates assassin foresight mimic illusionist areaCaster trapper medic',
   powerhouse:
-    'sealer trapper medic cloner summoner puppeteer hive dust assassin rusher areaCaster sensor shrouded',
+    'sealer trapper medic cloner summoner puppeteer hive dust assassin rusher areaCaster sensor shrouded foresight mimic',
   versatile:
     'rusher powerhouse stalker areaCaster sealer trapper medic sensor cloner counterer summoner puppeteer hive dust assassin foresight mimic gates',
   illusionist:
-    'stalker mistBlade areaCaster sealer trapper sensor counterer shrouded summoner puppeteer hive dust gates assassin medic cloner',
+    'stalker mistBlade areaCaster sealer trapper sensor counterer shrouded summoner puppeteer hive dust gates assassin medic cloner foresight mimic',
   stalker:
     'powerhouse illusionist sealer trapper medic counterer shrouded summoner puppeteer hive dust assassin foresight mimic cloner areaCaster sensor',
   mistBlade:
@@ -83,13 +91,13 @@ const OUTLIERS_BY_BUILD: Readonly<Record<string, string>> = {
   hive: 'rusher powerhouse versatile illusionist stalker mistBlade areaCaster sealer trapper medic sensor cloner counterer shrouded summoner puppeteer dust gates foresight mimic assassin',
   dust: 'rusher powerhouse versatile illusionist stalker mistBlade areaCaster sealer trapper medic sensor cloner counterer shrouded summoner puppeteer hive gates assassin foresight mimic',
   gates:
-    'rusher illusionist stalker areaCaster sealer medic shrouded summoner puppeteer hive dust trapper assassin counterer',
+    'rusher illusionist stalker areaCaster sealer medic shrouded summoner puppeteer hive dust trapper assassin counterer foresight mimic',
   assassin:
     'rusher powerhouse versatile illusionist stalker mistBlade areaCaster sealer trapper medic sensor cloner counterer shrouded summoner hive dust gates foresight mimic puppeteer',
   foresight:
-    'rusher powerhouse versatile illusionist mistBlade sealer trapper medic cloner puppeteer hive dust assassin areaCaster shrouded sensor gates stalker',
+    'rusher powerhouse versatile illusionist mistBlade sealer trapper medic cloner puppeteer hive dust assassin areaCaster shrouded sensor gates stalker summoner',
   mimic:
-    'rusher powerhouse versatile illusionist mistBlade sealer trapper medic cloner puppeteer hive dust assassin areaCaster shrouded gates sensor stalker',
+    'rusher powerhouse versatile illusionist mistBlade sealer trapper medic cloner puppeteer hive dust assassin areaCaster shrouded gates sensor stalker summoner',
 };
 
 /** The same list as `attacker>defender` pairs. */

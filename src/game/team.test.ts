@@ -36,7 +36,18 @@ describe('sparring', () => {
     const strong = withAllStats(newGame(), 40);
     // A spar teaches what you used against a partner as good as you: leave room to grow.
     const room = { ...strong.character.stats, taijutsu: 5, strength: 5 };
-    const learner = { ...strong, character: { ...strong.character, stats: room } };
+    // Fists up close, so taijutsu is what the spar works (a body this good at everything else
+    // would otherwise stand off and throw).
+    const fists = {
+      loadout: { close: ['strike'], mid: [], far: [] },
+      reactions: { close: 'guard', mid: 'guard', far: 'guard' },
+      keepAt: 'close',
+    };
+    const learner = {
+      ...strong,
+      character: { ...strong.character, stats: room },
+      settings: { ...strong.settings, combatPlans: { 'plan-v1': fists } },
+    };
     const fight = act(learner, { type: 'spar', personId: 'kaen' });
     expect(fight.people.sparringWith).toBe('kaen');
     expect(combatScene(fight, ctx)?.combatants.find((c) => c.side === 'enemy')?.tag).toBe(

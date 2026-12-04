@@ -1089,7 +1089,7 @@ the mind ("facing a killer, a sharp fighter holds them or gets out of reach").
 | `sight.ts`, Search/Dispel instincts                                        | **Find**                                                                                  |
 | `pouch.ts`, `prep.ts` instincts                                            | candidates under any objective                                                            |
 | `finishers.ts` (open-target logic)                                         | **Finish**                                                                                |
-| `stepping.ts` `makingFor`, `fightsFromHome`                                | **Control distance** and the preferred range                                              |
+| `stepping.ts` `makingFor`, `fighterModel.ts`                               | **Control distance** and the preferred range                                              |
 
 ### Needs special handling
 

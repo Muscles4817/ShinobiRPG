@@ -7,7 +7,7 @@ import { plannedPlay } from './priority';
 import { useJutsu } from './jutsu';
 import { charge } from './steps';
 import { initialFighters, type PlanFighter, type Round } from './state';
-import { isEntry } from './stepping';
+import { isEntry } from './attacking';
 
 /** Closing in: readying the charge, entries, and the holder's fire told as theirs. */
 

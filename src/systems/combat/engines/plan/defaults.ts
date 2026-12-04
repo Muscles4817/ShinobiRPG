@@ -6,7 +6,7 @@ import type { CombatItemEffect, CombatTechnique, RangeBand } from '../../contrac
 import { seesTheHidden } from '../../rules/eyes';
 import { isSource } from '../../rules/minds';
 import { dispelChance, searchChance } from '../../rules/conditions';
-import { canAttackFrom, hasTrait, homeBand } from '../../rules/kit';
+import { canAttackFrom, hasTrait } from '../../rules/kit';
 import { RANGE_BANDS } from '../../rules/range';
 import { isTrump, outmatched } from '../../rules/trumps';
 import {
@@ -37,7 +37,8 @@ import { opponentsOf } from './senses';
 import { cardWorth } from './worth';
 import { defaultHoldOff } from './zoning';
 import { defaultReactions } from './readiness';
-import { attacksFrom, fightsFromHome, strongestBand } from './stepping';
+import { attacksFrom } from './attacking';
+import { fighterModel } from './fighterModel';
 import { plainSlots, type Loadout, type PlanFighter, type Slot } from './state';
 
 /**
@@ -320,16 +321,17 @@ export function defaultLoadout(
 
 /**
  * What the default plan keeps ready: its defences, and a distance to make for when a stance
- * sets one (a teammate pressing in) or the kit fights from one distance only (a brawler closes
- * in first, `fightsFromHome`). Anyone else fights wherever they stand and steps home only when
- * nothing they slotted does anything there (`stepping.ts`).
+ * sets one other than their own (a teammate pressing in) or their model says they make for home
+ * (a brawler closes in first: `fighterModel.ts`). Anyone else fights wherever they stand and
+ * steps home only when nothing they slotted does anything there (`stepping.ts`).
  */
 export function defaultReadiness(
   fighter: PlanFighter,
   shape: PlanShape = {},
 ): Pick<PlanFighter, 'reactions' | 'keepAt' | 'holdOff'> {
-  const home = shape.home ?? strongestBand(fighter);
-  const makesFor = home !== homeBand(fighter) || fightsFromHome(fighter, home);
+  const model = fighterModel(fighter);
+  const home = shape.home ?? model.home;
+  const makesFor = home !== model.home || model.makesForHome;
   return {
     reactions: defaultReactions(fighter),
     holdOff: defaultHoldOff(fighter),

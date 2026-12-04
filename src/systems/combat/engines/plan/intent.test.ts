@@ -82,8 +82,10 @@ const intentOf = (s: PlanState, hero: Partial<CombatantSetup> = {}) => banditVie
 describe('plan & watch telegraphs', () => {
   it('a foe announces its opening move at the card table, then plays it', () => {
     for (let seed = 1; seed <= 10; seed++) {
-      // A hero who fights from here, so the range holds and the foe's move still fits.
-      const state = start({ techniques: [blast] }, { techniques: [blast] });
+      // A hero who fights from here (their blast clearly outdoes their fists), so the range holds
+      // and the foe's move still fits.
+      const caster = { attributes: { ...attributes, ninjutsu: 10 }, techniques: [blast] };
+      const state = start(caster, { techniques: [blast] });
       const announced = state.intents.bandit;
       expect(announced).toBeDefined();
       const fought = step(step(state, 'begin', seed), 'next', seed);

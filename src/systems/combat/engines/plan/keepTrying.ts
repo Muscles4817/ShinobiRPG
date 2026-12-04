@@ -1,6 +1,7 @@
 import type { RangeBand } from '../../contract';
 import { RANGE_BANDS } from '../../rules/range';
-import { attacksFrom, bestAttack } from './stepping';
+import { attacksFrom } from './attacking';
+import { attackWorthAt } from './fighterModel';
 import { findCard, isOffence } from './cards';
 import { isOpen } from './finishers';
 import type { KeepTrying } from './keepTryingShape';
@@ -24,11 +25,11 @@ function fallbackBand(fighter: Planned): RangeBand | null {
   const home = fighter.keepAt;
   if (home === undefined) return null;
   const others = RANGE_BANDS.filter((b) => b !== home);
-  const worth = bestAttack(fighter, home) * FALLBACK_SHARE;
+  const worth = attackWorthAt(fighter, home) * FALLBACK_SHARE;
   return (
     others.find(
       (band) =>
-        bestAttack(fighter, band) >= worth &&
+        attackWorthAt(fighter, band) >= worth &&
         fighter.loadout[band].some((slot) => {
           const card = findCard(fighter, slot.card);
           return card !== null && isOffence(card) && attacksFrom(fighter, card, band);

@@ -52,12 +52,21 @@ const glare: CombatTechnique = {
   chakraCost: 5,
 };
 
+/**
+ * Kiba fights with jutsu: his bolt clearly outdoes his fists, so he is at home at range
+ * (`fighterModel.ts`) unless a stance sends him in.
+ */
+const CASTER: Partial<CombatantSetup> = {
+  attributes: { ...attributes, ninjutsu: 10 },
+  techniques: [bolt, glare],
+};
+
 const engine = createPlanEngine();
 
 function setup(overrides: Partial<CombatSetup> = {}): CombatSetup {
   return {
     player: fighter('hero'),
-    allies: [fighter('kiba', { techniques: [bolt, glare], orders: {} })],
+    allies: [fighter('kiba', { ...CASTER, orders: {} })],
     enemies: [fighter('bandit'), fighter('boss', { health: 90, maxHealth: 90 })],
     canFlee: true,
     ...overrides,
@@ -104,7 +113,7 @@ describe('plan & watch team: stances', () => {
   });
 
   it('a supporting teammate dazes a fresh foe, and attacks once every foe is held', () => {
-    const state = started({ allies: [fighter('kiba', { techniques: [bolt, glare] })] });
+    const state = started({ allies: [fighter('kiba', CASTER)] });
     const kiba = { ...ally(state), stance: { kind: 'support' } as const };
     const support = { ...kiba, loadout: stanceLoadout(kiba, kiba.stance, state.fighters) };
     const fighters = state.fighters.map((f) => (f.id === 'kiba' ? support : f));

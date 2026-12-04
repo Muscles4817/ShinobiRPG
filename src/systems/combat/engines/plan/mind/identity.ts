@@ -5,13 +5,14 @@ import {
   type CombatPhilosophy,
 } from '../../../fightingContract';
 import { isBodyMove } from '../../../rules/breath';
-import { attackBands, hasTrait, homeBand } from '../../../rules/kit';
+import { attackBands, hasTrait } from '../../../rules/kit';
 import { inReach } from '../../../rules/range';
 import { reachIn } from '../../../rules/reach';
 import { isTrump } from '../../../rules/trumps';
 import { hasVerb, isHarmful, isHindering, isWounding } from '../../../rules/verbs';
 import type { Verb } from '@/systems/techniques';
 
+import { homeOfFighter } from '../fighterModel';
 import type { PlanFighter } from '../state';
 
 /**
@@ -115,7 +116,7 @@ function philosophyOf(d: Omit<Identity, 'philosophy'>, heals: boolean) {
 export function identityOf(f: PlanFighter, set: CombatFighting = f.fighting ?? {}): Identity {
   const kit = kitShares(f);
   const nudge = traitNudges(f);
-  const range = homeBand(f);
+  const range = homeOfFighter(f);
   const derived = {
     range,
     rangePull: pullOf(f, range),

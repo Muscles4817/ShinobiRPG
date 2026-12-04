@@ -7,7 +7,7 @@ import { isFootwork, type Card } from './cards';
 import { bandOf, facing, withMoves } from './distance';
 import { moveDestination } from './footwork';
 import { movesFor } from './pairMoves';
-import { isEntry } from './stepping';
+import { isEntry } from './attacking';
 import { fighterIn, say, type PlanFighter, type Round } from './state';
 
 /**
