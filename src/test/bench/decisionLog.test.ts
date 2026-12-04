@@ -1,11 +1,12 @@
 import { createRng } from '@/core';
-import { createPlanEngine, decisionsOf } from '@/systems/combat';
+import { createPlanEngine, decisionsOf, type Decision } from '@/systems/combat';
 
 import { toSetup } from './fighters';
 import { castMember, CAST_IDS, type CastId } from './matrixCast';
 import { castTally, EMPTY_TALLY, EVERY_WHY, tallied, tallyTable } from './decisions';
 import { skirmishOnce, tracedSkirmish, type Skirmish } from './runner';
-import { benchMinds } from './minds';
+import { benchMinds, THINKING } from './minds';
+import { unreasoned } from './reasonsCheck';
 
 /**
  * The decision log (`decisionLog.ts`) records today's AI without changing it: a traced fight
@@ -38,6 +39,17 @@ describe('the decision log', () => {
     }
   });
 
+  // Thinking fights are played only in `npm run test:thinking` (`minds.ts`); there, the pairs
+  // above already think, and this one says so of a fight both sides think through.
+  it.runIf(THINKING)('a fight thought through ends the same traced or not', () => {
+    for (let seed = 1; seed <= 2; seed++) {
+      const plain = skirmishOnce(skirmish('rusher', 'illusionist', true), seed);
+      const traced = tracedSkirmish(skirmish('rusher', 'illusionist', true), seed);
+      expect(traced.record).toEqual(plain);
+      expect(traced.decisions.some((d) => d.why === 'planned')).toBe(true);
+    }
+  });
+
   it('gives every turn and announcement a known reason', () => {
     const known = new Set<string>(EVERY_WHY);
     for (const [a, b] of PAIRS) {
@@ -51,7 +63,8 @@ describe('the decision log', () => {
   });
 
   it('says what every choice weighed: a plan its slots, a rethought defence its scores', () => {
-    const decisions = PAIRS.flatMap(([a, b]) => tracedSkirmish(skirmish(a, b, true), 1).decisions);
+    const pairs = [...PAIRS, ['rusher', 'powerhouse'] as const];
+    const decisions = pairs.flatMap(([a, b]) => tracedSkirmish(skirmish(a, b, true), 1).decisions);
     // Never nothing (`tracedSkirmish` holds every traced bench fight to it too).
     expect(decisions.every((d) => d.reasons.length > 0)).toBe(true);
     const fromSlots = decisions.filter((d) => d.why === 'slot');
@@ -60,9 +73,29 @@ describe('the decision log', () => {
       const slots = d.reasons.find((r) => r.k === 'slots');
       expect(slots?.k === 'slots' && slots.slots.at(-1)).toMatchObject({ verdict: 'played' });
     }
-    for (const d of decisions.filter((x) => x.phase === 'between')) {
-      expect(d.reasons[0]).toMatchObject({ k: 'defence' });
+    const between = decisions.filter((x) => x.phase === 'between');
+    // The rusher against the powerhouse rethinks its defences between rounds on this seed.
+    expect(between.length).toBeGreaterThan(0);
+    for (const d of between) {
+      expect(d.reasons[0]?.k).toBe('defence');
     }
+  });
+
+  it('holds a decision to the reasons its way of choosing implies', () => {
+    const plan: Decision = {
+      round: 1,
+      phase: 'turn',
+      fighterId: 'foe',
+      source: 'plan',
+      why: 'slot',
+      card: 'strike',
+      reasons: [{ k: 'rule', why: 'slot' }],
+    };
+    expect(unreasoned([plan])).toBe(plan);
+    const slots = { k: 'slots' as const, band: 'close' as const, slots: [] };
+    expect(unreasoned([{ ...plan, reasons: [slots] }])).toBeUndefined();
+    const thought: Decision = { ...plan, why: 'planned', reasons: [slots] };
+    expect(unreasoned([thought])).toBe(thought);
   });
 
   it('says what a weighted pick passed over, with odds that add up', () => {

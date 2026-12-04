@@ -10,6 +10,7 @@ import {
   type Announcement,
   type Decision,
   type DefenceReason,
+  rounded,
   type Reason,
   type Why,
 } from './whyShape';
@@ -74,10 +75,10 @@ function byThePlan(pick: Picked): boolean {
  */
 function walked(self: PlanFighter, round: Round, pick: Picked): Reason[] {
   const rule = pick.reasons?.find((r) => r.k === 'rule');
+  // Kept even empty (nothing slotted here): a plan's pick always says what its slots did.
   const slots = traceTurn(self, round, rule?.card ?? pick.card);
-  if (slots.length === 0) return [];
   const saving = slots.flatMap((s): Reason[] =>
-    s.verdict === 'saving' ? [{ k: 'saving', card: s.card, chakra: Math.round(self.chakra) }] : [],
+    s.verdict === 'saving' ? [{ k: 'saving', card: s.card, chakra: rounded(self.chakra) }] : [],
   );
   return [{ k: 'slots', band: bandOf(round, self), slots }, ...saving];
 }
