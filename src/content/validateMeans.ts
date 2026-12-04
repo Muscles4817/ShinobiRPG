@@ -11,7 +11,8 @@ import type { ContentPack } from './types';
  * they never use. A fighter holds one weapon: one named in their kit, else the pack's plain one
  * of the kind their techniques need (`issuedWeapon`, as `game/carried.ts` arms them). So every
  * weapon their techniques need must be that one's kind, and a plain one of it must be sold in the
- * start village when they carry none. Read for people and versus fighters by their arsenal, foes
+ * start village when they carry none. Read for people and versus fighters by their arsenal (a sensei's with the signatures they
+ * teach), foes
  * by what they carry, and summons and puppets by their own techniques.
  */
 
@@ -26,7 +27,11 @@ function fighters(pack: ContentPack): Armed[] {
   return [
     ...[...pack.people, ...(pack.duelists ?? [])].map((p) => ({
       who: `person "${p.id}"`,
-      techniqueIds: p.arsenal?.techniqueIds ?? [],
+      // A sensei fights beside you with the signatures they teach too (`senseiCombatant`).
+      techniqueIds: [
+        ...(p.arsenal?.techniqueIds ?? []),
+        ...(p.sensei ? (p.teacher?.teaches ?? []) : []),
+      ],
       gearIds: p.arsenal?.gearIds ?? [],
     })),
     ...pack.enemies.map((e) => ({

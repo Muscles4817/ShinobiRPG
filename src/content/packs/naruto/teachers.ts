@@ -93,7 +93,6 @@ export const ASUMA_TEACHER: TeacherProfile = {
     'ash-pile-burning',
     'trench-knife-rush',
     'wind-blade-flurry',
-    'seven-swords-dance',
     'dust-cloud',
     'thousand-armed-murder',
   ],

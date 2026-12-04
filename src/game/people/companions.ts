@@ -114,7 +114,6 @@ export function companionCombatant(
     traits: companionTraits(person),
     ...perksOf(person, clan),
     ...carriedInto(person.arsenal, techniques, ctx),
-
     ...clanSize(person.clanId, ctx),
   };
   // A summoner brings their summons (`arsenal.summons`), called from the kit in the fight.
@@ -162,9 +161,12 @@ export function senseiCombatant(
     .filter((id) => !known.has(id))
     .map((id) => ctx.content.techniques.require(id));
   const nature = person.sensei?.nature;
+  const all = [...base.techniques, ...signatures];
+  // Armed for everything they fight with, signatures included (`carried.ts`).
   return {
     ...base,
-    techniques: [...base.techniques, ...signatures],
+    techniques: all,
+    ...carriedInto(person.arsenal, all, ctx),
     ...(nature ? { nature } : {}),
   };
 }

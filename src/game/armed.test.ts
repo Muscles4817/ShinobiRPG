@@ -3,7 +3,7 @@ import { shapeOf, type CombatantSetup } from '@/systems/combat';
 
 import { enemyCombatant } from './combatants';
 import { contextForPack } from './context';
-import { companionCombatant } from './people/companions';
+import { companionCombatant, senseiCombatant } from './people/companions';
 
 /**
  * Everyone the game sets up goes into a fight armed for what they know (`carried.ts`): gear is
@@ -46,5 +46,23 @@ describe('everyone goes into a fight armed', () => {
         ...enemies.all.flatMap((e) => unarmed(enemyCombatant(e, 0, context))),
       ]).toEqual([]);
     }
+  });
+
+  it('arms every sensei, pooled ones too, for the signatures they fight with', () => {
+    for (const context of [ctx, naruto]) {
+      const state = freshGame(context);
+      const senseis = context.content.people.all.filter((p) => p.sensei !== undefined);
+      expect(senseis.some((p) => p.sensei?.pooled)).toBe(true);
+      expect(senseis.flatMap((p) => unarmed(senseiCombatant(p, state, context, 'Sensei')))).toEqual(
+        [],
+      );
+    }
+  });
+
+  it('arms a sensei for a signature they teach, not only for their kit', () => {
+    const quiet = naruto.content.people.require('pool-wrong-order-quiet-blade');
+    const setup = senseiCombatant(quiet, freshGame(naruto), naruto, 'Sensei');
+    expect(setup.techniques.some((t) => t.needs?.weapon === 'knuckles')).toBe(true);
+    expect(unarmed(setup)).toEqual([]);
   });
 });
