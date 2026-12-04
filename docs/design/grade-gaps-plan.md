@@ -547,3 +547,63 @@ speed / stamina / perception, health against a person's.
 - `size` on companion kinds and summons; giants take their bulk from size.
 - Perhaps a different body for each Path.
 - More contracts for the original pack.
+
+## Content review: clans (to review ?)
+
+What each clan does to the body (`ClanDef.statBonuses`, flat points added at creation;
+`modifiers`, growth and limits; `size`; `arts`, which also lean the hidden talent roll and so
+the limits, `game/aptitude.ts`). Only body stats shown; arts and mind left out.
+
+| Pack       | Clan                                                                | Strength          | Speed             | Stamina     | Other body                                                |
+| ---------- | ------------------------------------------------------------------- | ----------------- | ----------------- | ----------- | --------------------------------------------------------- |
+| fan        | Akimichi                                                            | +11               | −1                | +5          | size large, strength limit +10, arts strength and stamina |
+| fan        | Inuzuka                                                             | +2                | +4                |             | perception +6, speed grows ×1.1, arts speed               |
+| fan        | Uzumaki                                                             |                   |                   | +5          | arts stamina (and reserves +12)                           |
+| fan        | Nara                                                                | −1                |                   | −1          |                                                           |
+| fan        | Aburame                                                             |                   | −1                |             |                                                           |
+| fan        | Uchiha, Hyūga, Yamanaka                                             |                   |                   |             | perception +2 to +6                                       |
+| fan (Kiri) | Isana, Shiogama, Hoshigaki, Kaguya, Kurage, Yuki, Suikazan, Uminari | +2 to +3 for some | +2 to +3 for some | +2 for some | every one +3 and +2 to two stats                          |
+| fan (Suna) | Kamaitachi                                                          | +2                |                   |             | others none                                               |
+| original   | Kurogane                                                            | +6                |                   | +2          | arts strength                                             |
+| original   | Hibana                                                              |                   |                   | +4          | arts stamina                                              |
+| original   | Tōkaku                                                              | −1                |                   |             | perception +6                                             |
+| original   | Shimenawa                                                           |                   |                   | −1          |                                                           |
+| original   | Toga (hive)                                                         | −2                |                   |             | perception +2                                             |
+| original   | Haibara (dust)                                                      |                   |                   | −2          |                                                           |
+
+**What reads right.**
+
+- Born advantages that run in the blood: the Inuzuka's speed and nose, the Akimichi's frame
+  (with `size: 'large'` and a strength limit, the only clan using size or a body limit), the
+  Uzumaki's vitality, the Kurogane's strength. Speed bonuses fit "speed is born" exactly: it is
+  inherited, not trained.
+
+**Problems.**
+
+- **Most of the original pack's clans take from the body.** Four of six (Tōkaku, Shimenawa,
+  Toga, Haibara) subtract strength or stamina; only Kurogane and Hibana add. The pack has **no
+  speed clan and no big-bodied clan**: nothing like the Inuzuka or Akimichi. Born physical
+  extremes come only from the dice.
+- **Flat penalties push clan children into E.** On today's median (a woman's strength 6), Toga's
+  −2 lands at 4: ordinary-civilian weak, in a serving shinobi. A scholarly or insect clan that
+  trains the body less is about training, not birth: express it as slower growth (a `growth`
+  tilt) rather than a born deficit, or drop it once the floor rises.
+- **The other villages' clans are templated**: every Kiri and Suna clan gives exactly +3 and +2
+  to two stats with no modifiers, so their bodies say little about who they are. Some have
+  canon bodies worth giving: the Hoshigaki (Kisame: big, enduring; `size: 'large'`?), the Isana
+  (Gōtetsu: big), the Kaguya (bone-armoured berserkers: their bones belong in a perk or armour,
+  not stamina points).
+- **Starts and limits must agree.** A clan's flat bonus raises where a child starts; the limit
+  comes from the talent roll (leaned by `arts`) and `limitBonus`. Check that a clan child who
+  starts ahead in a body stat isn't then already near their limit (only the Akimichi move a
+  body limit).
+- **Flat points shrink as the scale rises.** If graduates' bodies move up a grade, a +2 means
+  less; re-read the bonuses then (or make body bonuses a share of the body rather than points).
+
+**Proposed direction.**
+
+- Original pack: a born physical clan or two (a speed line, a big-bodied line), so its year can
+  have its Lee or Chōji by blood.
+- Turn body penalties into training tilts, or drop them.
+- Give the other villages' clans bodies by who they are; `size` for the big-bodied.
+- Check every clan's start bonus against its limit, after the floor rises.
