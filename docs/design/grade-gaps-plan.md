@@ -149,3 +149,59 @@ Their body stats as authored (`packs/naruto/people/genin.ts`, `geninTeamTen.ts`,
   should graduate on the same floor, or authored genin and the player read as different species.
 - **The original pack's** authored people need the same pass.
 - The sensei's lens in play (Gai's ways) should match: a team he trains keeps growing in body.
+
+## Content review: the original pack's genin (to review ?)
+
+The six genin of your year (`packs/original/genin.ts`). There is no older genin team like Gai's.
+
+| Genin         | Specialty                         | Strength | Speed | Stamina | Their art | Taijutsu |
+| ------------- | --------------------------------- | -------- | ----- | ------- | --------- | -------- |
+| Kaen Hibana   | ninjutsu (fire clan, brash)       | 7 E      | 8 D   | 12 D    | 11 D      | 5 E      |
+| Shiori Tōkaku | genjutsu (calm, sees spirits)     | 4 E      | 7 E   | 6 E     | 10 D      | 4 E      |
+| Jin Kurogane  | kenjutsu (the instructors' pride) | 12 D     | 9 D   | 10 D    | 13 C      | 7 E      |
+| Nao Shimenawa | fūinjutsu ("frail and sharp")     | 3 E      | 6 E   | 4 E     | 12 D      | 3 E      |
+| Kenji Oda     | taijutsu (lazy, cunning)          | 9 D      | 8 D   | 6 E     | 8 D       | 8 D      |
+| Mio Sakai     | taijutsu (curious, diligent)      | 6 E      | 10 D  | 8 D     | 8 D       | 8 D      |
+
+**Problems.**
+
+- **The same low floor**, and lower than Konoha's: nobody reaches C in any body stat. Shiori is
+  ordinary across the body, and Kenji's stamina is ordinary.
+- **The two taijutsu specialists are barely athletic at their own art** (8, low D): weaker at
+  taijutsu than Kiba, and a fresh graduate who has chosen hand-to-hand as their trade.
+- **Jin's taijutsu (7, E)** is thin for a swordsman who drills all day; footwork and close work
+  come with the blade.
+- **No standout body in the year**: nobody like Lee (speed) or Chōji (strength). The year has no
+  physical archetype to measure against.
+- **Small gaps already bite**: Mio against Nao is at the edge of outpacing (about 1.5×), from a
+  difference of four points of speed.
+
+**Proposed direction.**
+
+- **Nao stays the one deliberate E body.** "Frail" is her build, the exception the floor allows,
+  but not civilian-frail: strength and stamina high E, speed low D.
+- **Shiori:** body to D; perception stays her standout.
+- **Kaen:** strength to D; stamina C (fire clan, endless energy, brash).
+- **Jin:** speed C (a fast blade), stamina C (drills), taijutsu D.
+- **Kenji, the lazy natural:** a body born gifted and never worked. Speed C, even high C (speed
+  is born), stamina stays low D (never trained), taijutsu C (it comes easily to him). A good
+  showcase of born against trained.
+- **Mio, the diligent student:** taijutsu C, stamina C (she does the work), speed D.
+- **A standout body in the year**: give one of them (Jin, of an iron clan, is the natural pick
+  for strength; Kenji for speed) a B in one body stat, so the year has a physical extreme.
+- Consider an older genin team, like Gai's, so the original pack has seniors to look up to.
+
+## The rolled body: the floor is in the code too
+
+Players and generated classmates get their body from `systems/stats/born.ts`. Its comment says
+the class median is "an academy-drilled young adult (D, athletic)", but the medians are strength
+8.5 / speed 8.5 / stamina 8.5 for men and **6 / 7.5 / 7.5 for women**, and D starts at 8. So the
+median man is barely D and **the median woman is E (ordinary)** in all three, and the spread
+("most sit between 4 and 14") puts a large part of every class at E.
+
+Lifting the floor for authored genin means lifting `BODY_MEDIAN` too (something like 10 to 11,
+low D to mid D for the median, so the low tail still lands around D rather than deep E), or the
+player and their classmates will read as weaker than the authored cast. This moves the whole
+game's scale: the pacing bench, the content bench (fresh characters against the genin of their
+year and D-rank foes) and the bestiary bench all need re-running, and foes may need lifting with
+it. Do it together with counting gaps in grades, since both change the same fights.
