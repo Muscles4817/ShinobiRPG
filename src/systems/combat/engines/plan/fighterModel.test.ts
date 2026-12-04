@@ -57,7 +57,6 @@ const palms: CombatTechnique = {
 const shuriken: CombatTechnique = {
   id: 'shuriken',
   name: 'Shuriken Jutsu',
-  description: 'A practised flick of the wrist.',
   discipline: 'taijutsu',
   reach: ['mid', 'far'],
   effects: [{ verb: 'damage', power: 8 }],

@@ -28,7 +28,6 @@ function even(value: number, over: Partial<CombatAttributes> = {}) {
 const shuriken: CombatTechnique = {
   id: 'shuriken-jutsu',
   name: 'Shuriken Jutsu',
-  description: 'A practised flick of the wrist. Every academy student learns it first.',
   discipline: 'taijutsu',
   reach: ['mid', 'far'],
   effects: [{ verb: 'damage', power: 8 }],
