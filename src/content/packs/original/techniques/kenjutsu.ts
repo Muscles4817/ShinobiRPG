@@ -52,6 +52,8 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'Leap high, and come down with the whole weight of the night.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    // The leap carries it: it falls on a foe at mid as well as up close, whatever the blade.
+    reach: ['close', 'mid'],
     effects: [{ verb: 'damage', power: 20 }],
     chakraCost: 10,
     rank: 'C',
