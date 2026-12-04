@@ -2,6 +2,7 @@ import { chakraCost } from '../../rules/body';
 import type { CombatantSetup, CombatTechnique } from '../../contract';
 import { keptFor, spendsReserve } from './pacing';
 import { plannedPlay } from './priority';
+import { traceTurn } from './slotTrace';
 import { initialFighters, plainSlots, type PlanFighter, type Round } from './state';
 import { bestTarget, targetWorth } from './targeting';
 
@@ -129,6 +130,21 @@ describe('chakra pacing', () => {
       reserve: chakraCost(fighter, big),
     });
     expect(keptFor(bandit, card(big))).toBeNull();
+    // The plan's trace of a turn carries it with the pass, for the decision log.
+    const round: Round = {
+      number: 1,
+      fighters: [bandit],
+      range: 'mid',
+      story: [],
+      seen: {},
+      intents: {},
+    };
+    const [jab] = traceTurn(bandit, round, 'jutsu:finisher');
+    expect(jab).toEqual({
+      card: 'jutsu:jab',
+      verdict: 'saving',
+      kept: keptFor(bandit, card(small)),
+    });
   });
 
   // The invariant: pacing never asks for more than can be reached. A reserve is at most what a

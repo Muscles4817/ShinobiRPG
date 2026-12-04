@@ -8,7 +8,7 @@ import { RANGE_BANDS } from '../../rules/range';
 import { whenHolds } from './conditions';
 import { finisherTargets, isOpen, needsOpenTarget } from './finishers';
 import { needed } from './needed';
-import { spendsReserve } from './pacing';
+import { keptFor, type Kept } from './pacing';
 import { hittable } from './rows';
 import { reachesAnyone, targetsFor } from './gate';
 import { mindsMark } from './sharedMind';
@@ -103,12 +103,19 @@ function inReachNow(self: PlanFighter, card: Card, round: Round): boolean {
   return fitsBand(card, band, self) && (!isOffence(card) || attacksFrom(self, card, band));
 }
 
+/** Why a slot passes: a reason, and for chakra kept back, the finisher and the reserve. */
+export interface Passed {
+  readonly passed: PassReason;
+  readonly kept?: Kept;
+}
+
 /** Why a card wouldn't do anything now, or null when it would. */
-function uselessBecause(self: PlanFighter, card: Card, round: Round): PassReason | null {
-  if (!playable(self, card)) return 'cannot-use';
-  if (spendsReserve(self, card)) return 'saving';
-  if (!inReachNow(self, card, round)) return 'out-of-reach';
-  return needed(self, card, round) ? null : 'not-needed';
+function uselessBecause(self: PlanFighter, card: Card, round: Round): Passed | null {
+  if (!playable(self, card)) return { passed: 'cannot-use' };
+  const kept = keptFor(self, card);
+  if (kept) return { passed: 'saving', kept };
+  if (!inReachNow(self, card, round)) return { passed: 'out-of-reach' };
+  return needed(self, card, round) ? null : { passed: 'not-needed' };
 }
 
 /** Whether a card would do something now: it can be played, it reaches, and it's needed. */
@@ -147,13 +154,13 @@ function free(foe: PlanFighter, card: Card, exchange: number): boolean {
 }
 
 /** A slot judged: the play it makes, or why it passes. */
-export type SlotVerdict = { readonly plays: Play } | { readonly passed: PassReason };
+export type SlotVerdict = { readonly plays: Play } | Passed;
 
 export function slotVerdict(self: PlanFighter, round: Round, slot: Slot): SlotVerdict {
   const card = findCard(self, slot.card);
   if (!card) return { passed: 'missing' };
   const useless = uselessBecause(self, card, round);
-  if (useless) return { passed: useless };
+  if (useless) return useless;
   const held = whenHolds(self, round, slot.when);
   if (!held) return { passed: 'condition' };
   // Dazing, sealing or confusing a foe already held is wasted: such a card looks for a fresh one.
