@@ -3,7 +3,7 @@ import { threadsCutBy } from './puppets';
 import type { Rng } from '@/core';
 import type { Accuracy, AreaSize, Discipline, Element } from '@/systems/techniques';
 
-import { alive, hasPerk } from '../../rules/body';
+import { alive } from '../../rules/body';
 import { guardScale } from '../../rules/defence';
 import { heldGuard } from '../../rules/blades';
 import { confuseChance, confusionTurns, HIDDEN_DAMAGE } from '../../rules/conditions';
@@ -26,7 +26,7 @@ import { taken, wound } from './wound';
 import { committedTo } from './commitment';
 import { BRACE_LETS } from '../../rules/commitment';
 import { isDazed } from './daze';
-import { hitLine, missLine, momentOf, type MissWhy } from './voice';
+import { hitLine, missLine, missWhy, momentOf } from './voice';
 import { kitNote } from './kitNote';
 import { fighterIn, patch, say, type DefenceKind, type PlanFighter, type Round } from './state';
 import { confusedLine } from './sceneVoice';
@@ -126,7 +126,12 @@ function confuse(round: Round, { attacker, target, rng }: Hit): Round {
       ...round,
       fighters: patch(round.fighters, target.id, { confused: confusionTurns(attacker, target) }),
     },
-    confusedLine(momentOf(round, target.id), target, attacker),
+    // Said as the attacker's illusion riding their blow (`illusionist`), with that as its cause.
+    withCause(
+      confusedLine(momentOf(round, target.id), target, attacker),
+      'carried-illusion',
+      attacker.id,
+    ),
   );
 }
 
@@ -182,13 +187,6 @@ function blowIncoming({ attacker, target, blow }: Hit): Incoming {
   };
 }
 
-/** Why a blow missed, for its line: eyes that saw it, a ready Dodge, or a wild swing. */
-function missWhy({ target, blow }: Hit, tried: boolean): MissWhy {
-  if (hasPerk(target, 'foresight')) return 'foreseen';
-  if (tried) return 'dodged';
-  return blow.accuracy === 'wild' ? 'wide' : 'slipped';
-}
-
 /** The avoid roll against one blow (`avoid.ts`), unless its technique already made it. */
 function evade(round: Round, hit: Hit, has: Ready): Evasion {
   const { attacker, target, blow, rng } = hit;
@@ -199,8 +197,10 @@ function evade(round: Round, hit: Hit, has: Ready): Evasion {
   const avoid = able && !blow.reached ? avoidOdds(round, blowIncoming(hit)) : 0;
   if (avoid <= 0 || !rng.chance(avoid)) return { slipped: null, tried };
   const slip = { target, attacker, what: blow.what, ...(blow.came ? { came: blow.came } : {}) };
-  const line = missLine(momentOf(round, target.id), missWhy(hit, tried), slip);
-  const cause = slipCauseBeside(slipCause(round, blowIncoming(hit)), tried);
+  // The cause first, then words that say it (`voice.ts`).
+  const why = slipCause(round, blowIncoming(hit));
+  const cause = slipCauseBeside(why, tried);
+  const line = missLine(momentOf(round, target.id), missWhy(why, tried), slip, cause);
   // Anyone slips some blows; a ready Dodge is shown reacting, any other slip as a miss.
   const reacted = reactionLine(
     line,
@@ -249,12 +249,6 @@ function swapOf({ attacker, target, blow }: Hit): Swap {
 /** A ready substitution's answer: escaped, or the round the hit lands in (a wall may break). */
 function throughSwap(round: Round, ready: readonly Card[], hit: Hit) {
   return substituted(round, ready, swapOf(hit)) ?? { round, escaped: false };
-}
-
-/** A guard smashed, and by whom, kept for the fight's summary only. */
-function brokeGuard(round: Round, targetId: string, by: string): Round {
-  const guardBrokenBy = { at: round.number, by };
-  return { ...round, fighters: patch(round.fighters, targetId, { guardBrokenBy }) };
 }
 
 /** A plain blow (a technique's are met as it is used, `jutsu.ts`) meeting a waiting counter. */
@@ -338,8 +332,8 @@ export function react(start: Round, struck: Hit): Round {
       breaks: blow.breaks === true,
     }),
   ];
-  const marked = smashed ? brokeGuard(shielded, target.id, attacker.id) : shielded;
-  const wounded = wound(marked, { who: target.id, damage, by: attacker.id }, ...lines);
+  // A smashed guard is the line's to say (`guard-broken`); the summary reads it from there.
+  const wounded = wound(shielded, { who: target.id, damage, by: attacker.id }, ...lines);
   const cut = threadsCutBy(wounded, attacker, target);
   const worn = wearShroud(cut, target.id, hitTypeOf(blow), damage);
   const landed = confuse(worn, hit);

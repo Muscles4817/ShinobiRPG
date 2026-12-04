@@ -43,12 +43,12 @@ function landed(before: PlanFighter, after: Round): number {
   return now ? before.health - now.health : 0;
 }
 
-function dazeOnHit(round: Round, { actor, target, rng }: Turn, chance: number): Round {
+function dazeOnHit(round: Round, { target, rng }: Turn, chance: number): Round {
   const struck = target && fighterIn(round, target.id);
   if (chance <= 0 || !struck || !alive(struck) || !canDaze(struck, round.number)) return round;
   if (!rng.chance(chance)) return round;
   return say(
-    { ...round, fighters: patch(round.fighters, struck.id, dazeIn(round.number, actor.id)) },
+    { ...round, fighters: patch(round.fighters, struck.id, dazeIn(round.number)) },
     tell('{t} reel{t.s} from the blow.', { t: struck }),
   );
 }

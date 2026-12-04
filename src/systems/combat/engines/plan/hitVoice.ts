@@ -2,8 +2,9 @@ import type { Discipline, Element } from '@/systems/techniques';
 
 import type { AttackKind } from '../../rules/kit';
 import { reactionLine, voiceLine, type NarrationReaction } from '../../rules/narration';
-import { tell, type Told } from '../../rules/telling';
-import { choose, freshWord, pick, within, type Bank, type Moment } from './fresh';
+import type { Told } from '../../rules/telling';
+import { claimed, type Template } from './claims';
+import { choose, freshWord, knowing, pick, toldChosen, within, type Moment } from './fresh';
 import { FORM_VERBS, hitScenes } from './hitScenes';
 import type { SceneTag } from './scene';
 
@@ -13,7 +14,8 @@ import type { SceneTag } from './scene';
  * verb ("−7" catches, "−30" slams) and the sentence around it. Verbs and sentences are picked
  * fresh (`fresh.ts`), so two hits in a row don't land the same way; a beast's bite, a swarm's
  * sting and a spirit's touch have verbs of their own, and the scene may choose the sentence
- * (`hitScenes.ts`: a wall in a room, a spar, the last of someone's strength).
+ * (`hitScenes.ts`: a wall in a room, a spar, the last of someone's strength). A sentence that says
+ * the hit came clean declares it (`claims.ts`), and is told only of a hit no guard met.
  */
 
 /** Below these shares of the target's health a hit reads as a graze, solid, or heavy. */
@@ -144,7 +146,7 @@ function verbsFor(
 }
 
 /** The sentence around the verb, by weight. */
-const SENTENCES: Readonly<Record<HitWeight, readonly string[]>> = {
+const SENTENCES: Readonly<Record<HitWeight, readonly Template[]>> = {
   graze: [
     '{a.poss} {what} {verb} {t}{again}{guard}.',
     '{t} {t.is} a shade too slow, and {a.poss} {what} {verb} {t.them}{again}{guard}.',
@@ -152,9 +154,10 @@ const SENTENCES: Readonly<Record<HitWeight, readonly string[]>> = {
   ],
   solid: [
     '{a.poss} {what} {verb} {t}{again}{guard}.',
-    '{a.poss} {what} {verb} {t} cleanly{again}{guard}.',
+    claimed('{a.poss} {what} {verb} {t} cleanly{again}{guard}.', { unguarded: true }),
     '{a} land{a.s} {a.their} {what} on {t}{again}{guard}.',
     '{a} catch{a.es} {t} with {a.their} {what}{again}{guard}.',
+    '{a} get{a.s} {a.their} {what} in on {t}{again}{guard}.',
   ],
   heavy: [
     '{a.poss} {what} {verb} {t}{again}{guard}.',
@@ -213,18 +216,20 @@ function guardWords(moment: Moment, hit: HitTold, weight: HitWeight): string {
 export function hitLine(moment: Moment, hit: HitTold): string {
   const weight = weightOf(hit.damage, hit.maxHealth);
   const { id, verbs } = verbsFor(hit.blow, moment);
-  const verbBank: Bank = { id: `verb-${id}-${weight}`, lines: verbs[weight] };
-  const verb = freshWord(within(moment, 'verb'), verbBank);
+  const verb = freshWord(within(moment, 'verb'), {
+    id: `verb-${id}-${weight}`,
+    lines: verbs[weight],
+  });
   const sentences = {
     id: `hit-${weight}`,
     lines: SENTENCES[weight],
     scene: hitScenes(weight, hit.blow.discipline === 'genjutsu'),
   };
-  const sentence = choose(moment, sentences);
   const again = hit.blow.followUp ? pick(within(moment, 'again'), AGAIN) : '';
   const guard = guardWords(moment, hit, weight);
   const words = { what: hit.blow.what, verb: verb.word, again, guard };
-  const text = tell(sentence.template, { a: hit.attacker, t: hit.target, ...words });
-  const line = voiceLine(text, `${sentence.id}.${sentence.index}`, verb.mark);
+  const cast = { a: hit.attacker, t: hit.target, ...words };
+  const met = knowing(moment, { guarded: hit.guarded || hit.smashed });
+  const line = voiceLine(toldChosen(choose(met, sentences, cast), cast), verb.mark);
   return reactionLine(line, { by: hit.target.id, on: hit.attacker.id }, ...reactionsTo(hit));
 }

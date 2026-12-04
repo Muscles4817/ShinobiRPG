@@ -50,6 +50,7 @@ export const CAUSE_ROWS: Readonly<Record<CauseKind, string>> = {
   'hold-failed': 'Why your holds didn’t take',
   'cast-broken': 'Why your techniques came apart',
   moved: 'Moves that cost you no turn',
+  carried: 'What your blows carried with them',
 };
 
 /** How often each key comes up, weighted (by one each when unweighted). */

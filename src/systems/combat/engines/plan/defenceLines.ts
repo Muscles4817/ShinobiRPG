@@ -19,7 +19,7 @@ export const DODGES: Lines = {
   ],
   grab: [
     '{t} twist{t.s} out of {a.poss} {what} before it can take hold.',
-    '{a} reach{a.es} for {t}, and {t} {t.is} not there.',
+    "{a} reach{a.es} for {t}, and {t.they}{t.'s} not there.",
     '{t} drop{t.s} low and out of {a.poss} {what}.',
   ],
   blade: [
@@ -39,7 +39,7 @@ export const DODGES: Lines = {
   ],
   ground: [
     '{t} spring{t.s} up as {a.poss} {what} bursts from below.',
-    'The ground heaves under {t}, and {t} {t.is} off it before {a.poss} {what} closes.',
+    "The ground heaves under {t}, and {t.they}{t.'s} off it before {a.poss} {what} closes.",
     '{t} skip{t.s} back from where {a.poss} {what} rises.',
   ],
   above: [

@@ -117,8 +117,7 @@ export function castShare(caster: PlanFighter, foe: PlanFighter, t: CombatTechni
   return 1 - crowdedChance(caster, foe, signs);
 }
 
-const CAME_APART =
-  '{b} {b.is} on {a.them} before the seals are done, and {a.poss} {what} comes apart.';
+const CAME_APART = '{b} {b.is} on {a} before the seals are done, and {a.poss} {what} comes apart.';
 
 /**
  * Before a technique is cast: whether the seals come apart, and the round if they did (the turn

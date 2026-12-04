@@ -1,5 +1,9 @@
 import type { CombatForm } from '../../contract';
+import { claimed, type Claims } from './claims';
 import type { SceneLines } from './fresh';
+
+/** The attacker's health running low. */
+const HURT: Claims = { low: { pool: 'health' } };
 
 /**
  * Hits told where they land and by what: a heavy blow in a room meets a wall, in a forest a
@@ -61,8 +65,11 @@ const HEAVY_GROUND: SceneLines = {
 /** Sentences around the verb, by weight, for moments that change how any hit reads. */
 const HIT_MOMENTS: Readonly<Record<HitWeight, SceneLines>> = {
   graze: {
-    desperate: [
-      '{a} lash{a.es} out with the last of {a.their} strength, and the {what} only {verb} {t}{again}{guard}.',
+    hurt: [
+      claimed(
+        '{a} lash{a.es} out with the last of {a.their} strength, and the {what} only {verb} {t}{again}{guard}.',
+        HURT,
+      ),
     ],
     spar: ['{a.poss} {what} {verb} {t}{again}{guard}, close enough to count.'],
     late: [
@@ -70,18 +77,28 @@ const HIT_MOMENTS: Readonly<Record<HitWeight, SceneLines>> = {
     ],
   },
   solid: {
-    desperate: [
-      '{a} find{a.s} the strength from somewhere, and {a.poss} {what} {verb} {t}{again}{guard}.',
+    hurt: [
+      claimed(
+        '{a} find{a.s} the strength from somewhere, and {a.poss} {what} {verb} {t}{again}{guard}.',
+        HURT,
+      ),
     ],
     teammate: [
       '{a.poss} {what} {verb} {t}{again}{guard}, through an opening {a.they} learned on the training ground with {t.them}.',
     ],
     rival: ['{a.poss} {what} {verb} {t}{again}{guard}, and {a.they} let{a.ps} {t.them} know it.'],
-    opening: ['{a.poss} {what} {verb} {t}{again}{guard} before {t} {t.is} properly set.'],
+    opening: [
+      claimed("{a.poss} {what} {verb} {t}{again}{guard} before {t.they}{t.'s} properly set.", {
+        unguarded: true,
+      }),
+    ],
   },
   heavy: {
-    desperate: [
-      '{a} put{a.s} the last of {a.their} strength into {a.their} {what}, and it {verb} {t}{again}{guard}.',
+    hurt: [
+      claimed(
+        '{a} put{a.s} the last of {a.their} strength into {a.their} {what}, and it {verb} {t}{again}{guard}.',
+        HURT,
+      ),
     ],
     spar: ['{a.poss} {what} {verb} {t}{again}{guard}, harder than a spar calls for.'],
   },

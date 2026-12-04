@@ -27,6 +27,7 @@ export const NARRATION_REACTIONS = [
   'turned-aside',
   'swapped',
   'shielded',
+  'counter-missed',
 ] as const;
 export type NarrationReaction = (typeof NARRATION_REACTIONS)[number];
 
@@ -70,13 +71,15 @@ export const NARRATION_CAUSES = [
   'held-off',
   // A technique that came apart before it was cast.
   'crowded',
+  // Something a landed hit carried with it: an illusionist's illusion riding the blow.
+  'carried-illusion',
 ] as const;
 export type NarrationCause = (typeof NARRATION_CAUSES)[number];
 
 /**
  * What a cause is about, for whoever it is about (its subject): their attack was slipped, their
- * step failed, their hold didn't take, their technique came apart, or they moved without it
- * costing a turn (a teleport).
+ * step failed, their hold didn't take, their technique came apart, they moved without it
+ * costing a turn (a teleport), or their hit carried something with it (an illusion).
  */
 export const CAUSE_KINDS = [
   'slipped',
@@ -84,6 +87,7 @@ export const CAUSE_KINDS = [
   'hold-failed',
   'cast-broken',
   'moved',
+  'carried',
 ] as const;
 export type CauseKind = (typeof CAUSE_KINDS)[number];
 
@@ -111,6 +115,7 @@ export const CAUSE_KIND: Readonly<Record<NarrationCause, CauseKind>> = {
   'kept-pace': 'step-failed',
   'held-off': 'step-failed',
   crowded: 'cast-broken',
+  'carried-illusion': 'carried',
 };
 
 export type NarrationAmountKind = 'harm' | 'heal';
@@ -142,6 +147,34 @@ export interface ToldCause {
   readonly subject?: string;
 }
 
+/** The pools a line may say are running low. */
+export const LOW_POOLS = ['health', 'chakra', 'breath'] as const;
+export type LowPool = (typeof LOW_POOLS)[number];
+
+/**
+ * What a line's words claim of the fight, declared on the template they came from
+ * (`engines/plan/claims.ts`) rather than read from the words, so the honesty check
+ * (`src/test/bench/honesty.ts`) can hold each claim against the events around it.
+ */
+export interface ToldClaims {
+  /** Someone moved: the turn changed how far apart two fighters stand. */
+  readonly moved?: true;
+  /** The hit met no guard. */
+  readonly unguarded?: true;
+  /** This fighter (an id) is running low on this pool. */
+  readonly low?: { readonly pool: LowPool; readonly who: string };
+  /** Why it went as it did: one of these, and the line is stamped with it. */
+  readonly cause?: readonly NarrationCause[];
+  /** Speaks to the player as "you" (second), or of everyone by name (third). */
+  readonly pov?: 'second' | 'third';
+  /** Points back at the line before it ("the blow", "it"), told in the same turn. */
+  readonly pointsBack?: true;
+  /** Tells a fall or the fight's close, so it may speak of the fallen. */
+  readonly fallen?: true;
+  /** This fighter (an id) is still on their feet. */
+  readonly standing?: string;
+}
+
 /** A line of the story, with everything the screen says beside it. */
 export interface ToldEvent {
   readonly kind: 'told';
@@ -169,6 +202,10 @@ export interface ToldEvent {
   readonly opensRound?: true;
   /** What the player's fighter noticed: a read of a foe, in their own terms. */
   readonly read?: true;
+  /** What its words claim (`ToldClaims`), declared on the template they came from. */
+  readonly claims?: ToldClaims;
+  /** The turn it was told in changed how far apart two fighters stand. */
+  readonly moved?: true;
 }
 
 /** One fighter's health and pools, by pool ("health", "chakra", "breath", "will", "hive"…). */

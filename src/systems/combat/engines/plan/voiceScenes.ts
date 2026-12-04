@@ -1,19 +1,30 @@
 import type { Element } from '@/systems/techniques';
 
+import { claimed, type Claims } from './claims';
 import type { SceneLines } from './fresh';
 
 /**
  * The fight's beats told for where they happen (`scene.ts`): the trees, the walls, the water,
  * the streets; the first exchange and the long end of a fight; someone near the end of their
  * strength; a spar with a teammate or a rival; a beast, a swarm, a spirit. `voice.ts` and
- * `sceneVoice.ts` hand these to their banks, which prefer them when they fit (`fresh.ts`).
+ * `sceneVoice.ts` hand these to their banks, which prefer them when they fit (`fresh.ts`). A line
+ * about someone near the end says which pool is low, and of whom (`claims.ts`).
  */
+
+/** Health running low, of the fighter in slot `of`. */
+const HURT = (of: string): Claims => ({ low: { pool: 'health', of } });
 
 /** Someone using a technique, wherever it is. */
 const CASTING: SceneLines = {
-  desperate: [
-    '{a} scrape{a.s} together what chakra {a.they} can for {what}.',
-    'Hurt and running short of time, {a} reach{a.es} for {what}.',
+  hurt: [claimed('Hurt and running short of time, {a} reach{a.es} for {what}.', HURT('a'))],
+  // Only of the pool the technique is paid from (`castLine`).
+  dry: [
+    claimed('{a} scrape{a.s} together what chakra {a.they} can for {what}.', {
+      low: { pool: 'chakra' },
+    }),
+    claimed('Short of breath, {a} drag{a.s} {a.themself} into {what} all the same.', {
+      low: { pool: 'breath' },
+    }),
   ],
   opening: ['{a} open{a.s} with {what}.', '{a} start{a.s} with {what} before anyone has settled.'],
   late: ['Tired now, {a} still go{a.es} to {what}.'],
@@ -51,7 +62,7 @@ export function castScenes(element: Element | undefined): SceneLines {
 
 /** An attack slipped, by a ready Dodge or by luck. */
 export const MISSING: SceneLines = {
-  desperate: ['{t} scramble{t.s} clear of {a.poss} {what} with nothing to spare.'],
+  hurt: [claimed('{t} scramble{t.s} clear of {a.poss} {what} with nothing to spare.', HURT('t'))],
   teammate: [
     '{t} know{t.s} {a.poss} {what} from a hundred drills and {t.is} gone before it lands.',
   ],
@@ -68,7 +79,9 @@ export const MISSING: SceneLines = {
 
 /** Closing in. */
 export const CLOSING_IN: SceneLines = {
-  desperate: ['{a} throw{a.s} {a.themself} in close, with nothing left to wait for.'],
+  hurt: [
+    claimed('{a} throw{a.s} {a.themself} in close, with nothing left to wait for.', HURT('a')),
+  ],
   opening: ['{a} close{a.s} in at once.'],
   beast: ['{a} lunge{a.s} in close.'],
   swarm: ['{a} boil{a.s} in close around {f}.'],
@@ -108,7 +121,7 @@ export const FINDING: SceneLines = {
 
 /** A daze taking hold. */
 export const DAZING: SceneLines = {
-  desperate: ['{t} sway{t.s} on {t.their} feet, close to done.'],
+  hurt: [claimed('{t} sway{t.s} on {t.their} feet, close to done.', HURT('t'))],
   beast: ['{t} shake{t.s} {t.their} head, dazed.'],
   swarm: ['{t} scatter{t.s} and {t.is} slow to come back together.'],
   spirit: ['{t} thin{t.s} and waver{t.s}, dazed.'],

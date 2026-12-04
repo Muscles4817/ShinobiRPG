@@ -98,6 +98,7 @@ export default tseslint.config(
     ignores: [
       'src/systems/combat/rules/narration.ts',
       'src/systems/combat/rules/causes.ts',
+      'src/systems/combat/rules/claims.ts',
       'src/systems/combat/rules/narrationLegacy.ts',
       'src/systems/combat/rules/narration*.test.ts',
       'src/game/persistence/storyMigration.test.ts',

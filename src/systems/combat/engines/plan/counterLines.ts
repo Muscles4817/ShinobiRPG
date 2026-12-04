@@ -37,7 +37,7 @@ export const WAITING: Lines = {
 export const CLEAN: Lines = {
   blow: [
     '{t} read{t.s} {a.poss} {what} as it starts, slip{t.s} inside it and hit{t.s} back.',
-    '{t} catch{t.es} {a.poss} {what} and turn{t.s} it round on {a}.',
+    '{t} catch{t.es} {a.poss} {what} and turn{t.s} it round on {a.them}.',
     '{a.poss} {what} meets nothing but {t.poss} answer.',
   ],
   blade: [
@@ -53,7 +53,7 @@ export const CLEAN: Lines = {
   eyes: [
     '{t} look{t.s} away as {a.poss} {what} comes, and it finds nothing to take hold of.',
     '{t} keep{t.s} {t.their} eyes on {a.poss} feet, and {a.poss} {what} slides past.',
-    '{a.poss} {what} needs {t.poss} eyes, and {t} never give{t.s} them.',
+    '{a.poss} {what} needs {t.poss} eyes, and {t.they} never give{t.ps} them.',
   ],
 };
 
@@ -61,7 +61,7 @@ export const CLEAN: Lines = {
 export const LATE: Lines = {
   blow: [
     '{t} only just get{t.s} a hand to {a.poss} {what} and turn{t.s} it aside.',
-    '{t} read{t.s} {a.poss} {what} late, and deflecting it is all {t} can do.',
+    '{t} read{t.s} {a.poss} {what} late, and deflecting it is all {t.they} can do.',
     '{t} knock{t.s} {a.poss} {what} wide, with no time to answer it.',
   ],
   blade: [
@@ -85,8 +85,8 @@ export const LATE: Lines = {
 export const MISSED: Lines = {
   blow: [
     '{t} wait{t.s} for {a.poss} {what} and read{t.s} it wrong.',
-    '{a.poss} {what} comes faster than {t} read{t.s} it, and {t} {t.is} wide open.',
-    '{t} move{t.s} to answer a blow that never comes the way {t} expected.',
+    "{a.poss} {what} comes faster than {t} read{t.s} it, and {t.they}{t.'s} wide open.",
+    '{t} move{t.s} to answer a blow that never comes the way {t.they} expected.',
   ],
   blade: [
     '{t.poss} parry meets empty air, and {a.poss} {what} does not.',
@@ -100,7 +100,7 @@ export const MISSED: Lines = {
   ],
   eyes: [
     '{t} look{t.s} away too late, and {a.poss} {what} already has {t.them}.',
-    '{a.poss} {what} catches {t.poss} eye in the instant {t} glance{t.s} up.',
+    '{a.poss} {what} catches {t.poss} eye in the instant {t.they} glance{t.ps} up.',
     '{t} meet{t.s} {a.poss} eyes for a heartbeat, and it is enough.',
   ],
 };

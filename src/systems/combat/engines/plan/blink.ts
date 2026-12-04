@@ -20,9 +20,9 @@ import { fighterIn, say, type PlanFighter, type Round } from './state';
  */
 
 const BLINK_LINES: Record<RangeBand, string> = {
-  close: '{a} vanish{a.es} and {a.is} beside {b.them}.',
-  mid: '{a} vanish{a.es} and {a.is} a few strides from {b.them}.',
-  far: '{a} vanish{a.es} and {a.is} across the field from {b.them}.',
+  close: '{a} vanish{a.es} and {a.is} beside {b}.',
+  mid: '{a} vanish{a.es} and {a.is} a few strides from {b}.',
+  far: '{a} vanish{a.es} and {a.is} across the field from {b}.',
 };
 
 /** Who blinks: anyone with the `teleport` perk. */

@@ -77,7 +77,7 @@ function big(self: PlanFighter, foe: PlanFighter): Read | null {
   if (sizeGap(foe, self) <= 0) return null;
   return {
     sure: '{b} {b.is} big: hard to hurt, harder still braced, and hard to throw.',
-    looks: '{b} {b.is} bigger than {a.them}.',
+    looks: '{b} {b.is} bigger than {a}.',
   };
 }
 
@@ -93,13 +93,13 @@ function pace(self: PlanFighter, foe: PlanFighter): Read | null {
   const ratio = (foe.attributes.speed + 1) / (self.attributes.speed + 1);
   if (ratio >= SHOWS_FROM) {
     return {
-      sure: '{b} {b.is} quicker than {a.them}.',
+      sure: '{b} {b.is} quicker than {a}.',
       looks: '{b} looks quick on {b.their} feet.',
     };
   }
   if (ratio <= 1 / SHOWS_FROM) {
     return {
-      sure: '{b} {b.is} slower than {a.them}.',
+      sure: '{b} {b.is} slower than {a}.',
       looks: '{b} looks heavy on {b.their} feet.',
     };
   }

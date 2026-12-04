@@ -3,6 +3,7 @@ import { hitsOn, linesOf, told as toldLine } from '@/test/fightLines';
 
 import type { CombatantSetup, CombatSetup } from '../../contract';
 import { createPlanEngine } from './engine';
+import { textOf } from './claims';
 import { told, type Bank, type Moment } from './fresh';
 import { hitLine } from './hitVoice';
 import { blowWord, formOf, sceneTags } from './scene';
@@ -88,7 +89,7 @@ describe('lines that know where they are', () => {
       'opening',
     ]);
     expect(sceneTags(roundWith(10, 12, { occasion: 'rival' }), 'ryo')).toEqual([
-      'desperate',
+      'hurt',
       'rival',
       'spar',
       'late',
@@ -103,8 +104,10 @@ describe('lines that know where they are', () => {
       fighters: r.fighters.map((f) => ({ ...f, chakra: 100, maxChakra: 100, ...change })),
     });
     expect(sceneTags(at(fresh, {}), 'ryo')).toEqual([]);
-    expect(sceneTags(at(fresh, { chakra: 20 }), 'ryo')).toEqual(['late']);
-    expect(sceneTags(at(roundWith(100, 4), { chakra: 20 }), 'ryo')).toEqual([]);
+    expect(sceneTags(at(fresh, { chakra: 30 }), 'ryo')).toEqual(['late']);
+    expect(sceneTags(at(roundWith(100, 4), { chakra: 30 }), 'ryo')).toEqual([]);
+    // Running low on chakra is dry; on health, hurt.
+    expect(sceneTags(at(roundWith(100, 4), { chakra: 20 }), 'ryo')).toEqual(['dry']);
   });
 
   it('prefers a fresh line for the scene, and falls back on the general lines', () => {
@@ -112,7 +115,7 @@ describe('lines that know where they are', () => {
     const ofScene = lines.filter((l) => toldLine(l).voices?.[0]?.startsWith('test-forest.'));
     expect(ofScene.length).toBeGreaterThan(lines.length / 2);
     expect(ofScene.length).toBeLessThan(lines.length);
-    const both = BANK.scene?.forest?.map((l) => l.replace('{a}', 'Ryo')) ?? [];
+    const both = BANK.scene?.forest?.map((l) => textOf(l).replace('{a}', 'Ryo')) ?? [];
     const said = both.map((text, i) => ({
       kind: 'told' as const,
       text,

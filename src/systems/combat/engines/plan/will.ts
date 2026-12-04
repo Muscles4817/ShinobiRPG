@@ -32,7 +32,9 @@ export function drainWill(
     return say(withWill(round, target.id, left), tell('{t.poss} will frays.', { t: target }));
   const broken = say(
     withWill(round, target.id, 0),
-    tell('{t.poss} mind gives out, and {t} drop{t.s} where {t} stand{t.s}.', { t: target }),
+    tell('{t.poss} mind gives out, and {t.they} drop{t.ps} where {t.they} stand{t.ps}.', {
+      t: target,
+    }),
   );
   return wound(broken, { who: target.id, damage: target.health, by: actor.id });
 }

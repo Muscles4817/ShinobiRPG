@@ -40,7 +40,7 @@ export function sense(round: Round, { actor, rng }: Turn, use: EffectUse<'sense'
   const spread = tell('{a.poss} senses spread across the field.', { a: actor });
   const reached = say({ ...round, fighters }, spread);
   if (found.length > 0) {
-    return say(reached, tell('{found} can’t hide from {a.them}.', { found, a: actor }));
+    return say(reached, tell('{found} can’t hide from {a}.', { found, a: actor }));
   }
   return hidden.length > 0 ? say(reached, 'Someone stays just out of reach.') : reached;
 }

@@ -2,7 +2,8 @@ import type { Approach } from '../../rules/tags';
 import type { Told } from '../../rules/telling';
 import { SWAPS } from './defenceLines';
 import type { HoldOffReason } from '../../rules/zoning';
-import { told, within, type Bank, type Moment } from './fresh';
+import { claimed, type Claims } from './claims';
+import { knowing, told, within, type Bank, type Moment } from './fresh';
 import { RUNNING_IN, THROWN_BACK, VANISHING } from './voiceScenes';
 
 /**
@@ -35,18 +36,21 @@ export function knockLine(moment: Moment, target: Told, where: string, closer: b
   return told(moment, closer ? DRAGGED : THROWN, { t: target, where });
 }
 
+/** An illusionist's hit that brought their illusion in with it (`react.ts`). */
+const RODE: Claims = { cause: ['carried-illusion'] };
+
 const CONFUSED: Bank = {
   id: 'confused',
   lines: [
-    '{t.poss} senses swim in {a.poss} illusion.',
-    '{t} blink{t.s}, and the field is no longer where it was.',
-    '{a.poss} illusion folds the world around {t}.',
+    claimed('{a.poss} illusion rides in on the blow, and {t.poss} senses swim.', RODE),
+    claimed('The blow carries {a.poss} illusion with it, and {t} lose{t.s} the field.', RODE),
+    claimed('With the blow comes {a.poss} illusion, folding the world around {t}.', RODE),
   ],
 };
 
-/** An illusion confuses its target. */
+/** An illusionist's hit confuses its target: the illusion rode in on the blow. */
 export function confusedLine(moment: Moment, target: Told, caster: Told): string {
-  return told(moment, CONFUSED, { t: target, a: caster });
+  return told(knowing(moment, { cause: 'carried-illusion' }), CONFUSED, { t: target, a: caster });
 }
 
 const CLEAR_HEAD: Bank = {

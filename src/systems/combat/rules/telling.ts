@@ -82,11 +82,38 @@ function namedIds(template: string, cast: Cast): string[] {
   return [...new Set(ids)];
 }
 
+const SLOT_IN = /\{([a-zA-Z0-9-]+)(?:\.([a-zA-Z']+))?\}/g;
+/** A sentence of a template, with what ends it. */
+const SENTENCE = /(?:\{[^}]*\}|[^.!?{])+(?:[.!?]+|$)/g;
+
+function theirOf(f: Told): string {
+  return pronounForms(f.grammar ?? FALLBACK_GRAMMAR).their;
+}
+
+/** One sentence, with a fighter's second possessive made their pronoun where it is plain whose. */
+function sentencePronouns(sentence: string, cast: Cast): string {
+  const named: Told[] = [];
+  return sentence.replace(SLOT_IN, (whole, key: string, form: string | undefined) => {
+    const f = cast[key];
+    if (f === undefined || typeof f === 'string' || !isTold(f)) return whole;
+    if (form !== undefined && form !== 'poss') return whole;
+    const again = named.some((n) => n.id === f.id);
+    const plain = !named.some((n) => n.id !== f.id && theirOf(n) === theirOf(f));
+    if (!again) named.push(f);
+    return form === 'poss' && again && plain ? `{${key}.their}` : whole;
+  });
+}
+
 /** Fills a template with the fighters and words given, marking whom it named. */
 export function tell(template: string, cast: Cast): string {
+  const spoken = template.replace(SENTENCE, (sentence) => sentencePronouns(sentence, cast));
+  return toldWith(spoken, template, cast);
+}
+
+function toldWith(template: string, original: string, cast: Cast): string {
   const slots = Object.entries(cast).flatMap(([key, value]): [string, string][] => {
     if (typeof value === 'string') return [[key, value]];
     return isTold(value) ? slotsOf(key, value) : crowdSlots(key, value);
   });
-  return namedLine(fillSlots(template, Object.fromEntries(slots)), namedIds(template, cast));
+  return namedLine(fillSlots(template, Object.fromEntries(slots)), namedIds(original, cast));
 }

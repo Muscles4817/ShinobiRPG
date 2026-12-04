@@ -52,4 +52,27 @@ describe('telling a fight', () => {
       'Bandit reels from the blow.',
     );
   });
+
+  it('names a fighter again in a sentence by their pronoun, where it is plain whose', () => {
+    const sakura = { id: 'sakura', name: 'Sakura', grammar: 'she' } as const;
+    const line = '{a} find{a.s} the strength, and {a.poss} {what} grips {t}.';
+    expect(text(tell(line, { a: sakura, t: goran, what: 'illusion' }))).toBe(
+      'Sakura finds the strength, and her illusion grips Gōran.',
+    );
+    expect(text(tell(line, { a: you, t: goran, what: 'illusion' }))).toBe(
+      'You find the strength, and your illusion grips Gōran.',
+    );
+    // A new sentence names them again.
+    const two = '{a} breathe{a.s} out. {a.poss} hands drop.';
+    expect(text(tell(two, { a: sakura }))).toBe('Sakura breathes out. Sakura’s hands drop.');
+    // Someone else named between, who would be "his" too: the name stays.
+    const crowded = '{t} watch{t.es} {a}, and {a.poss} blade comes.';
+    const kai = { id: 'kai', name: 'Kai', grammar: 'he' } as const;
+    expect(text(tell(crowded, { a: kai, t: goran }))).toBe(
+      'Gōran watches Kai, and Kai’s blade comes.',
+    );
+    expect(text(tell(crowded, { a: sakura, t: goran }))).toBe(
+      'Gōran watches Sakura, and her blade comes.',
+    );
+  });
 });

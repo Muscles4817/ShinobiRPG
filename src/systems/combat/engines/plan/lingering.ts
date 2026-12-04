@@ -64,7 +64,7 @@ export function knock(round: Round, { actor, target }: Aim, use: EffectUse<'knoc
 function holdLine(t: CombatTechnique): string {
   const tags = tagsOf(t);
   if (tags.lands.includes('mirrored')) {
-    return "{a.poss} shadow joins {t.poss}, and {t} can't move but as {a} move{a.s}.";
+    return "{a.poss} shadow joins {t.poss}, and {t.they} can't move but as {a.they} move{a.ps}.";
   }
   if (tags.lands.includes('crushed')) return 'It closes round {t} and starts to crush.';
   if (tags.lands.includes('dreaming')) return '{t} {t.is} held fast in the illusion.';
