@@ -41,12 +41,11 @@
  * mimic (13, 15) against the stalker are where they were; the change of rule moved them past the
  * band on the matrix's eight.
  * A crowded cast is weighed against the rest of the plan, and a crowder who broke a caster's seals
- * is reckoned likelier to again (`plan/crowding.ts`, `feltCrowding`): the mist blade raises its
- * fog with the rusher up close while the seals more likely hold (the decision log reads it at a
- * risk of 0.3), and once the rusher has broken them it cuts instead (the same cast felt at 0.5,
- * its fog worth 17.5 after the risk against a strike's 18.2). Over 100 fights the mist blade beats
- * the rusher 34 in a hundred (38 before) and the rusher it 66 (62): one fight of the matrix's
- * eight, two before.
+ * is reckoned likelier to again, by a bounded margin (`plan/crowding.ts`, `feltCrowding`): once the
+ * rusher has broken the mist blade's seals, it cuts rather than raise its fog again. Over 100
+ * fights the mist blade beats the rusher 34 in a hundred (38 before), inside the band; on the
+ * matrix's eight it wins one, where it won two: noise at eight fights, re-measured after the
+ * review's fixes and unchanged.
  */
 const OUTLIERS_BY_BUILD: Readonly<Record<string, string>> = {
   rusher:
