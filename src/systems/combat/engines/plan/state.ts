@@ -1,3 +1,4 @@
+import type { Chronicle } from './chronicle';
 import type { RoundOpened } from './roundOpened';
 import type { CombatEvent, ToldEvent } from '../../storyContract';
 import type {
@@ -193,17 +194,8 @@ export interface PlanFighter
   readonly holding?: string;
   /** Techniques copied this fight by watching (`mimicry.ts`). */
   readonly copied?: readonly string[];
-  /** The exchange they went down in, for the fight's summary (`falls.ts`). */
+  /** The exchange they went down in (`falls.ts`). */
   readonly fellAt?: number;
-  /** Their last daze and their guard last smashed, and by whom, for the summary's turning point. */
-  readonly dazedBy?: Swing;
-  readonly guardBrokenBy?: Swing;
-}
-
-/** A moment that may have swung a fight: the exchange it came in, and who did it (by id). */
-export interface Swing {
-  readonly at: number;
-  readonly by: string;
 }
 
 export { paying } from './paying';
@@ -230,6 +222,8 @@ export interface PlanState extends RoundOpened {
   readonly story: readonly CombatEvent[];
   /** Events let go from the front of `story` as it was trimmed (absent: none). */
   readonly storyDropped?: number;
+  /** The events let go, folded into what the fight's summary tells (`chronicle.ts`). */
+  readonly chronicle?: Chronicle;
   /** Everyone who has stood on the field this fight (`cast.ts`). */
   readonly cast?: readonly CombatCastMember[];
   readonly result: CombatResult | null;
@@ -399,8 +393,6 @@ export function patch(
       | 'footwork'
       | 'secondWindSpent'
       | 'fellAt'
-      | 'dazedBy'
-      | 'guardBrokenBy'
       | 'breath'
       | 'committed'
       | 'gathering'
