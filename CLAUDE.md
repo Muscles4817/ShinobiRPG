@@ -1132,11 +1132,27 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
   Name fighters only through `tell` (`rules/telling.ts`): a template's slots (`{a}`, `{a.poss}`,
   `{a.s}`, `{t.their}`…) are filled from each fighter's `called` and `grammar`
   (`CombatantSetup`), so the player is "you", a spirit "it" and everyone's verbs agree, and the
-  line carries whom it named for the watch screen. Plan & Watch picks words fresh (`plan/fresh.ts`:
-  by hash, passing over templates used in the last few lines, "again" lines when a fighter
-  repeats themself), weighs hits by the share of health they took (`plan/hitVoice.ts`), tells
-  falls and the fight's close (`plan/falls.ts`) and sums the fight up for its card
-  (`CombatOutcome.summary`). Rules and instructions go in the view's `prompt`, never the log.
+  line carries whom it named for the watch screen; a fighter named again in one sentence is
+  named by their pronoun where it is plain whose, and a template never writes "you" into its
+  words, never opens on a pronoun with no one named before it, and names a fighter once a
+  sentence (`plan/templates.test.ts` reads every template in the engine). Plan & Watch picks words
+  fresh (`plan/fresh.ts`: by hash, passing over templates used in the last few lines, "again"
+  lines when a fighter repeats themself), weighs hits by the share of health they took
+  (`plan/hitVoice.ts`), tells a technique by how it reaches (its delivery, never its art:
+  `plan/castVoice.ts`), tells falls and the fight's close (`plan/falls.ts`) and sums the fight up
+  for its card (`CombatOutcome.summary`, `plan/summary.ts`: a fold of the story's events,
+  `plan/chronicle.ts`, carried past its trimming: a lost fight lasts until you went down, and its
+  turning point is the biggest swing before the deciding fall, never the killing blow). **A
+  template declares what its words claim** (`plan/claims.ts`: someone moved, a hit came clean, a
+  pool running low and whose, why it went as it did, whom it speaks to, that it points back at the
+  line before, that someone stands, that it tells a fall): the chooser passes over a template the
+  moment's facts don't bear out (a guarded hit is never "clean", a breath move never "scrapes
+  together chakra", a slip is told by the cause worked out first), and the told event carries its
+  claims (`ToldEvent.claims`), so the **honesty check** (`src/test/bench/honesty.ts`, run with the
+  story check after every act the benches and golden fights play) holds each against the events
+  around it, nothing told of a fighter already down but their fall, the close and the blow that
+  did it. A new claim is a field there, a fact the chooser fills, and a check. Rules and
+  instructions go in the view's `prompt`, never the log.
   Plan & Watch tells its story through one writer (`say`, `plan/toldPools.ts`: what moved since
   the last line is recorded before the line, each line read into its `told` event), and a
   fighter's health through one (`plan/health.ts`: `setHealth` records who did it and why; a hit

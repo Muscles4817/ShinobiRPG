@@ -6,6 +6,7 @@ import { threadsSlip } from '../../rules/puppets';
 import { popLine, shadowsGone } from './shadows';
 import { setHealth, withHealth } from './health';
 import { fighterIn, patch, say, type Round } from './state';
+import { claimLine } from '../../rules/claims';
 import { tell } from '../../rules/telling';
 
 /**
@@ -64,7 +65,8 @@ export function wound(round: Round, hit: Hit, ...told: string[]): Round {
   if (!shouldFlee(withHealth(struck, health))) {
     return health <= 0 && struck.health > 0 ? shadowsGone(felled(held, struck), struck) : held;
   }
-  const fled = tell('{t} turn{t.s} and run{t.s}.', { t: struck });
+  // Told as their going, as a fall is.
+  const fled = claimLine(tell('{t} turn{t.s} and run{t.s}.', { t: struck }), { fallen: true });
   const gone = setHealth(held, id, 0, { cause: 'fled' });
   return shadowsGone(say(gone, fled), struck);
 }

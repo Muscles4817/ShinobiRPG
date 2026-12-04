@@ -161,9 +161,12 @@ function aimed(round: Round, { start, marked, shot }: Aimed, turn: Turn): HeldOf
   const fired = fire(told, { holder: fighterIn(told, holder.id) ?? holder, closer, card }, turn);
   const kept = stopped(told, fired, { holderId: holder.id, closerId: closer.id });
   const now = fighterIn(fired, closer.id) ?? closer;
-  const end = kept
-    ? say(fired, causeLine(heldOffLine(moment, holder, now), 'held-off', closer.id))
-    : say(fired, pushedThroughLine(momentOf(fired, closer.id), now, holder));
+  // A closer the shot put down has had their fall told: nothing more is said of them.
+  const end = !alive(now)
+    ? fired
+    : kept
+      ? say(fired, causeLine(heldOffLine(moment, holder, now), 'held-off', closer.id))
+      : say(fired, pushedThroughLine(momentOf(fired, closer.id), now, holder));
   return { round: holdersLines(end, start, holder.id), outcome: kept ? 'stopped' : 'through' };
 }
 

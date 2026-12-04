@@ -9,25 +9,25 @@
   —— Second exchange ——
   Asuka reaches for Lantern Cut again.
   Asuka’s Lantern Cut slashes you, through an opening they learned on the training ground with you. [Guarded] [−18]
-  You launch into Gale Heel.
-  You land your Gale Heel on Asuka. [Guarded] [−11]
+  You throw your whole weight into Gale Heel.
+  Your Gale Heel rips into Asuka. [Guarded] [−11]
   —— Third exchange ——
   Asuka uses Lantern Cut once more.
-  Asuka’s Lantern Cut cuts you. [Guarded] [−17]
+  Asuka catches you with their Lantern Cut. [Guarded] [−17]
   You use Gale Heel once more.
-  You catch Asuka with your Gale Heel. [Guarded] [−10]
+  You land your Gale Heel on Asuka. [Guarded] [−10]
   —— Last exchange ——
   Asuka reaches for Lantern Cut again.
-  Asuka’s Lantern Cut bites into you cleanly. [Guarded] [−19]
+  Asuka gets their Lantern Cut in on you. [Guarded] [−19]
   You go back to Gale Heel.
   You find the strength from somewhere, and your Gale Heel rips into Asuka. [Guarded] [−10]
-  That round went badly for you.
+  You came off worse in the round.
   —— The next round begins ——
   —— First exchange ——
   Steel flashes as Asuka looses Lantern Cut.
-  You were waiting for exactly that, and Asuka’s Lantern Cut finds nothing. [Missed] [Too quick for it]
-  You explode forward with Gale Heel.
-  Asuka sees your Gale Heel coming, and it misses. [Missed] [Too quick for it]
+  You are simply quicker than Asuka’s Lantern Cut. [Missed] [Too quick for it]
+  You commit everything to Gale Heel.
+  Your Gale Heel is too slow to catch Asuka. [Missed] [Too quick for it]
   —— Second exchange ——
   Hurt and running short of time, you reach for Shadow Feint.
   Asuka is dazed, and the ground tilts under them.
@@ -47,60 +47,60 @@
   You set off a flash that lights every corner of the field.
   —— Second exchange ——
   Ibuki catches the eye and lets Lantern Mirage unfold.
-  You see through Ibuki’s Lantern Mirage, and it never takes hold. [Missed] [Ready for it]
-  You keep low and come in under Ibuki’s guard, inside Ibuki’s reach.
+  Ibuki’s Lantern Mirage never takes hold of you. [Missed] [Ready for it]
+  You keep low and come in under Ibuki’s guard, inside her reach.
   —— Third exchange ——
   Ibuki melts back into the illusion.
   Ibuki reaches for Lantern Mirage again.
   Ibuki’s Lantern Mirage sinks into you, and she lets you know it. [Guarded] [−15]
   You trace the illusion back to Ibuki.
-  You explode forward with Gale Heel.
-  Your Gale Heel slices across Ibuki cleanly. [Guarded] [−11]
+  You commit everything to Gale Heel.
+  Your Gale Heel slices across Ibuki. [Guarded] [−11]
   —— Last exchange ——
-  You are on her before the seals are done, and Ibuki’s Lantern Mirage comes apart. [No room for the seals]
+  You are on Ibuki before the seals are done, and her Lantern Mirage comes apart. [No room for the seals]
   You go back to Gale Heel.
-  You catch Ibuki with your Gale Heel. [Guarded] [−11]
+  You land your Gale Heel on Ibuki. [Guarded] [−11]
   —— The next round begins ——
   —— First exchange ——
   The air around Ibuki wavers as Guiding Light takes hold.
   You shake the illusion off. [Resisted]
   You use Gale Heel once more.
-  Ibuki was waiting for exactly that, and your Gale Heel finds nothing. [Missed] [Too quick for it]
+  Your Gale Heel misses Ibuki. [Missed] [Too quick for it]
   —— Second exchange ——
   Ibuki melts back into the illusion.
-  Ibuki fixes her eyes on the field and casts Lantern Mirage.
-  Ibuki catches you with her Lantern Mirage. [Guarded] [−14]
+  The air around Ibuki wavers as Lantern Mirage takes hold.
+  Ibuki lands her Lantern Mirage on you. [Guarded] [−14]
   You follow the blow back to Ibuki.
   You send Gale Heel howling out.
-  Ibuki sees your Gale Heel coming, and it misses. [Missed] [Too quick for it]
+  Your Gale Heel misses Ibuki. [Missed] [Too quick for it]
   —— Third exchange ——
   Ibuki uses Lantern Mirage once more.
   Ibuki’s Lantern Mirage grips you, and she lets you know it. [Guarded] [−11]
-  You catch the eye and let Shadow Feint unfold.
-  Ibuki catches the first sign of your Shadow Feint and shakes it off before it settles. [Missed] [Too quick for it]
+  Your hands blur through the seals, and Shadow Feint comes.
+  Your Shadow Feint never takes hold of Ibuki. [Missed] [Too quick for it]
   —— Last exchange ——
   Ibuki reaches for Lantern Mirage again.
-  Ibuki’s Lantern Mirage sinks into you. [Guarded] [−11]
+  Ibuki lands her Lantern Mirage on you. [Guarded] [−11]
   You have been keeping Temple-Bell Palm for this, and use it now. [Off plan: nothing slotted fit]
-  Your Temple-Bell Palm hits Ibuki cleanly, battering the guard aside. [Guard broken] [−9]
-  That round went badly for you.
+  You get your Temple-Bell Palm in on Ibuki, battering the guard aside. [Guard broken] [−9]
+  You came off worse in the round.
   —— The next round begins ——
   —— First exchange ——
   Ibuki is gone again, and the air where she stood is empty.
   Ibuki has been keeping Lantern Mirage for this, and uses it now.
   Ibuki’s Lantern Mirage grips you. [Guarded] [−13]
-  Your senses swim in Ibuki’s illusion.
+  Ibuki’s illusion rides in on the blow, and your senses swim. [Their illusion rode the blow]
   You pick out Ibuki. [Off plan: no one in sight]
   —— Second exchange ——
-  Tired now, Ibuki still goes to Palm Strike.
-  You were waiting for exactly that, and Ibuki’s Palm Strike finds nothing. [Missed] [Too quick for it]
+  Ibuki has been keeping Palm Strike for this, and uses it now.
+  You are simply quicker than Ibuki’s Palm Strike. [Missed] [Too quick for it]
   You shake off the illusion. [Off plan: nothing slotted fit]
-  You go in with Temple-Bell Palm.
-  Ibuki reads the first sign of your Temple-Bell Palm and is clear of it. [Missed] [Too quick for it]
+  Temple-Bell Palm rings out from you.
+  Your Temple-Bell Palm misses Ibuki. [Missed] [Too quick for it]
   —— Third exchange ——
   Tired now, Ibuki still goes to Lantern Mirage.
   Ibuki’s Lantern Mirage takes hold of you, and she lets you know it. [Guarded] [−10]
-  You catch the eye and let Shadow Feint unfold.
+  You scrape together what chakra you can for Shadow Feint.
   Ibuki reels, the world spinning.
   —— Last exchange ——
   Ibuki is gone again, and the air where she stood is empty.
@@ -109,13 +109,13 @@
   —— The next round begins ——
   —— First exchange ——
   Ibuki has been keeping Lantern Mirage for this, and uses it now.
-  You see through Ibuki’s Lantern Mirage, and it never takes hold. [Missed] [Ready for it]
+  Ibuki’s Lantern Mirage never takes hold of you. [Missed] [Ready for it]
   You spot Ibuki. [Off plan: no one in sight]
   —— Second exchange ——
   Ibuki fixes her eyes on the field and casts Guiding Light.
-  You catch the first sign of Ibuki’s Guiding Light and shake it off before it settles. [Missed] [Ready for it]
-  You go in with Temple-Bell Palm. [Off plan: nothing slotted fit]
-  Ibuki reads the first sign of your Temple-Bell Palm and is clear of it. [Missed] [Too quick for it]
+  You were braced for an illusion, and Ibuki’s Guiding Light slides off. [Missed] [Ready for it]
+  You send Temple-Bell Palm ringing out. [Off plan: nothing slotted fit]
+  Ibuki is simply quicker than your Temple-Bell Palm. [Missed] [Too quick for it]
   —— Third exchange ——
   Ibuki fades out of sight again.
   Ibuki has been keeping Palm Strike for this, and uses it now.
@@ -124,18 +124,18 @@
   —— Last exchange ——
   Ibuki goes back to Palm Strike.
   Ibuki’s Palm Strike grazes you, close enough to count. [Guarded] [−5]
-  You blink, and the field is no longer where it was.
+  The blow carries Ibuki’s illusion with it, and you lose the field. [Their illusion rode the blow]
   Your senses lie to you, and the attack goes wide. [Off plan: nothing slotted fit]
   Ibuki shifts her stance, ready for you in some new way.
   —— The next round begins ——
   —— First exchange ——
   Tired now, Ibuki still goes to Palm Strike.
-  You were waiting for exactly that, and Ibuki’s Palm Strike finds nothing. [Missed] [Too quick for it]
+  Ibuki’s Palm Strike misses you. [Missed] [Too quick for it]
   Hurt and running short of time, you reach for Temple-Bell Palm. [Off plan: nothing slotted fit]
   Ibuki slips your Temple-Bell Palm and makes a point of how easily. [Dodged] [Too quick for it]
   —— Second exchange ——
   Ibuki melts back into the illusion.
-  Ibuki has been keeping Lantern Mirage for this, and uses it now.
+  Ibuki scrapes together what chakra she can for Lantern Mirage.
   Ibuki’s Lantern Mirage takes hold of you, and she lets you know it. [Guarded] [−14]
   You go down hard, and it costs you more than the fall.
   Ibuki stands over you long enough to be sure you know who won.
@@ -146,7 +146,7 @@
   —— The fight begins ——
   —— First exchange ——
   You come in through the trees.
-  The first grey wolf’s bite tears at you before you are properly set. [−8]
+  The first grey wolf’s bite tears at you before you’re properly set. [−8]
   The second grey wolf lunges in close.
   The second grey wolf strikes as it lands.
   The second grey wolf’s bite snaps at you. [−2]
@@ -168,11 +168,11 @@
   —— The next round begins ——
   —— First exchange ——
   You reach for Gale Heel again.
-  The second grey wolf was waiting for exactly that, and your Gale Heel finds nothing. [Missed] [Too quick for it]
+  Your Gale Heel misses the second grey wolf. [Missed] [Too quick for it]
   You are a shade too slow, and the second grey wolf’s bite snaps at you. [Guarded] [−3]
   —— Second exchange ——
-  You explode forward with Temple-Bell Palm.
-  The second grey wolf sees your Temple-Bell Palm coming, and it misses. [Missed] [Too quick for it]
+  Temple-Bell Palm rings out from you.
+  The second grey wolf is simply quicker than your Temple-Bell Palm. [Missed] [Too quick for it]
   The second grey wolf’s bite only just nips you. [Guarded] [−3]
   —— Third exchange ——
   You go back to Temple-Bell Palm.
@@ -180,13 +180,13 @@
   The second grey wolf’s bite grazes you. [Guarded] [−3]
   —— Last exchange ——
   You reach for Temple-Bell Palm again.
-  The second grey wolf sees your Temple-Bell Palm coming, and it misses. [Missed] [Too quick for it]
+  Your Temple-Bell Palm misses the second grey wolf. [Missed] [Too quick for it]
   You are a shade too slow, and the second grey wolf’s bite nips you. [Guarded] [−3]
-  That looked like it hurt the second grey wolf.
+  The second grey wolf came out of the round hurt.
   —— The next round begins ——
   —— First exchange ——
   You go back to Temple-Bell Palm.
-  The second grey wolf reads the first sign of your Temple-Bell Palm and is clear of it. [Missed] [Too quick for it]
+  The second grey wolf is simply quicker than your Temple-Bell Palm. [Missed] [Too quick for it]
   The second grey wolf’s bite only just grazes you. [Guarded] [−3]
   —— Second exchange ——
   You reach for Temple-Bell Palm again.
@@ -206,7 +206,7 @@
   The hornet swarm boils in close around you.
   The hornet swarm strikes as it lands.
   The hornet swarm’s sting only just finds you. [Guarded] [−1]
-  You launch into Gale Heel.
+  You throw your whole weight into Gale Heel.
   Your Gale Heel hurls aside the hornet swarm, and it’s thrown back against a trunk. [−40]
   The hornet swarm breaks apart, and what is left of it scatters.
   It goes quiet, and the fight is over.
@@ -222,43 +222,43 @@
   —— Second exchange ——
   You dart in close.
   The storehouse wraith reaches for Whispering Dread again.
-  You catch the first sign of the storehouse wraith’s Whispering Dread and shake it off before it settles. [Missed] [Ready for it]
+  You see through the storehouse wraith’s Whispering Dread, and it never takes hold. [Missed] [Ready for it]
   —— Third exchange ——
-  You explode forward with Gale Heel.
-  Your Gale Heel rips into the storehouse wraith cleanly. [Guarded] [−7]
+  You commit everything to Gale Heel.
+  You land your Gale Heel on the storehouse wraith. [Guarded] [−7]
   Little of it bites on the storehouse wraith.
   The storehouse wraith is gone again, and the air where it stood is empty.
   The air around the storehouse wraith turns cold, and Whispering Dread comes with it.
-  You catch the first sign of the storehouse wraith’s Whispering Dread and shake it off before it settles. [Missed] [Ready for it]
+  You see through the storehouse wraith’s Whispering Dread, and it never takes hold. [Missed] [Ready for it]
   —— Last exchange ——
   You find the storehouse wraith in a corner of the room. [Off plan: no one in sight]
   You are a shade too slow, and the storehouse wraith’s touch grazes you. [Guarded] [−1]
-  The storehouse wraith’s illusion folds the world around you.
+  With the blow comes the storehouse wraith’s illusion, folding the world around you. [Their illusion rode the blow]
   —— The next round begins ——
   —— First exchange ——
-  You go in with Gale Heel.
-  You catch the storehouse wraith with your Gale Heel. [Guarded] [−7]
+  You launch into Gale Heel.
+  You land your Gale Heel on the storehouse wraith. [Guarded] [−7]
   The storehouse wraith barely seems to feel it.
   You are a shade too slow, and the storehouse wraith’s touch brushes you. [Guarded] [−1]
   —— Second exchange ——
   You break free of the illusion.
   You go back to Gale Heel.
-  Your Gale Heel cuts into the storehouse wraith cleanly. [Guarded] [−7]
+  You get your Gale Heel in on the storehouse wraith. [Guarded] [−7]
   Little of it bites on the storehouse wraith.
   The storehouse wraith melts back into the illusion.
   You are a shade too slow, and the storehouse wraith’s touch brushes you. [Guarded] [−1]
   —— Third exchange ——
   You spot the storehouse wraith. [Off plan: no one in sight]
   The storehouse wraith’s touch chills you. [Guarded] [−1]
-  You blink, and the field is no longer where it was.
+  The blow carries the storehouse wraith’s illusion with it, and you lose the field. [Their illusion rode the blow]
   —— Last exchange ——
   You shake off the illusion.
-  You explode forward with Gale Heel.
-  You catch the storehouse wraith with your Gale Heel. [Guarded] [−7]
+  You commit everything to Gale Heel.
+  You get your Gale Heel in on the storehouse wraith. [Guarded] [−7]
   Much of it glances off the storehouse wraith.
   The storehouse wraith’s touch only just brushes you. [Guarded] [−1]
-  Your senses swim in the storehouse wraith’s illusion.
-  That looked like it hurt the storehouse wraith.
+  The storehouse wraith’s illusion rides in on the blow, and your senses swim. [Their illusion rode the blow]
+  The storehouse wraith came out of the round hurt.
   —— The next round begins ——
   —— First exchange ——
   You shake off the illusion. [Off plan: nothing slotted fit]
@@ -267,95 +267,95 @@
   Some of it glances off the storehouse wraith.
   The storehouse wraith fades out of sight again.
   The storehouse wraith’s touch comes slower than it did at the start and only grazes you. [Guarded] [−1]
-  You blink, and the field is no longer where it was.
+  The blow carries the storehouse wraith’s illusion with it, and you lose the field. [Their illusion rode the blow]
   —— Second exchange ——
   Your eyes snap to the storehouse wraith. [Off plan: no one in sight]
   You are a shade too slow, and the storehouse wraith’s touch brushes you. [Guarded] [−1]
-  Your senses swim in the storehouse wraith’s illusion.
+  The storehouse wraith’s illusion rides in on the blow, and your senses swim. [Their illusion rode the blow]
   —— Third exchange ——
   Your senses lie to you, and the attack goes wide.
   The air around the storehouse wraith turns cold, and Whispering Dread comes with it.
   The storehouse wraith’s Whispering Dread unsettles you. [Guarded] [−7]
   —— Last exchange ——
   You shake off the illusion.
-  You launch into Gale Heel.
+  You throw your whole weight into Gale Heel.
   Your Gale Heel cuts into the storehouse wraith. [Guarded] [−7]
   Much of it glances off the storehouse wraith.
   The storehouse wraith is gone again, and the air where it stood is empty.
   You are a shade too slow, and the storehouse wraith’s touch chills you. [Guarded] [−1]
-  Your senses swim in the storehouse wraith’s illusion.
+  The storehouse wraith’s illusion rides in on the blow, and your senses swim. [Their illusion rode the blow]
   —— The next round begins ——
   —— First exchange ——
   You shake off the illusion. [Off plan: no one in sight]
   You find the storehouse wraith in a corner of the room.
   The storehouse wraith’s touch only just brushes you. [Guarded] [−1]
-  You blink, and the field is no longer where it was.
+  The blow carries the storehouse wraith’s illusion with it, and you lose the field. [Their illusion rode the blow]
   —— Second exchange ——
   You bite down and the world snaps back into place. [Off plan: nothing slotted fit]
   Tired now, you still go to Temple-Bell Palm.
-  You land your Temple-Bell Palm on the storehouse wraith, battering the guard aside. [Guard broken] [−9]
+  Your Temple-Bell Palm hits the storehouse wraith, battering the guard aside. [Guard broken] [−9]
   Some of it glances off the storehouse wraith.
   The storehouse wraith drops into a stance of stillness and gathers itself.
   —— Third exchange ——
   You go back to Temple-Bell Palm. [Off plan: nothing slotted fit]
-  You catch the storehouse wraith with your Temple-Bell Palm, battering the guard aside. [Guard broken] [−9]
+  You land your Temple-Bell Palm on the storehouse wraith, battering the guard aside. [Guard broken] [−9]
   The storehouse wraith’s cover takes the edge off it.
   The storehouse wraith fades out of sight again.
-  The storehouse wraith scrapes together what chakra it can for Whispering Dread.
-  You see through the storehouse wraith’s Whispering Dread, and it never takes hold. [Missed] [Ready for it]
+  Hurt and running short of time, the storehouse wraith reaches for Whispering Dread.
+  You catch the first sign of the storehouse wraith’s Whispering Dread and shake it off before it settles. [Missed] [Ready for it]
   —— Last exchange ——
   You spot the storehouse wraith. [Off plan: no one in sight]
   The storehouse wraith’s touch only just grazes you. [Guarded] [−1]
-  That looked like it hurt the storehouse wraith.
+  The storehouse wraith came out of the round hurt.
   —— The next round begins ——
   —— First exchange ——
-  You explode forward with Temple-Bell Palm. [Off plan: nothing slotted fit]
-  Your Temple-Bell Palm lands on the storehouse wraith, battering the guard aside. [Guard broken] [−9]
+  Temple-Bell Palm rings out from you. [Off plan: nothing slotted fit]
+  You get your Temple-Bell Palm in on the storehouse wraith, battering the guard aside. [Guard broken] [−9]
   Some of it glances off the storehouse wraith.
   The storehouse wraith sinks into the floorboards and does not come back up.
   The last of them is down, and it is over.
-  summary: You won in five rounds. You smashed through the storehouse wraith’s guard in the fifth round, and it was over soon after.
+  summary: You won in five rounds. You smashed through the storehouse wraith’s guard in the fourth round, and it was over soon after.
 
 ########## bandits in the streets ##########
   Two bandit thugs square up.
   —— The fight begins ——
   —— First exchange ——
   You cut across the street and into the first bandit thug’s reach.
-  The first bandit thug’s strike catches you before you are properly set. [−12]
+  The first bandit thug’s strike catches you before you’re properly set. [−12]
   The second bandit thug closes in at once.
   The second bandit thug strikes as he lands.
   You are a shade too slow, and the second bandit thug’s strike grazes you. [−4]
   —— Second exchange ——
   You send Gale Heel howling out.
   Your Gale Heel cuts into the first bandit thug. [Guarded] [−18]
-  The second bandit thug catches you with his strike. [Guarded] [−8]
+  The second bandit thug gets his strike in on you. [Guarded] [−8]
   The first bandit thug’s strike only just clips you. [Guarded] [−7]
   —— Third exchange ——
   You use Gale Heel once more.
   Your Gale Heel tears into the first bandit thug, and tiles slide off the roof under him. [Guarded] [−20]
-  The second bandit thug’s strike hits you cleanly. [Guarded] [−8]
-  The first bandit thug lands his strike on you. [Guarded] [−8]
+  The second bandit thug lands his strike on you. [Guarded] [−8]
+  The first bandit thug’s strike catches you. [Guarded] [−8]
   —— Last exchange ——
   You go back to Gale Heel.
-  You catch the first bandit thug with your Gale Heel. [Guarded] [−18]
-  The second bandit thug’s strike lands on you. [Guarded] [−8]
-  The first bandit thug’s strike hits you cleanly. [Guarded] [−8]
-  That round went badly for you.
+  You get your Gale Heel in on the first bandit thug. [Guarded] [−18]
+  The second bandit thug catches you with his strike. [Guarded] [−8]
+  The first bandit thug lands his strike on you. [Guarded] [−8]
+  You came off worse in the round.
   —— The next round begins ——
   —— First exchange ——
   You send Gale Heel down the street, rattling every shutter on it.
-  You catch the first bandit thug with your Gale Heel. [Guarded] [−18]
-  The first bandit thug lands his strike on you. [Guarded] [−8]
+  You get your Gale Heel in on the first bandit thug. [Guarded] [−18]
+  The first bandit thug catches you with his strike. [Guarded] [−8]
   The second bandit thug’s strike only just grazes you. [Guarded] [−7]
   —— Second exchange ——
   Hurt and running short of time, you reach for Temple-Bell Palm.
-  Your Temple-Bell Palm hits the first bandit thug, battering the guard aside. [Guard broken] [−18]
-  The first bandit thug’s strike catches you cleanly. [Guarded] [−8]
-  The second bandit thug catches you with his strike. [Guarded] [−8]
+  You land your Temple-Bell Palm on the first bandit thug, battering the guard aside. [Guard broken] [−18]
+  The first bandit thug’s strike catches you. [Guarded] [−8]
+  The second bandit thug gets his strike in on you. [Guarded] [−8]
   —— Third exchange ——
   You go back to Temple-Bell Palm.
-  The first bandit thug reads the first sign of your Temple-Bell Palm and is clear of it. [Missed] [Too quick for it]
-  The first bandit thug finds the strength from somewhere, and the first bandit thug’s strike hits you. [Guarded] [−6]
+  Your Temple-Bell Palm misses the first bandit thug. [Missed] [Too quick for it]
+  The first bandit thug finds the strength from somewhere, and his strike hits you. [Guarded] [−6]
   You crumple in the street and don’t get up.
   Everything goes dark.
   summary: You lasted two rounds before going down. The first bandit thug and the second bandit thug were still standing.

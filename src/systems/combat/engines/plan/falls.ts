@@ -1,4 +1,6 @@
 import type { CombatForm, CombatOccasion, CombatResult } from '../../contract';
+import { claimLine } from '../../rules/claims';
+import { claimed } from './claims';
 import { momentOf, told, type Bank } from './fresh';
 import { formOf } from './scene';
 import { patch, playerOf, say, type PlanFighter, type Round } from './state';
@@ -8,7 +10,9 @@ import { patch, playerOf, say, type PlanFighter, type Round } from './state';
  * are: a spirit comes apart, a beast crumples, a person stays down; and where: against a wall,
  * among the roots), remembered as the exchange they fell in for the fight's summary, and a
  * closing beat when the fight is over, which a spar or a bout ends in its own way. Narration
- * only: who falls is the rules' business, never this file's.
+ * only: who falls is the rules' business, never this file's. Falls and closes may speak of the
+ * fallen (their lines claim it), and a close that says you are still on your feet is told only
+ * if you are: a bout fought to the last may be won by your side after you went down.
  */
 
 const FALLS: Readonly<Record<CombatForm, Bank>> = {
@@ -66,7 +70,8 @@ const FALLS: Readonly<Record<CombatForm, Bank>> = {
 /** A fighter who has just gone down: told, and the exchange remembered. */
 export function felled(round: Round, f: PlanFighter): Round {
   const fighters = patch(round.fighters, f.id, { fellAt: round.number });
-  return say({ ...round, fighters }, told(momentOf(round, f.id), FALLS[formOf(f)], { t: f }));
+  const line = told(momentOf(round, f.id), FALLS[formOf(f)], { t: f });
+  return say({ ...round, fighters }, claimLine(line, { fallen: true }));
 }
 
 type Closings = Readonly<Record<CombatResult, Bank>>;
@@ -75,17 +80,16 @@ const CLOSINGS: Closings = {
   victory: {
     id: 'won',
     lines: [
-      '{a} {a.is} still on {a.their} feet, and no one is left to face {a.them}.',
+      claimed('{a} {a.is} still on {a.their} feet, and no one is left to face {a.them}.', {
+        standing: 'a',
+      }),
       'It goes quiet, and the fight is over.',
       'The last of them is down, and it is over.',
     ],
   },
   defeat: {
     id: 'lost',
-    lines: [
-      'Everything goes dark.',
-      'The fight goes on a little longer without {a.them}, then ends.',
-    ],
+    lines: ['Everything goes dark.', 'The fight goes on a little longer without {a}, then ends.'],
   },
   escaped: { id: 'fled', lines: ['{a} {a.is} away, and no one follows.'] },
   stalemate: {
@@ -201,5 +205,6 @@ export function closingLine(round: Round, result: CombatResult): string {
   const player = playerOf(round);
   const foe = round.fighters.find((f) => f.side === 'enemy') ?? player;
   const closings = round.occasion ? OCCASION_CLOSINGS[round.occasion] : CLOSINGS;
-  return told(momentOf(round, 'end'), closings[result], { a: player, f: foe });
+  const line = told(momentOf(round, 'end'), closings[result], { a: player, f: foe });
+  return claimLine(line, { fallen: true });
 }
