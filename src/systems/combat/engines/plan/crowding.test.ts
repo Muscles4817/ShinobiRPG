@@ -1,10 +1,11 @@
 import type { CombatantSetup, CombatTechnique } from '../../contract';
 import { cardId, type Card } from './cards';
-import { crowdedChance, feltCrowding, withCloseQuarters } from './closeQuarters';
+import { crowdedChance, crowder, feltCrowding, withCloseQuarters } from './closeQuarters';
 import { crowdWary } from './crowding';
 import type { Chosen } from './slots';
 import { initialFighters, plainSlots, type PlanFighter, type Round } from './state';
 import type { CrowdReason } from './whyShape';
+import { cardWorth } from './worth';
 
 /** Keeping the seals clear of a crowder (`crowding.ts`). */
 
@@ -110,6 +111,8 @@ function closeRound({ attributes = {}, techniques = [bolt], slots, crowdedOut }:
     seen: {},
     intents: {},
     watching: true,
+    // Traced, so what a choice weighed is kept (`decisionLog.ts`).
+    decisions: [],
   };
 }
 
@@ -151,6 +154,14 @@ describe('keeping the seals clear of a crowder', () => {
       target: { id: 'rusher' },
       why: 'crowded',
     });
+  });
+
+  it('weighs without keeping the reasons in a fight that isn’t traced', () => {
+    const { decisions: _traced, ...plain } = closeRound({
+      attributes: { speed: 30, chakraControl: 20 },
+    });
+    const chosen = casting(plain);
+    expect(crowdWary(plain, caster(plain), chosen)).toBe(chosen);
   });
 
   it('casts anyway with a dull mind, or with the player’s own plan', () => {
@@ -264,5 +275,48 @@ describe('a crowded cast weighed against the rest of the plan', () => {
     const bitten = closeRound({ attributes: room, crowdedOut: { rusher: { at: risk, times: 1 } } });
     const second = crowdWary(bitten, caster(bitten), casting(bitten));
     expect(second).toMatchObject({ card: { kind: 'step', direction: 'back' }, why: 'crowded' });
+  });
+
+  it('grows warier with each break only so far', () => {
+    const fresh = closeRound({ attributes: outpaced });
+    const risk = crowdedChance(caster(fresh), rusher(fresh), 3);
+    const often = closeRound({
+      attributes: outpaced,
+      crowdedOut: { rusher: { at: risk, times: 20 } },
+    });
+    expect(feltCrowding(caster(often), rusher(often), 3)).toBeLessThanOrEqual(risk + 0.2 + 1e-9);
+  });
+});
+
+describe('who counts the risk of a cast', () => {
+  const at = (round: Round, crowding?: boolean) =>
+    cardWorth(
+      caster(round),
+      rusher(round),
+      { kind: 'jutsu', technique: bolt },
+      {
+        band: 'close',
+        fighters: round.fighters,
+        ...(crowding === undefined ? {} : { crowding }),
+      },
+    ) ?? 0;
+
+  it('a mind that reads the fight, never a dull one', () => {
+    const sharp = closeRound({});
+    expect(at(sharp)).toBeLessThan(at(sharp, false));
+    const dull = closeRound({ attributes: { intellect: 2 } });
+    expect(at(dull)).toBe(at(dull, false));
+  });
+
+  it('no one going still crowds a caster', () => {
+    const round = closeRound({});
+    const still = {
+      ...round,
+      fighters: round.fighters.map((f) =>
+        f.id === 'rusher' ? { ...f, meditating: { techniqueId: 'sage', health: f.health } } : f,
+      ),
+    };
+    expect(crowder(still, caster(still))).toBeUndefined();
+    expect(at(still)).toBe(at(still, false));
   });
 });

@@ -13,12 +13,14 @@ import { cardWorth } from './worth';
 /**
  * Keeping the seals clear of a crowder (hand signs up close, `closeQuarters.ts`).
  * A mind that reads the fight, about to make hand signs with an able foe close enough to break
- * them, weighs every card it slotted here by what it is worth after its own chance of coming apart
- * (`cardWorth` counts only the share a cast's seals survive; a signless card risks nothing), and
- * plays the best; a step back for room is taken only when that is worth more: the chance the step
- * is made, times the best they could do from mid, a turn later. The cast itself counts at its
- * worth as an attack; a heal at the health it would bring back; anything else (armour, clones, a
- * trap, an empower) at what it lasts for, `LASTING` times the best attack it was chosen over. A cast a crowder has broken before is reckoned riskier (`feltCrowding`).
+ * them, weighs the cards it slotted here (its plan, not the whole kit: what it chose to bring to
+ * this distance) by what each is worth after its own chance of coming apart (`cardWorth` counts
+ * only the share a cast's seals survive; a signless card risks nothing), and plays the best; a
+ * step back for room is taken only when that is worth more: the chance the step is made, times
+ * the best they could do from mid, a turn later. The cast itself counts at its worth as an attack;
+ * a heal at the health it would bring back; anything else (armour, clones, a trap, an empower)
+ * lasts, and counts `LASTING` times the best of the other cards slotted here, which it was
+ * chosen over. A cast a crowder has broken before is reckoned riskier (`feltCrowding`).
  *
  * The player's own plan is theirs (`kitPlay` in `priority.ts`): they meet this only when they only
  * watch.
@@ -92,7 +94,8 @@ function fromMid(w: Weighing): number[] {
 
 /**
  * What the cast is worth to the one who chose it, before the chance it comes apart: an attack
- * what it does, a heal what it mends, anything else what it lasts for (`LASTING`).
+ * what it does, a heal what it mends, anything else `LASTING` times the best of the other cards
+ * slotted here, which it was chosen over.
  */
 function credited(w: Weighing, passedOver: readonly number[]): number {
   const { self, cast } = w;
@@ -110,7 +113,10 @@ function roomWorth(w: Weighing, best: number): number {
 function weighed(w: Weighing): { readonly options: Option[]; readonly room: number } {
   const others = alternatives(w);
   const mid = fromMid(w);
-  const raw = credited(w, [...others.map((o) => o.worth), ...mid]);
+  const raw = credited(
+    w,
+    others.map((o) => o.worth),
+  );
   // An attack's worth up close already counts only the share its seals survive (`cardWorth`).
   const atRisk = isOffence(w.cast.card) ? worthAt(w, w.cast.card, CLOSE) : raw * (1 - w.risk);
   const cast: Option = { card: w.cast.card, target: w.cast.target, worth: atRisk };
@@ -118,26 +124,32 @@ function weighed(w: Weighing): { readonly options: Option[]; readonly room: numb
   return { options: [cast, ...others], room: roomWorth(w, Math.max(castThere, ...mid)) };
 }
 
-function reasonOf(w: Weighing, options: readonly Option[], room: number): CrowdReason {
-  return {
-    k: 'crowd',
-    foe: w.foe.id,
-    risk: rounded(w.risk),
-    options: options.map((o) => ({ card: cardId(o.card), v: rounded(o.worth) })),
-    room: rounded(room),
-  };
+/** What was weighed, for the decision log: only when the fight is traced. */
+function reasonsOf(w: Weighing, options: readonly Option[], room: number): readonly CrowdReason[] {
+  if (!w.round.decisions) return [];
+  return [
+    {
+      k: 'crowd',
+      foe: w.foe.id,
+      risk: rounded(w.risk),
+      options: options.map((o) => ({ card: cardId(o.card), v: rounded(o.worth) })),
+      room: rounded(room),
+    },
+  ];
 }
 
 /** The best of the cards weighed, or a step back when room is worth more; the cast on a tie. */
 function insteadOf(w: Weighing): Chosen {
   const { options, room } = weighed(w);
-  const reason = reasonOf(w, options, room);
+  const reasons = reasonsOf(w, options, room);
   const best = options.reduce((top, o) => (o.worth > top.worth ? o : top));
-  if (room > best.worth) {
-    return { card: STEP_BACK, target: undefined, why: 'crowded', reasons: [reason] };
+  if (room > best.worth) return { card: STEP_BACK, target: undefined, why: 'crowded', reasons };
+  if (best.card === w.cast.card) {
+    return reasons.length === 0
+      ? w.cast
+      : { ...w.cast, reasons: [...(w.cast.reasons ?? []), ...reasons] };
   }
-  if (best.card === w.cast.card) return { ...w.cast, reasons: [...(w.cast.reasons ?? []), reason] };
-  return { card: best.card, target: best.target, why: 'crowded', reasons: [reason] };
+  return { card: best.card, target: best.target, why: 'crowded', reasons };
 }
 
 /** What a wary caster plays, weighing the signs a crowder would break: the cast, or better. */

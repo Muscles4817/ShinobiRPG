@@ -8,6 +8,7 @@ import { attackKindOf } from '../../rules/kit';
 import { strikeWith, throwWith } from '../../rules/weapons';
 import { avoidOdds, blowSkill, techniqueIncoming } from './avoid';
 import { crowdShare } from './closeQuarters';
+import { readsInTheMoment } from './judgement';
 import { playsAnywhere, type Card } from './cards';
 import { hiveToll } from './swarm';
 import type { PlanFighter, Round } from './state';
@@ -17,8 +18,8 @@ import type { PlanFighter, Round } from './state';
  * (`choose.ts`): the chance it reaches them (the avoid roll they'd make, `avoid.ts`), times what
  * it does when it does (the hit from the gap formula, plus what its conditions are worth if
  * they take hold, and the insects it would kill in a host's hive: an area, an element the strain
- * fears), a little less for the chakra it costs, and up close only what its hand signs would
- * survive of a crowder (`crowdShare`). It reads the same rules the fight
+ * fears), a little less for the chakra it costs, and, for a mind that reads the fight, up close
+ * only what its hand signs would survive of a crowder (`crowdShare`). It reads the same rules the fight
  * plays by, so a sharp mind picks what works here, not just what is strongest on paper. A
  * reckoning, not a forecast: it ignores clones, defences that react and what the ground does.
  */
@@ -97,22 +98,37 @@ function blowWorth(self: PlanFighter, foe: PlanFighter, thrown: boolean, round: 
   return (1 - avoidOdds(round, incoming)) * Math.min(attack.raw, foe.maxHealth);
 }
 
+/**
+ * Up close, a mind that reads the fight counts only the share of a cast its seals would survive
+ * (`crowdShare`); a duller one, as before, all of it.
+ */
+function sealsKept(
+  self: PlanFighter,
+  foe: PlanFighter,
+  card: Extract<Card, { kind: 'jutsu' }>,
+  where: { readonly band: RangeBand; readonly crowding?: boolean },
+): number {
+  if (where.crowding === false || !readsInTheMoment(self)) return 1;
+  return crowdShare(self, foe, card.technique, where.band);
+}
+
 /** What an attack card is worth against this foe; null for anything that isn't an attack. */
 export function cardWorth(
   self: PlanFighter,
   foe: PlanFighter,
   card: Card,
-  where: { readonly band: RangeBand; readonly fighters: readonly PlanFighter[] },
+  where: {
+    readonly band: RangeBand;
+    readonly fighters: readonly PlanFighter[];
+    /** False when the foe won't be crowding (a body about to go still, `stillness.ts`). */
+    readonly crowding?: boolean;
+  },
 ): number | null {
   if (playsAnywhere(card)) return null;
   const round = sketch(where.fighters.length > 0 ? where.fighters : [self, foe], where.band);
   switch (card.kind) {
     case 'jutsu':
-      // Up close, only the share of a cast its seals would survive (`crowdShare`).
-      return (
-        techniqueWorth(self, foe, card.technique, round) *
-        crowdShare(self, foe, card.technique, where.band)
-      );
+      return techniqueWorth(self, foe, card.technique, round) * sealsKept(self, foe, card, where);
     case 'strike':
       return blowWorth(self, foe, false, round);
     case 'throw':

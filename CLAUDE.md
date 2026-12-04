@@ -392,8 +392,9 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
     put it to use (`adapt.ts`): an attack that `beats` your seen defence comes first, a blow
     that walks into a seen Counter is held back, and between rounds, after enough attacks (`adaptsAfter`),
     a foe keeps the defence that best meets what you throw, by the table of what meets each style
-    blended with how each defence it kept has fared (`rethink.ts`, `noteFared`: turned, slipped,
-    landed, written where each is decided); a spin is its own kind of defence, worth only what its
+    blended with how each defence it kept has fared (`rethink.ts`, `noteFared`: the share of each
+    attack's harm the defence that reacted stopped, written where it is decided, the table
+    calibrated by the records so an untried defence isn't favoured); a spin is its own kind of defence, worth only what its
     chakra pays for. Foes fight as a **team** when one of
     them reads a fight in the moment (`plan/foeTeam.ts`): stances like your teammates' (the
     sturdiest front-row foe covers the frailest back-row one, back-row casters with holds
@@ -482,13 +483,15 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
     pipeline, and what it shows is kept in `docs/design/research/thinking-foes-findings.md`.
     **Up close, hand signs can be broken**: a technique that needs them (read from its art and
     rank, `signsOf`) is a contest against an able foe within reach, lost seals coming apart
-    (`plan/closeQuarters.ts`, flags on the fighter from `plan/trialShape.ts`). `cardWorth` counts
-    only the share of a cast its seals would survive (`crowdShare`), so plans, announcements and
-    the planner see the risk, and a crowder who broke a caster's seals is reckoned likelier to
-    again (`crowdedOut`, `feltCrowding`). A mind that reads the fight, wary of a crowder, plays
-    the best card it slotted by worth after its own risk (a heal at what it mends, any other
-    non-attack at no less than the best attack it passed over) and steps back only when the room
-    is worth more (`plan/crowding.ts`). A fighter with the `teleport` perk (the Flying Thunder God)
+    (`plan/closeQuarters.ts`, flags on the fighter from `plan/trialShape.ts`; an able crowder is
+    one up, steady, free, not going still and seeing them, `canCrowd`). For a mind that reads the
+    fight, `cardWorth` counts only the share of a cast its seals would survive (`crowdShare`, the
+    caster's reckoning of `castShare`), so its plans, announcements and planner see the risk, and a
+    crowder who broke its seals is reckoned likelier to again, by a bounded margin (`crowdedOut`,
+    `feltCrowding`). Wary of a crowder, such a mind plays the best of the cards it slotted at that
+    distance (its plan, not the whole kit) by worth after each one's own risk (a heal at what it
+    mends; any other non-attack lasts, and counts `LASTING`, twice, the best other card slotted
+    there) and steps back only when the room is worth more (`plan/crowding.ts`). A fighter with the `teleport` perk (the Flying Thunder God)
     blinks once a round in place of the footwork their turn chose (a step, a move, an entry's way
     in), sure and spending no turn (`plan/blink.ts`). Versus sets where a bout starts
     (`VERSUS_STARTS`, `CombatOpening.range`). A new rule may be play-tested in versus before it is
