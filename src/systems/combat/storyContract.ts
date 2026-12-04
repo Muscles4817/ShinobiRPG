@@ -159,6 +159,8 @@ export type LowPool = (typeof LOW_POOLS)[number];
 export interface ToldClaims {
   /** This fighter (an id) moved: the turn changed how far they stand from someone. */
   readonly moved?: string;
+  /** This fighter (an id) held their ground: the turn changed no distance of theirs. */
+  readonly stayed?: string;
   /** The hit met no guard. */
   readonly unguarded?: true;
   /** This fighter (an id) is running low on this pool. */

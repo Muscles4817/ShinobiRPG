@@ -16,7 +16,8 @@ import { wallLine } from './wallVoice';
 import type { Approach } from '../../rules/tags';
 import { fighterIn, patch, paying, say, type PlanFighter, type Round } from './state';
 import { momentOf } from './voice';
-import { tell } from '../../rules/telling';
+import { tell, type Cast } from '../../rules/telling';
+import { claimed, withClaims, type Claimed } from './claims';
 import { bandOf } from './distance';
 
 /**
@@ -44,8 +45,16 @@ export function moveDestination(fighter: PlanFighter, t: CombatTechnique): Range
   return moveGoal(t, homeBand(fighter));
 }
 
-const FLICKER_IN = '{a} {a.is} suddenly right in close.';
-const FLICKER = '{a} blink{a.s} out and reappear{a.s} at {where} range.';
+/** Lines that say the mover moved: `pairsMoved` tells them only where a pair changed. */
+const ENTRY = claimed('{a} cross{a.es} the distance in a blink.', { moved: 'a' });
+const FLICKER_IN = claimed('{a} {a.is} suddenly right in close.', { moved: 'a' });
+const FLICKER = claimed('{a} blink{a.s} out and reappear{a.s} at {where} range.', { moved: 'a' });
+/** A body flicker to where they already stand: no move is told that wasn't made. */
+const ALREADY_THERE = claimed('{a} hold{a.s} {a.poss} ground.', { stayed: 'a' });
+
+/** A footwork line told with the cast, carrying what it claims. */
+const toldWith = (template: Claimed, cast: Cast) =>
+  withClaims(tell(template.text, cast), template, cast);
 
 /**
  * A move puts its user at the distance it takes them to from the foe they go for (else the foe
@@ -57,9 +66,11 @@ export function move(round: Round, { actor, target }: Mover, t: CombatTechnique)
   const where = RANGE_LABEL[to].toLowerCase();
   // An entry carries its user in to strike; a body flicker simply puts them there.
   const told = isHarmful(t)
-    ? tell('{a} cross{a.es} the distance in a blink.', { a: actor })
-    : tell(to === 'close' ? FLICKER_IN : FLICKER, { a: actor, where });
-  return pairsMoved(round, movesFor(round, actor, target, to), told);
+    ? toldWith(ENTRY, { a: actor })
+    : toldWith(to === 'close' ? FLICKER_IN : FLICKER, { a: actor, where });
+  // An entry already there simply strikes; a flicker already there holds its ground.
+  const still = isHarmful(t) ? undefined : toldWith(ALREADY_THERE, { a: actor });
+  return pairsMoved(round, movesFor(round, actor, target, to), told, still);
 }
 
 /** Who moves, and the foe they go for, if any. */
