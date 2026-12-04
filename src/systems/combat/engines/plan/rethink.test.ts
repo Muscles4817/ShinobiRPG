@@ -91,8 +91,9 @@ describe('rethinking a defence between rounds', () => {
       round = useJutsu(round, turn, FIREBALL);
     }
     const fared = readOf(round.reads, 'spinner').fared?.close?.spin;
-    expect(fared?.turned).toBeGreaterThan(0);
-    expect(fared?.landed ?? 0).toBe(0);
+    // Every technique that reached the spin was turned aside whole.
+    expect(fared?.met).toBeGreaterThan(0);
+    expect(fared?.stopped).toBe(fared?.met);
     const reads: Reads = {
       ...round.reads,
       hero: { defences: {}, attacks: { jutsu: ATTACKS } },
@@ -119,7 +120,7 @@ describe('rethinking a defence between rounds', () => {
       spinner: {
         defences: { close: 'guard' },
         attacks: {},
-        fared: { close: { guard: { landed: ATTACKS * 2 } } },
+        fared: { close: { guard: { met: ATTACKS * 2, stopped: 0 } } },
       },
     };
     const after = betweenRounds(guarding, beaten);
@@ -133,5 +134,20 @@ describe('rethinking a defence between rounds', () => {
     const scores = after.changes[0]?.reason.scores ?? [];
     const score = (card: string) => scores.find((s) => s.card === card)?.v ?? 0;
     expect(score('dodge')).toBeGreaterThan(score('guard'));
+  });
+
+  it('keeps a Guard doing what a Guard does, rather than chase an untried Dodge', () => {
+    const guarding = fight({ close: 'guard', mid: 'guard', far: 'guard' }).map((f) =>
+      f.id === 'spinner' ? { ...f, techniques: [] } : f,
+    );
+    // Keeping out three fifths of every blow: what a Guard keeps out, short of the table's word.
+    const record = { met: ATTACKS * 2, stopped: ATTACKS * 1.2 };
+    const reads: Reads = {
+      hero: { defences: {}, attacks: { blow: ATTACKS * 2 } },
+      spinner: { defences: { close: 'guard' }, attacks: {}, fared: { close: { guard: record } } },
+    };
+    const after = betweenRounds(guarding, reads);
+    expect(keptBy(after.fighters)).toBe('guard');
+    expect(after.changes).toEqual([]);
   });
 });

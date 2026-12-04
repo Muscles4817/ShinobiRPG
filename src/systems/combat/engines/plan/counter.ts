@@ -19,7 +19,7 @@ import { OUTCOME_LINES } from './counterLines';
 import { isDazed } from './daze';
 import { distanceBetween } from './distance';
 import { told } from './fresh';
-import { noteDefence, noteFared } from './reads';
+import { noteDefence } from './reads';
 import { canHit } from './rows';
 import { fighterIn, patch, say, type PlanFighter, type Round } from './state';
 import { momentOf } from './voice';
@@ -100,9 +100,7 @@ export function counterOn(round: Round, c: Coming): Countered {
     ...(outcome === 'missed' ? { exposed: true as const } : {}),
   });
   const band = distanceBetween(round, c.attacker.id, c.target.id);
-  const noted = noteDefence({ ...round, fighters: spent }, c.target.id, band, 'counter');
-  const fared = outcome === 'missed' ? 'landed' : 'turned';
-  const seen = noteFared(noted, c.target.id, { band, kind: 'counter', outcome: fared });
+  const seen = noteDefence({ ...round, fighters: spent }, c.target.id, band, 'counter');
   const said = line(seen, outcome, waits, c);
   // The counterer reacted, to the attacker's blow: said so, whose turn ever it is told in.
   const defending = { by: c.target.id, on: c.attacker.id };

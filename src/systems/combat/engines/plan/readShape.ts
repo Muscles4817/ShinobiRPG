@@ -16,12 +16,14 @@ export const DEFENCE_KINDS = ['guard', 'dodge', 'counter', 'swap', 'spin'] as co
 export type DefenceKind = (typeof DEFENCE_KINDS)[number];
 
 /**
- * How the attacks a defence met went for its keeper: turned (the defence took it: swapped out,
- * spun aside, caught on a guard, countered), slipped (it never reached them) or landed.
+ * How a defence kept ready has fared: the attacks it met, and the share of their harm it stopped,
+ * summed (a swap or spin out of one, or a Dodge slipping it, stops all of it; a Guard what it
+ * kept out; one that got through, none). One measure for every kind, so records compare.
  */
-export const OUTCOMES = ['turned', 'slipped', 'landed'] as const;
-export type Outcome = (typeof OUTCOMES)[number];
-export type Fared = Readonly<Partial<Record<Outcome, number>>>;
+export interface Fared {
+  readonly met: number;
+  readonly stopped: number;
+}
 
 /** How each defence has fared, by distance and kind. */
 export type FaredBook = Readonly<

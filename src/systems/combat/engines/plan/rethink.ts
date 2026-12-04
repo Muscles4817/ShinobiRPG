@@ -15,10 +15,13 @@ import type { AttackStyle, DefenceKind, PlanFighter, Reactions, Reads } from './
  * Between rounds, once they've seen enough of what is thrown at them (more for a duller mind,
  * `judgement.ts`), a fighter keeps the defence that best meets it. Each defence is reckoned two
  * ways and the two blended: by the table of how well it meets each style of attack seen (the
- * rules in `react.ts`), and by how it has fared where it was kept (`noteFared`: turned aside,
- * slipped, or landed). The table speaks for a defence untried; a record grows louder the more it
- * holds (`RECORD_WEIGHT`), so a Palm Rotation that turned everything aside is kept, and a Guard
- * that is broken every time is let go. A spin is worth only as much as chakra keeps paying for it.
+ * rules in `react.ts`), and by how it has fared where it was kept (`noteFared`: the share of each
+ * attack's harm it stopped, one measure for every kind). The table is calibrated by the records
+ * the fighter has (a table that promised more than the defences tried delivered promises that
+ * much less of every defence, tried or not), so an untried defence isn't favoured for being
+ * untried; a record grows louder the more it holds (`RECORD_WEIGHT`). So a Palm Rotation that
+ * turned everything aside is kept, and a Guard that is broken every time is let go. A spin is
+ * worth only as much as chakra keeps paying for it.
  */
 
 /** How well each defence meets each style of attack, by the rules in `react.ts`. */
@@ -37,8 +40,9 @@ const MEETS: Readonly<Record<DefenceKind, Readonly<Record<AttackStyle, number>>>
 };
 
 /**
- * Outcomes that count for as much as the table: a defence with this many on its record is
- * reckoned half by what it did and half by the table, and more by what it did after that.
+ * Attacks met that count for as much as the table: a defence with this many on its record is
+ * reckoned half by what it did and half by the table, and more by what it did after that. The
+ * table's calibration is shrunk towards none by as many.
  */
 const RECORD_WEIGHT = 4;
 /** A spin is reckoned on chakra for this many turnings; with less, it is worth that share. */
@@ -68,10 +72,17 @@ function byTable(kind: DefenceKind, attacks: Seen, total: number): number {
   return met / Math.max(1, total);
 }
 
-/** How a defence has fared where it was kept: the share it held, out of how many. */
-function record(fared: Fared | undefined): { readonly held: number; readonly of: number } {
-  const held = (fared?.turned ?? 0) + (fared?.slipped ?? 0);
-  return { held, of: held + (fared?.landed ?? 0) };
+const NONE: Fared = { met: 0, stopped: 0 };
+
+/**
+ * How far the records at a distance bear the table out: what the defences tried stopped, over
+ * what the table said they would, shrunk towards 1 while there is little on record.
+ */
+function calibration(book: Partial<Record<DefenceKind, Fared>>, table: (k: DefenceKind) => number) {
+  const tried = Object.entries(book) as [DefenceKind, Fared][]; // the keys it was written with
+  const did = tried.reduce((sum, [, f]) => sum + f.stopped, 0);
+  const said = tried.reduce((sum, [kind, f]) => sum + f.met * table(kind), 0);
+  return (RECORD_WEIGHT + did) / (RECORD_WEIGHT + said);
 }
 
 /** What a spin is worth on the chakra left: all of it while it pays for a few turnings. */
@@ -87,13 +98,26 @@ interface Mix {
   readonly reads: Reads;
 }
 
-/** A defence card's reckoning here: the table and its record blended, a spin by its chakra. */
-function reckoned(self: PlanFighter, card: Card, band: RangeBand, mix: Mix): number {
+/** What a fighter's records at a distance say, and the table calibrated by them. */
+interface Weighing {
+  readonly book: Partial<Record<DefenceKind, Fared>>;
+  readonly table: (kind: DefenceKind) => number;
+  readonly scale: number;
+}
+
+function weighingAt(self: PlanFighter, band: RangeBand, mix: Mix): Weighing {
+  const book = readOf(mix.reads, self.id).fared?.[band] ?? {};
+  const table = (kind: DefenceKind) => byTable(kind, mix.attacks, mix.total);
+  return { book, table, scale: calibration(book, table) };
+}
+
+/** A defence card's reckoning here: the calibrated table and its record blended. */
+function reckoned(self: PlanFighter, card: Card, w: Weighing): number {
   const kind = kindOf(card);
   if (!kind) return 0;
-  const table = byTable(kind, mix.attacks, mix.total);
-  const { held, of } = record(readOf(mix.reads, self.id).fared?.[band]?.[kind]);
-  const blended = (table * RECORD_WEIGHT + held) / (RECORD_WEIGHT + of);
+  const prior = Math.min(1, w.table(kind) * w.scale);
+  const { met, stopped } = w.book[kind] ?? NONE;
+  const blended = (prior * RECORD_WEIGHT + stopped) / (RECORD_WEIGHT + met);
   return kind === 'spin' ? blended * affordable(self, card) : blended;
 }
 
@@ -107,12 +131,13 @@ function bestAt(self: PlanFighter, band: RangeBand, mix: Mix): Chosen {
   const kept = reactionAt(self, band);
   const keptId = kept ? cardId(kept) : null;
   const options = [...(kept ? [kept] : []), ...reactionChoices(self, band)];
+  const weighing = weighingAt(self, band, mix);
   const seen = new Set<string>();
   const scores = options.flatMap((card): Valued[] => {
     const id = cardId(card);
     if (seen.has(id)) return [];
     seen.add(id);
-    return [{ card: id, v: reckoned(self, card, band, mix) }];
+    return [{ card: id, v: reckoned(self, card, weighing) }];
   });
   const keptScore = scores.find((s) => s.card === keptId)?.v ?? 0;
   const best = scores.reduce<Valued | null>(

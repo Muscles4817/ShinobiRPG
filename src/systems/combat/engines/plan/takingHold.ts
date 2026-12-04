@@ -39,7 +39,7 @@ const FOE_VERBS = [
   'drain',
   'afflict',
 ] as const;
-type FoeVerb = (typeof FOE_VERBS)[number];
+export type FoeVerb = (typeof FOE_VERBS)[number];
 const foeVerbs: readonly Verb[] = FOE_VERBS;
 
 export function landsOnFoe(effect: TechniqueEffect): effect is EffectOf<FoeVerb> {

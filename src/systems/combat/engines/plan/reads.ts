@@ -2,8 +2,9 @@ import type { RangeBand } from '../../contract';
 import { effectsOf, hasVerb, isWounding, spins } from '../../rules/verbs';
 import { cardId, isDefenceCard, type Card } from './cards';
 import { witnessAct, witnessDefence } from './mind/observe';
-import type { Outcome } from './readShape';
-import type { AttackStyle, DefenceKind, Read, Reads, Round } from './state';
+import { bandOf } from './distance';
+import { readyDefences } from './readiness';
+import type { AttackStyle, DefenceKind, PlanFighter, Read, Reads, Round } from './state';
 
 /**
  * Fighters read each other as a fight goes on. Every defence that reacts gives itself away at
@@ -105,32 +106,37 @@ export function noteDefence(
   return withRead(seen, id, { ...read, defences: { ...read.defences, [band]: kind } });
 }
 
-/** What met an attack, and how it went: the defence and the distance it reacted at. */
-export interface Met {
-  readonly band: RangeBand;
-  readonly kind: DefenceKind | null;
-  readonly outcome: Outcome;
+/**
+ * Notes how the defence a fighter keeps ready met one attack: the share of its harm it stopped
+ * (0 to 1). Kept by the distance whose defence reacted (`readyDefences` reads the one kept at
+ * `bandOf`), and written where the outcome is decided (`react.ts`, `jutsu.ts`, `footwork.ts`), so
+ * a rethink between rounds can keep what has worked (`rethink.ts`).
+ */
+export function noteFared(
+  round: Round,
+  target: PlanFighter,
+  { kind, stopped }: { readonly kind: DefenceKind; readonly stopped: number },
+): Round {
+  const band = bandOf(round, target);
+  const read = readOf(round.reads, target.id);
+  const atBand = read.fared?.[band] ?? {};
+  const was = atBand[kind] ?? { met: 0, stopped: 0 };
+  const now = { met: was.met + 1, stopped: was.stopped + stopped };
+  const fared = { ...read.fared, [band]: { ...atBand, [kind]: now } };
+  return withRead(round, target.id, { ...read, fared });
 }
 
 /**
- * Notes how a defence a fighter kept fared against one attack, written where the outcome is
- * decided (`react.ts`, `jutsu.ts`, `counter.ts`, `footwork.ts`), so a rethink between rounds can
- * keep what has worked (`rethink.ts`).
+ * Whether a slip is the kept Dodge's doing: it is ready, and no Evade (a commitment of its own)
+ * took the turn. A slip from the stance anyone has is no defence's.
  */
-export function noteFared(round: Round, id: string, { band, kind, outcome }: Met): Round {
-  if (!kind) return round;
-  const read = readOf(round.reads, id);
-  const atBand = read.fared?.[band] ?? {};
-  const was = atBand[kind] ?? {};
-  const fared = {
-    ...read.fared,
-    [band]: { ...atBand, [kind]: { ...was, [outcome]: (was[outcome] ?? 0) + 1 } },
-  };
-  return withRead(round, id, { ...read, fared });
+export function dodgeSlipped(target: PlanFighter, ready: readonly Card[]): boolean {
+  return ready.some((c) => c.kind === 'dodge') && target.committed !== 'evade';
 }
 
-/** A ready Dodge seen to slip a technique: the defence given away, and faring well. */
-export function dodgedHere(round: Round, id: string, band: RangeBand): Round {
-  const seen = noteDefence(round, id, band, 'dodge');
-  return noteFared(seen, id, { band, kind: 'dodge', outcome: 'slipped' });
+/** A ready Dodge seen to slip a technique: the defence given away and, its doing, its record. */
+export function dodgedHere(round: Round, foe: PlanFighter, band: RangeBand): Round {
+  const seen = noteDefence(round, foe.id, band, 'dodge');
+  const ready = readyDefences(foe, round);
+  return dodgeSlipped(foe, ready) ? noteFared(seen, foe, { kind: 'dodge', stopped: 1 }) : seen;
 }
