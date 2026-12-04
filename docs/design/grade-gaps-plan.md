@@ -1081,3 +1081,88 @@ Ranks mostly fit. What's missing is the body:
 - Give each companion kind one move its body suggests, in both packs, before adding more shared
   ones.
 - Give summons a `size` and, where they have an element, a `nature`; then check their lists.
+
+## Content review: puppets' techniques (to review ?)
+
+Read from the fan pack's puppets (`PuppetDef`, `duelists/suna/puppetArts.ts`), the original
+pack's lantern doll, and the shared mechanisms a built puppet is fitted with
+(`PUPPET_PART_TECHNIQUES`, `content/shared/puppetry.ts`).
+
+**What the game does today.**
+
+- A puppet's techniques are a fixed list (an authored puppet) or the mechanisms in its slots (a
+  built one). Nothing checks them against the frame: any mechanism goes in any frame's slot
+  (`PuppetPartDef` has no fit), and an authored puppet's list is never checked by rank.
+- In the fight, the puppet's arts and speed are capped at its master's chakra control
+  (`drivenAttributes`); strength, stamina and size are the frame's. So the master's control
+  is the only "need" there is, and it is a cap, not a gate.
+- The only `needs` written are `weapon: 'blade'` (every kenjutsu one), which a puppet always
+  meets.
+
+**Authored puppets.** Rank against the puppet's own art grade:
+
+| Puppet                  | Art grade  | Techniques                                  | Fits?                    |
+| ----------------------- | ---------- | ------------------------------------------- | ------------------------ |
+| Karasu                  | kenjutsu B | hidden blades B, poison needle volley B     | yes                      |
+| Kuroari                 | kenjutsu B | black ant capture B (a pin)                 | yes; but see below       |
+| Father / Mother         | kenjutsu A | crush A, blades B / needles B               | yes                      |
+| Hiruko (worn)           | kenjutsu A | tail A, shell A (a substitution), needles B | yes; the shell, below    |
+| Third Kazekage          | ninjutsu S | iron sand drizzle S, spikes A, assault A    | yes (Sasori's control S) |
+| Workshop doll           | kenjutsu C | hidden blades B                             | a grade over             |
+| Lantern doll (original) | kenjutsu D | lantern hook D                              | yes                      |
+
+Problems:
+
+- **A capture is the body's work, filed under the art.** Kuroari's capture and the mechanism
+  Capture Belly are pins that hold a person inside the puppet. What breaks a pin is read
+  against its art (`conditionResist`), so a strong foe breaks a kenjutsu hold on the art, never
+  on the frame's strength or its size. A capture should be held by the frame (its strength
+  and size) and asked of a frame big enough to hold someone.
+- **Hiruko's shell is a substitution that needs a blade.** It is armour the puppet is, not a
+  swap and not a blade art. The `worn` rule already takes the blows aimed at Sasori; the shell
+  technique should be a guard or a tough body, without the blade need.
+- **The workshop doll's hidden blades are a grade over its art.** Raise its kenjutsu to B or
+  give it a C blade.
+- **Its own perception is dead data.** The Third Kazekage puppet is written with perception B,
+  but a puppet sees with its master's eyes (noted in the puppets review). Drop it or use it.
+- **Iron sand is checked only through `dust`.** Fine: the puppet carries `dust: 'iron-sand'`;
+  it just has no `needs` saying so, which is how every dust technique works today.
+
+**Built puppets (mechanisms).**
+
+| Mechanism     | Art      | Rank | What it should ask of the frame                        |
+| ------------- | -------- | ---- | ------------------------------------------------------ |
+| Wrist blades  | kenjutsu | D    | nothing special                                        |
+| Needle volley | kenjutsu | C    | room in the chest (a light doll's hollow body has it)  |
+| Venom needles | kenjutsu | C    | as the volley                                          |
+| Ram fists     | taijutsu | D    | a frame strong enough to drive them (heavy, fighter)   |
+| Capture belly | taijutsu | C    | a big, strong frame (heavy, shell), never a light doll |
+| Guard plates  | taijutsu | C    | weight to carry the plates; costs the frame speed      |
+| Smoke vent    | taijutsu | C    | nothing special                                        |
+
+Problems:
+
+- **Any mechanism fits any frame.** A light doll (strength D, hollow) can take a capture belly
+  that shuts round a grown person, or ram fists of lead-weighted oak. The frame's body should
+  decide which mechanisms fit, or how well they work.
+- **The mechanism's force is the frame's art.** Ram fists are "driven by a spring": their power
+  is the mechanism's and the frame's strength, not the master's taijutsu. Today they hit by the
+  frame's taijutsu capped at the master's control, so a weak master's ram fists are weak
+  springs. Arguably right for aim (the threads place the blow) and wrong for force.
+- **Guard plates cost nothing to carry.** Plates should weigh: a little speed off the frame, as
+  armour costs a wearer.
+- **Mechanisms are taijutsu C on frames whose taijutsu is D.** The light doll's taijutsu D
+  makes its C mechanisms a grade over. Either fine (the mechanism does the work), which argues
+  for the force point above, or the doll shouldn't take them.
+
+**Proposed direction.**
+
+- Give `PuppetPartDef` a fit: the least frame body (strength, size) a mechanism needs, and
+  whether it takes room (a hollow body for needles, a belly for a capture). Bench checks in
+  `validatePuppetry.ts` that each mechanism fits some frame a craft grade can build.
+- Captures held by the frame's strength and size, not the art alone (the same body need
+  proposed for techniques).
+- A mechanism's force from the frame and the materials (`builtValue`), its aim from the master's
+  threads. The control cap stays on speed and aim.
+- Guard plates weigh on the frame like armour.
+- Fix the workshop doll's grade, Hiruko's shell and the dead perception.
