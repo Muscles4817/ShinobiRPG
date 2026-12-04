@@ -4,7 +4,7 @@ Status: **direction agreed in conversation, nothing built.** This is the plan to
 decided, the few rules everything else follows from, the content to fix, and an order of work.
 The reviews it was drawn from are kept as written in the appendix, for the detail and the numbers.
 
-Related: `docs/design/clones-and-element-variants-plan.md` (clones by substance, and the
+Related: `docs/design/clones-and-elements-plan.md` (clones by substance, and the
 "defending should be easier" question), `docs/design/chakra-beasts-plan.md`,
 `docs/design/stat-model-plan.md` (the scale today).
 
@@ -1449,7 +1449,7 @@ Problems:
 Read from the engine (`rules/verbs/cloneKinds.ts`, `rules/verbs/clones.ts`,
 `rules/shadowClones.ts`, `engines/plan/clones.ts`, `engines/plan/shadows.ts`). Clones have no
 content of their own: their body is read from the maker. The plan for what clones should be is
-`docs/design/clones-and-element-variants-plan.md`; this is only what their bodies are today.
+`docs/design/clones-and-elements-plan.md`; this is only what their bodies are today.
 
 **Two kinds of clone, two kinds of body.**
 
