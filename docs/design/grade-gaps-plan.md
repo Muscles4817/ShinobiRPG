@@ -15,11 +15,15 @@ Related: the defence question in `docs/design/clones-and-element-variants-plan.m
 - **S is the jump: beyond human.** S speed blitzes C and below, B fights for its life to keep up,
   A is clearly slower but stays in the mix. S spans a wide range (40 to 60), and climbing within
   it keeps mattering. Reaching S should feel huge.
-- **Shinobi are superhuman from about C/B (decided).** Not normal people: from about C or B a
-  shinobi's body is beyond any ordinary human's. So S is the jump _among shinobi_, not the first
-  step past human. The body grade words (`GRADE_WORDS.body`: C fine athlete, B national class,
-  A world class, S beyond human) read the scale against ordinary people and should be reworded to
-  match: roughly D the peak of ordinary people, C and B beyond them, S beyond other shinobi.
+- **Chakra users are superhuman from about C/B (decided).** Not only shinobi: samurai, martial
+  artists and the more advanced bandits and mercenaries use chakra too. From about C or B a
+  chakra user's body is beyond any ordinary person's. So S is the jump _among chakra users_, not
+  the first step past human. Ordinary people (thugs, thieves, pirates who never moulded chakra)
+  stay on the human scale, E to D. The body grade words (`GRADE_WORDS.body`: C fine athlete, B
+  national class, A world class, S beyond human) read the scale against ordinary people and
+  should be reworded to match: roughly D the peak of ordinary people, C and B beyond them, S
+  beyond other chakra users. Foes may want a declared flag for which side of that line they
+  stand on (whether they use chakra), rather than it being read from `maxChakra`.
 - **Stamina is the pursuer's weapon.** An S-stamina fighter can keep pressing in taijutsu and win
   by the other tiring first. The answer is creativity: a quick counter and out, a substitution
   and hiding, a trap. (Direction for substitutions: later, a swap leaves the foe not knowing where
@@ -434,7 +438,9 @@ Animals are read on the same human scale, and mostly read as people:
 - Foreign shinobi and rogues: rank lifts trained stats and the art only; speed and perception by
   archetype, varied by village and by person.
 - Pooled sensei foes: a body drawn per foe, leaning by their art.
-- Samurai, soldiers and mercenaries: a trained fighter's body (D, stamina D–C).
+- Samurai, martial artists and chakra-using bandits and mercenaries are chakra users: bodies by the
+  same rules and floors as shinobi of their grade. Plain soldiers and thugs who use no chakra stay
+  on the human scale (D at best for the trained ones).
 - Big animals get `size`; animal bodies are set as they are in life (decided), on the reworded scale.
 - Re-tune danger bands alongside the graduate floor.
 
@@ -476,3 +482,68 @@ jōnin 47, kage 20). The original pack has none. Strength / speed / stamina.
 - Tsuru, Tsuzuri, Oboro to the jōnin floor in stamina, unless age or illness is the point.
 - Settle age, then Chiyo, Ōnoki and Danzō by that rule.
 - With "superhuman from C/B", re-read every duelist on the reworded scale before tuning.
+
+## Content review: companions and summons (to review ?)
+
+### Companions
+
+The companion kinds (`packs/<id>/companions.ts`, `shared/wildKinds.ts`): an adult's strength /
+speed / stamina / perception, health against a person's.
+
+| Kind                                   | Body (adult)                          | Health |
+| -------------------------------------- | ------------------------------------- | ------ |
+| ninken (fan) / kennel hound (original) | 8 / 14 / 13 / 18 and 7 / 13 / 13 / 16 | ×0.6   |
+| stray hound                            | 7 / 13 / 12 / 15                      | ×0.6   |
+| sand hound (fan)                       | 10 / 15 / 12 / 13                     | ×0.6   |
+| forest wolf                            | 10 / 15 / 15 / 16                     | ×0.8   |
+| mist-fox kit                           | 5 / 14 / 10 / 15                      | ×0.5   |
+| desert fox                             | 6 / 15 / 12 / 16                      | ×0.4   |
+| thunder-kite chick                     | 6 / 18 / 9 / 18                       | ×0.6   |
+
+- **These already read as real animals**: quicker than people and sharp-nosed (speed C, a
+  bird B), with a dog's strength. Close to right on the decided scale, perhaps a dog's nose
+  higher (B to A, as Pakkun's 30) and a wolf's strength C.
+- **They disagree with the bestiary.** The companion forest wolf is 10 / 15 / 15; the bestiary's
+  grey wolf is 6 / 10 / 10. The same animal should have one body. The bestiary is the outlier:
+  raise it to the companions' level, and have one source of truth (a kind and its wild foe
+  sharing a body, or validated to agree).
+- **No size.** A ninken grown big (Akamaru) or a bull-sized hound has no `size`; kinds and
+  summons should take `size` as foes do (`rules/size.ts`).
+
+### Summons
+
+| Contract               | Summons (strength / speed / stamina / perception, health)                                                                                                  |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| toads (fan)            | Gamakichi 6 / 12 / 8 / 10 ×0.5; Gamaken 40 / 6 / 34 ×3; Gamahiro 44 / 12 / 38 ×3.5; Gamabunta 52 / 14 / 48 ×5; Fukasaku and Shima 4 / 18 / 10 / 36–38 ×0.4 |
+| Kakashi's ninken       | Pakkun 3 / 12 / 9 / 30 ×0.4; Bull 18 / 16 / 16 ×1.6                                                                                                        |
+| snakes                 | great snake 34 / 16 / 26 ×2.5                                                                                                                              |
+| slugs                  | Katsuyu 30 / 4 / 40 ×4                                                                                                                                     |
+| Reanimation            | First 24 / 22 / 32; Second 20 / 28 / 28                                                                                                                    |
+| Doki                   | three alike, 30 / 12 / 30 / 4 ×1.6                                                                                                                         |
+| Earth Grudge masks     | three alike, 18 / 18 / 24 ×0.8                                                                                                                             |
+| clay bird              | 14 / 30 / 18 ×1.5 (mount)                                                                                                                                  |
+| Six Paths              | five alike, 22 / 26 / 22 / 36                                                                                                                              |
+| salamanders (original) | kiln newt 5 / 14 / 7 ×0.5; ember salamander 30 / 9 / 24 ×1.6; kiln mother 40 / 7 / 34 ×4                                                                   |
+| rats (original)        | undercroft rat 5 / 13 / 8 ×0.5                                                                                                                             |
+
+- **Giants are drawn as human-sized bodies with huge numbers.** Gamabunta is strength 52 and
+  ×5 health but `human` size: `SummonDef` has no `size`, so the size rules (toughness, weight
+  in a step, shrugging off a hold-off, a huge body's fists reaching mid) never apply, and
+  strength and health stand in for them. Give summons `size` (large, huge), and let size carry
+  the bulk, with strength S where the creature truly is (a toad the size of a house).
+- **Slow giants are right** (Gamaken 6, Katsuyu 4, kiln mother 7): bulk costs speed.
+- **Small summons read right** (Gamakichi, Pakkun, the newt, the rat), and the sages' eyes
+  (perception A) suit them.
+- **Reanimated Hokage are a little below the living duelists** (the First's speed 22 against
+  Hashirama's 30): deliberate, since reanimation is a lesser body; keep it so on purpose.
+- **Templated groups**: the Six Paths share one body, though each was a different shinobi in
+  life; the masks and Doki are constructs, so sameness suits them.
+- **The original pack has two contracts against the fan pack's ten**: a content gap for the
+  pack that ships.
+
+### Proposed direction
+
+- One body per animal: the bestiary raised to the companions' level, kind and wild foe agreeing.
+- `size` on companion kinds and summons; giants take their bulk from size.
+- Perhaps a different body for each Path.
+- More contracts for the original pack.
