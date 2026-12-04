@@ -1438,3 +1438,64 @@ health).
 - A half-grown companion's health grows with its body (to check how it is now).
 - Benches: a grown wolf beside a fresh genin should help, not win the fight for them; the
   retinue rule ("a real advantage, never balanced away") stays.
+
+## Content review: bestiary animals' bodies against their size (to review ?)
+
+Read from the shared bestiary (`content/shared/bestiary/`: wild, desert, chakra beasts) and each
+pack's own animals, 41 in all. The bodies themselves were reviewed above (bestiary animals);
+this is only how they stand against their **size** (`rules/size.ts`) and `healthScale`.
+
+**What the game does today.** Only four animals have a size, all chakra beasts: the moss-backed
+bear and the sand-sea turtle (huge), the marsh and dune serpents (large). Every other animal is
+`human`, its bulk said only by `healthScale` (0.3 to 1.7). No animal is `small`.
+
+**Two health rules side by side.** The four sized beasts have `healthScale` 1 and take their
+health from size (large ×1.3, huge ×1.7). Every plain animal takes it from `healthScale` alone.
+So the huge moss-backed bear (×1.7 by size) is no sturdier than the plain old cave bear (×1.7 by
+scale, `human`), and is the weaker of the two besides (noted above). The chakra beasts already
+follow the "size first" rule proposed for summons and companions; the plain animals don't.
+
+| Animal                                                     | Size now | Health × | Str     | Size it reads as        |
+| ---------------------------------------------------------- | -------- | -------- | ------- | ----------------------- |
+| hornets, bell-nest wasps, lantern moths, storm gulls       | human    | 0.3–0.5  | E (1–3) | a swarm (below)         |
+| marsh viper, sand viper, echo shrike                       | human    | 0.3      | E       | tiny                    |
+| mountain eagle, thunder kite, owl, tanuki, macaque, fox    | human    | 0.5–0.7  | E       | tiny to small           |
+| moray, ink squid, glass scorpion, mist toad, lightning eel | human    | 0.5–0.6  | D       | small (a scorpion tiny) |
+| wild dog, guard dog, hounds, grey wolf, hyena              | human    | 0.6–0.7  | E–D     | small                   |
+| wolf pack leader, wild boar, centipede, crabs, serow       | human    | 0.8–0.9  | D–C     | small to human          |
+| giant salamander, reef shark, ember-tusk boar, lion        | human    | 1.1–1.3  | D–C     | large                   |
+| forest tiger, ash-fell bear, ash-wood boar                 | human    | 1.4      | C       | large                   |
+| old cave bear                                              | human    | 1.7      | A       | large                   |
+| marsh serpent, dune serpent (beasts)                       | large    | 1        | C       | large                   |
+| moss-backed bear, sand-sea turtle (beasts)                 | huge     | 1        | B       | huge                    |
+
+**Problems.**
+
+- **Big animals are human-sized to the rules.** Bears, big cats, the shark, the salamander and
+  the big boars should be `large`: harder to stop with a hold-off, slipping less, leaning their
+  weight into a charge and hitting a person harder. That's what makes a bear a bear in a fight.
+- **Small animals are human-sized too.** A viper or a fox slips no better than a person, and a
+  kunai stops a charging wolf no more easily than a man. `small` (and the `tiny` step proposed in
+  the companions review) would make them hard to hit and easy to kill, as in life.
+- **Swarms are one body.** Hornets, wasps, moths and gulls are a single fighter with low health.
+  A swarm is many tiny bodies: it should be hard to hit with a blade, torn up by an area or fire,
+  and hardly hurt by a fist. The hive rules (`rules/swarms.ts`) already think this way for a
+  host's insects; a wild swarm could be a hive with no host, or a size of its own.
+- **Strength by size.** Once sizes are set, the strength bands proposed for creatures (tiny near
+  nothing, small E–D, large B–A, huge S) catch what's off: the serpents (large, C) and the
+  moss-backed bear and turtle (huge, B) are weak for their size; the tiger, boars and ash-fell
+  bear (large, C) too.
+- **Chakra beasts are already on the right rule, at the wrong numbers.** They set size and leave
+  the scale at 1, but sit at the bottom of their size's strength; once plain animals rise, they
+  must rise above them.
+
+**Proposed direction.**
+
+- Every animal gets a size; plain animals move their bulk from `healthScale` to size, keeping
+  only what an animal adds beyond its size in the scale (the same one rule as summons and
+  companions), with a migration that checks no fight changes by accident before the bodies move.
+- A `tiny` step, shared with companions, for snakes, birds, foxes and the like.
+- Swarms as their own thing (a hive without a host, or a `swarm` size): blades and fists do
+  little, areas and fire a lot.
+- Strength bands by size for creatures, then chakra beasts above their plain kin.
+- Re-set danger once size and bodies move (the bestiary bench).
