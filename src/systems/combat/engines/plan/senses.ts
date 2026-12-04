@@ -33,6 +33,12 @@ export interface Turn {
   readonly boost?: number;
   /** Thrown as a chain's next link, carried on from the last (`chaining.ts`). */
   readonly linked?: boolean;
+  /**
+   * Everyone as they stood when the technique was announced, where that was before the turn's
+   * own state: a charge that came on through a hold-off is told before the fire that met it
+   * (`steps.ts`), so its announcement reads the fight from before the fire.
+   */
+  readonly announcedAmong?: PlanFighter[];
 }
 
 /** Hidden foes can't be aimed at until found, unless your eyes see everything (`seesTheHidden`). */

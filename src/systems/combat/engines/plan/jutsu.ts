@@ -77,11 +77,13 @@ function withChakraSpent(round: Round, turn: Turn, t: CombatTechnique): Round {
     used: known.includes(t.id) ? known : [...known, t.id],
     uses: { ...actor.uses, [t.id]: (actor.uses?.[t.id] ?? 0) + 1 },
   };
+  // Announced as the fight stood then (`Turn.announcedAmong`).
+  const moment = momentOf({ ...round, fighters: turn.announcedAmong ?? round.fighters }, actor.id);
   return say(
     { ...round, fighters: patch(round.fighters, actor.id, change) },
     turn.linked && target
       ? linkLine(momentOf(round, actor.id), { actor, target }, t)
-      : castLine(momentOf(round, actor.id), actor, t, effortOf(actor, t).pool),
+      : castLine(moment, actor, t, effortOf(actor, t).pool),
   );
 }
 

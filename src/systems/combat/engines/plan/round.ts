@@ -187,7 +187,9 @@ function attempt(round: Round, turn: Turn, card: Card): Round {
   if (lost !== null) return revealed(say(round, lost), turn);
   const charged = charge(round, turn, card);
   if (charged.stopped) return charged.round;
-  const played = afterTheCast(play(charged.round, turn, card), charged);
+  // Told before the fire that met it, the charge is announced as the fight stood before it.
+  const announced = charged.after.length > 0 ? { ...turn, announcedAmong: round.fighters } : turn;
+  const played = afterTheCast(play(charged.round, announced, card), charged);
   return cloneFollowUp(revealed(played, turn), turn, card);
 }
 
