@@ -266,7 +266,17 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
     (`joinedBeside`), and a step in on a foe someone else is fighting up close is sure.
     Each side stands in a front and a back **row** (`rules/rows.ts`, placed by kit or
     `CombatantSetup.row`): a blow up close can't reach the back row while the front stands;
-    throws, longer-reach techniques and area effects can. Ask `canReach`, never test rows inline.
+    throws, longer-reach techniques and area effects can. **Whether a fighter can use a card on a
+    target** has one answer, the gate (`plan/gate.ts`, `canTarget`): the means (`meansMissing`: a
+    blade art or a blade counter needs a blade in hand), the reach in that fighter's hands across
+    that pair's distance (`fitsBand` at `distanceBetween`, with the kit's and an entry's way in,
+    `attacksFrom`), the line (`canHit`, the rows) and the fit (`fitsTarget`). Every chooser asks
+    it (a slot's aim, instinct's, the aid to a held friend, the kit's set-up and hold, a hold-off
+    shot, a cover stepping in, a shadow clone taking the blow), a card is playable at all when it
+    reaches someone (`reachesAnyone`), and resolution asks again as the card is played
+    (`turnedBack`): an attack it refuses is told and kept as a `breach`, which the benches hold
+    to none (`storyCheck.ts`). Ask the gate, never `bandOf` or the rows alone, for whom a card
+    can reach; `bandOf` is only where a fighter stands for what they slot.
     **Health is 100 for every human-sized body** (`MAX_HEALTH`); creatures scale it with
     `EnemyDef.healthScale`. A body may be bred bigger (**size**, `rules/size.ts`:
     `ClanDef.size`, `EnemyDef.size` → `CombatantSetup.size`; small, human, large, huge): more
@@ -689,7 +699,17 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
     strike up close unless a foe's hands are well clear of it, open to counters in an unskilled
     hand, and in the way of hand signs short of far: `rules/blades.ts`; knuckles; thrown steel and senbon;
     armour levels that trade protection for speed, eased by strength; a focus that sharpens a
-    verb or art), with the rules once in `rules/weapons.ts`, `armour.ts`, `focus.ts`. Every hit
+    verb or art), with the rules once in `rules/weapons.ts`, `armour.ts`, `focus.ts`. **Gear is
+    always known in a fight**: a fighter with none has empty hands (`bodyFrom` sets `{}`), never
+    "armed as their kit suggests", and the game arms everyone it sets up (`game/carried.ts`,
+    `armedFor`): what their kit names (`PersonArsenal.gearIds`, a foe's `carries`, a kit
+    addition's `gear`), and in an empty hand the pack's plain weapon of the kind their arts need
+    (`issuedWeapon`, the cheapest D-rank one the start village sells, as the academy issues a
+    graduate a blade). Validation holds every fighter to a weapon that can work all their arts
+    (`validateMeans.ts`). A blade art reaches as far as the weapon held, the same reach as its
+    plain cut (`rules/reach.ts`, `reachIn`: a sword up close, a spear or a chain at mid too),
+    unless it names its own; ask `reachIn` with the fighter, and `reachOf` only where there is
+    none (a sheet, the finder). Every hit
     has a **hit type** (`rules/hits.ts`: blunt, cut, pierce, raw chakra, an element, or mind,
     which nothing stops; a weapon's from its class, else read from the attack's kind), and armour
     meets each type its own way (`LEVEL_RULES`: a light vest stops small thrown steel, plate
@@ -1244,7 +1264,8 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
   it, and rank sets the time: above the learner's grade in its discipline it is studied at half
   pace for each rank of the gap (`studyPace`) and arrives unstable until their grade catches up;
   only real prerequisites lock it (`learnBlocker`). Physical needs (nature, reserves, control grade) go in `needs`. Starters must be rank E.
-  Its shape in a fight: `reach` (bands, when not its art's usual reach; ask `reachOf`),
+  Its shape in a fight: `reach` (bands, when not its art's usual reach, or for a blade art the
+  weapon's; ask `reachIn` with the fighter),
   `accuracy` (sure, steady, wild: a multiplier on slipping it, and wild hits harder; `slipChance`
   in `rules/defence.ts`), `needsTarget: 'open'` for a finisher that waits for a dazed or held
   foe (`plan/finishers.ts`) and a damage effect's `hits` (a flurry: the power split over 2–5 blows,
