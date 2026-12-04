@@ -18,7 +18,8 @@ import { fighterIn, patch, paying, say, type PlanFighter, type Round } from './s
 import { momentOf } from './voice';
 import { tell, type Cast } from '../../rules/telling';
 import { claimed, withClaims, type Claimed } from './claims';
-import { bandOf } from './distance';
+import { bandOf, distanceBetween } from './distance';
+import { noteFared } from './reads';
 
 /**
  * Move and substitute in a planned fight. A move is footwork no one contests: its user is
@@ -91,7 +92,10 @@ export function spunAway(round: Round, touch: Swap): Round | null {
   if (!card || !spins(card.technique) || !substitutable(touch.discipline)) return null;
   const cost = spinCost(target, card.technique);
   if (target.chakra < cost) return null;
-  const turned = { ...round, fighters: patch(round.fighters, target.id, paying(target, cost)) };
+  const paid = { ...round, fighters: patch(round.fighters, target.id, paying(target, cost)) };
+  // A hold turned aside is the spin faring well, noted as it happens (`rethink.ts`).
+  const band = distanceBetween(round, touch.attacker.id, target.id);
+  const turned = noteFared(paid, target.id, { band, kind: 'spin', outcome: 'turned' });
   const line = tell(SPUN, { t: target, a: touch.attacker, what: touch.what });
   return say(turned, reactionLine(line, { by: target.id, on: touch.attacker.id }, 'swapped'));
 }

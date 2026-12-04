@@ -11,12 +11,18 @@ import type { FightRecord } from './state';
  */
 
 const FORMAT = 'shinobi-fight-record';
-const FORMAT_VERSION = 2;
+const FORMAT_VERSION = 3;
 
 const GUIDE = [
   'A record of one fight in Shinobi RPG, kept as it was fought.',
   'fighters: everyone who stood at the start or the end, with the engine’s whole record of them at each (stats as attributes, techniques, plan, conditions, pools).',
-  'decisions: every choice each fighter made, in order, with the rule that chose it and its reasons (versus bouts are traced; other fights may have none).',
+  'decisions: every choice each fighter made, in order (versus bouts are traced; other fights may have none): round, phase ("announce" a foe’s telegraph, "turn" a move, "between" a defence changed between rounds), fighterId, source, why (the rule that chose it), card, targetId, odds (a weighted pick’s field) and reasons, never empty, each with a kind "k":',
+  '  "slots": a plan’s slots at the distance it stood at, top first, down to the one that played, each "played" or why it passed (missing, out-of-reach, cannot-use, saving, not-needed, condition, no-target, preempted);',
+  '  "rule": the rule alone, when nothing else was weighed; for a fighter who thinks ahead, the rule beneath the planner (what their plan would have played without thinking);',
+  '  "planner": a thinker’s look ahead: best (cards joined by >) and bestV, usual (what it would do anyway) and usualV, and how many plans it tried; the card kept is the decision’s;',
+  '  "crowd": a cast weighed against a crowder up close: foe, risk (the chance its seals come apart, as the caster reckons it), options (each slotted card’s worth after its own risk, the cast first) and room (a step back’s worth);',
+  '  "saving": a slot passed over to keep chakra for a finisher, with the chakra in hand;',
+  '  "defence": between rounds, the defence kept at a distance changed: band, from, and every candidate’s score (the table of what meets the attacks seen, blended with how each has fared).',
   'story: every event in order, as the engine recorded it: "told" is a line of the story (whose turn, whom it names, amounts of harm or healing as chips, the defences that reacted and whose, why it went as it did); "stand" and "join" say where someone stands; "health", "pools" and "status" are changes as they happened (a health change says why, and by whom); "fall" and "leave" say who went down or left the field.',
   'steps: the fight screen after each step (each choice, or the opening): health, chakra, statuses, intents and distances.',
   'field: the rest of the fight’s state at the start and the end (distances, reads, the field, the ground).',

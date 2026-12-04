@@ -16,7 +16,7 @@ import { AREA_RULES, brokenScale, covered, substitutable } from '../../rules/ver
 import { avoidOdds, blowSkill, type Incoming } from './avoid';
 import type { Card } from './cards';
 import { readyDefences } from './readiness';
-import { defenceKind, noteDefence } from './reads';
+import { defenceKind, noteDefence, noteFared } from './reads';
 import { throughClones } from './decoys';
 import { substituted, type Swap } from './footwork';
 import { riposteFirst } from './lingering';
@@ -29,6 +29,7 @@ import { isDazed } from './daze';
 import { hitLine, missLine, missWhy, momentOf } from './voice';
 import { kitNote } from './kitNote';
 import { fighterIn, patch, say, type DefenceKind, type PlanFighter, type Round } from './state';
+import type { Outcome } from './readShape';
 import { confusedLine } from './sceneVoice';
 import { dustGuard } from './dust';
 import { shieldUp } from './shield';
@@ -228,6 +229,7 @@ function shown(ready: readonly Card[], blow: Blow, band: RangeBand): DefenceKind
     case 'counter':
       return blow.physical && band === 'close' ? kind : null;
     case 'swap':
+    case 'spin':
       return substitutable(blow.discipline) ? kind : null;
     case null:
       return null;
@@ -297,17 +299,21 @@ export function react(start: Round, struck: Hit): Round {
   // A defence that comes into play gives itself away to everyone facing its owner.
   const band = distanceBetween(decoyed.round, attacker.id, target.id);
   const seen = blind ? foundBlindSpot(decoyed.round, attacker, target) : decoyed.round;
-  const round = noteDefence(seen, target.id, band, shown(ready, blow, band));
-  const has: Ready = (kind) => ready.some((c) => c.kind === kind);
+  const kind = shown(ready, blow, band);
+  const round = noteDefence(seen, target.id, band, kind);
+  // How the defence fared is noted as it is decided, for a rethink between rounds (`rethink.ts`).
+  const fared = (r: Round, outcome: Outcome) => noteFared(r, target.id, { band, kind, outcome });
+  const has: Ready = (k) => ready.some((c) => c.kind === k);
   const evasion = exposed(target) ? { slipped: null, tried: false } : evade(round, hit, has);
-  if (evasion.slipped) return evasion.slipped;
+  if (evasion.slipped) return fared(evasion.slipped, 'slipped');
   const swap = blow.light ? { round, escaped: false } : throughSwap(round, ready, hit);
-  if (swap.escaped) return swap.round;
+  if (swap.escaped) return fared(swap.round, 'turned');
   const { guarded, smashed, lets } = guardOn(hit, has('guard'));
-  const met = Math.max(1, Math.round(kitted(swap.round, attacker, target, blow) * lets));
+  const caught = fared(swap.round, kind === 'guard' && guarded ? 'turned' : 'landed');
+  const met = Math.max(1, Math.round(kitted(caught, attacker, target, blow) * lets));
   // An automatic shield rises last, over whatever the ready defence did (`shield.ts`).
   const breaking = { what, hit: hitTypeOf(blow), breaks: blow.breaks === true };
-  const shield = shieldUp(swap.round, { attacker, target, rng: hit.rng, ...breaking }, met);
+  const shield = shieldUp(caught, { attacker, target, rng: hit.rng, ...breaking }, met);
   if (shield.force <= 0) return shield.round;
   const { round: shielded, force } = shield;
   const damage = taken(target, force);

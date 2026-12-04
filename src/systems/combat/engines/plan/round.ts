@@ -205,7 +205,7 @@ function choosePlay(round: Round, actor: PlanFighter, rng: Rng): Chosen | { spen
   const chosen: Chosen =
     helping.kind === 'strike' ? { ...planned, target: helping.at, why: 'aid' } : planned;
   // A caster who reads the fight keeps their seals clear of a crowder (`crowding.ts`).
-  return crowdWary(round, actor, chosen) ?? chosen;
+  return crowdWary(round, actor, chosen);
 }
 
 /** The player is told when their turn played something they never slotted (`staging.ts`). */

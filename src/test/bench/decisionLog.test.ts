@@ -50,6 +50,21 @@ describe('the decision log', () => {
     }
   });
 
+  it('says what every choice weighed: a plan its slots, a rethought defence its scores', () => {
+    const decisions = PAIRS.flatMap(([a, b]) => tracedSkirmish(skirmish(a, b, true), 1).decisions);
+    // Never nothing (`tracedSkirmish` holds every traced bench fight to it too).
+    expect(decisions.every((d) => d.reasons.length > 0)).toBe(true);
+    const fromSlots = decisions.filter((d) => d.why === 'slot');
+    expect(fromSlots.length).toBeGreaterThan(0);
+    for (const d of fromSlots) {
+      const slots = d.reasons.find((r) => r.k === 'slots');
+      expect(slots?.k === 'slots' && slots.slots.at(-1)).toMatchObject({ verdict: 'played' });
+    }
+    for (const d of decisions.filter((x) => x.phase === 'between')) {
+      expect(d.reasons[0]).toMatchObject({ k: 'defence' });
+    }
+  });
+
   it('says what a weighted pick passed over, with odds that add up', () => {
     const weighed = PAIRS.flatMap(([a, b]) =>
       tracedSkirmish(skirmish(a, b, true), 2).decisions.filter((d) => d.why === 'weighted'),

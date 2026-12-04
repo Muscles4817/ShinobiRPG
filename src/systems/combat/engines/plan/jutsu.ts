@@ -20,7 +20,7 @@ import { aftermath } from './blast';
 import { shieldStops } from './shield';
 import { throughBlindSpot } from './blindSpot';
 import { avoidOdds, dodgesHere, techniqueIncoming } from './avoid';
-import { noteDefence } from './reads';
+import { dodgedHere } from './reads';
 import { clash } from './clash';
 import { makeClones } from './clones';
 import { watchedBy } from './mimicry';
@@ -313,7 +313,7 @@ function toldSlip(round: Round, { actor, foe, t, rng }: Slipped & { readonly rng
     const seen = reactionLine(seenIt, { by: foe.id, on: actor.id }, 'missed');
     return say(round, withCause(seen, cause, actor.id));
   }
-  const noted = noteDefence(round, foe.id, distanceBetween(round, actor.id, foe.id), 'dodge');
+  const noted = dodgedHere(round, foe.id, distanceBetween(round, actor.id, foe.id));
   const stamped = slipCauseBeside(cause, true);
   const told = missLine(moment, missWhy(cause, true), slip, stamped);
   const dodged = reactionLine(told, { by: foe.id, on: actor.id }, 'dodged');

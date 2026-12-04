@@ -119,7 +119,9 @@ ui ──► game ──► content ──► systems ──► core
    data) for debugging only; the game keeps the last fight whole as it is fought (`fightRecord/`,
    `noteFight`, a happening after each action: every event in order, everyone after each step, the fight laid open
    at its start and end), never in saves, and versus bouts are traced so it holds every choice
-   with its reasons. After a bout it downloads as one JSON file (`fightRecordFile`).
+   with its reasons (`Decision.reasons`, never empty, written by the rule that weighed them: a
+   plan's slot verdicts, a thinker's rule beneath its look and the look's values, a crowded cast's
+   options, a defence rethought between rounds with its scores). After a bout it downloads as one JSON file (`fightRecordFile`).
 6. **The UI renders view models** (`src/game/views/`), not raw state. Activity lists are
    `ActionOption`s that already carry the `GameAction` to dispatch and the blocker reason.
 7. **Content is data, validated by tests.** Unique ids, resolvable references, reachable
@@ -389,7 +391,10 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
     other (`reads.ts`: defences seen per distance, attacks by style, public to opponents); foes
     put it to use (`adapt.ts`): an attack that `beats` your seen defence comes first, a blow
     that walks into a seen Counter is held back, and between rounds, after enough attacks (`adaptsAfter`),
-    a foe keeps the defence that best meets what you throw. Foes fight as a **team** when one of
+    a foe keeps the defence that best meets what you throw, by the table of what meets each style
+    blended with how each defence it kept has fared (`rethink.ts`, `noteFared`: turned, slipped,
+    landed, written where each is decided); a spin is its own kind of defence, worth only what its
+    chakra pays for. Foes fight as a **team** when one of
     them reads a fight in the moment (`plan/foeTeam.ts`): stances like your teammates' (the
     sturdiest front-row foe covers the frailest back-row one, back-row casters with holds
     support, the rest press) and a `foeMark` on whoever on your side would fall soonest. A technique leaned on is read: past its first uses, a foe who reads the fight reads it
@@ -477,11 +482,13 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
     pipeline, and what it shows is kept in `docs/design/research/thinking-foes-findings.md`.
     **Up close, hand signs can be broken**: a technique that needs them (read from its art and
     rank, `signsOf`) is a contest against an able foe within reach, lost seals coming apart
-    (`plan/closeQuarters.ts`, flags on the fighter from `plan/trialShape.ts`; a mind that reads
-    the fight weighs a cast against a crowder: a caster strongest further off steps back to make
-    room, one at home up close throws a signless attack worth more than the cast after its risk,
-    never in place of a heal or armour, and anything else is cast unless losing it is likelier
-    than not, `plan/crowding.ts`). A fighter with the `teleport` perk (the Flying Thunder God)
+    (`plan/closeQuarters.ts`, flags on the fighter from `plan/trialShape.ts`). `cardWorth` counts
+    only the share of a cast its seals would survive (`crowdShare`), so plans, announcements and
+    the planner see the risk, and a crowder who broke a caster's seals is reckoned likelier to
+    again (`crowdedOut`, `feltCrowding`). A mind that reads the fight, wary of a crowder, plays
+    the best card it slotted by worth after its own risk (a heal at what it mends, any other
+    non-attack at no less than the best attack it passed over) and steps back only when the room
+    is worth more (`plan/crowding.ts`). A fighter with the `teleport` perk (the Flying Thunder God)
     blinks once a round in place of the footwork their turn chose (a step, a move, an entry's way
     in), sure and spending no turn (`plan/blink.ts`). Versus sets where a bout starts
     (`VERSUS_STARTS`, `CombatOpening.range`). A new rule may be play-tested in versus before it is

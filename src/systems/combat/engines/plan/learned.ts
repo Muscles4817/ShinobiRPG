@@ -23,6 +23,7 @@ const DEFENCE_WORD: Readonly<Record<DefenceKind, string>> = {
   dodge: 'Dodge',
   counter: 'Counter',
   swap: 'substitution',
+  spin: 'spin',
 };
 
 const AT: Readonly<Record<RangeBand, string>> = {

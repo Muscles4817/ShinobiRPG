@@ -2,14 +2,17 @@ import type { Rng } from '@/core';
 import { statTier } from '@/systems/stats';
 
 import { alive } from '../../../../rules/body';
-import type { Announcement } from '../../decisionLog';
+import type { Announcement } from '../../whyShape';
 import { bandOf } from '../../distance';
-import { byIntent, intendedCard, intentOf } from '../../intent';
+import { cardId } from '../../cards';
+import { asRound, byIntent, intendedCard, intentOf } from '../../intent';
+import { plannedPlay } from '../../priority';
 import type { PlanFighter, PlanState } from '../../state';
+import { rounded, type Reason } from '../../whyShape';
 import type { HeldPlan } from '../shape';
 import { holdsNow } from './facts';
 import { roundBudget, TIERS } from './ladder';
-import { planFor } from './search';
+import { planFor, type Weighed } from './search';
 
 /**
  * Foes who think ahead, and when they do it (`docs/design/combat-ai-plan.md` Part 8): a mind
@@ -39,6 +42,26 @@ function heldStep(state: PlanState, f: PlanFighter, plan: HeldPlan | undefined):
   return relied.every((fact) => facts.has(fact)) ? step : null;
 }
 
+/**
+ * Traced, what the thinking weighed: the rule beneath it (what the fighter's plan would have
+ * played without thinking, `plannedPlay`, which touches no Rng) and the look's values. Untraced,
+ * nothing is worked out for it.
+ */
+function reasonsOf(state: PlanState, f: PlanFighter, weighed: Weighed): readonly Reason[] {
+  if (!state.decisions) return [];
+  const beneath = plannedPlay(f, asRound(state));
+  return [
+    { k: 'rule', why: beneath.why, card: cardId(beneath.card) },
+    {
+      k: 'planner',
+      best: weighed.best.card,
+      bestV: rounded(weighed.best.value),
+      ...(weighed.usual ? { usual: weighed.usual.card, usualV: rounded(weighed.usual.value) } : {}),
+      tried: weighed.tried,
+    },
+  ];
+}
+
 function thought(
   state: PlanState,
   f: PlanFighter,
@@ -49,12 +72,15 @@ function thought(
   const plan = planFor(step === null ? request : { ...request, keep: step });
   const first = plan?.sequence[0];
   if (!plan || first === undefined) return intentOf(state, f, rng);
+  const reasons = reasonsOf(state, f, plan.weighed);
+  const traced = reasons.length > 0 ? { reasons } : {};
   // The fresh look kept the step it held: the plan goes on.
   if (f.planned && step !== null && plan.sequence.length === 1 && first === step) {
-    return { card: step, why: 'plan-step', planned: { ...f.planned, next: f.planned.next + 1 } };
+    const planned = { ...f.planned, next: f.planned.next + 1 };
+    return { card: step, why: 'plan-step', planned, ...traced };
   }
   const held: HeldPlan = { steps: plan.sequence, next: 1, round: state.round, relies: plan.relies };
-  return { card: first, why: 'planned', planned: held };
+  return { card: first, why: 'planned', planned: held, ...traced };
 }
 
 /**

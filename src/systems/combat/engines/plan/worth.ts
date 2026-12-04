@@ -7,6 +7,7 @@ import { BLOW_DAMAGE, techniqueDamage } from '../../rules/damage';
 import { attackKindOf } from '../../rules/kit';
 import { strikeWith, throwWith } from '../../rules/weapons';
 import { avoidOdds, blowSkill, techniqueIncoming } from './avoid';
+import { crowdShare } from './closeQuarters';
 import { playsAnywhere, type Card } from './cards';
 import { hiveToll } from './swarm';
 import type { PlanFighter, Round } from './state';
@@ -16,7 +17,8 @@ import type { PlanFighter, Round } from './state';
  * (`choose.ts`): the chance it reaches them (the avoid roll they'd make, `avoid.ts`), times what
  * it does when it does (the hit from the gap formula, plus what its conditions are worth if
  * they take hold, and the insects it would kill in a host's hive: an area, an element the strain
- * fears), a little less for the chakra it costs. It reads the same rules the fight
+ * fears), a little less for the chakra it costs, and up close only what its hand signs would
+ * survive of a crowder (`crowdShare`). It reads the same rules the fight
  * plays by, so a sharp mind picks what works here, not just what is strongest on paper. A
  * reckoning, not a forecast: it ignores clones, defences that react and what the ground does.
  */
@@ -106,7 +108,11 @@ export function cardWorth(
   const round = sketch(where.fighters.length > 0 ? where.fighters : [self, foe], where.band);
   switch (card.kind) {
     case 'jutsu':
-      return techniqueWorth(self, foe, card.technique, round);
+      // Up close, only the share of a cast its seals would survive (`crowdShare`).
+      return (
+        techniqueWorth(self, foe, card.technique, round) *
+        crowdShare(self, foe, card.technique, where.band)
+      );
     case 'strike':
       return blowWorth(self, foe, false, round);
     case 'throw':

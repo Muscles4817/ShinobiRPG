@@ -1,7 +1,8 @@
 import type { RangeBand } from '../../contract';
-import { effectsOf, hasVerb, isWounding } from '../../rules/verbs';
+import { effectsOf, hasVerb, isWounding, spins } from '../../rules/verbs';
 import { cardId, isDefenceCard, type Card } from './cards';
 import { witnessAct, witnessDefence } from './mind/observe';
+import type { Outcome } from './readShape';
 import type { AttackStyle, DefenceKind, Read, Reads, Round } from './state';
 
 /**
@@ -56,7 +57,8 @@ export function defenceKind(card: Card): DefenceKind | null {
     case 'counter':
       return card.kind;
     case 'jutsu':
-      return 'swap';
+      // A ready jutsu is a substitution; one that spins is met as a spin.
+      return spins(card.technique) ? 'spin' : 'swap';
     case 'strike':
     case 'throw':
     case 'item':
@@ -101,4 +103,34 @@ export function noteDefence(
   const read = readOf(seen.reads, id);
   if (read.defences[band] === kind) return seen;
   return withRead(seen, id, { ...read, defences: { ...read.defences, [band]: kind } });
+}
+
+/** What met an attack, and how it went: the defence and the distance it reacted at. */
+export interface Met {
+  readonly band: RangeBand;
+  readonly kind: DefenceKind | null;
+  readonly outcome: Outcome;
+}
+
+/**
+ * Notes how a defence a fighter kept fared against one attack, written where the outcome is
+ * decided (`react.ts`, `jutsu.ts`, `counter.ts`, `footwork.ts`), so a rethink between rounds can
+ * keep what has worked (`rethink.ts`).
+ */
+export function noteFared(round: Round, id: string, { band, kind, outcome }: Met): Round {
+  if (!kind) return round;
+  const read = readOf(round.reads, id);
+  const atBand = read.fared?.[band] ?? {};
+  const was = atBand[kind] ?? {};
+  const fared = {
+    ...read.fared,
+    [band]: { ...atBand, [kind]: { ...was, [outcome]: (was[outcome] ?? 0) + 1 } },
+  };
+  return withRead(round, id, { ...read, fared });
+}
+
+/** A ready Dodge seen to slip a technique: the defence given away, and faring well. */
+export function dodgedHere(round: Round, id: string, band: RangeBand): Round {
+  const seen = noteDefence(round, id, band, 'dodge');
+  return noteFared(seen, id, { band, kind: 'dodge', outcome: 'slipped' });
 }

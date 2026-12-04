@@ -1,7 +1,7 @@
 import { createRng } from '@/core';
 
 import type { CombatantSetup, CombatTechnique } from '../../contract';
-import { betweenRounds } from './adapt';
+import { betweenRounds } from './rethink';
 import { adaptsAfter, beatsWeight, planAdherence, readsInTheMoment } from './judgement';
 import { plannedPlay } from './priority';
 import { rollIntents } from './intent';
@@ -103,7 +103,8 @@ describe('judgement by intellect', () => {
   it('a dull mind needs more of your fighting before it changes its defence', () => {
     const reads: Reads = { hero: { defences: {}, attacks: { break: 3 } } };
     const after = (intellect: number) =>
-      betweenRounds(bandit(intellect), reads).find((f) => f.id === 'bandit')?.reactions?.close;
+      betweenRounds(bandit(intellect), reads).fighters.find((f) => f.id === 'bandit')?.reactions
+        ?.close;
     expect(after(16)).toBe('dodge');
     expect(after(4)).toBe('guard');
   });
