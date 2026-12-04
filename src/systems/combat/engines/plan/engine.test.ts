@@ -1,7 +1,7 @@
 import { createRng } from '@/core';
 
 import type { CombatantSetup, CombatEngine, CombatState, CombatTechnique } from '../../contract';
-import { cardId, cardsFor, reactionsFor, slotLimit, type Card } from './cards';
+import { cardId, cardsFor, playable, reactionsFor, slotLimit, type Card } from './cards';
 import { defaultLoadout, defaultReadiness } from './defaults';
 import { chooseCard } from './choose';
 import { createPlanEngine, ROUND_EXCHANGES } from './engine';
@@ -292,6 +292,27 @@ describe('plan & watch engine', () => {
     const view = engine.view(legacy);
     expect(view.prompt).toBe(PROMPT);
     expect(engine.act(legacy, { optionId: 'begin' }, createRng(1)).ok).toBe(true);
+  });
+
+  it('a fight saved before gear was known keeps its blade arts', () => {
+    const cut: CombatTechnique = {
+      id: 'cut',
+      name: 'Cut',
+      discipline: 'kenjutsu',
+      needs: { weapon: 'blade' },
+      effects: [{ verb: 'damage', power: 14 }],
+      chakraCost: 0,
+    };
+    const state = decode(start());
+    // Saved bodies had no gear: the engine let every technique through whatever was in hand.
+    const fighters = state.fighters.map(({ gear: _gear, ...f }) =>
+      f.id === 'hero' ? { ...f, techniques: [cut] } : f,
+    );
+    const resumed = decode(act(engine, encode({ ...state, fighters } as never), 'begin'));
+    const hero = resumed.fighters.find((f) => f.id === 'hero')!;
+    expect(hero.gear.held?.weaponClass).toBe('light-blade');
+    expect(playable(hero, { kind: 'jutsu', technique: cut })).toBe(true);
+    expect(resumed.fighters.find((f) => f.id === 'bandit')?.gear).toEqual({});
   });
 
   it('a fight saved before effect lists reads each technique as its old effect', () => {

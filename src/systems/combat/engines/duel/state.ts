@@ -11,6 +11,7 @@ import type {
   CombatTrait,
 } from '../../contract';
 import type { CombatGear } from '../../gearContract';
+import { savedGear } from '../../rules/savedGear';
 import { upgradeTechnique } from '../../rules/verbs';
 import { startsHidden } from '../../rules/conditions';
 import { hasTrait } from '../../rules/kit';
@@ -94,7 +95,8 @@ function withDefaults(f: StoredFighter): Fighter {
     confused: f.confused ?? 0,
     distant: f.distant ?? false,
     items: f.items ?? [],
-    gear: f.gear ?? {},
+    // Saved before gear was known: armed for its arts (`savedGear.ts`).
+    gear: savedGear(f),
     techniques: f.techniques.map(upgradeTechnique),
   };
 }

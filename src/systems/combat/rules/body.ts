@@ -17,6 +17,7 @@ import type {
 import type { CombatGear } from '../gearContract';
 import type { CombatMind } from '../mindContract';
 import { armouredAttributes } from './armour';
+import { savedGear } from './savedGear';
 import { chakraWorth } from './worth';
 import { startsHidden } from './conditions';
 import { unstableCostScale } from './unstable';
@@ -97,7 +98,10 @@ export function bodyFrom(setup: CombatantSetup, side: CombatSide, isPlayer = fal
 
 type KitField = 'traits' | 'hidden' | 'confused' | 'items' | 'gear';
 
-/** Bodies from saves made before traits and tools existed lack those fields; fill them in. */
+/**
+ * Bodies from saves made before traits, tools and known gear lack those fields; fill them in (a
+ * body with no gear is armed for its arts, `savedGear.ts`).
+ */
 export function withKit<B extends Omit<Body, KitField>>(
   b: B & Partial<Pick<Body, KitField>>,
 ): B & Pick<Body, KitField> {
@@ -107,7 +111,7 @@ export function withKit<B extends Omit<Body, KitField>>(
     hidden: b.hidden ?? false,
     confused: b.confused ?? 0,
     items: b.items ?? [],
-    gear: b.gear ?? {},
+    gear: savedGear(b),
   };
 }
 
