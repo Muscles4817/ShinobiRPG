@@ -1,26 +1,303 @@
-# Grade gaps, speed and pace: notes for later
+# Bodies, grades and size: the plan
 
-Status: **direction agreed in conversation, to review before work.** Nothing here is built.
-Related: the defence question in `docs/design/clones-and-element-variants-plan.md`.
+Status: **direction agreed in conversation, nothing built.** This is the plan to pick up: what was
+decided, the few rules everything else follows from, the content to fix, and an order of work.
+The reviews it was drawn from are kept as written in the appendix, for the detail and the numbers.
 
-> **Review this doc before relying on it.** It grew over one long conversation, and parts of it
-> are likely wrong or out of date:
->
-> - **Most numbers are hand calculations** from the formulas (slip chances, damage multiples,
->   outpace ratios, limits), with every stat assumed mid-grade. None is measured by a bench.
->   Treat them as rough until the benches in "Measure first" have run.
-> - **Earlier sections were written before later decisions** and haven't been rewritten since:
->   "The model we want" and the first content reviews predate "chakra users are superhuman from
->   about C/B" and "real animals", so their talk of S as "beyond human" and of body grades read
->   against athletes is stale where it disagrees.
-> - **Claims about the code** (what a rule does, which file holds it) were read at the time and
->   may have moved; check the code, not this doc, before changing anything.
-> - **Proposed values are proposals**, not decisions, unless marked decided.
->
-> Go through it with fresh eyes, correct it against the code and the decisions, and cut what no
-> longer holds.
+Related: `docs/design/clones-and-element-variants-plan.md` (clones by substance, and the
+"defending should be easier" question), `docs/design/chakra-beasts-plan.md`,
+`docs/design/stat-model-plan.md` (the scale today).
 
-## The model we want
+> **Check before relying on it.** Numbers in the appendix are hand calculations (every stat
+> assumed mid-grade), not bench results; claims about the code were read at the time and may have
+> moved; the earliest reviews predate the decisions below and speak of S as "beyond human" and
+> body grades read against athletes. Where the appendix and this page disagree, this page wins.
+> Anything not marked **decided** is a proposal.
+
+## 1. Decisions
+
+Made by the owner in conversation; not open unless they reopen them.
+
+1. **The body is not the rank.** Genin graduate as grown adults (18). **Speed is born**: about a
+   grade left in it after graduation, and someone slow never becomes fast. **Strength** can be
+   built a long way, and bulk past the frame costs speed. **Stamina** is trainable with
+   diminishing returns, and is **the pursuer's weapon**: the side that tires second wins a chase.
+2. **Below S, speed is an edge, not a blitz.** The slowest elite can still stand and trade with
+   the fastest; they are always at a disadvantage, never helpless.
+3. **S is the jump.** S blitzes C and below, B fights for its life, A is clearly slower but stays
+   in the mix. S spans 40 to 60 and climbing within it keeps mattering.
+4. **Chakra users are superhuman from about C/B.** Not only shinobi: samurai, martial artists and
+   the more advanced bandits and mercenaries use chakra too. So S is the jump _among chakra
+   users_. Ordinary people stay E to D, D the peak of ordinary people.
+5. **Real animals.** Animals have their bodies as in life (a wolf or a lion beyond an ordinary
+   person, a bear far stronger), made fair by what they lack: no arts, no reads, low judgement,
+   trickable, trappable, they flee.
+6. **Both packs.** Content work is done in both packs; the original pack (the one that ships)
+   must not fall behind.
+
+## 2. The rules
+
+Each rule is one change in the game's model that most of the content fixes follow from. Each
+lists what it touches; the appendix section in brackets has the detail.
+
+### R1. A grade means the same everywhere
+
+**Problem.** Every contest is a ratio of ratings (`gapRatio`, `rules/damage.ts`), so at the
+bottom of the scale small numbers make big ratios: ordinary against athletic (E 5 against D 10)
+is as brutal as S against B, in damage, slipping and pace. Pace (`rules/pace.ts`) lets anyone far
+enough ahead outpace a defender entirely, at any grade.
+
+**Change.**
+
+- Count gaps in **grades**, or soften the ratio at low values (a larger offset), so a grade's gap
+  reads about the same at every level.
+- **Outpacing only from S** (decisions 2 and 3): below S, speed is a steady edge: a modest lean on
+  slipping, plus who acts first, who controls distance and what a chase costs in breath.
+- Damage may stay steep; surviving a better fighter is about defence (committed Evade and Brace)
+  with breath as the clock.
+
+**Touches.** `rules/damage.ts`, `rules/avoidance.ts`, `rules/pace.ts`, `rules/breath.ts`; every
+bench. [The model we want; What the game does today; Proposed changes]
+
+### R2. The scale's words, and the chakra line
+
+**Change.** Reword the body grades (`GRADE_WORDS.body`, `stats/tiers.ts`) for decision 4: D the
+peak of ordinary people, C and B beyond them, S beyond other chakra users. Give foes a declared
+flag for whether they use chakra, rather than reading it from `maxChakra`, so a plain soldier and
+a samurai of the same build read differently. [The model we want; Content review: foes]
+
+### R3. Floors: born stats by the person, trained stats by the years
+
+**Problem.** The floor is too low everywhere: most graduates are E ("ordinary") in the body,
+including the rolled median woman (`systems/stats/born.ts`: medians 8.5 men, 6 / 7.5 / 7.5
+women). Chūnin barely differ from genin in what is trained. And many bodies are templates: every
+pooled sensei (`game/sensei/pool/frame.ts`) and every pooled sensei foe has one body; foreign
+shinobi rise 3 points per rank in every stat, speed included; several Suna duelists and chūnin are
+flat 10 / 10 / 10 or 23 / 23 / 23.
+
+**Change.**
+
+- Lift the graduate median to about mid D (`BODY_MEDIAN` around 10 to 11), so the low tail lands
+  near D, not deep E. E stays for a deliberate frail body (and for civilians).
+- **Born stats** (speed, largely perception) vary by person at every rank. **Trained stats**
+  (stamina, basic taijutsu, strength towards the frame) climb with service, with floors by rank
+  unless someone is deliberately otherwise:
+
+  |                           | Genin | Chūnin                  | Jōnin           |
+  | ------------------------- | ----- | ----------------------- | --------------- |
+  | Body (strength, stamina)  | D     | high D, stamina often C | C               |
+  | Taijutsu (non-specialist) | D     | C                       | C, often high C |
+
+- **No template bodies.** The sensei pool and its foes draw a body by hash from their id, leaning
+  by art (around a C median for jōnin). Foreign shinobi: rank lifts only trained stats and the
+  art; speed and perception by archetype, varied by village and by person.
+- Trained professional fighters who use chakra (samurai, martial artists, mercenary blades) get
+  shinobi floors for their grade.
+
+**Touches.** `born.ts`, the pool frame, `shared/foreignShinobi/archetypes.ts`; the pacing,
+content, bestiary and foreign shinobi benches; danger bands move with the floor. [The rolled body;
+Content reviews: genin, jōnin and senseis, chūnin, foes, duelists]
+
+### R4. How far a body can go: talent leads, anyone can build endurance
+
+**Problem** (`stats/limits.ts`, `systems/profile/gifts.ts`, `shared/builds.ts`, `shared/talents.ts`):
+
+- Speed's room is a fixed step times talent, so a **gift in speed is the weakest speed lever**
+  (gifted +1.5, prodigy +3), below the sprinter note (+3) and the slight build (+6). The frame
+  decides speed more than talent does.
+- Strength and stamina room is a **share of the start**, so a low start stays low (a graduate at
+  stamina 5 never passes D) and a gift on a low start does little.
+- Mind talents carry body taxes (sensor, perfect control, tactician, iron stomach, prodigy); some
+  clans subtract from the body at birth (four of the original pack's six).
+- Gifts and notes say the same things twice (a speed gift and sprinter; a flaw and frail).
+
+**Change.**
+
+- Talent is the main speed lever: gifted about a grade over ordinary, prodigy two, above any
+  build; builds' speed limits about halved (±3); sprinter the biggest note (+6) or retired into
+  gifts.
+- Strength and stamina room gets a **fixed step** as well as the share, so anyone can train
+  endurance, with diminishing returns.
+- Drop body taxes from mind talents; turn clan body penalties into training tilts (`growth`), or
+  drop them.
+- Settle which of gifts and notes owns each born quality; add born strength and born endurance.
+- Frail lowers limits a little as well as growth.
+
+**Touches.** `limits.ts`, `gifts.ts`, builds, talents, clans; the pacing bench (the dead last
+must still climb; nobody reaches S speed naturally). [Content reviews: builds and talents, gifts
+and flaws, clans, upbringings]
+
+### R5. One body rule for everything that fights
+
+**Problem.** People, companions, summons, animals, chakra beasts, puppets and clones each carry
+bulk differently. Size (`rules/size.ts`: toughness, slipping, a hold-off's stop, a step's weight,
+a huge body's reach, lifting) reaches almost none of them: no summon, companion, puppet or plain
+animal has a size; only four chakra beasts do. Instead a `healthScale` stands in for bulk, and the
+sized beasts take health from size, so two health rules run side by side (the huge moss-backed
+bear no sturdier than the human-sized cave bear).
+
+**Change.**
+
+- **Every body has a size**: summons, companion kinds, animals, chakra beasts, puppets and frames.
+- **Size first for health**: size sets the health of an ordinary body that big; `healthScale` is
+  only what a creature adds beyond it (a slug's mass, a puppet's steel), renamed to say so, with a
+  migration that checks no fight changes by accident.
+- **A `tiny` step** below small (foxes, birds, snakes, scorpions), and perhaps one above huge for
+  boss summons and elders (Gamabunta, the moss-backed bear, later tailed beasts).
+- **Strength bands by size** for creatures (tiny near nothing, small E–D, large B–A, huge S),
+  with chakra on top; chakra beasts above their plain kin by tier (touched a little, changed a
+  grade in what its element favours, an elder past anything of its kind).
+- **Validated**: perch summons small, mounts large or bigger, a chakra beast above its named kin.
+- **Swarms are hives**, not one body (hornets, wasps, moths, gulls): blades and fists do little,
+  areas and fire a lot.
+- **What a body is made of**: puppets don't bleed or sicken, and hit types meet wood and steel.
+- **Clones** have their maker's size and unchanged body; anything that isn't a copy of the maker
+  (golems, guardians, kites, a mirror of the foe) is a construct with its own size and body.
+
+**Touches.** `rules/size.ts`, `plan/sizing.ts`, `SummonDef`, `CompanionKindDef`, `EnemyDef`,
+`PuppetDef`, `PuppetFrameDef`, the swarm rules, validation; the bestiary bench; danger re-set.
+[Content reviews: … against their size (all six); companions and summons; bestiary animals]
+
+### R6. Techniques ask of the body, and of whoever performs them
+
+**Problem.** `TechniqueNeeds` has only nature, reserves, control and a weapon: nothing asks for
+strength, speed, stamina or size, and no technique can require another. Companions' arts open by
+bond alone; summons' and puppets' lists are never checked; any mechanism fits any frame.
+
+**Change.**
+
+- `needs.body` (a stat and a grade), used only where the body truly can't (the Gates and ladders
+  that tax it, heavy weapon forms, speed forms); elsewhere the body drives the effect instead.
+- `needs.technique` (a prerequisite): clone combos ask for Shadow Clone, sphere variants for
+  Rasengan.
+- **One check for every performer**: a person, a companion, a summon, a puppet or a clone meets a
+  technique's needs or doesn't play it. A companion's bond opens the order; its grown body and
+  skill make the move possible.
+- Captures and other holds ask for a body big enough (a size need); puppet mechanisms declare the
+  frame they fit.
+- Shadow clones only from techniques that say so (`kind: 'shadow'` written), not read from shape.
+
+**Touches.** `systems/techniques/techniques.ts`, `canPerform`, `game/companions/arts.ts`,
+contracts and puppets, `rules/verbs/cloneKinds.ts`, technique cards and the finder (show the
+need). [Content reviews: techniques' body needs; summons' and companions' techniques; puppets'
+techniques; shadow clones' techniques]
+
+### R7. Power-ups and copies pay their own price
+
+**Problem.** A shadow clone copies its maker as they stand (`copyOf`): very likely an open Gate or
+Expansion's growth without the toll, and the pouch (free shuriken). Clone techniques that use
+clones without making any cost a flat amount and scale on ninjutsu.
+
+**Change.** A clone has the maker's unchanged body and doesn't duplicate the pouch's count; a
+power-up on a clone is paid for or absent; a contract's price is the maker's. Clone combos scale on
+the maker's body and the bodies made, paid in their chakra. Check an ordinary empower (up to +60%)
+can't lift a B body to S too easily: the Gates stay the main road there. [Content reviews: clones'
+bodies; shadow clones' techniques; techniques' body needs]
+
+### R8. Gear meets the body
+
+**Change.** Armour costs **breath first** and speed a little, eased by stamina and strength (today
+plate takes up to 40% of speed and no breath). Each weapon class draws on the body its own way
+(speed for light blades, strength for heavy); heavy weapons ask for strength or punish a wielder
+without it. [Content review: gear]
+
+### R9. Age (to decide)
+
+The game has no age: bodies never decline. Several elders are written weak (Chiyo, Ōnoki, Danzō,
+the original pack's clan heads Sayo, Kazane and Mayu). Decide whether age is modelled (bodies
+fading from middle age, speed first) or these are raised. [Content reviews: jōnin, duelists]
+
+## 3. Content to fix
+
+After the rules above land (most numbers depend on R1, R3 and R5). Each line is a person or a
+creature; the appendix has the current values.
+
+**Fan pack people.**
+
+- Genin: Sakura, Ino, Shikamaru to low D body; Hinata speed D–C; Shino D across; Naruto stamina B;
+  Sasuke speed high C, ninjutsu and taijutsu C; Lee speed B (A weights off), stamina B; Neji speed
+  C towards B; Tenten taijutsu D to low C; Gai's team stamina C at least.
+- Jōnin: Kakashi speed A; Gai speed high A, stamina S or high A; stamina and taijutsu floors C
+  (Kurenai, Shion, Aoba, Ebisu; Hayate's illness stays).
+- Chūnin: E strengths and taijutsu to the floor; Kanae's taijutsu C; flat bodies (Kiyose, Hisui,
+  Tsumugi, Kōro, Hayase) made into people.
+- Duelists: real bodies for Baki, Sasori, Temari, Rasa, the Third Kazekage, Darui; Jiraiya,
+  Tsunade and Mei speed B at least; Tsuru, Tsuzuri, Oboro to the jōnin floor; Chiyo, Ōnoki, Danzō
+  by the age rule.
+- Clans: Kiri and Suna clans' templated +3 / +2 replaced by who they are; size for the big-bodied
+  (Hoshigaki, Isana); the Kaguya's bones as a perk or armour.
+
+**Original pack people.**
+
+- Genin: Nao the one deliberate E (high E, speed low D); Shiori D; Kaen strength D, stamina C; Jin
+  speed and stamina C, taijutsu D; Kenji speed high C, stamina low D, taijutsu C; Mio taijutsu and
+  stamina C; one standout body in the year (Jin strength B, or Kenji speed B). Perhaps an older
+  genin team.
+- Jōnin and chūnin: taijutsu floor C for jōnin; Ito's perception C; Nanami's and Tomoshi's
+  taijutsu and the E strengths to D.
+- Clans: a born physical clan or two (a speed line, a big-bodied line); body penalties to
+  training tilts.
+- A civilian upbringing's small body focus from work; perhaps a sheltered upbringing.
+- More contracts, authored puppets beyond the lantern doll, techniques that build on Lantern
+  Shades.
+
+**Creatures.**
+
+- Bestiary animals at their real bodies (wolves, dogs and hyenas run you down; cats burst and tire;
+  bears far stronger), one body per animal across bestiary, companions and packs (the bestiary
+  wolf to the companion wolf's level; the ash-fell bear and ash-wood boar no longer one body).
+- Companions: speed and stamina by the animal (sighthound and kite quickest, wolf tireless),
+  perception as the sense they're kept for (a hound's nose A), health by mass, a move of its own per
+  kind.
+- Summons: Bull strength B, Pakkun speed E; Gamahiro's blades within its art (or kenjutsu);
+  natures on summons with an element; perhaps a body per Path.
+- Chakra beasts: the moss-backed bear and the sand-sea turtle at huge S; the thunder kite above the
+  eagle, the tide crab above the shore crab, the wasps above the hornets, the wild mist fox above
+  the companion fox.
+
+**Puppets and techniques.**
+
+- Puppets: drop their own perception; don't tire; the workshop doll's blades within its art;
+  Hiruko's shell a guard, not a blade substitution; Kuroari large; ram fists' force from the frame.
+- Techniques: Wood Clone asks for wood release and reserves; Snake Clone and Beast Human Clone a
+  kind of their own; Five Release Great Combo asks its natures; clone thrown steel spends the pouch.
+
+## 4. Order of work
+
+1. **Measure first.** Widen the defence bench (`src/test/bench/defenceBench.test.ts`): pure
+   defence against one and two grades up, and a speed-only gap, at genin, chūnin, jōnin and S.
+   Record exchanges survived, slip rates and breath spent.
+2. **R1 and R2 together with R3's floor**: the gap maths, the scale's words and the graduate
+   median change the same fights; re-run every bench and re-tune danger bands once.
+3. **R4**: limits and talents (checked by the pacing bench).
+4. **R5**: size for every body, one health rule, the tiny step; then creature bodies (decision 5)
+   and chakra beasts above their kin; the bestiary bench.
+5. **R6 and R7**: body and prerequisite needs, one check for every performer, clones paying.
+6. **R8**: gear and breath.
+7. **Content** (section 3), pack by pack, in both packs.
+8. **R9** whenever age is decided.
+
+## 5. Open questions
+
+- Initiative: does speed decide who acts first in an exchange, and how strongly?
+- Does the "edge, not a blitz" rule apply to other body stats (strength against toughness), or only
+  speed?
+- Where S outpacing starts: at S itself, or at a gap from S; and whether the Gates lift you into S
+  for pace, as now.
+- Whether clones and puppets tire (the clones plan keeps "they don't" with a question mark).
+- A step above huge, or huge's advantages scaling with health.
+- Whether body bonuses (clans, upbringings) become a share of the body rather than flat points once
+  the scale rises.
+- Age.
+
+## Appendix: the reviews as written
+
+The conversation's reviews, in the order they were written, unedited apart from heading levels.
+They hold the current values, the hand calculations and the reasoning behind section 3. They
+predate this page's structure and some of them predate the decisions: read them for detail, and
+let the page above decide.
+
+### The model we want
 
 - **The body is not the rank.** Genin graduate as grown adults (18). Speed is mostly born: someone
   fast at 18 is fast, someone slow never becomes fast. Strength can be built a long way, and bulk
@@ -46,7 +323,7 @@ Related: the defence question in `docs/design/clones-and-element-variants-plan.m
   and hiding, a trap. (Direction for substitutions: later, a swap leaves the foe not knowing where
   you went.)
 
-## What the game does today
+### What the game does today
 
 The game already follows the body model in its stats:
 
@@ -83,7 +360,7 @@ Also worth checking: a jōnin purely defending (Dodge ready and Evade) against a
 about 38% of blows against about 57% between equals, taking hits about 1.8× as hard. That is a
 few exchanges, which may already be close to the "defending is easier" intuition.
 
-## Proposed changes (to review ?)
+### Proposed changes (to review ?)
 
 1. **Outpacing only from S.** Pace needs the attacker's speed to be beyond human (S) and far
    above the defender's avoid rating. Below S it never applies. Within S, a high S may outpace a
@@ -101,7 +378,7 @@ few exchanges, which may already be close to the "defending is easier" intuition
 5. **Stamina decides chases.** Make sure the breath pool (`rules/breath.ts`) delivers the
    pursuer who outlasts you, and that swaps and traps are the way out.
 
-## Measure first
+### Measure first
 
 Widen the defence bench (`src/test/bench/defenceBench.test.ts`): pure defence against one and two
 grades up, **at genin, chūnin, jōnin and S levels**, and a speed-only gap (same skills, one body
@@ -109,7 +386,7 @@ a grade faster) at each level. Record exchanges survived, slip rates and breath 
 today's genin rows to be the worst; after the change, a grade below S should read about the same
 at every level, and S should still be the jump.
 
-## Open questions
+### Open questions
 
 - Initiative: should speed decide who acts first in an exchange, and how strongly?
 - Does the same apply to other body stats (strength against toughness), or only speed?
@@ -117,7 +394,7 @@ at every level, and S should still be the jump.
 - How do the Gates (which lift speed past human) fit: do they lift you into S for the purpose
   of pace, as now?
 
-## Content review: the Konoha genin (fan pack, to review ?)
+### Content review: the Konoha genin (fan pack, to review ?)
 
 Their body stats as authored (`packs/naruto/people/genin.ts`, `geninTeamTen.ts`,
 `seniorGenin.ts`):
@@ -176,7 +453,7 @@ Their body stats as authored (`packs/naruto/people/genin.ts`, `geninTeamTen.ts`,
 - **The original pack's** authored people need the same pass.
 - The sensei's lens in play (Gai's ways) should match: a team he trains keeps growing in body.
 
-## Content review: the original pack's genin (to review ?)
+### Content review: the original pack's genin (to review ?)
 
 The six genin of your year (`packs/original/genin.ts`). There is no older genin team like Gai's.
 
@@ -217,7 +494,7 @@ The six genin of your year (`packs/original/genin.ts`). There is no older genin 
   for strength; Kenji for speed) a B in one body stat, so the year has a physical extreme.
 - Consider an older genin team, like Gai's, so the original pack has seniors to look up to.
 
-## The rolled body: the floor is in the code too
+### The rolled body: the floor is in the code too
 
 Players and generated classmates get their body from `systems/stats/born.ts`. Its comment says
 the class median is "an academy-drilled young adult (D, athletic)", but the medians are strength
@@ -232,7 +509,7 @@ game's scale: the pacing bench, the content bench (fresh characters against the 
 year and D-rank foes) and the bestiary bench all need re-running, and foes may need lifting with
 it. Do it together with counting gaps in grades, since both change the same fights.
 
-## Content review: jōnin and senseis (to review ?)
+### Content review: jōnin and senseis (to review ?)
 
 Read from both packs as the game builds them (authored people plus the composed sensei pool).
 Body grades: E 0–7 ordinary, D 8–12 athletic, C 13–19 fine athlete, B 20–27 national class,
@@ -312,7 +589,7 @@ past; taijutsu 10 (D) unless it is their art.
 - Decide on age; then either let older leaders' bodies fade by rule or raise them.
 - The pool draws bodies per sensei, leaning by art, around a C median.
 
-## Content review: chūnin (to review ?)
+### Content review: chūnin (to review ?)
 
 Every chūnin in both packs, authored (there is no chūnin pool). Strength / speed / stamina;
 their best art; taijutsu.
@@ -380,12 +657,12 @@ their best art; taijutsu.
 - Kanae's taijutsu to C.
 - Speeds stay individual; a few chūnin may well be quicker or slower than the rest.
 
-## Content review: foes (to review ?)
+### Content review: foes (to review ?)
 
 Read from both packs as the game builds them: 518 foes (petty 49, armed 135, deadly 237, elite
 99). Body grades as above.
 
-### Human foes
+#### Human foes
 
 | Danger | Count | Median strength / speed / stamina | Median taijutsu | Taijutsu at E |
 | ------ | ----- | --------------------------------- | --------------- | ------------- |
@@ -422,7 +699,7 @@ and mercenary blades should be at least as fit as a graduate (D, stamina D–C).
 fall behind and the danger bands drift. The bestiary bench (`bestiary.test.ts`) and the
 foreign shinobi bench fight each danger at its scale; re-tune the bands with the floor, not after.
 
-### Animals and spirits
+#### Animals and spirits
 
 Animals are read on the same human scale, and mostly read as people:
 
@@ -450,7 +727,7 @@ Animals are read on the same human scale, and mostly read as people:
   use it.
 - Spirits and ghosts have almost no body (strength 1–5): right, they aren't bodies.
 
-### Proposed direction
+#### Proposed direction
 
 - Foreign shinobi and rogues: rank lifts trained stats and the art only; speed and perception by
   archetype, varied by village and by person.
@@ -461,7 +738,7 @@ Animals are read on the same human scale, and mostly read as people:
 - Big animals get `size`; animal bodies are set as they are in life (decided), on the reworded scale.
 - Re-tune danger bands alongside the graduate floor.
 
-## Content review: duelists (to review ?)
+### Content review: duelists (to review ?)
 
 The versus-only fighters (`packs/naruto/duelists/`): 86, all in the fan pack (genin 7, chūnin 12,
 jōnin 47, kage 20). The original pack has none. Strength / speed / stamina.
@@ -500,9 +777,9 @@ jōnin 47, kage 20). The original pack has none. Strength / speed / stamina.
 - Settle age, then Chiyo, Ōnoki and Danzō by that rule.
 - With "superhuman from C/B", re-read every duelist on the reworded scale before tuning.
 
-## Content review: companions and summons (to review ?)
+### Content review: companions and summons (to review ?)
 
-### Companions
+#### Companions
 
 The companion kinds (`packs/<id>/companions.ts`, `shared/wildKinds.ts`): an adult's strength /
 speed / stamina / perception, health against a person's.
@@ -527,7 +804,7 @@ speed / stamina / perception, health against a person's.
 - **No size.** A ninken grown big (Akamaru) or a bull-sized hound has no `size`; kinds and
   summons should take `size` as foes do (`rules/size.ts`).
 
-### Summons
+#### Summons
 
 | Contract               | Summons (strength / speed / stamina / perception, health)                                                                                                  |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -558,14 +835,14 @@ speed / stamina / perception, health against a person's.
 - **The original pack has two contracts against the fan pack's ten**: a content gap for the
   pack that ships.
 
-### Proposed direction
+#### Proposed direction
 
 - One body per animal: the bestiary raised to the companions' level, kind and wild foe agreeing.
 - `size` on companion kinds and summons; giants take their bulk from size.
 - Perhaps a different body for each Path.
 - More contracts for the original pack.
 
-## Content review: clans (to review ?)
+### Content review: clans (to review ?)
 
 What each clan does to the body (`ClanDef.statBonuses`, flat points added at creation;
 `modifiers`, growth and limits; `size`; `arts`, which also lean the hidden talent roll and so
@@ -625,14 +902,14 @@ the limits, `game/aptitude.ts`). Only body stats shown; arts and mind left out.
 - Give the other villages' clans bodies by who they are; `size` for the big-bodied.
 - Check every clan's start bonus against its limit, after the floor rises.
 
-## Content review: builds and talents (to review ?)
+### Content review: builds and talents (to review ?)
 
 Shared by both packs (`shared/builds.ts`, `shared/talents.ts`). How far a body can go is set by
 `stats/limits.ts`: with ordinary talent, **speed** gets a fixed +5 over where it started (about
 a grade), **strength** room of 1.1× its start and **stamina** 1× its start (so they can roughly
 double), plus any `limitBonus`.
 
-### Builds (the frame, a free choice at creation)
+#### Builds (the frame, a free choice at creation)
 
 | Build    | Start                   | Limits                | Other                                         |
 | -------- | ----------------------- | --------------------- | --------------------------------------------- |
@@ -642,7 +919,7 @@ double), plus any `limitBonus`.
 | sturdy   | strength +1, stamina +1 | strength +3, speed −3 | comfortable 16                                |
 | heavy    | strength +2             | strength +6, speed −6 | stamina grows ×0.9; eats more; comfortable 20 |
 
-### Talents that touch the body (9 of 25)
+#### Talents that touch the body (9 of 25)
 
 | Talent          | Weight | Body effect                                   |
 | --------------- | ------ | --------------------------------------------- |
@@ -693,7 +970,7 @@ double), plus any `limitBonus`.
 - Frail lowers limits a little as well as growth.
 - Add born-strength and born-endurance talents.
 
-## Content review: upbringings (to review ?)
+### Content review: upbringings (to review ?)
 
 Shared by both packs (`shared/upbringings.ts`). Early training is development points on the
 academy file (a step is +2 to a stat, dearer as it climbs, `systems/profile/development.ts`); a
@@ -738,7 +1015,7 @@ academy file (a step is +2 to a stat, dearer as it climbs, `systems/profile/deve
 - Consider a sheltered or wealthy upbringing (body down a little, money or standing up).
 - Re-read early training's size after the graduate floor moves.
 
-## Content review: gifts and flaws (to review ?)
+### Content review: gifts and flaws (to review ?)
 
 The academy file's known talent (`systems/profile/gifts.ts`), taken per stat: **gifted** (talent
 at least 1.3), **prodigy** (at least 1.6, the genius of the year only) or **flawed** (at most
@@ -791,14 +1068,14 @@ player.
 - Settle which of gifts and notes owns each born quality, and retire or repurpose the overlap
   (sprinter, frail).
 
-## Content review: bestiary animals (to review ?)
+### Content review: bestiary animals (to review ?)
 
 The 40 animals and chakra beasts (`content/shared/bestiary/`, plus each pack's own), read
 against the decided scale: **real animals**, ordinary people E to D (D the peak of ordinary
 people), chakra users beyond them from about C/B. Strength / speed / stamina / perception now,
 then a rough real reading.
 
-### Plain animals
+#### Plain animals
 
 | Animal                                          | Now               | Size, health   | Real reading (proposed)                                                      |
 | ----------------------------------------------- | ----------------- | -------------- | ---------------------------------------------------------------------------- |
@@ -820,7 +1097,7 @@ then a rough real reading.
 | giant salamander, shore crab                    | 13–14 / 4 / 15–16 | human ×0.9–1.3 | slow and strong: read right; the salamander **large**                        |
 | hornet swarm, centipede, moray, tanuki, macaque | small bodies      | ×0.4–0.8       | read right in shape; a macaque is stronger than a man for its size (D)       |
 
-### Chakra beasts
+#### Chakra beasts
 
 Animals changed by chakra should sit **above** their plain kin, as chakra users sit above
 ordinary people. Mostly they do (the ember-tusk boar 15 / 10 / 14 over the wild boar), but:
@@ -830,7 +1107,7 @@ ordinary people. Mostly they do (the ember-tusk boar 15 / 10 / 14 over the wild 
 - The thunder-kite (speed 20) is no faster than the plain mountain eagle (20).
 - Once plain animals rise to their real bodies, every chakra beast must rise with them.
 
-### Problems
+#### Problems
 
 - **Most animals read as people**, a grade or two under life: wolves, dogs, boars, hyenas and big
   cats sit at athletic-human D in speed and strength.
@@ -845,13 +1122,13 @@ ordinary people. Mostly they do (the ember-tusk boar 15 / 10 / 14 over the wild 
   no plan), cowardice in many. Keep it: that is what lets a chakra user win against a body
   stronger than theirs.
 
-### Danger moves with them
+#### Danger moves with them
 
 Real bodies make animals more dangerous to a fresh genin: a wolf pack at speed and stamina B is
 no longer petty. Re-set `danger` from the new bodies (the bestiary bench fights each at the scale
 its danger means), and keep health low where the animal is small (a kunai still ends a wolf).
 
-### Proposed direction
+#### Proposed direction
 
 - Raise plain animals to their real bodies, with stamina by how they hunt.
 - One body per animal across the bestiary, companions and packs (bears agree; wolves agree with
@@ -860,7 +1137,7 @@ its danger means), and keep health low where the animal is small (a kunai still 
 - Chakra beasts above their kin.
 - Re-set animals' danger after the change.
 
-## Content review: puppets (to review ?)
+### Content review: puppets (to review ?)
 
 A puppet is driven, not minded (`rules/puppets.ts`, `drivenAttributes`): its strength and stamina
 are the frame's own; its speed and arts are the frame's **only as far as its master's chakra
@@ -909,9 +1186,9 @@ B / C / A (worn).
 - Re-read frame bodies against the new scale; give the original pack authored puppets beyond the
   lantern doll.
 
-## Content review: techniques' body needs (to review ?)
+### Content review: techniques' body needs (to review ?)
 
-### What a technique may ask of the body
+#### What a technique may ask of the body
 
 `TechniqueNeeds` (`systems/techniques/techniques.ts`) has four fields: an element `nature`,
 `minReserves`, a chakra `control` grade and a `weapon`. **Nothing asks for strength, speed or
@@ -935,7 +1212,7 @@ cuts), a body flicker or speed form (speed). Everywhere else, let the body drive
 instead of locking it (a speed move driven partly by speed, as pace already is). Read the needs
 on technique cards and in the finder, so the player sees why.
 
-### What techniques do to the body: power-ups
+#### What techniques do to the body: power-ups
 
 Power-ups (`empower`, `rules/verbs/empower.ts`) raise the boosted stats by a **share** of the
 user's own value: up to 60% for an ordinary empower (from its power and the user's art), and by
@@ -958,7 +1235,7 @@ step for a ladder (`rules/verbs/ladders.ts`): the Gates 15%, 25%, 40%, 55%, 70%,
 - Which empowers would need a body need under the proposal above (the Gates certainly; a
   jinchūriki's cloak no, the beast pays; Sage Mode perhaps stamina).
 
-## Content review: gear's effect on the body (to review ?)
+### Content review: gear's effect on the body (to review ?)
 
 Gear never adds to a stat (decision 18); it changes how the body's stats are used. Where the
 body comes in (`rules/armour.ts`, `rules/weapons.ts`, `rules/weaponClasses.ts`):
@@ -1004,7 +1281,7 @@ body comes in (`rules/armour.ts`, `rules/weapons.ts`, `rules/weaponClasses.ts`):
 - Each weapon class mixes the body its own way (speed for light blades, strength for heavy).
 - Heavy weapons ask for strength, or punish a wielder who lacks it.
 
-## Content review: summons' and companions' techniques (to review ?)
+### Content review: summons' and companions' techniques (to review ?)
 
 Read from both packs' contracts and companion kinds (`ContractDef` summons' `techniqueIds`,
 `CompanionKindDef.techniques`). Neither is checked against anything about the creature.
@@ -1082,7 +1359,7 @@ Ranks mostly fit. What's missing is the body:
   ones.
 - Give summons a `size` and, where they have an element, a `nature`; then check their lists.
 
-## Content review: puppets' techniques (to review ?)
+### Content review: puppets' techniques (to review ?)
 
 Read from the fan pack's puppets (`PuppetDef`, `duelists/suna/puppetArts.ts`), the original
 pack's lantern doll, and the shared mechanisms a built puppet is fitted with
@@ -1167,7 +1444,7 @@ Problems:
 - Guard plates weigh on the frame like armour.
 - Fix the workshop doll's grade, Hiruko's shell and the dead perception.
 
-## Content review: clones' bodies (to review ?)
+### Content review: clones' bodies (to review ?)
 
 Read from the engine (`rules/verbs/cloneKinds.ts`, `rules/verbs/clones.ts`,
 `rules/shadowClones.ts`, `engines/plan/clones.ts`, `engines/plan/shadows.ts`). Clones have no
@@ -1220,7 +1497,7 @@ content of their own: their body is read from the maker. The plan for what clone
 - A bench: clones of each kind beside an equal maker must not turn an equal fight, and a shadow
   clone of a maker with a Gate open must not be a free Gate.
 
-## Content review: shadow clones' techniques (to review ?)
+### Content review: shadow clones' techniques (to review ?)
 
 Read from both packs: every technique that makes clones or says it uses them. Three questions:
 what making a shadow clone asks, what a shadow clone can then do, and what the techniques
@@ -1308,7 +1585,7 @@ are worth a family in the fan pack, the original pack wants a few techniques tha
   without the maker paying it (to decide).
 - A few original-pack techniques that build on Lantern Shades.
 
-## Content review: summons' bodies against their size (to review ?)
+### Content review: summons' bodies against their size (to review ?)
 
 Read from both packs' contracts (`ContractDef` summons). The size rules are `rules/size.ts`
 (small, human, large, huge: health ×0.85 / 1 / 1.3 / 1.7, toughness, how often it slips, how
@@ -1375,7 +1652,7 @@ hardy. The problems are in what's missing.
 - Creature strength follows size (a validation band per size), then chakra lifts it.
 - Fix Bull's strength and Pakkun's speed; leave the rest.
 
-## Content review: companions' bodies against their size (to review ?)
+### Content review: companions' bodies against their size (to review ?)
 
 Read from both packs' companion kinds (`CompanionKindDef.body.adult`, `healthScale`). The size
 rules are `rules/size.ts` (small, human, large, huge). Real animals is the decided reading,
@@ -1439,7 +1716,7 @@ health).
 - Benches: a grown wolf beside a fresh genin should help, not win the fight for them; the
   retinue rule ("a real advantage, never balanced away") stays.
 
-## Content review: bestiary animals' bodies against their size (to review ?)
+### Content review: bestiary animals' bodies against their size (to review ?)
 
 Read from the shared bestiary (`content/shared/bestiary/`: wild, desert, chakra beasts) and each
 pack's own animals, 41 in all. The bodies themselves were reviewed above (bestiary animals);
@@ -1500,7 +1777,7 @@ follow the "size first" rule proposed for summons and companions; the plain anim
 - Strength bands by size for creatures, then chakra beasts above their plain kin.
 - Re-set danger once size and bodies move (the bestiary bench).
 
-## Content review: chakra beasts' bodies against their size (to review ?)
+### Content review: chakra beasts' bodies against their size (to review ?)
 
 Read from `content/shared/bestiary/chakraBeasts.ts` and `chakraBeastsWater.ts` (18 beasts, every
 pack takes them), against `docs/design/chakra-beasts-plan.md`'s three tiers (**touched**: one
@@ -1569,7 +1846,7 @@ and what they lack (low intellect, no reads) is what lets a chakra user beat the
 - The companion kinds of the beasts' lines (`shared/beastKinds.ts`) grow into a body between
   their plain kin and the wild beast, never past it.
 
-## Content review: puppets' bodies against their size (to review ?)
+### Content review: puppets' bodies against their size (to review ?)
 
 Read from the fan pack's puppets (`duelists/suna/puppetArts.ts`), the original pack's lantern
 doll and the shared frames a built puppet is made on (`content/shared/puppetry.ts`). Their
@@ -1628,7 +1905,7 @@ missing is the size, and what a body of wood and steel is.
 - Benches unchanged in intent: a puppeteer with a large puppet is a real advantage, as a retinue
   is, never balanced away.
 
-## Content review: clones' bodies against their size (to review ?)
+### Content review: clones' bodies against their size (to review ?)
 
 Short, because most of it follows from the clones' bodies review above.
 
