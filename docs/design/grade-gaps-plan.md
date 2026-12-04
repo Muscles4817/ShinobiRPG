@@ -773,3 +773,72 @@ player.
   any start.
 - Settle which of gifts and notes owns each born quality, and retire or repurpose the overlap
   (sprinter, frail).
+
+## Content review: bestiary animals (to review ?)
+
+The 40 animals and chakra beasts (`content/shared/bestiary/`, plus each pack's own), read
+against the decided scale: **real animals**, ordinary people E to D (D the peak of ordinary
+people), chakra users beyond them from about C/B. Strength / speed / stamina / perception now,
+then a rough real reading.
+
+### Plain animals
+
+| Animal                                          | Now               | Size, health   | Real reading (proposed)                                                      |
+| ----------------------------------------------- | ----------------- | -------------- | ---------------------------------------------------------------------------- |
+| grey wolf                                       | 6 / 10 / 10 / 12  | human ×0.7     | strength C, speed B, stamina B (they run all day), nose B                    |
+| wolf pack leader                                | 8 / 10 / 10 / 12  | human ×0.9     | as the wolf, a step stronger                                                 |
+| wild dog                                        | 6 / 11 / 10 / 13  | human ×0.6     | strength D, speed C, stamina C                                               |
+| guard dog                                       | 9 / 13 / 11 / 15  | human ×0.6     | strength C, speed C, nose B                                                  |
+| poacher's hound (original)                      | 7 / 10 / 8 / 10   | human ×0.6     | as the guard dog                                                             |
+| wild boar                                       | 10 / 8 / 9 / 6    | human ×0.8     | strength C, speed C (a boar outruns a man), stamina C                        |
+| ash-wood boar (original)                        | 14 / 9 / 12 / 8   | human ×1.4     | as the wild boar; the same body as the ash-fell bear                         |
+| striped hyena                                   | 7 / 6 / 7 / 5     | human ×0.7     | strength C (the bite), speed C, stamina B                                    |
+| old cave bear                                   | 28 / 11 / 17 / 13 | human ×1.7     | strength A, speed B over a short dash, stamina B; **large**                  |
+| ash-fell bear (original)                        | 14 / 9 / 12 / 8   | human ×1.4     | a bear: as the cave bear; **large**                                          |
+| desert lion                                     | 11 / 9 / 7 / 9    | human ×1.1     | strength A−, speed B in a burst, **stamina D** (a cat tires fast); **large** |
+| forest tiger                                    | 16 / 12 / 10 / 11 | human ×1.4     | strength A, speed B in a burst, stamina D; **large**                         |
+| reef shark                                      | 14 / 13 / 12 / 13 | human ×1.2     | strength B, speed B in water; **large**                                      |
+| mountain eagle                                  | 4 / 20 / 8 / 22   | human ×0.5     | speed A (the stoop), eyes A, strength D (talons)                             |
+| marsh viper, sand viper                         | 2 / 15 and 8 / 4  | human ×0.3     | a strike at B speed; the sand viper should match the marsh one               |
+| giant salamander, shore crab                    | 13–14 / 4 / 15–16 | human ×0.9–1.3 | slow and strong: read right; the salamander **large**                        |
+| hornet swarm, centipede, moray, tanuki, macaque | small bodies      | ×0.4–0.8       | read right in shape; a macaque is stronger than a man for its size (D)       |
+
+### Chakra beasts
+
+Animals changed by chakra should sit **above** their plain kin, as chakra users sit above
+ordinary people. Mostly they do (the ember-tusk boar 15 / 10 / 14 over the wild boar), but:
+
+- **The moss-backed bear (a chakra beast, huge) has strength 24 B; the plain old cave bear has
+  28 A.** The changed bear is the weaker. Lift it above any plain bear.
+- The thunder-kite (speed 20) is no faster than the plain mountain eagle (20).
+- Once plain animals rise to their real bodies, every chakra beast must rise with them.
+
+### Problems
+
+- **Most animals read as people**, a grade or two under life: wolves, dogs, boars, hyenas and big
+  cats sit at athletic-human D in speed and strength.
+- **Two bears on two scales**: the cave bear's strength 28 against the ash-fell bear's 14. And the
+  original pack's ash-fell bear and ash-wood boar share one body.
+- **Big animals don't use size**: bears, lion, tiger, shark and the giant salamander are `human`
+  size with a bigger health scale; `large` gives toughness and weight the rules already use.
+- **Stamina should say what kind of hunter it is**: cats burst and tire, dogs, wolves and hyenas
+  run you down. With breath as the clock (`rules/breath.ts`), a lion that gasps after a dash and
+  a wolf pack that never tires are two different fights, as in life.
+- **What they lack is already right**: low taijutsu (no skilled guard), intellect 2 (no reads,
+  no plan), cowardice in many. Keep it: that is what lets a chakra user win against a body
+  stronger than theirs.
+
+### Danger moves with them
+
+Real bodies make animals more dangerous to a fresh genin: a wolf pack at speed and stamina B is
+no longer petty. Re-set `danger` from the new bodies (the bestiary bench fights each at the scale
+its danger means), and keep health low where the animal is small (a kunai still ends a wolf).
+
+### Proposed direction
+
+- Raise plain animals to their real bodies, with stamina by how they hunt.
+- One body per animal across the bestiary, companions and packs (bears agree; wolves agree with
+  the companion wolf).
+- `size: 'large'` for bears, big cats, sharks and the giant salamander.
+- Chakra beasts above their kin.
+- Re-set animals' danger after the change.
