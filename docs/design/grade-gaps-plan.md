@@ -15,6 +15,11 @@ Related: the defence question in `docs/design/clones-and-element-variants-plan.m
 - **S is the jump: beyond human.** S speed blitzes C and below, B fights for its life to keep up,
   A is clearly slower but stays in the mix. S spans a wide range (40 to 60), and climbing within
   it keeps mattering. Reaching S should feel huge.
+- **Shinobi are superhuman from about C/B (decided).** Not normal people: from about C or B a
+  shinobi's body is beyond any ordinary human's. So S is the jump _among shinobi_, not the first
+  step past human. The body grade words (`GRADE_WORDS.body`: C fine athlete, B national class,
+  A world class, S beyond human) read the scale against ordinary people and should be reworded to
+  match: roughly D the peak of ordinary people, C and B beyond them, S beyond other shinobi.
 - **Stamina is the pursuer's weapon.** An S-stamina fighter can keep pressing in taijutsu and win
   by the other tiring first. The answer is creativity: a quick counter and out, a substitution
   and hiding, a trap. (Direction for substitutions: later, a swap leaves the foe not knowing where
@@ -412,11 +417,12 @@ Animals are read on the same human scale, and mostly read as people:
 - **A lion as strong as a fit genin and slower than Lee; a wolf with an athletic human's speed.**
   Real animals are beyond human in speed or strength (S on this scale). Under today's maths that
   would blitz genin; under the proposed S rule it still would.
-- **A decision to make** (?): animals as they are in life, with beyond-human bodies made fair by
-  what they lack (no arts or skill, so no skilled guard and no reads; a low mind and judgement;
-  trickable, trappable, they flee), so a genin is right not to meet a lion head-on in the open;
-  or animals tuned to their danger, unreal in body. Leaning towards the first, after the grade
-  change lands, since "the body is born" should hold for animals too.
+- **Decided: real animals**, with bodies as they are in life, made fair by what they lack (no
+  arts or skill, so no skilled guard and no reads; a low mind and judgement; trickable,
+  trappable, they flee), with the understanding that shinobi are superhuman from about C/B. So
+  a wolf or a lion is beyond ordinary people (around C to B in speed or strength, a bear's
+  strength higher), a genin is right not to meet a lion head-on in the open, and a seasoned
+  chūnin or jōnin can. Lands with the grade change, since today's maths would let them blitz.
 - **Big animals don't use size.** The cave bear, lion and shark are `human` size with a bigger
   `healthScale`; `size: 'large'` (`rules/size.ts`) already gives toughness, weight in a step and a
   harder body to hold off. Only the chakra beasts (moss-backed bear, sand-sea turtle, serpents)
@@ -429,5 +435,44 @@ Animals are read on the same human scale, and mostly read as people:
   archetype, varied by village and by person.
 - Pooled sensei foes: a body drawn per foe, leaning by their art.
 - Samurai, soldiers and mercenaries: a trained fighter's body (D, stamina D–C).
-- Big animals get `size`; decide how real animal bodies are.
+- Big animals get `size`; animal bodies are set as they are in life (decided), on the reworded scale.
 - Re-tune danger bands alongside the graduate floor.
+
+## Content review: duelists (to review ?)
+
+The versus-only fighters (`packs/naruto/duelists/`): 86, all in the fan pack (genin 7, chūnin 12,
+jōnin 47, kage 20). The original pack has none. Strength / speed / stamina.
+
+**What reads right.**
+
+- The fastest bodies are the right people: the Fourth Raikage A (48 S), Itachi (38), Mifune and
+  Tobi (34), Hashirama, Madara, Minato, Tobirama, Shisui and Hanzō (30), Deidara, Konan,
+  Kimimaro and Sakumo (28). Minato's real speed is his teleport perk, so A in body is right.
+- Bulk costs speed: Jirōbō (30 / 12 / 28), Akatsuchi, Gōtetsu, Jūgo, Han.
+- The S stamina all has a source: Hidan (50, immortal), Killer B (44, a jinchūriki), Kakuzu (40,
+  his hearts). Consistent with S as the jump, as long as the source is why.
+- Gaara's weak body (6 / 9 / 10, taijutsu 3) is deliberate: the sand fights for him.
+
+**Problems.**
+
+- **Templated bodies, mostly Suna**: Baki 23 / 23 / 23 (perception 23 too), Sasori 23 / 23 / 23,
+  Temari 10 / 10 / 10 (perception 10), Rasa and the Third Kazekage both 14 / 15 / 16, Darui
+  20 / 24 / 24 (perception 24). Written from grade values, not as people.
+- **Legends undersold in speed**: Jiraiya 18 C and Tsunade 18 C (Sannin, who in canon keep up
+  with kage-level fights), Mei 13 C. Under "superhuman from C/B", B is the least for a Sannin.
+  Tsunade's strength (26 B) is fine if her monstrous strength comes from her technique, which it
+  should, as a boost.
+- **Below the jōnin floors**: Tsuru (10 / 11), Tsuzuri (9 / 11 / 11), Oboro Kasumi
+  (9 / 12 / 11) and Shizune's strength 9: D bodies and D stamina in serving jōnin.
+- **Age again**: Chiyo (strength 5 E), Ōnoki (8 / 12 stamina), Danzō. If old age is why, it
+  wants a rule (see the jōnin review), not just low numbers.
+- **The original pack has no duelists**: versus there is the authored cast only.
+
+**Proposed direction.**
+
+- Draw real bodies for the templated duelists (Baki, Sasori, Temari, Rasa, the Third Kazekage,
+  Darui), each by who they are.
+- Jiraiya and Tsunade to B speed at least; Mei to B.
+- Tsuru, Tsuzuri, Oboro to the jōnin floor in stamina, unless age or illness is the point.
+- Settle age, then Chiyo, Ōnoki and Danzō by that rule.
+- With "superhuman from C/B", re-read every duelist on the reworded scale before tuning.
