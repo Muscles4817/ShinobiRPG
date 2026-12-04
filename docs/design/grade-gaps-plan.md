@@ -720,3 +720,56 @@ academy file (a step is +2 to a stat, dearer as it climbs, `systems/profile/deve
 - Civilian: a small body focus from work (strength, stamina), keeping the self-taught floor.
 - Consider a sheltered or wealthy upbringing (body down a little, money or standing up).
 - Re-read early training's size after the graduate floor moves.
+
+## Content review: gifts and flaws (to review ?)
+
+The academy file's known talent (`systems/profile/gifts.ts`), taken per stat: **gifted** (talent
+at least 1.3), **prodigy** (at least 1.6, the genius of the year only) or **flawed** (at most
+0.65; starts 1 lower, gives back 2 development points). Talent multiplies growth and sets the
+limit: `limit = start + talent × (start × share + step)` (`stats/limits.ts`), with speed a fixed
+step (share 0, step 5) and strength and stamina a share of the start (1.1 and 1).
+
+What a gift is worth on a body stat, from the median man's start (8.5; the median woman's
+strength 6 in brackets):
+
+|                     | Speed limit                | Strength limit | Stamina limit |
+| ------------------- | -------------------------- | -------------- | ------------- |
+| flawed              | 10.8 (from a start of 7.5) | 12.9           | 12.4          |
+| ordinary talent (1) | 13.5                       | 17.9 (12.6)    | 17.0          |
+| gifted (1.3)        | 15.0                       | 20.7 (14.6)    | 19.6          |
+| prodigy (1.6)       | 16.5                       | 23.5 (16.6)    | 22.1          |
+
+**Problems.**
+
+- **A gift barely moves speed's limit.** Speed's room is a fixed step times talent, so gifted is
+  +1.5 over ordinary and prodigy +3: **a gift in speed is the weakest speed lever in the game**,
+  below the sprinter talent (+3) and well below the slight build (+6), and even the genius's
+  prodigy gift only equals sprinter. Under "speed is born", a born gift for speed should be the
+  strongest lever there is. (Talent still speeds growth, but growth eases near the limit, so a
+  low limit is what binds.)
+- **Strength and stamina gifts depend on the start.** The room is a share of where you began, so
+  a gifted woman's strength (14.6) stays below an ordinary man's (17.9), and a gift on a low
+  start does little. A gift should promise somewhere to go whatever the start (the fixed step
+  proposed for stamina and strength in the builds and talents review fixes this too).
+- **Two systems say the same thing.** A gift in speed and the sprinter talent; a flaw in stamina
+  or strength and the frail talent; a gift in stamina and the hard worker. Decide which says what:
+  gifts are per-stat talent (how fast and how far), so the born body belongs there; the notes
+  should then be things a gift can't say (a first step quicker than the rest, a body that
+  recovers, a frame beyond the build).
+- **Flaws read right**: a flawed body stat is the deliberate E the floor allows (a frail body, a
+  slow one), it starts low, grows slowly, stops early, and pays for itself in points elsewhere.
+
+**Where the player's speed can reach today**, for comparison with the cast: a median start with
+ordinary talent tops out around 13.5 (C). Only stacking a high born roll, the slight build, the
+sprinter note and a prodigy's gift reaches A; Lee's B to A is out of reach for almost every
+player.
+
+**Proposed direction.**
+
+- Make talent the main lever on speed: scale speed's room by talent more steeply (or a gift adds
+  to the speed limit directly), so gifted is about a grade over ordinary and prodigy two, above
+  any build.
+- Give strength and stamina room a fixed step as well as the share, so gifts promise growth from
+  any start.
+- Settle which of gifts and notes owns each born quality, and retire or repurpose the overlap
+  (sprinter, frail).
