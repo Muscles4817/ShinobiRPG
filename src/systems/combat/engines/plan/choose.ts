@@ -2,16 +2,10 @@ import type { Rng } from '@/core';
 
 import type { CombatTechnique, RangeBand } from '../../contract';
 import { isTrump, lastDitch, outmatched } from '../../rules/trumps';
-import {
-  hasVerb,
-  isHarmful,
-  isHindering,
-  isPinned,
-  isWounding,
-  techniquePower,
-} from '../../rules/verbs';
+import { hasVerb, isHarmful, isHindering, isPinned, isWounding } from '../../rules/verbs';
 import { isOffence, playable, slotted, type Card } from './cards';
 import { partnered } from './combo';
+import { chakraWorth } from '../../rules/worth';
 import { spendsReserve } from './pacing';
 import { readsInTheMoment } from './judgement';
 import { cardWorth } from './worth';
@@ -54,7 +48,7 @@ const DAZE_WORTH_SHARE = 0.5;
 function jutsu(cards: readonly Card[], test: (t: CombatTechnique) => boolean): Card | undefined {
   return cards
     .flatMap((c) => (c.kind === 'jutsu' && test(c.technique) ? [c] : []))
-    .sort((a, b) => techniquePower(b.technique) - techniquePower(a.technique))[0];
+    .sort((a, b) => chakraWorth(b.technique) - chakraWorth(a.technique))[0];
 }
 
 /** A move technique that would take them somewhere else: footwork, like a step. */

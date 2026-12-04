@@ -51,11 +51,6 @@ export function makingFor(fighter: PlanFighter, band: RangeBand): Card | null {
   return goal === undefined || goal === band ? null : footworkTowards(fighter, band, goal);
 }
 
-/** Where this fighter is strongest: their model's home (`fighterModel.ts`). */
-export function strongestBand(fighter: PlanFighter): RangeBand {
-  return homeOfFighter(fighter);
-}
-
 /**
  * With nothing slotted to play: home, when the kit can't attack from here or a clearly
  * stronger attack waits there; else a plain blow up close or a kunai from further off.

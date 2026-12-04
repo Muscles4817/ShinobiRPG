@@ -1,7 +1,7 @@
 import type { Rng } from '@/core';
 
 import { repeatWeight } from '../../rules/familiarity';
-import { techniquePower } from '../../rules/verbs';
+import { chakraWorth } from '../../rules/worth';
 import { beats, seenDefence, walksInto } from './adapt';
 import { cardId, isOffence, type Card } from './cards';
 import { beatsWeight, readsInTheMoment, worthSharpness } from './judgement';
@@ -38,7 +38,7 @@ export interface Weighed {
 }
 
 function baseWeight(card: Card): number {
-  if (card.kind === 'jutsu') return Math.max(BASIC_WEIGHT, techniquePower(card.technique) / 2);
+  if (card.kind === 'jutsu') return Math.max(BASIC_WEIGHT, chakraWorth(card.technique) / 2);
   return card.kind === 'step' ? STEP_WEIGHT : BASIC_WEIGHT;
 }
 

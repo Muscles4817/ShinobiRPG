@@ -4,7 +4,7 @@ import type { CombatTechnique } from '../../contract';
 import { shapeOf } from '../../gearContract';
 import { isBodyMove, maxBreath, type BodyArt } from '../../rules/breath';
 import { familiarScale, repeatWeight } from '../../rules/familiarity';
-import { hasVerb, techniquePower } from '../../rules/verbs';
+import { harmPower, hasVerb } from '../../rules/verbs';
 import { beats, seenDefence, walksInto } from './adapt';
 import { cardId, playable, type Card } from './cards';
 import { canTarget } from './gate';
@@ -74,7 +74,7 @@ export function defaultRepertoire(
 ): string[] {
   const moves = f.techniques
     .filter((t) => fitsRepertoire(t) && t.discipline === art)
-    .sort((a, b) => techniquePower(b) - techniquePower(a));
+    .sort((a, b) => harmPower(b) - harmPower(a));
   const firsts = moves.filter(
     (t, i) => moves.findIndex((m) => styleOf(jutsu(m)) === styleOf(jutsu(t))) === i,
   );
@@ -117,7 +117,7 @@ export function styleMoves(f: PlanFighter): CombatTechnique[] {
 /** What a card is weighed as on instinct: a strike that plays a style, as the best of its moves. */
 export function standIn(f: PlanFighter, card: Card): Card {
   if (card.kind !== 'strike') return card;
-  const [best] = styleMoves(f).sort((a, b) => techniquePower(b) - techniquePower(a));
+  const [best] = styleMoves(f).sort((a, b) => harmPower(b) - harmPower(a));
   return best ? jutsu(best) : card;
 }
 
@@ -133,7 +133,7 @@ const STRIKE_POWER = 8;
  * instinct uses overrates a daze), past a seen defence or into one, for a feel that reads them.
  */
 function fitness(round: Round, self: PlanFighter, foe: PlanFighter, card: Card): number {
-  const power = card.kind === 'jutsu' ? techniquePower(card.technique) : STRIKE_POWER;
+  const power = card.kind === 'jutsu' ? harmPower(card.technique) : STRIKE_POWER;
   const reads = READS_DEFENCES.includes(feelOf(self));
   const seen = reads
     ? seenDefence(round.reads, foe, distanceBetween(round, self.id, foe.id))

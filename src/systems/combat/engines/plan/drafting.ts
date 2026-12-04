@@ -4,7 +4,7 @@ import { hasVerb, isHindering, isWounding } from '../../rules/verbs';
 import { findCard, slotLimit, type Card } from './cards';
 import { defaultLoadout, defaultReadiness, type PlanShape } from './defaults';
 import type { PlayerOrder } from './planningShape';
-import { strongestBand } from './stepping';
+import { homeOfFighter } from './fighterModel';
 import type { Loadout, PlanFighter, Slot } from './state';
 
 /**
@@ -20,7 +20,7 @@ function shapeOf(fighter: PlanFighter, order: PlayerOrder): PlanShape {
     case 'press':
       return { home: 'close' };
     case 'distance': {
-      const best = strongestBand(fighter);
+      const best = homeOfFighter(fighter);
       return { home: best === 'close' ? 'mid' : best };
     }
     case 'setup':

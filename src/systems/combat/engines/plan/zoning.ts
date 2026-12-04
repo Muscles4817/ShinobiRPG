@@ -4,7 +4,8 @@ import { payFor } from './effort';
 import { alive } from '../../rules/body';
 import { fighterModel } from './fighterModel';
 import { RANGE_BANDS } from '../../rules/range';
-import { effectsOf, isWounding, techniquePower } from '../../rules/verbs';
+import { effectsOf, isWounding } from '../../rules/verbs';
+import { chakraWorth } from '../../rules/worth';
 import { holdOffReason } from '../../rules/zoning';
 import { strike, volley } from './arms';
 import { cardId, findCard, fitsBand, kitCards, playable, type Card } from './cards';
@@ -59,7 +60,7 @@ export function holdOffAt(fighter: PlanFighter, band: RangeBand): Card | null {
 function strongest(cards: readonly Card[]): JutsuCard | undefined {
   return cards
     .flatMap((c) => (c.kind === 'jutsu' ? [c] : []))
-    .sort((a, b) => techniquePower(b.technique) - techniquePower(a.technique))[0];
+    .sort((a, b) => chakraWorth(b.technique) - chakraWorth(a.technique))[0];
 }
 
 /**

@@ -9,14 +9,7 @@ import { dispelChance, searchChance } from '../../rules/conditions';
 import { canAttackFrom, hasTrait } from '../../rules/kit';
 import { RANGE_BANDS } from '../../rules/range';
 import { isTrump, outmatched } from '../../rules/trumps';
-import {
-  hasVerb,
-  isHarmful,
-  isHindering,
-  isWounding,
-  opensOf,
-  techniquePower,
-} from '../../rules/verbs';
+import { hasVerb, isHarmful, isHindering, isWounding, opensOf } from '../../rules/verbs';
 import {
   meansMissing,
   cardId,
@@ -31,6 +24,7 @@ import { fightsBySummons } from './calling';
 import { callsOf } from './calls';
 import { climbOrder, isStill } from './climbing';
 import { kitSlots } from './kitSlots';
+import { chakraWorth } from '../../rules/worth';
 import { withEnablers } from './enablers';
 import { styleMoves } from './repertoire';
 import { opponentsOf } from './senses';
@@ -51,7 +45,7 @@ import { plainSlots, type Loadout, type PlanFighter, type Slot } from './state';
 function strongest(pool: readonly Card[], test: (t: CombatTechnique) => boolean): Card[] {
   return pool
     .flatMap((c) => (c.kind === 'jutsu' && test(c.technique) ? [c] : []))
-    .sort((a, b) => techniquePower(b.technique) - techniquePower(a.technique));
+    .sort((a, b) => chakraWorth(b.technique) - chakraWorth(a.technique));
 }
 
 /**

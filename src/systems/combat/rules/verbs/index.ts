@@ -12,6 +12,7 @@ export {
   primaryEffect,
   resistOf,
   techniquePower,
+  harmPower,
   type EffectUse,
 } from './use';
 export { upgradeTechnique } from './legacy';

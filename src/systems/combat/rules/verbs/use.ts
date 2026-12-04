@@ -140,9 +140,22 @@ export function primaryEffect(technique: CombatTechnique): TechniqueEffect {
   return first;
 }
 
-/** How strong a technique is, for choosing between them: its leading effect's power. */
+/**
+ * A technique's leading effect's power: what the shelved engines read a technique by
+ * (`primaryEffect`). The plan engine weighs a technique by all it does (`chakraWorth`) or how
+ * hard it hits (`harmPower`).
+ */
 export function techniquePower(technique: CombatTechnique): number {
   return primaryEffect(technique).power;
+}
+
+/** How hard a technique hits: the power of every effect that wounds, together. */
+export function harmPower(technique: CombatTechnique): number {
+  return technique.effects.reduce(
+    (sum, e) =>
+      e.verb === 'damage' || e.verb === 'area' || e.verb === 'break' ? sum + e.power : sum,
+    0,
+  );
 }
 
 /** The first effect aimed at a foe: whether the technique lands is decided against it. */
