@@ -957,3 +957,49 @@ step for a ladder (`rules/verbs/ladders.ts`): the Gates 15%, 25%, 40%, 55%, 70%,
   B body doesn't reach S too easily; the Gates should stay the main road there.
 - Which empowers would need a body need under the proposal above (the Gates certainly; a
   jinchūriki's cloak no, the beast pays; Sage Mode perhaps stamina).
+
+## Content review: gear's effect on the body (to review ?)
+
+Gear never adds to a stat (decision 18); it changes how the body's stats are used. Where the
+body comes in (`rules/armour.ts`, `rules/weapons.ts`, `rules/weaponClasses.ts`):
+
+- **Armour slows**: a share of speed (light 0, flak 10%, heavy 25%, plate 40%) for a wearer with
+  no strength, carried off in proportion to strength and wholly at 40 (`STRENGTH_CARRIES`, S).
+- **A cut's power** is the weapon art at the blade's mastery (60%) and the body (40%): the
+  average of strength and speed, **the same for every class** of blade.
+- **A blunt blow** is the art (60%) and strength (40%).
+- **A throw** is the art and perception (aim); the body adds nothing.
+- **A weapon's speed in the hand** (−1 slow to +2 very fast) makes its blows arrive 4% faster per
+  step; nothing else about the wielder's body matters to which weapon they carry.
+
+**What reads right.**
+
+- Gear changes the cards, not the stats: the body stays what it was born and trained to be.
+- Strength carrying armour is the right idea.
+
+**Problems.**
+
+- **Armour costs speed where it should mostly cost breath.** A trained wearer in armour loses
+  some quickness, but the real price of weight is tiring sooner. Today plate takes up to 40% of
+  speed and no breath at all. With breath as the fight's clock (`rules/breath.ts`), armour should
+  drain breath faster (eased by stamina and strength) and slow a little, so heavy armour is a
+  choice to win early or be ground down, as the stamina notes want.
+- **Only S strength carries armour freely.** With chakra users superhuman from about C/B, a B
+  samurai (strength 24) still loses 16% of speed in plate. If armour moves to breath, this
+  matters less; otherwise lower the carrying threshold to where a seasoned chakra user stands.
+- **Every blade draws on the body alike.** A light blade and a greatsword both use the average of
+  strength and speed. A light blade should lean on speed, a greatsword, polearm or club on
+  strength, so a weapon suits a body (a strong, slow fighter to a greatsword; a quick one to a
+  tantō).
+- **Heavy weapons ask no strength.** A weak wielder swings a greatsword with full skill; its weight
+  shows only as a slightly slower arrival. Either a strength need on heavy weapons and their forms
+  (with the body need proposed for techniques), or a wielder under the weapon's weight is clumsy
+  (slower still, less guard).
+- **Strength adds nothing to a throw.** Fine for shuriken and senbon (aim is everything); heavier
+  thrown weapons (a large shuriken, a thrown axe) could take a share of strength.
+
+**Proposed direction.**
+
+- Armour costs breath first and speed a little, eased by stamina and strength.
+- Each weapon class mixes the body its own way (speed for light blades, strength for heavy).
+- Heavy weapons ask for strength, or punish a wielder who lacks it.
