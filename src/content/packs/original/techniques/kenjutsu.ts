@@ -96,6 +96,8 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'Vanish into the flash of your own blade, then come out of it edge first.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    // Gone in the flash and out of it beside them: it reaches a foe at mid as well.
+    reach: ['close', 'mid'],
     effects: [
       { verb: 'conceal', power: 10, scaling: { drive: ['kenjutsu', 'speed'] } },
       { verb: 'damage', power: 20 },

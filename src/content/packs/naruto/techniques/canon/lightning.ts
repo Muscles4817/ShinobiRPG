@@ -44,6 +44,8 @@ export const CANON_LIGHTNING: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     element: 'lightning',
     needs: { weapon: 'blade', nature: 'lightning' },
+    // The lightning vortex rears past the blades: it catches foes at mid as well.
+    reach: ['close', 'mid'],
     effects: [
       { verb: 'area', power: 20, size: 'wide' },
       { verb: 'knock', power: 8, to: 'mid' },
