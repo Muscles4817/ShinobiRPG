@@ -4,7 +4,8 @@ import { voiceLine } from '../../rules/narration';
 import type { ToldEvent } from '../../storyContract';
 import { toldIn } from '../../storyFold';
 import { tell, type Cast, type Told } from '../../rules/telling';
-import { sceneTags, type SceneTag } from './scene';
+import { fits, textOf, withClaims, type Facts, type Template } from './claims';
+import { lowOf, sceneTags, type SceneTag } from './scene';
 import type { Round } from './state';
 
 /**
@@ -16,7 +17,10 @@ import type { Round } from './state';
  * which is all the memory there is. When the same fighter does the same thing again, a bank's
  * `again` lines say so ("You search again, and still find no one."). A bank may keep lines for
  * where the moment is (`scene.ts`: the ground, a spar, a beast, someone near the end); a fresh
- * one of those is preferred most of the time, and the general lines fill in.
+ * one of those is preferred most of the time, and the general lines fill in. A template may
+ * declare what its words claim (`claims.ts`: someone moved, no guard, a pool running low, a
+ * cause…); one whose claims the moment's facts don't bear out is passed over, and the line told
+ * carries its claims for the honesty check.
  */
 
 /** How far back the story remembers what it has said. */
@@ -39,6 +43,8 @@ export interface Moment {
   readonly tags?: readonly SceneTag[];
   /** The longer memory for scene lines (`SCENE_MEMORY`); the recent lines when absent. */
   readonly earlier?: readonly ToldEvent[];
+  /** What a template's claims are held to (`claims.ts`). */
+  readonly facts?: Facts;
 }
 
 /** A moment in the log, the same each time for this place in this fight. */
@@ -50,12 +56,21 @@ export function momentOf(round: Round, who: string): Moment {
     recent: said.slice(-RECENT_LINES),
     tags: sceneTags(round, who),
     earlier: said,
+    facts: {
+      low: Object.fromEntries(round.fighters.map((f) => [f.id, lowOf(f)])),
+      down: round.fighters.filter((f) => f.health <= 0).map((f) => f.id),
+    },
   };
 }
 
 /** The same moment, for a second pick within it (a verb, a guard). */
 export function within(moment: Moment, part: string): Moment {
   return { ...moment, key: `${moment.key}:${part}` };
+}
+
+/** The same moment, knowing more about the beat being told (a guard, a cause, a move). */
+export function knowing(moment: Moment, facts: Facts): Moment {
+  return { ...moment, facts: { ...moment.facts, ...facts } };
 }
 
 /** A plain pick by the moment, with no memory: for words that aren't a whole template. */
@@ -66,7 +81,7 @@ export function pick<T>(moment: Moment, bank: readonly T[]): T {
 }
 
 /** Lines for some of the places a moment can be (`scene.ts`). */
-export type SceneLines = Partial<Readonly<Record<SceneTag, readonly string[]>>>;
+export type SceneLines = Partial<Readonly<Record<SceneTag, readonly Template[]>>>;
 
 /**
  * Lines that tell one kind of beat, how to tell it when the same fighter repeats it, and lines
@@ -74,8 +89,8 @@ export type SceneLines = Partial<Readonly<Record<SceneTag, readonly string[]>>>;
  */
 export interface Bank {
   readonly id: string;
-  readonly lines: readonly string[];
-  readonly again?: readonly string[];
+  readonly lines: readonly Template[];
+  readonly again?: readonly Template[];
   readonly scene?: SceneLines;
 }
 
@@ -117,12 +132,28 @@ function usedIn(voices: readonly string[], id: string): number[] {
   return voices.filter((v) => v.startsWith(prefix)).map((v) => Number(v.slice(prefix.length)));
 }
 
-function freshAmong(moment: Moment, used: readonly number[], size: number): number {
-  if (new Set(used).size < size) return freshIndex(moment.key, size, used);
+const everyIndex = (size: number): number[] => Array.from({ length: size }, (_, i) => i);
+
+/** The templates of a bank of this size (by index) not among the allowed. */
+function barredFrom(size: number, allowed: readonly number[]): number[] {
+  return everyIndex(size).filter((i) => !allowed.includes(i));
+}
+
+/**
+ * Of the allowed templates (by index, of `size`), one not used lately, by the moment's hash;
+ * when every one has been, the one used longest ago.
+ */
+function freshAmong(
+  moment: Moment,
+  used: readonly number[],
+  { allowed, size }: { readonly allowed: readonly number[]; readonly size: number },
+): number {
+  const usedHere = used.filter((i) => allowed.includes(i));
+  if (new Set(usedHere).size < allowed.length) {
+    return freshIndex(moment.key, size, [...used, ...barredFrom(size, allowed)]);
+  }
   const lastUse = (i: number) => used.lastIndexOf(i);
-  return Array.from({ length: size }, (_, i) => i).reduce((a, b) =>
-    lastUse(b) < lastUse(a) ? b : a,
-  );
+  return allowed.reduce((a, b) => (lastUse(b) < lastUse(a) ? b : a), allowed[0] ?? 0);
 }
 
 /**
@@ -130,21 +161,32 @@ function freshAmong(moment: Moment, used: readonly number[], size: number): numb
  * one used longest ago.
  */
 export function freshPick(moment: Moment, id: string, size: number): number {
-  return freshAmong(moment, usedIn(recentVoices(moment), id), size);
+  const used = usedIn(recentVoices(moment), id);
+  return freshAmong(moment, used, { allowed: everyIndex(size), size });
+}
+
+/** The templates (by index) whose claims the moment's facts bear out. */
+function fitting(moment: Moment, lines: readonly Template[], cast: Cast): number[] {
+  return everyIndex(lines.length).filter((i) => {
+    const line = lines[i];
+    return line !== undefined && fits(line, cast, moment.facts ?? {});
+  });
 }
 
 /** Which template a pick chose: the lines it came from (by id) and its place among them. */
 export interface Chosen {
   readonly id: string;
   readonly index: number;
-  readonly template: string;
+  readonly template: Template;
+  /** No template of the bank fit the moment's facts: this one is a fallback (`claims.ts`). */
+  readonly unfit?: true;
 }
 
 /**
  * A line kept for one of the moment's scenes, most particular first, not said within the
  * scene memory, if there is one. The longer memory is read only when the bank has lines here.
  */
-function sceneChoice(moment: Moment, bank: Bank): Chosen | null {
+function sceneChoice(moment: Moment, bank: Bank, cast: Cast): Chosen | null {
   const scene = bank.scene;
   if (!scene || !moment.tags?.length) return null;
   if (hashString(`${moment.key}:scene`) % SCENE_PICKS === 0) return null;
@@ -155,8 +197,9 @@ function sceneChoice(moment: Moment, bank: Bank): Chosen | null {
     voices ??= (moment.earlier ?? moment.recent).flatMap(voicesOf);
     const id = `${bank.id}-${tag}`;
     const used = usedIn(voices, id);
-    if (new Set(used).size >= lines.length) continue;
-    const index = freshIndex(moment.key, lines.length, used);
+    const allowed = fitting(moment, lines, cast).filter((i) => !used.includes(i));
+    if (allowed.length === 0) continue;
+    const index = freshIndex(moment.key, lines.length, barredFrom(lines.length, allowed));
     return { id, index, template: lines[index] ?? '' };
   }
   return null;
@@ -166,27 +209,40 @@ function sceneChoice(moment: Moment, bank: Bank): Chosen | null {
  * The template a moment tells a beat with: a repeat's words when the same fighter just did it,
  * else a fresh line for the scene when there is one, else a fresh general line.
  */
-export function choose(moment: Moment, bank: Bank, cast?: Cast): Chosen {
-  const again = cast && bank.again && repeated(moment, bank, cast) ? bank.again : null;
-  const scened = again ? null : sceneChoice(moment, bank);
+export function choose(moment: Moment, bank: Bank, cast: Cast = {}): Chosen {
+  const repeating = bank.again && repeated(moment, bank, cast) ? bank.again : null;
+  const again = repeating && fitting(moment, repeating, cast).length > 0 ? repeating : null;
+  const scened = again ? null : sceneChoice(moment, bank, cast);
   if (scened) return scened;
   const voices = recentVoices(moment);
   const id = again ? `${bank.id}-again` : bank.id;
   const lines = again ?? bank.lines;
-  const index = freshAmong(moment, usedIn(voices, id), lines.length);
+  // Some template must fit: a bank whose every line claims something is told only where its
+  // caller knows that holds. If none does, the first is told and marked unfit, which the
+  // honesty check fails on (`banks.test.ts` holds every bank to it).
+  const allowed = fitting(moment, lines, cast);
+  const index = freshAmong(moment, usedIn(voices, id), { allowed, size: lines.length });
   const template = lines[index];
   if (template === undefined) throw new Error(`Narration bank ${bank.id} is empty`);
-  return { id, index, template };
+  return { id, index, template, ...(allowed.length === 0 ? { unfit: true as const } : {}) };
+}
+
+/** A chosen template told with the cast, marked with where it came from and what it claims. */
+export function toldChosen({ id, index, template, unfit }: Chosen, cast: Cast): string {
+  const line = voiceLine(tell(textOf(template), cast), `${id}.${index}`);
+  return withClaims(line, template, cast, unfit === true);
 }
 
 /** A fresh template from the bank, told with the cast and marked with where it came from. */
 export function told(moment: Moment, bank: Bank, cast: Cast): string {
-  const { id, index, template } = choose(moment, bank, cast);
-  return voiceLine(tell(template, cast), `${id}.${index}`);
+  return toldChosen(choose(moment, bank, cast), cast);
 }
 
 /** A fresh word from a bank of words (a verb), marked so it rests a while once used. */
-export function freshWord(moment: Moment, bank: Bank): { word: string; mark: string } {
+export function freshWord(
+  moment: Moment,
+  bank: { readonly id: string; readonly lines: readonly string[] },
+): { word: string; mark: string } {
   const index = freshPick(moment, bank.id, bank.lines.length);
   return { word: bank.lines[index] ?? bank.lines[0] ?? '', mark: `${bank.id}.${index}` };
 }

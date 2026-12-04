@@ -60,7 +60,7 @@ function arrive(
   }, stepped);
 }
 
-const KEPT_UP = '{b} keep{b.s} pace with {a.them}.';
+const KEPT_UP = '{b} keep{b.s} pace with {a}.';
 
 /**
  * Drawing back from more than one foe up close, each of the others gets a chance to keep pace

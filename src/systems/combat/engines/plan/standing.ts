@@ -1,6 +1,7 @@
 import { clamp } from '@/core';
 
 import type { CombatTechnique } from '../../contract';
+import { alive } from '../../rules/body';
 import { bracedResist } from '../../rules/commitment';
 import { causeLine } from '../../rules/causes';
 import { sizeGap } from '../../rules/size';
@@ -8,7 +9,7 @@ import { tell } from '../../rules/telling';
 import { driveOf, effectsOf, resistOf } from '../../rules/verbs';
 import { committedTo } from './commitment';
 import type { Turn } from './senses';
-import { say, type PlanFighter, type Round } from './state';
+import { fighterIn, say, type PlanFighter, type Round } from './state';
 
 /**
  * Holding your ground against a blast (adopted for every fight; the owner's decision in `docs/design/combat-ai-plan.md` Part 13b): a wide area throws back only those
@@ -48,6 +49,9 @@ export function whoIsThrown(
   let told = round;
   const thrown = caught.filter((f) => {
     if (!turn.rng.chance(holdChance(turn.actor, f, t))) return true;
+    // One the blast put down has had their fall told; only the standing keep their feet.
+    const now = fighterIn(round, f.id);
+    if (!now || !alive(now)) return false;
     const cause = committedTo(f, 'brace') ? 'braced' : 'resisted';
     const kept = causeLine(tell('{t} keep{t.s} {t.their} feet.', { t: f }), cause, turn.actor.id);
     told = say(told, kept);

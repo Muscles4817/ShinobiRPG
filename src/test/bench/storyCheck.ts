@@ -3,6 +3,8 @@ import { decode, type PlanState } from '@/systems/combat/engines/plan/state';
 import { lastStanding, statusesOf } from '@/systems/combat/engines/plan/storyLevel';
 import { poolsNow } from '@/systems/combat/engines/plan/toldPools';
 
+import { checkHonesty } from './honesty';
+
 /**
  * The fight's story checked against the fight (`docs/design/event-stream-plan.md`), after every
  * act the benches already play, so it costs a fold per act and no fights of its own:
@@ -13,7 +15,8 @@ import { poolsNow } from '@/systems/combat/engines/plan/toldPools';
  * - nothing hurts untold: within each exchange, every change of health is followed by a line
  *   that tells it, so the watch screen never moves a bar after the story has moved on, and each
  *   was recorded by the writer that made it, never only found by the levelling;
- * - the fight ends on its closing line: nothing moves after it.
+ * - the fight ends on its closing line: nothing moves after it;
+ * - every line's declared claims hold of the fight as it was told (`honesty.ts`).
  *
  * The levelling (`plan/storyLevel.ts`) says whatever the fold lacks, so the first check alone
  * mostly checks the levelling; the others hold the writers to account.
@@ -102,8 +105,10 @@ export function checkStory(state: CombatState, before?: CombatState): void {
   const from = before ? decode(before) : null;
   const start = from ? (from.storyDropped ?? 0) + from.story.length : 0;
   const offset = plan.storyDropped ?? 0;
-  const fresh = plan.story.slice(Math.max(0, start - offset));
+  const freshFrom = Math.max(0, start - offset);
+  const fresh = plan.story.slice(freshFrom);
   healthTold(fresh);
   healthRecorded(fresh);
   closedLast(plan);
+  checkHonesty(plan, freshFrom);
 }

@@ -4,6 +4,7 @@ import { alive } from '../../rules/body';
 import { drivenAttributes } from '../../rules/puppets';
 import { threadsTaken } from './puppets';
 import { readsInTheMoment } from './judgement';
+import { claimLine } from '../../rules/claims';
 import { harmLine } from '../../rules/narration';
 import { tell } from '../../rules/telling';
 import type { CombatCall, SummonFate } from '../../contract';
@@ -100,7 +101,7 @@ export function callSummon(round: Round, actor: PlanFighter, callId: string): Ro
   const caller: Fighter = actor;
   const call = caller.calls?.find((c) => c.id === callId);
   if (!call || !answers(caller, callId)) {
-    return say(round, tell('{a.their} summoning finds nothing to answer it.', { a: actor }));
+    return say(round, tell('{a.poss} summoning finds nothing to answer it.', { a: actor }));
   }
   // A sage toad lands on its caller's shoulder, never on the field (`perching.ts`).
   if (call.perch) return perchOn(round, caller, summoned(round, caller, call));
@@ -192,7 +193,8 @@ function leaves(round: Round, summon: Fighter, going: Going): Round {
     (going.saved && caller
       ? tell(SAVED_LINE, { a: caller, s: summon })
       : tell(lines[fate], { s: summon }));
-  return say({ ...round, fighters }, line);
+  // It tells their going, so it may speak of one already beaten.
+  return say({ ...round, fighters }, claimLine(line, { fallen: true }));
 }
 
 function upkeepPaid(round: Round, summon: Fighter): Round {

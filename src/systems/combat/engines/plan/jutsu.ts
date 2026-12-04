@@ -1,7 +1,7 @@
 import type { Rng } from '@/core';
 import type { CombatTechnique } from '../../contract';
-import { payFor } from './effort';
-import { alive, hasPerk, holdTurns } from '../../rules/body';
+import { effortOf, payFor } from './effort';
+import { alive, holdTurns } from '../../rules/body';
 import { healAmount } from '../../rules/damage';
 import { groundRule } from '../../rules/ground';
 import { healLine, reactionLine } from '../../rules/narration';
@@ -45,7 +45,7 @@ import { settleOn, swarmSpent } from './swarm';
 import { dustSpent } from './dust';
 import { setTrap } from './traps';
 import { linkLine } from './chainVoice';
-import { castLine, dazeLine, missLine, momentOf, seenLine } from './voice';
+import { castLine, dazeLine, missLine, missWhy, momentOf, seenLine } from './voice';
 import { raiseShroud } from './shrouds';
 import { distanceBetween } from './distance';
 import { leapClear } from './leap';
@@ -81,16 +81,16 @@ function withChakraSpent(round: Round, turn: Turn, t: CombatTechnique): Round {
     { ...round, fighters: patch(round.fighters, actor.id, change) },
     turn.linked && target
       ? linkLine(momentOf(round, actor.id), { actor, target }, t)
-      : castLine(momentOf(round, actor.id), actor, t),
+      : castLine(momentOf(round, actor.id), actor, t, effortOf(actor, t).pool),
   );
 }
 
-function daze(round: Round, { actor, target }: Aimed): Round {
+function daze(round: Round, { target }: Aimed): Round {
   if (!canDaze(target, round.number)) {
     return say(round, tell('{t} shake{t.s} it off.', { t: target }));
   }
   return say(
-    { ...round, fighters: patch(round.fighters, target.id, dazeIn(round.number, actor.id)) },
+    { ...round, fighters: patch(round.fighters, target.id, dazeIn(round.number)) },
     dazeLine(momentOf(round, target.id), target),
   );
 }
@@ -307,15 +307,15 @@ function toldSlip(round: Round, { actor, foe, t, rng }: Slipped & { readonly rng
   const slip = { target: foe, attacker: actor, what: t.name, came: approachOf(t) };
   const cause = slipCauseOf(round, { actor, foe, t });
   if (!dodgesHere(round, foe)) {
-    const seenIt = seenLine(moment, slip, t.discipline === 'genjutsu');
+    const seenIt = seenLine(moment, slip, t.discipline === 'genjutsu', cause);
     const seen = reactionLine(seenIt, { by: foe.id, on: actor.id }, 'missed');
     return say(round, withCause(seen, cause, actor.id));
   }
-  const why = hasPerk(foe, 'foresight') ? 'foreseen' : 'dodged';
   const noted = noteDefence(round, foe.id, distanceBetween(round, actor.id, foe.id), 'dodge');
-  const told = missLine(moment, why, slip);
+  const stamped = slipCauseBeside(cause, true);
+  const told = missLine(moment, missWhy(cause, true), slip, stamped);
   const dodged = reactionLine(told, { by: foe.id, on: actor.id }, 'dodged');
-  const said = say(noted, withCause(dodged, slipCauseBeside(cause, true), actor.id));
+  const said = say(noted, withCause(dodged, stamped, actor.id));
   // A ready Dodge may leap clear of what it slipped (`leap.ts`); an illusion seen through isn't.
   if (t.discipline === 'genjutsu') return said;
   const incoming = techniqueIncoming(actor, foe, t, round);

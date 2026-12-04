@@ -27,15 +27,12 @@ export function canDaze(
 }
 
 /**
- * A fresh daze, dealt in exchange `exchange` by the fighter `by` (an id): it costs one turn,
- * and leaves its target open through the next exchange. Check `canDaze` first. Who dealt it is
- * kept for the fight's summary only.
+ * A fresh daze, dealt in exchange `exchange`: it costs one turn, and leaves its target open
+ * through the next exchange. Check `canDaze` first. Who dealt it is the story's to say (the
+ * status it shows, in the turn that dealt it: `chronicle.ts`).
  */
-export function dazeIn(
-  exchange: number,
-  by: string,
-): Pick<PlanFighter, 'stunned' | 'openUntil' | 'dazedBy'> {
-  return { stunned: 1, openUntil: exchange + 1, dazedBy: { at: exchange, by } };
+export function dazeIn(exchange: number): Pick<PlanFighter, 'stunned' | 'openUntil'> {
+  return { stunned: 1, openUntil: exchange + 1 };
 }
 
 /** At the end of an exchange: a daze whose last open exchange this was wears off. */

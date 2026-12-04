@@ -19,7 +19,7 @@ export const STILLNESS_BROKEN = 0.1;
 
 const STILL =
   '{a} go{a.es} perfectly still, drawing in the natural energy of the world around {a.them}.';
-const CARRIED = '{m} crouches beneath {a.them}, ready to leap clear.';
+const CARRIED = '{m} crouches beneath {a}, ready to leap clear.';
 const BROKEN = 'The stillness breaks, and the natural energy scatters from {a}.';
 
 /** The turn spent going still: open until the next, carried or hidden if they saw to it. */

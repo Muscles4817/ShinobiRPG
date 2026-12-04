@@ -1,5 +1,9 @@
 import type { CombatForm } from '../../contract';
+import { claimed, type Claims } from './claims';
 import type { SceneLines } from './fresh';
+
+/** The attacker's health running low. */
+const HURT: Claims = { low: { pool: 'health' } };
 
 /**
  * Hits told where they land and by what: a heavy blow in a room meets a wall, in a forest a
@@ -34,35 +38,41 @@ export const FORM_VERBS: Readonly<Record<Exclude<CombatForm, 'person'>, Verbs>> 
   },
 };
 
-/** Where a heavy hit throws its target, by the ground. */
+/**
+ * What a heavy hit does to the ground around its target. It moves no one (a hit that changes a
+ * distance is a knock, told as one), so these are the ground shaking, never a body thrown.
+ */
 const HEAVY_GROUND: SceneLines = {
   room: [
-    "{a.poss} {what} {verb} {t}{again}{guard}, and {t.they}{t.'s} driven back into the wall.",
+    '{a.poss} {what} {verb} {t}{again}{guard}, and the wall behind {t.them} shudders with it.',
     '{a.poss} {what} {verb} {t}{again}{guard}, and the floorboards crack under {t.them}.',
   ],
   forest: [
-    "{a.poss} {what} {verb} {t}{again}{guard}, and {t.they}{t.'s} thrown back against a trunk.",
-    '{a.poss} {what} {verb} {t}{again}{guard}, and {t.they} fall{t.ps} back through the undergrowth.',
+    '{a.poss} {what} {verb} {t}{again}{guard}, and the trunk behind {t.them} shudders with it.',
+    '{a.poss} {what} {verb} {t}{again}{guard}, and leaves come down all around {t.them}.',
   ],
   town: [
-    "{a.poss} {what} {verb} {t}{again}{guard}, and {t.they}{t.'s} knocked into a shuttered stall.",
-    '{a.poss} {what} {verb} {t}{again}{guard}, and tiles slide off the roof under {t.them}.',
+    '{a.poss} {what} {verb} {t}{again}{guard}, and a shutter behind {t.them} rattles with it.',
+    '{a.poss} {what} {verb} {t}{again}{guard}, and tiles slide off the roof above {t.them}.',
   ],
   lake: [
-    '{a.poss} {what} {verb} {t}{again}{guard}, and {t.they} skid{t.ps} back across the water.',
-    '{a.poss} {what} {verb} {t}{again}{guard}, and spray goes up behind {t.them}.',
+    '{a.poss} {what} {verb} {t}{again}{guard}, and the water around {t.them} jumps.',
+    '{a.poss} {what} {verb} {t}{again}{guard}, and spray goes up around {t.them}.',
   ],
   desert: [
-    '{a.poss} {what} {verb} {t}{again}{guard}, and {t.they} slide{t.ps} back down the face of a dune.',
-    '{a.poss} {what} {verb} {t}{again}{guard}, and sand sprays up where {t.they} land{t.ps}.',
+    '{a.poss} {what} {verb} {t}{again}{guard}, and the sand around {t.them} jumps.',
+    '{a.poss} {what} {verb} {t}{again}{guard}, and the dune shifts under {t.their} feet.',
   ],
 };
 
 /** Sentences around the verb, by weight, for moments that change how any hit reads. */
 const HIT_MOMENTS: Readonly<Record<HitWeight, SceneLines>> = {
   graze: {
-    desperate: [
-      '{a} lash{a.es} out with the last of {a.their} strength, and the {what} only {verb} {t}{again}{guard}.',
+    hurt: [
+      claimed(
+        '{a} lash{a.es} out with the last of {a.their} strength, and the {what} only {verb} {t}{again}{guard}.',
+        HURT,
+      ),
     ],
     spar: ['{a.poss} {what} {verb} {t}{again}{guard}, close enough to count.'],
     late: [
@@ -70,18 +80,28 @@ const HIT_MOMENTS: Readonly<Record<HitWeight, SceneLines>> = {
     ],
   },
   solid: {
-    desperate: [
-      '{a} find{a.s} the strength from somewhere, and {a.poss} {what} {verb} {t}{again}{guard}.',
+    hurt: [
+      claimed(
+        '{a} find{a.s} the strength from somewhere, and {a.poss} {what} {verb} {t}{again}{guard}.',
+        HURT,
+      ),
     ],
     teammate: [
       '{a.poss} {what} {verb} {t}{again}{guard}, through an opening {a.they} learned on the training ground with {t.them}.',
     ],
     rival: ['{a.poss} {what} {verb} {t}{again}{guard}, and {a.they} let{a.ps} {t.them} know it.'],
-    opening: ['{a.poss} {what} {verb} {t}{again}{guard} before {t} {t.is} properly set.'],
+    opening: [
+      claimed("{a.poss} {what} {verb} {t}{again}{guard} before {t.they}{t.'s} properly set.", {
+        unguarded: true,
+      }),
+    ],
   },
   heavy: {
-    desperate: [
-      '{a} put{a.s} the last of {a.their} strength into {a.their} {what}, and it {verb} {t}{again}{guard}.',
+    hurt: [
+      claimed(
+        '{a} put{a.s} the last of {a.their} strength into {a.their} {what}, and it {verb} {t}{again}{guard}.',
+        HURT,
+      ),
     ],
     spar: ['{a.poss} {what} {verb} {t}{again}{guard}, harder than a spar calls for.'],
   },

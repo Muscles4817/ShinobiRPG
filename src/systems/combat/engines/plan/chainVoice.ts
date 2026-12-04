@@ -1,5 +1,6 @@
 import type { CombatTechnique } from '../../contract';
 import type { Told } from '../../rules/telling';
+import { claimed, type Template } from './claims';
 import { told, type Bank, type Moment } from './fresh';
 
 /**
@@ -30,7 +31,7 @@ const LINKS_BY_ART: Readonly<Record<'taijutsu' | 'kenjutsu', readonly string[]>>
 /** Any other art a chain might hold: plain follow-through. */
 const LINKS_OTHER = ['{a} follow{a.s} through with {what}.', '{a} press{a.es} on with {what}.'];
 
-const BREAKS: Readonly<Record<ChainBreak, readonly string[]>> = {
+const BREAKS: Readonly<Record<ChainBreak, readonly Template[]>> = {
   missed: [
     "{a.poss} chain breaks off there: the opening isn't there.",
     'With nothing landed to build on, {a} let{a.s} the chain go.',
@@ -42,11 +43,13 @@ const BREAKS: Readonly<Record<ChainBreak, readonly string[]>> = {
   ],
   'out-of-reach': [
     '{a.poss} chain breaks off there: the next move would only find air.',
-    '{t} {t.is} knocked out of reach, and {a.poss} chain ends there.',
+    '{t} {t.is} out of reach now, and {a.poss} chain ends there.',
   ],
   winded: [
-    '{a} {a.has} no breath left for the next move, and {a.their} chain breaks off there.',
-    'Out of breath, {a} let{a.s} the chain go.',
+    claimed('{a} {a.has} no breath left for the next move, and {a.their} chain breaks off there.', {
+      low: { pool: 'breath' },
+    }),
+    '{a} let{a.s} the chain go before the next move.',
   ],
 };
 

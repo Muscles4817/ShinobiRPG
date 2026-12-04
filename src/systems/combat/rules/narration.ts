@@ -19,6 +19,7 @@ import {
   type ToldReaction,
 } from '../storyContract';
 import { causeIn } from './causes';
+import { claimsIn } from './claims';
 
 export {
   NARRATION_OFF_PLAN,
@@ -129,6 +130,7 @@ export function toldFrom(line: string): ToldEvent {
     ...(amounts.length > 0 ? { amounts } : {}),
     ...(reactions.length > 0 ? { reactions } : {}),
     ...causeIn(line),
+    ...claimsIn(line),
     ...(READ_MARKER.test(line) ? { read: true as const } : {}),
   };
 }

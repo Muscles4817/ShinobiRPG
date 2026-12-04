@@ -123,7 +123,10 @@ export function dustStruck(round: Round, targetId: string, hit: DustHit): Round 
   const lost = target?.dust ? scattered(target.dust, hit) : 0;
   if (!target?.dust || lost <= 0) return round;
   const dust = { ...target.dust, count: target.dust.count - lost };
-  return say(changed(round, target.id, { dust }), tell('{t.poss} dust scatters.', { t: target }));
+  const scatteredRound = changed(round, target.id, { dust });
+  // One the hit put down has had their fall told: their dust goes unsaid.
+  if (!alive(target)) return scatteredRound;
+  return say(scatteredRound, tell('{t.poss} dust scatters.', { t: target }));
 }
 
 function clearedEyes(f: PlanFighter): PlanFighter {
@@ -156,7 +159,9 @@ export function dustAfter(round: Round): Round {
           ? { ...g, blinded: { ...blinded, exchanges: left } }
           : clearedEyes(g),
     );
-    const cleared = left > 0 ? now : say(now, tell('{t} blink{t.s} the dust away.', { t: f }));
+    // Only someone still on their feet is told blinking it away.
+    const quiet = left > 0 || !alive(f);
+    const cleared = quiet ? now : say(now, tell('{t} blink{t.s} the dust away.', { t: f }));
     return { ...cleared, fighters };
   }, gathering(round));
 }

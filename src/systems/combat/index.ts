@@ -110,6 +110,7 @@ export {
   CAUSE_KIND,
   CAUSE_KINDS,
   HEALTH_CAUSES,
+  LOW_POOLS,
   NARRATION_CAUSES,
   NARRATION_OFF_PLAN,
   NARRATION_REACTIONS,
@@ -117,6 +118,7 @@ export {
   type CombatEvent,
   type CombatEventKind,
   type HealthCause,
+  type LowPool,
   type NarrationAmount,
   type NarrationAmountKind,
   type NarrationCause,
@@ -125,6 +127,7 @@ export {
   type NarrationReaction,
   type StoryPools,
   type ToldCause,
+  type ToldClaims,
   type ToldEvent,
   type ToldReaction,
 } from './storyContract';

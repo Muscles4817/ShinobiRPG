@@ -1,4 +1,5 @@
 import type { CombatCastMember } from '../../contract';
+import { chronicled, pruned } from './chronicle';
 import { LOG_LIMIT, type PlanFighter, type PlanState } from './state';
 
 /**
@@ -37,7 +38,10 @@ function keptFrom(story: PlanState['story']): number {
   return 0;
 }
 
-/** The story trimmed to its last `LOG_LIMIT` lines as an act begins, counting what it let go. */
+/**
+ * The story trimmed to its last `LOG_LIMIT` lines as an act begins, counting what it let go and
+ * folding it into the fight's chronicle.
+ */
 export function trimmedStory(state: PlanState): PlanState {
   const over = keptFrom(state.story);
   if (over === 0) return state;
@@ -45,5 +49,7 @@ export function trimmedStory(state: PlanState): PlanState {
     ...state,
     story: state.story.slice(over),
     storyDropped: (state.storyDropped ?? 0) + over,
+    // What the summary needs of the events let go is kept, folded (`chronicle.ts`).
+    chronicle: pruned(chronicled(state.story.slice(0, over), state.chronicle)),
   };
 }

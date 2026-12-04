@@ -1,5 +1,6 @@
 import { told } from '@/test/fightLines';
 import type { CombatantSetup } from '../../contract';
+import type { CombatEvent } from '../../storyContract';
 import { healthNow } from './roundOpened';
 import { roundReads } from './roundReads';
 import { initialFighters, type PlanFighter, type PlanState } from './state';
@@ -66,17 +67,35 @@ describe('reads after a round', () => {
     expect(roundReads(table())).toEqual([]);
   });
 
-  it('a foe caught unready and hurt shows, surely to a keen eye', () => {
+  it('a foe hurt in the round shows, surely to a keen eye, and never points back at a blow', () => {
     const keen = change(table({ perception: 40 }), 'Gōran', { health: 60 });
-    expect(said(keen)).toEqual(["Gōran wasn't ready for that, and it hurt."]);
+    expect(said(keen)).toEqual(['Gōran took the worst of the round.']);
     const dull = change(table({ perception: 2 }), 'Gōran', { health: 60 });
-    expect(said(dull)).toEqual(['That looked like it hurt Gōran.']);
+    expect(said(dull)).toEqual(['Gōran came out of the round hurt.']);
     expect(roundReads(keen).every((l) => told(l).read === true)).toBe(true);
+  });
+
+  it('says a foe was caught unready only when the round’s events show it', () => {
+    const smashed: CombatEvent[] = [
+      { kind: 'told', text: '— First exchange —', divider: true, opensRound: true },
+      {
+        kind: 'told',
+        text: 'A hit.',
+        reactions: [{ reaction: 'guard-broken', by: 'Gōran', on: 'you' }],
+      },
+    ];
+    const keen = change(table({ perception: 40 }), 'Gōran', { health: 60 });
+    expect(said({ ...keen, story: smashed })).toEqual([
+      'Gōran was caught unready in the round, and it cost him.',
+    ]);
+    // A smashed guard in an earlier round is not this round's.
+    const earlier = [...smashed, smashed[0]!];
+    expect(said({ ...keen, story: earlier })).toEqual(['Gōran took the worst of the round.']);
   });
 
   it('the worse of it going to you shows', () => {
     const hurt = change(table(), 'you', { health: 60 });
-    expect(said(hurt)).toEqual(['That round went badly for you.']);
+    expect(said(hurt)).toEqual(['You came off worse in the round.']);
     const keen = change(table({ perception: 40 }), 'you', { health: 60 });
     expect(said(keen)).toEqual(['You are getting the worse of this.']);
   });

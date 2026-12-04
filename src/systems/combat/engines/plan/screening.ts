@@ -53,7 +53,7 @@ export function drawnByClones(round: Round, { holder, closer, card, rng }: Shot)
   const own = maker.id === closer.id;
   const line = tell(
     own
-      ? '{h.poss} {what} tears into {c.poss} clones, and {c} {c.is} through.'
+      ? "{h.poss} {what} tears into {c.poss} clones, and {c.they}{c.'s} through."
       : '{h.poss} {what} tears into {m.poss} clones, and {c} {c.is} through.',
     { h: holder, c: closer, m: maker, what: shotName(card) },
   );

@@ -11,7 +11,7 @@ import { bandOf, distanceBetween } from './distance';
  * Staging a turn for the screen. Each line a turn told is its maker's (`actor`), with the distance
  * the turn began at and, if it moved the fight, the new one, and how big the turn was (`force`):
  * the grade of its maker in the art the card works by, the ground an area technique covered, and
- * its element. Two genin trading kunai and two jōnin trading fire are the same fight on paper
+ * its element, and whether it moved anyone. Two genin trading kunai and two jōnin trading fire are the same fight on paper
  * (damage is a gap, decision 16), so the size has to come from who fought and what they threw,
  * not from the damage. The statuses the turn changed follow its lines.
  */
@@ -84,8 +84,23 @@ function standing(round: Round, id: string, aimedAt: string | undefined): RangeB
   return foe ? distanceBetween(round, id, foe.id) : bandOf(round, fighter);
 }
 
+/** Those whose distance from a foe the turn changed, by id. */
+function whoMoved(before: Round, after: Round): string[] {
+  const moved = new Set<string>();
+  for (const a of after.fighters) {
+    for (const b of after.fighters) {
+      if (a.side === b.side || a.id > b.id) continue;
+      if (distanceBetween(before, a.id, b.id) === distanceBetween(after, a.id, b.id)) continue;
+      moved.add(a.id);
+      moved.add(b.id);
+    }
+  }
+  return [...moved];
+}
+
 interface TurnTags {
   readonly id: string;
+  readonly moved: readonly string[];
   readonly force: NarrationForce | null;
   readonly first: number;
   readonly last: number;
@@ -104,6 +119,7 @@ function tagged(e: ToldEvent, i: number, tags: TurnTags): ToldEvent {
     ...(range && e.range === undefined ? { range } : {}),
     ...(tags.force && e.force === undefined ? { force: tags.force } : {}),
     ...(i === tags.first && tags.offPlan ? { offPlan: tags.offPlan } : {}),
+    ...(tags.moved.length > 0 ? { moved: tags.moved } : {}),
   };
 }
 
@@ -120,6 +136,7 @@ export function staged(before: Round, after: Round, id: string): Round {
   const told = added.flatMap((e, i) => (e.kind === 'told' ? [i] : []));
   const tags: TurnTags = {
     id,
+    moved: whoMoved(before, turn),
     force: actor ? turnForce(actor, played) : null,
     first: told[0] ?? -1,
     last: told.at(-1) ?? -1,

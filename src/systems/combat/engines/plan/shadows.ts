@@ -12,6 +12,7 @@ import {
   shadowShare,
   SHADOW_BODIES_MAX,
 } from '../../rules/shadowClones';
+import { claimLine } from '../../rules/claims';
 import { tell } from '../../rules/telling';
 import { setHealth } from './health';
 import { cloneCount, cloneKindFor, isWounding, type EffectUse } from '../../rules/verbs';
@@ -160,9 +161,9 @@ export function misled(
   return odds > 0 && rng.chance(odds) ? rng.pick(clones) : target;
 }
 
-/** A clone hit: it pops at once, whatever the hit. */
+/** A clone hit: it pops at once, whatever the hit (told as its fall). */
 export function popLine(clone: PlanFighter): string {
-  return tell('{t} bursts in a puff of smoke.', { t: clone });
+  return claimLine(tell('{t} bursts in a puff of smoke.', { t: clone }), { fallen: true });
 }
 
 /** Its maker down: every clone of theirs goes with them. */
@@ -170,7 +171,9 @@ export function shadowsGone(round: Round, maker: PlanFighter): Round {
   const gone = shadowsOf(round, maker.id);
   if (gone.length === 0) return round;
   const popped = gone.reduce((r, c) => setHealth(r, c.id, 0, { cause: 'popped' }), round);
-  return say(popped, tell('{a.poss} clones vanish with {a.them}.', { a: maker }));
+  // Told as their going, with their maker's fall.
+  const line = tell('{a.poss} clones vanish with {a.them}.', { a: maker });
+  return say(popped, claimLine(line, { fallen: true }));
 }
 
 /** As an exchange ends: popped clones leave the field. */

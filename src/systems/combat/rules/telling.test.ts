@@ -52,4 +52,47 @@ describe('telling a fight', () => {
       'Bandit reels from the blow.',
     );
   });
+
+  it('names a fighter again in a sentence by their pronoun, where it is plain whose', () => {
+    const sakura = { id: 'sakura', name: 'Sakura', grammar: 'she' } as const;
+    const line = '{a} find{a.s} the strength, and {a.poss} {what} grips {t}.';
+    expect(text(tell(line, { a: sakura, t: goran, what: 'illusion' }))).toBe(
+      'Sakura finds the strength, and her illusion grips Gōran.',
+    );
+    expect(text(tell(line, { a: you, t: goran, what: 'illusion' }))).toBe(
+      'You find the strength, and your illusion grips Gōran.',
+    );
+    // A new sentence names them again.
+    const two = '{a} breathe{a.s} out. {a.poss} hands drop.';
+    expect(text(tell(two, { a: sakura }))).toBe('Sakura breathes out. Sakura’s hands drop.');
+    // Someone else named between, who would be "his" too: the name stays.
+    const crowded = '{t} watch{t.es} {a}, and {a.poss} blade comes.';
+    const kai = { id: 'kai', name: 'Kai', grammar: 'he' } as const;
+    expect(text(tell(crowded, { a: kai, t: goran }))).toBe(
+      'Gōran watches Kai, and Kai’s blade comes.',
+    );
+    expect(text(tell(crowded, { a: sakura, t: goran }))).toBe(
+      'Gōran watches Sakura, and her blade comes.',
+    );
+  });
+
+  it('names a fighter again where their pronoun would be someone else’s too', () => {
+    const thug = { id: 'thug', name: 'Thug', called: 'the thug', grammar: 'he' } as const;
+    const line = '{b} hit{b.s} {t} hard, and {t.they} never came back from it.';
+    expect(text(tell(line, { b: goran, t: thug }))).toBe(
+      'Gōran hits the thug hard, and the thug never came back from it.',
+    );
+    expect(text(tell(line, { b: you, t: thug }))).toBe(
+      'You hit the thug hard, and he never came back from it.',
+    );
+    // An ending that agrees with the pronoun agrees with the name in its place.
+    const feels = '{a} hit{a.s} {t}, and {t.they} feel{t.ps} it.';
+    expect(text(tell(feels, { a: goran, t: thug }))).toBe(
+      'Gōran hits the thug, and the thug feels it.',
+    );
+    const set = "{a} hit{a.s} {t} before {t.they}{t.'s} set.";
+    expect(text(tell(set, { a: goran, t: thug }))).toBe(
+      'Gōran hits the thug before the thug is set.',
+    );
+  });
 });

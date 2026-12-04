@@ -44,7 +44,7 @@ export function endOfRound(ended: PlanState): PlanState {
     fighters,
     ...foeMarkFor(next.fighters),
     // Between rounds the plan screen says what to do; the story only marks the new round.
-    // A foe that changes the defence it keeps says so (`learned.ts`).
+    // A foe that changes the defence it keeps says so (`learned.ts`), while you are up to see it.
     healthAtRound: healthNow(fighters),
     // What the player's fighter made of the round (`roundReads.ts`).
     story: toldOn(

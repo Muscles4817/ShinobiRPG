@@ -393,26 +393,26 @@ view:
 --- combat (day 2, slot 1) ---
   —— First exchange ——
   You set off a flash that lights every corner of the field.
-  The storehouse wraith catches the eye and lets Whispering Dread unfold.
+  The storehouse wraith runs through the seals for Whispering Dread.
   The storehouse wraith’s Whispering Dread unsettles you. [Guarded] [−6]
   —— Second exchange ——
   You dart in close.
   The storehouse wraith uses Whispering Dread once more.
-  You catch the first sign of the storehouse wraith’s Whispering Dread and shake it off before it settles. [Missed] [Ready for it]
+  The storehouse wraith’s Whispering Dread never takes hold of you. [Missed] [Ready for it]
   —— Third exchange ——
-  You explode forward with Gale Heel.
-  Your Gale Heel rips into the storehouse wraith cleanly. [Guarded] [−7]
+  You commit everything to Gale Heel.
+  You land your Gale Heel on the storehouse wraith. [Guarded] [−7]
   Little of it bites on the storehouse wraith.
   The storehouse wraith fades out of sight again.
   The air around the storehouse wraith turns cold, and Whispering Dread comes with it.
-  You catch the first sign of the storehouse wraith’s Whispering Dread and shake it off before it settles. [Missed] [Ready for it]
+  The storehouse wraith’s Whispering Dread never takes hold of you. [Missed] [Ready for it]
   You catch the thread of the illusion and find the storehouse wraith.
   —— Last exchange ——
-  You launch into Gale Heel.
-  You land your Gale Heel on the storehouse wraith. [Guarded] [−7]
+  You commit everything to Gale Heel.
+  You put your Gale Heel into the storehouse wraith. [Guarded] [−7]
   Little of it bites on the storehouse wraith.
   You are a shade too slow, and the storehouse wraith’s touch grazes you. [Guarded] [−1]
-  You blink, and the field is no longer where it was.
+  The blow carries the storehouse wraith’s illusion with it, and you lose the field. [Their illusion rode the blow]
   prompt: The round is over. Round 2: pick up to 3 actions for each distance, higher first, and the defence you keep ready there. Four walls: no room to back away, and a wide technique hits everyone.
 
 >>> combatAct (Begin round 2)
@@ -426,29 +426,29 @@ view:
 --- combat (day 2, slot 1) ---
   —— First exchange ——
   You bite down and the world snaps back into place.
-  You send Gale Heel howling out.
-  You land your Gale Heel on the storehouse wraith. [Guarded] [−7]
+  You commit everything to Gale Heel.
+  Your Gale Heel cuts into the storehouse wraith. [Guarded] [−7]
   Much of it glances off the storehouse wraith.
   The storehouse wraith’s touch only just brushes you. [Guarded] [−1]
   —— Second exchange ——
   You use Gale Heel once more.
-  Your Gale Heel slices across the storehouse wraith. [Guarded] [−7]
+  You land your Gale Heel on the storehouse wraith. [Guarded] [−7]
   The storehouse wraith barely seems to feel it.
   The storehouse wraith is gone again, and the air where it stood is empty.
   The storehouse wraith’s touch grazes you. [Guarded] [−1]
-  The storehouse wraith’s illusion folds the world around you.
+  The storehouse wraith’s illusion rides in on the blow, and your senses swim. [Their illusion rode the blow]
   You catch the thread of the illusion and find the storehouse wraith.
   —— Third exchange ——
-  You go in with Temple-Bell Palm. [Off plan: nothing slotted fit]
-  Your Temple-Bell Palm lands on the storehouse wraith cleanly, smashing through the guard. [Guard broken] [−9]
+  You send Temple-Bell Palm ringing out. [Off plan: nothing slotted fit]
+  You put your Temple-Bell Palm into the storehouse wraith, smashing through the guard. [Guard broken] [−9]
   The storehouse wraith’s cover takes the edge off it.
   The storehouse wraith’s touch brushes you. [Guarded] [−1]
   —— Last exchange ——
   You go back to Temple-Bell Palm. [Off plan: nothing slotted fit]
-  You land your Temple-Bell Palm on the storehouse wraith, battering the guard aside. [Guard broken] [−9]
+  You catch the storehouse wraith with your Temple-Bell Palm, battering the guard aside. [Guard broken] [−9]
   Some of it glances off the storehouse wraith.
   You are a shade too slow, and the storehouse wraith’s touch chills you. [Guarded] [−1]
-  That looked like it hurt the storehouse wraith.
+  The storehouse wraith came out of the round hurt.
   prompt: The round is over. Round 3: pick up to 3 actions for each distance, higher first, and the defence you keep ready there. Four walls: no room to back away, and a wide technique hits everyone.
 
 >>> combatAct (Begin round 3)
@@ -461,12 +461,12 @@ view:
 
 --- combat (day 2, slot 1) ---
   —— First exchange ——
-  You go in with Temple-Bell Palm. [Off plan: nothing slotted fit]
-  You catch the storehouse wraith with your Temple-Bell Palm, smashing through the guard. [Guard broken] [−9]
+  You send Temple-Bell Palm ringing out. [Off plan: nothing slotted fit]
+  You land your Temple-Bell Palm on the storehouse wraith, smashing through the guard. [Guard broken] [−9]
   The storehouse wraith’s cover takes the edge off it.
   The storehouse wraith fades out of sight again.
   The storehouse wraith’s touch only just grazes you. [Guarded] [−1]
-  The storehouse wraith’s illusion folds the world around you.
+  The storehouse wraith’s illusion takes hold of you, and the field swims. [Their illusion rode the blow]
   —— Second exchange ——
   You scan the field and see nothing. [Off plan: no one in sight]
   The storehouse wraith lashes out with the last of its strength, and the touch only chills you. [Guarded] [−1]
@@ -476,11 +476,11 @@ view:
   The storehouse wraith’s Whispering Dread comes slower than it did at the start and only unsettles you. [Guarded] [−7]
   —— Last exchange ——
   Tired now, you still go to Gale Heel.
-  Your Gale Heel rips into the storehouse wraith cleanly. [Guarded] [−7]
+  You catch the storehouse wraith with your Gale Heel. [Guarded] [−7]
   Much of it glances off the storehouse wraith.
   The storehouse wraith is gone again, and the air where it stood is empty.
   The storehouse wraith’s touch chills you. [Guarded] [−1]
-  Your senses swim in the storehouse wraith’s illusion.
+  The blow carries the storehouse wraith’s illusion with it, and you lose the field. [Their illusion rode the blow]
   prompt: The round is over. Round 4: pick up to 3 actions for each distance, higher first, and the defence you keep ready there. Someone is hidden: Search or Dispel finds them. Four walls: no room to back away, and a wide technique hits everyone.
 
 >>> combatAct (Begin round 4)
@@ -495,7 +495,7 @@ view:
 view:
   result: victory
   enemies: the storehouse wraith
-  summary: You won in four rounds. You smashed through the storehouse wraith’s guard in the fourth round, and it was over soon after.
+  summary: You won in four rounds. The storehouse wraith went down in the fourth round.
   taught[0]: Chakra Reserves, a little
 
 --- combat (day 2, slot 1) ---
@@ -557,7 +557,7 @@ view:
 view:
   result: victory
   enemies: the storehouse wraith
-  summary: You won in four rounds. You smashed through the storehouse wraith’s guard in the fourth round, and it was over soon after.
+  summary: You won in four rounds. The storehouse wraith went down in the fourth round.
   taught[0]: Chakra Reserves, a little
 
 >>> dismissReport
@@ -1805,7 +1805,7 @@ view:
 view:
   result: victory
   enemies: two bandit thugs
-  summary: You won in a single round. The second bandit thug was the last of them to go down.
+  summary: You won in a single round. Gōran hit the second bandit thug hard in the first round, and the second bandit thug never came back from it.
 
 --- combat (day 3, slot 0) ---
   —— First exchange ——
@@ -1817,15 +1817,15 @@ view:
   The second bandit thug darts in close.
   The second bandit thug strikes as he lands.
   The second bandit thug’s strike only just clips Gōran. [−1]
-  The first bandit thug’s strike lands on Goro before Goro is properly set. [−14]
+  The first bandit thug’s strike lands on Goro before she’s properly set. [−14]
   —— Second exchange ——
-  You send Gale Heel howling out.
+  You throw your whole weight into Gale Heel.
   Your Gale Heel hurls aside the first bandit thug, guard or no guard, and he’s nearly knocked off his feet. [Guarded] [−62]
   The first bandit thug goes down and stays down.
-  Gōran explodes forward with Lantern Wind Flurry.
+  Lantern Wind Flurry rings out from Gōran.
   Gōran’s Lantern Wind Flurry drives through the second bandit thug with everything behind it, guard or no guard. [Guarded] [−35]
   The second bandit thug can do little as Gōran’s Lantern Wind Flurry flattens him again. [−41]
-  Gōran’s Lantern Wind Flurry smashes into the second bandit thug again, and he’s nearly knocked off his feet. [−24]
+  Gōran’s Lantern Wind Flurry smashes into the second bandit thug again, and the second bandit thug is nearly knocked off his feet. [−24]
   The second bandit thug drops to his knees and topples over.
   You are still on your feet, and no one is left to face you.
 
@@ -2093,7 +2093,7 @@ view:
 view:
   result: victory
   enemies: two bandit thugs
-  summary: You won in a single round. The second bandit thug was the last of them to go down.
+  summary: You won in a single round. Gōran hit the second bandit thug hard in the first round, and the second bandit thug never came back from it.
 
 >>> dismissReport
 

@@ -2,6 +2,7 @@ import { createRng } from '@/core';
 import { combatLog } from '@/game';
 import { createPlanEngine, type CombatSetup, type CombatState } from '@/systems/combat';
 import { against, classmate, foe, freshCharacter } from '@/test/bench/content';
+import { checkStory } from '@/test/bench/storyCheck';
 import { act, ctx, newGame } from '@/test/gameFixtures';
 
 import { recorder, type Recorder } from './recorder';
@@ -37,6 +38,8 @@ function watched(r: Recorder, title: string, start: CombatState, seed: number): 
     const atTable = engine.view(state).options.some((o) => o.id === 'begin');
     const next = engine.act(state, { optionId: atTable ? 'begin' : 'next' }, rng);
     if (!next.ok) throw new Error(next.error);
+    // The story holds to the fight, and every line's claims to the story (`storyCheck.ts`).
+    checkStory(next.value, state);
     state = next.value;
     tell();
   }

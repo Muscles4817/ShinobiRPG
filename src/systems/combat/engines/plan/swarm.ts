@@ -148,6 +148,8 @@ export function swarmStruck(
   if (lost <= 0 || !target.swarm) return burnt;
   const swarm = { ...target.swarm, count: target.swarm.count - lost };
   const thinned = withHive(burnt, target.id, (f) => ({ ...f, swarm }));
+  // A host the hit put down has had their fall told: their hive goes unsaid.
+  if (!alive(target)) return thinned;
   return say(thinned, tell('Insects die in {t.poss} hive.', { t: target }));
 }
 

@@ -72,6 +72,9 @@ const LANDINGS: readonly Landing[] = [
 
 const text = (line: string) => toldFrom(line).text;
 
+/** The cause each way of missing is told for (`missWhy`). */
+const BECAUSE = { dodged: null, wide: 'wild', foreseen: 'foresaw', slipped: null } as const;
+
 function variety(lines: readonly string[]): number {
   return new Set(lines.map(text)).size;
 }
@@ -159,10 +162,10 @@ describe('the fight’s voice', () => {
     const slip = { target: KAI, attacker: RYO, what: 'strike' };
     for (const m of MOMENTS) {
       for (const why of ['dodged', 'wide', 'foreseen', 'slipped'] as const) {
-        expect(SLIPS.test(missLine(m, why, slip))).toBe(true);
+        expect(SLIPS.test(missLine(m, why, slip, BECAUSE[why]))).toBe(true);
       }
     }
-    const wide = new Set(MOMENTS.map((m) => text(missLine(m, 'wide', slip))));
+    const wide = new Set(MOMENTS.map((m) => text(missLine(m, 'wide', slip, 'wild'))));
     const dodged = new Set(MOMENTS.map((m) => text(missLine(m, 'dodged', slip))));
     for (const line of wide) expect(dodged.has(line)).toBe(false);
   });
@@ -170,9 +173,10 @@ describe('the fight’s voice', () => {
   it('keeps every other bank recognisable', () => {
     for (const m of MOMENTS) {
       const seen = { target: KAI, attacker: RYO, what: 'strike' };
-      expect(SEES_IT_COMING.test(seenLine(m, seen, false))).toBe(true);
-      expect(text(seenLine(m, seen, false))).toMatch(/Ryo’s strike/);
-      expect(SEES_IT_COMING.test(seenLine(m, { ...seen, what: 'Mist' }, true))).toBe(true);
+      expect(SEES_IT_COMING.test(seenLine(m, seen, false, 'read-it'))).toBe(true);
+      expect(text(seenLine(m, seen, false, 'read-it'))).toMatch(/Ryo’s strike/);
+      const mist = { ...seen, what: 'Mist' };
+      expect(SEES_IT_COMING.test(seenLine(m, mist, true, 'saw-through'))).toBe(true);
       expect(dazes('Kai').test(dazeLine(m, KAI))).toBe(true);
       expect(searchesInVain('Ryo').test(emptySearchLine(m, RYO))).toBe(true);
       expect(spots('Ryo', 'Kai').test(foundLine(m, RYO, [KAI]))).toBe(true);
