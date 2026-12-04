@@ -356,7 +356,7 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
     stop** (`plan/holdOffShot.ts`): the closer takes a light one and keeps coming, and only a hit
     that took a sixth of a human body's health (more for a bigger one, `stopsCloser` in
     `rules/size.ts`), held, dazed or threw them back keeps them off. Thrown steel is aimed by the
-    weapon art (`throwPower`): a single blade across the far gap almost never meets someone short
+    weapon art (`throwPower`), and a technique that throws steel by hand (`rules/throws.ts`: delivery thrown, a body art, no element, not up close) hits and arrives by the throw, whatever art it is filed under: a single blade across the far gap almost never meets someone short
     of a far better thrower (`FAR_BLADE_PENALTY`); shuriken (a `volley` tool, `plan/arms.ts`: light
     blows each slipped alone, and they run out) meet them far more often (`VOLLEY_AIM`), and a
     graduate starts with two handfuls. A fighter making for a distance readies the
@@ -387,7 +387,7 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
     it, and instinct otherwise (`plan/judgement.ts`: intellect grade sets plan adherence, whether
     they read you in the moment, how hard instinct leans on a read, and how soon they adapt); a default plan keeps its best attack, brings a Search against a foe that
     hides, leads with a pure hold when every foe outclasses its owner's best art and a teammate
-    still has a matchup worth fighting (`plan/roles.ts`: set them up rather than trade head-on), and a kit that fights from one distance makes for it (`fightsFromHome`). Fighters **read** each
+    still has a matchup worth fighting (`plan/roles.ts`: set them up rather than trade head-on), and a fighter makes for their home. **What kind of fighter someone is** is read once, from their kit, by one model (`plan/fighterModel.ts`): every wounding card weighed by what it does against an equal (`cardWorth`, every effect, never a first effect's power, never crowding) and only as far as a full tank pays for it, giving their **lean** (where the kit's attacks mostly reach: zoning reads it), their **home** (the lean, unless their worth is clearly elsewhere: movement, a default plan's `keepAt`, keep-trying, team stances, the mind's identity and the planner read it), their signature cards and their finishers. Fighters **read** each
     other (`reads.ts`: defences seen per distance, attacks by style, public to opponents); foes
     put it to use (`adapt.ts`): an attack that `beats` your seen defence comes first, a blow
     that walks into a seen Counter is held back, and between rounds, after enough attacks (`adaptsAfter`),
@@ -404,7 +404,7 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
     running and changes up a slotted attack against such a foe (`rules/familiarity.ts`). Left to their judgement, foes and
     teammates go for whoever is most worth it (`plan/targeting.ts`: the harm they do over the hits
     they'd take to fall), and a mind that reads the fight keeps chakra for its finisher
-    (`plan/pacing.ts`). A **body move** (plain taijutsu or a plain kenjutsu weapon form: no element,
+    (`plan/pacing.ts`: the best-worth wounding card it can still cast, never a reserve more than its tank can hold beside the card, so no art is locked out for good; a decision held back names the finisher and the reserve). A **body move** (plain taijutsu or a plain kenjutsu weapon form: no element,
     no Gate, nothing `moulded`) costs **breath**, not chakra (`rules/breath.ts`: a pool set by stamina, a little back each exchange,
     shown as a meter), so it is thrown under a seal and after chakra runs dry; ask `effortOf`
     (`plan/effort.ts` in the engine) for any cost, never `chakraCost` alone. A trained fighter's
