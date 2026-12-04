@@ -3,7 +3,8 @@ import type { Accuracy } from '@/systems/techniques';
 
 import type { CombatAttributes, CombatTechnique } from '../contract';
 import { blowPower, gapRatio, guardRating } from './damage';
-import { driveOf, landingUse, resistOf } from './verbs';
+import { driveWith } from './throws';
+import { landingUse, resistOf } from './verbs';
 
 /**
  * The layers of defence every fighter has, besides toughness (`damage.ts`) and kit:
@@ -88,6 +89,6 @@ export function counterChance({ attack, answer }: { attack: number; answer: numb
 export function resistChance(attacker: Rated, defender: Rated, technique: CombatTechnique): number {
   const use = landingUse(technique);
   if (!use) return 0;
-  const gap = Math.log(gapRatio(resistOf(defender, use), driveOf(attacker, use)));
+  const gap = Math.log(gapRatio(resistOf(defender, use), driveWith(attacker, use)));
   return clamp(RESIST_MAX * logistic(gap * RESIST_STEEPNESS), RESIST_FLOOR, RESIST_MAX);
 }

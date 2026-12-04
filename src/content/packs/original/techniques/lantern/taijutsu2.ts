@@ -116,6 +116,8 @@ export const LANTERN_TAIJUTSU2: readonly TechniqueDef[] = [
     description:
       'Cast long, hook deep and haul with the whole body, and they come across the gap like a catch onto the deck.',
     discipline: 'taijutsu',
+    // A hooked line cast and hauled in.
+    tags: { delivery: ['threads'] },
     reach: ['mid', 'far'],
     effects: [
       { verb: 'knock', power: 10, to: 'close' },

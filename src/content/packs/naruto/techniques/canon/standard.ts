@@ -20,6 +20,8 @@ export const CANON_STANDARD: readonly TechniqueDef[] = [
     name: 'Shadow Shuriken Technique',
     description: 'A second shuriken thrown in the shadow of the first, unseen until it lands.',
     discipline: 'taijutsu',
+    // Shuriken thrown, the second hidden in the first one’s shadow.
+    tags: { delivery: ['thrown'] },
     reach: ['mid', 'far'],
     accuracy: 'sure',
     effects: [{ verb: 'damage', power: 13 }],
@@ -103,6 +105,8 @@ export const CANON_STANDARD: readonly TechniqueDef[] = [
     name: 'Shadow Senbon',
     description: 'Belled senbon thrown with silent ones; they watch the bells and miss the rest.',
     discipline: 'taijutsu',
+    // Senbon thrown, the silent ones behind the belled.
+    tags: { delivery: ['thrown'] },
     reach: ['close', 'mid'],
     accuracy: 'sure',
     effects: [{ verb: 'damage', power: 12 }],

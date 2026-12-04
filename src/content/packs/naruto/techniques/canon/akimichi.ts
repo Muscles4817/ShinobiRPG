@@ -26,6 +26,8 @@ export const CANON_AKIMICHI: readonly TechniqueDef[] = [
     name: 'Spiked Human Bullet Tank',
     description: 'The Human Bullet Tank again, wrapped in ropes studded with kunai.',
     discipline: 'taijutsu',
+    // A body rolling in; the kunai are on the ropes round it.
+    tags: { delivery: ['charge'] },
     clan: 'akimichi',
     guarded: true,
     reach: ['close', 'mid'],

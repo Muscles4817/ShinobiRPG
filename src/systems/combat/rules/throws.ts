@@ -7,8 +7,7 @@ import {
   type WeaponClass,
 } from '../gearContract';
 import { weaponArt } from './mastery';
-import { reachOf } from './range';
-import { tagsOf } from './tags';
+import { readingOf } from './tags';
 import { driveOf, type EffectUse } from './verbs';
 
 /**
@@ -38,15 +37,16 @@ export function thrownWeapon(f: Armed): CombatWeapon | null {
 }
 
 /**
- * Steel thrown by hand: a technique that is thrown (`tagsOf`), of a body art with nothing moulded
- * into it (no element, no chakra worked in) and thrown from off, never up close, where a "throw"
- * is a grapple. A thrown jutsu of chakra is driven by its art like any other.
+ * Steel thrown by hand: a technique that is thrown, as its words say or its tags were written
+ * (`readingOf`: never a guess from its art), of a body art with nothing moulded into it (no
+ * element, no chakra worked in). A needle flicked up close is thrown steel too; a body thrown is
+ * a grapple, and a thrown jutsu of chakra is driven by its art like any other.
  */
 export function isThrownSteel(t: CombatTechnique): boolean {
   const bodyArt = t.discipline === 'taijutsu' || t.discipline === 'kenjutsu';
   if (!bodyArt || t.moulded === true || t.element !== undefined) return false;
-  if (tagsOf(t).delivery[0] !== 'thrown') return false;
-  return !reachOf(t).includes('close');
+  const { tags, sure } = readingOf(t);
+  return sure && tags.delivery[0] === 'thrown';
 }
 
 /** The power a thrown technique goes with: a throw of whatever steel the thrower carries. */
