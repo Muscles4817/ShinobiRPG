@@ -1,6 +1,7 @@
 import { CHANGE_UP_AFTER } from '../../rules/familiarity';
 import { isPinned } from '../../rules/verbs';
 import { cardId, findCard, isOffence, type Card } from './cards';
+import { jutsu, styleMoves } from './repertoire';
 import { bandOf, distanceBetween } from './distance';
 import { beats, seenDefence, walksInto } from './adapt';
 import { kitCall } from './calling';
@@ -16,7 +17,7 @@ import { targetsFor } from './gate';
 import { improvise, makingFor, readiesTheCharge } from './stepping';
 import { inSight, opponentsOf } from './senses';
 import { aimAt, fromSlot, useful, type Chosen, type Play } from './slots';
-import type { PlanFighter, Round, Slot } from './state';
+import type { CardId, PlanFighter, Round, Slot } from './state';
 
 /**
  * How the player's plan plays: slot order is priority. Each exchange the player plays the
@@ -70,6 +71,17 @@ function counterPick(self: PlanFighter, round: Round, first: Play): Play {
 }
 
 /**
+ * Whether a slotted card is the one a streak leans on: the same card, or the strike slot when
+ * what ran was a move of the fighter's style, which the strike becomes as it plays
+ * (`repertoire.ts`). Without the second, a stylist's strike slot never reads as leaned on, and
+ * they never change up from it.
+ */
+function leansOn(self: PlanFighter, slotted: CardId, played: CardId): boolean {
+  if (slotted === played) return true;
+  return slotted === 'strike' && styleMoves(self).some((t) => cardId(jutsu(t)) === played);
+}
+
+/**
  * Someone who reads the fight changes up an attack they've played turns running, before their
  * foes have it read (`rules/familiarity.ts`): the next attack in their plan that qualifies.
  */
@@ -85,13 +97,14 @@ function changeUp(self: PlanFighter, round: Round, play: Play): Play {
     !read ||
     planned ||
     !readsInTheMoment(self) ||
-    cardId(play.card) !== streak.card
+    !leansOn(self, cardId(play.card), streak.card)
   ) {
     return play;
   }
   const others = self.loadout[bandOf(round, self)].filter(
-    (s) => s.card !== streak.card && !urgent(s),
+    (s) => !leansOn(self, s.card, streak.card) && !urgent(s),
   );
+
   const other = firstPlay(self, round, others);
   return other && isOffence(other.card) ? other : play;
 }
