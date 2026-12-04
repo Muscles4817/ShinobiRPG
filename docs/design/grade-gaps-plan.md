@@ -1219,3 +1219,91 @@ content of their own: their body is read from the maker. The plan for what clone
   maker's), and pays its own toll for any power-up it carries, or is made without it.
 - A bench: clones of each kind beside an equal maker must not turn an equal fight, and a shadow
   clone of a maker with a Gate open must not be a free Gate.
+
+## Content review: shadow clones' techniques (to review ?)
+
+Read from both packs: every technique that makes clones or says it uses them. Three questions:
+what making a shadow clone asks, what a shadow clone can then do, and what the techniques
+that use clones ask.
+
+**How a technique becomes a shadow clone today.** By shape, not by name (`cloneKindFor`,
+`makesShadows`): a technique whose clone effect is solid, of no element and with no named kind,
+and which doesn't also wound, makes shadow clones that fight as full copies of the maker.
+
+**Making them.**
+
+| Technique                          | Rank | Asks               | Makes             |
+| ---------------------------------- | ---- | ------------------ | ----------------- |
+| Shadow Clone                       | D    | reserves 8         | shadow            |
+| Multiple Shadow Clone              | A    | reserves 18        | shadow            |
+| Lantern Shades (original)          | D    | reserves 8         | shadow            |
+| Thousand Lantern Shades (original) | A    | reserves 16        | shadow            |
+| Wood Clone                         | A    | nothing            | shadow            |
+| Snake Clone                        | C    | nothing            | shadow (by shape) |
+| Beast Human Clone (Inuzuka)        | D    | the clan           | shadow (by shape) |
+| Clone Great Explosion              | A    | nothing            | shadow, named     |
+| Earth Shadow Clone                 | B    | earth, reserves 12 | earth crowd       |
+
+- **Reserves is the right need**, and the price (a tenth of the tank per body, then the split) is
+  the real lock. No body need is wanted: a shadow clone is a share of you, so it brings your
+  body, whatever it is.
+- **Shadow by accident.** Snake Clone (snakes in your shape) and Beast Human Clone (your ninken
+  in your shape) are solid, of no element, so they become full copies of the maker, with the
+  maker's body and every technique. A ninken wearing your face shouldn't cast your Rasengan, and
+  a heap of snakes shouldn't hit with your strength. They need a kind of their own (or the
+  `illusion`/crowd shape) so they don't count as shadow clones.
+- **Wood Clone asks nothing.** No nature, no clan, no reserves: anyone may learn an A shadow
+  clone that costs nothing to qualify for. It should ask what wood release asks (the bloodline,
+  or earth and water) and reserves like Multiple Shadow Clone.
+- **Earth Shadow Clone isn't a shadow clone** (it has an element, so it's an earth crowd). Fine
+  by the rules, but its name promises the full copy; rename or decide.
+- **Kinds that don't exist yet are borrowed.** Sand Clone is earth (should be the dust system's
+  sand), Ink Clone water, Clay Clone earth. Noted in the clones plan's "later" list.
+
+**What a shadow clone can do.** It gets every technique its maker has but the ones that make
+shadow clones (`copyOf`). So a clone casts Rasengan, a Gate opening, a summoning, a technique
+that itself "uses clones" (a clone's Uzumaki Combo). Nothing stops a clone from:
+
+- **Opening a ladder step** (a Gate, Sage Mode) the maker hasn't paid for; its toll would fall on
+  a body that pops at the first hit anyway, so the price is never really paid (to check ?).
+- **Summoning.** A contract is the maker's; a clone calling a toad is canon (Naruto did), but
+  the blood or offering and the upkeep should be the maker's.
+- **Using the pouch** (noted in the clones' bodies review).
+
+**Techniques that use clones without making them.** These say "a crowd of shadow clones" in their
+text but are plain damage, areas or dazes, with no clone effect and no need beyond reserves:
+
+| Technique                                              | Rank | Art      | Problem                                                      |
+| ------------------------------------------------------ | ---- | -------- | ------------------------------------------------------------ |
+| Uzumaki Combo, Two Thousand Combo, Naruto Region Combo | B/A  | nin/tai  | kicks by clones scale on ninjutsu; Region Combo costs breath |
+| All Directions Shuriken, Shuriken Shadow Clone         | A    | ninjutsu | thrown steel scaling on ninjutsu, no pouch spent             |
+| Harem, Reverse Harem                                   | A/D  | ninjutsu | a daze and confuse; clones only in the text                  |
+| Spiralling Serial Spheres, Ultra-Many Serial Spheres   | A    | ninjutsu | need Rasengan and clones, ask only control B                 |
+| Big Ball Rasenshuriken                                 | S    | ninjutsu | needs clones to shape it; asks only wind                     |
+| Iron Mountain Leaning (Aburame)                        | C    | taijutsu | an insect clone, no hive cost                                |
+| Five Release Great Combo                               | B    | ninjutsu | five elements, asks no nature                                |
+
+- **No technique can ask "knows Shadow Clone"** or "has clones standing". A genin who never
+  learned Shadow Clone can learn the Uzumaki Combo. A `needs: { technique }` (a prerequisite
+  technique, which canon has everywhere: Rasengan before its variants) would cover all of these.
+- **The clones' bodies don't enter it.** A combo of clones kicking is the maker's body times the
+  clones: it should scale on taijutsu and strength (and the number of bodies), not ninjutsu,
+  and cost the chakra of the bodies made, not a flat cost.
+- **Thrown steel from clones spends nothing.** All Directions Shuriken should spend shuriken (or
+  be the clones' own, made of chakra, and say so).
+
+**The original pack** has the two shadow techniques (Lantern Shades, Thousand Lantern Shades)
+and nothing that builds on them: no combo, no thrown ring, no shaped technique. If shadow clones
+are worth a family in the fan pack, the original pack wants a few techniques that use its shades
+(in the same terms: a prerequisite, a body-scaled combo).
+
+**Proposed direction.**
+
+- Shadow clones only from techniques that say so (a `kind: 'shadow'` written, not read from
+  shape), so snake, beast and wood clones are what their text says.
+- A prerequisite need (`needs.technique`): combos ask for Shadow Clone, sphere variants for
+  Rasengan, the Rasenshuriken for both.
+- Clone combos scale on the maker's body and art, by bodies made, paid in the bodies' chakra.
+- A shadow clone may not open a ladder step or pay a contract's price on its maker's behalf
+  without the maker paying it (to decide).
+- A few original-pack techniques that build on Lantern Shades.
