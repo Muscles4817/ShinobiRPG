@@ -1374,3 +1374,67 @@ hardy. The problems are in what's missing.
 - Consider a step above huge for boss summons and beasts.
 - Creature strength follows size (a validation band per size), then chakra lifts it.
 - Fix Bull's strength and Pakkun's speed; leave the rest.
+
+## Content review: companions' bodies against their size (to review ?)
+
+Read from both packs' companion kinds (`CompanionKindDef.body.adult`, `healthScale`). The size
+rules are `rules/size.ts` (small, human, large, huge). Real animals is the decided reading,
+with chakra beasts allowed past it.
+
+**What the game does today.** A companion has a grown body (strength, speed, stamina,
+perception, `systems/companions/growth.ts`) and a `healthScale`, and **no size**, like summons.
+Its health is the kind's scale of a human's (`maxHealthOf`), the same for a half-grown pup as
+for an adult (to check ?: a pup too young doesn't fight, but one nearly grown fights at full
+health).
+
+| Kind                 | Health × | Str / Spd / Sta / Per | Real animal                  | Size it reads as |
+| -------------------- | -------- | --------------------- | ---------------------------- | ---------------- |
+| Ninken, kennel hound | 0.6      | D–E / C / C / C       | a working dog, 25–35 kg      | small            |
+| Stray hound          | 0.6      | E / C / D / C         | a street dog                 | small            |
+| Sand hound           | 0.6      | D / C / D / C         | a sighthound, bred to run    | small            |
+| Forest wolf          | 0.8      | D / C / C / C         | a grey wolf, 40–50 kg        | small            |
+| Mist fox             | 0.5      | E / C / D / C         | a red fox, 5–7 kg            | tiny             |
+| Desert fox           | 0.4      | E / C / D / C         | a fennec or sand fox, 1–3 kg | tiny             |
+| Thunder kite         | 0.6      | E / C / D / C         | a raptor, 1–2 kg             | tiny             |
+
+**Problems.**
+
+- **No size, so the size rules never apply.** A dog should slip more and stop a hold-off's shot
+  less well than a person, and take a bigger body's blows harder. Today only its health says
+  it's smaller.
+- **The table has no "tiny".** A fox or a kite is far smaller than a dog, but small is the
+  smallest step (health ×0.85). Foxes and kites need a step below it, or their scale to stay the
+  only health rule. And the same double count as summons: size and `healthScale` must not both
+  multiply health.
+- **Health doesn't follow size.** A 2 kg kite (0.6) is as sturdy as a 30 kg hound (0.6), and a
+  fennec (0.4) nearly as sturdy as a fox (0.5). Order them by mass: wolf, hounds, fox, then the
+  kite and the fennec.
+- **Strength ignores size.** A fennec and a kite have strength 6, above an ordinary person's 5.
+  By real animals, a tiny body's strength is near nothing (E, low single figures); a wolf, a
+  little under a fit man but with a bite; working dogs, ordinary.
+- **Speed is one band for all.** Every kind is C (13 to 18). Real dogs outrun any human sprinter,
+  a sighthound by far, and a raptor's stoop is the fastest thing in the sky. With speed born and
+  below S an edge, not a blitz, the order matters more than the grade: sighthound and kite
+  quickest (B, or A for the kite's dive), wolf and dogs next (B–C), foxes quick over a short
+  dash (C).
+- **Stamina misses the wolf.** "Hard to tire" and C, the same as a kennel dog. Wolves and working
+  dogs trot all day: wolf A, working and sand hounds B, foxes C, the kite D (it soars, it doesn't
+  run).
+- **Perception undersells the nose.** A ninken's nose is why it's on the team, and its perception
+  is C (18), level with a kite's eyes. Perception is one stat for every sense, so a dog's should
+  be high (A) as a tracker, a kite's for its eyes, and the sand hound's (13) shouldn't be the
+  lowest of the hounds for a breed that hunts by sight and nose on open sand.
+- **Two packs, same numbers.** Fine: these are real animals of the same world.
+
+**Proposed direction.**
+
+- Give companion kinds a `size`, and add a `tiny` step for foxes, birds and anything a person can
+  carry, under the same one health rule proposed for summons (size first, the scale only for what
+  a creature adds).
+- Health ordered by mass; strength by size (tiny near nothing, small E–D).
+- Speed and stamina by the animal: hounds and wolves quicker and far more tireless than people,
+  the kite the quickest of all in a dive.
+- Perception as the sense they're kept for: noses for hounds, eyes for the kite.
+- A half-grown companion's health grows with its body (to check how it is now).
+- Benches: a grown wolf beside a fresh genin should help, not win the fight for them; the
+  retinue rule ("a real advantage, never balanced away") stays.
