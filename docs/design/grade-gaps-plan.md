@@ -205,3 +205,83 @@ player and their classmates will read as weaker than the authored cast. This mov
 game's scale: the pacing bench, the content bench (fresh characters against the genin of their
 year and D-rank foes) and the bestiary bench all need re-running, and foes may need lifting with
 it. Do it together with counting gaps in grades, since both change the same fights.
+
+## Content review: jōnin and senseis (to review ?)
+
+Read from both packs as the game builds them (authored people plus the composed sensei pool).
+Body grades: E 0–7 ordinary, D 8–12 athletic, C 13–19 fine athlete, B 20–27 national class,
+A 28–39 world class, S 40+ beyond human.
+
+**Fan pack, authored** (strength / speed / stamina; best art):
+
+| Who                                  | Body                    | Best art      | Notes                                     |
+| ------------------------------------ | ----------------------- | ------------- | ----------------------------------------- |
+| Might Guy                            | 25 B / 28 A / 30 A      | taijutsu 46 S | the fastest unboosted body in either pack |
+| Kakashi                              | 14 C / 24 B / 14 C      | ninjutsu 36 A |                                           |
+| Tsume                                | 15 C / 24 B / 17 C      | taijutsu 30 A |                                           |
+| Kaname                               | 17 C / 19 C / 20 B      | taijutsu 30 A |                                           |
+| Asuma, Masaru                        | about 18 C across       | kenjutsu A    |                                           |
+| Hiashi                               | 15 C / 17 C / 15 C      | taijutsu 36 A | perception A                              |
+| Chōza                                | 29 A / 12 D / 26 B      | taijutsu 30 A | bulk costs speed: right                   |
+| Kurenai, Shion                       | 9 D / 14–15 C / 11–12 D | genjutsu A    |                                           |
+| Hayate                               | 11 D / 18 C / 7 E       | kenjutsu 32 A | ill: a deliberate E                       |
+| Inoichi, Shikaku, Shibi, Aoba, Ebisu | 10–12 D / 12–13 / 11–14 | A–B           |                                           |
+
+**Original pack, authored:**
+
+| Who                                                          | Body                         | Best art       | Notes                  |
+| ------------------------------------------------------------ | ---------------------------- | -------------- | ---------------------- |
+| Gōran (sensei)                                               | 22 B / 17 C / 21 B           | taijutsu 31 A  |                        |
+| Tetsu (sensei)                                               | 24 B / 17 C / 18 C           | kenjutsu 32 A  |                        |
+| Akari (sensei)                                               | 12 D / 12 D / 17 C           | ninjutsu 30 A  |                        |
+| Yomi (sensei)                                                | 11 D / 11 D / 11 D           | genjutsu 31 A  |                        |
+| Ito (sensei)                                                 | 10 D across, perception 10 D | fūinjutsu 28 A |                        |
+| Suzu                                                         | 11 D / 22 B / 13 C           | taijutsu 25 B  |                        |
+| Daigo (leader)                                               | 28 A / 14 C / 20 B           | kenjutsu 34 A  |                        |
+| Enji (leader)                                                | 14 C / 13 C / 20 B           | ninjutsu 34 A  |                        |
+| Sayo, Kazane, Mayu (leaders)                                 | strength 5–6 E, speed 9–12 D | A              |                        |
+| Others (Kagerō, Haruto, Bunta, Tamaki, Rokuro, Oboro, Gonzō) | D–C                          | B              | taijutsu mostly 9–12 D |
+
+**The sensei pool** (100 composed senseis, `game/sensei/pool/frame.ts`): **every one has the same
+body**, strength 13 / speed 15 / stamina 15 and perception 13, whatever their art, temperament or
+past; taijutsu 10 (D) unless it is their art.
+
+**What reads right.**
+
+- No natural body reaches S: S stays for what boosts (the Gates). Gai is the top at low A speed.
+- Jōnin bodies sit about a grade above genin, as born speed with a step left after graduation
+  allows; bulk costing speed shows (Chōza, Daigo, Tetsu).
+
+**Problems.**
+
+- **Kakashi at B speed is low**: canon has him among the fastest of his generation before any
+  boost. A, mid A.
+- **Gai is undersold where he is defined**: speed low A, his stamina A. Faster than Lee, and his
+  stamina is the whole man: speed high A, stamina S (the one natural S the model might allow, or
+  high A).
+- **Jōnin stamina**: a decade of missions builds endurance. Several jōnin sit at D (Kurenai,
+  Shion, Aoba, Ebisu, Yomi, Ito, Kagerō). Floor C for a serving jōnin, unless deliberate
+  (Hayate's illness).
+- **Original pack jōnin taijutsu is mostly D** (9–12: "good genin"). Every jōnin has survived
+  many close fights: C (chūnin level) as a floor, as most of the fan pack's already are. The two
+  packs differ here.
+- **Ito, a sensei, is D in everything physical and in perception**: a seal master can be slow,
+  but D perception in a jōnin who teaches is thin.
+- **The original pack's clan heads Sayo, Kazane and Mayu have ordinary (E) strength.** If they
+  are old, that may be the point, but **the game has no age**: bodies never decline. Decide
+  whether age is modelled (bodies fading from middle age, speed first) or these are raised.
+- **The pool's identical bodies are the biggest structural issue**: a taijutsu-master sensei is
+  exactly as fast as a seal master. Under "speed is born", each should draw a body by hash from
+  their id (like `born.ts` does for graduates, shifted up a grade for years of service), leaning
+  by their art and temperament (a taijutsu or kenjutsu sensei towards speed and strength), so
+  no two read the same.
+- **Today's maths already makes A blitz C**: Gai (speed 28) against Kurenai (avoid rating about 16) is about 1.7×, inside the outpace zone, though neither is S. Another case for counting gaps
+  in grades and outpacing only from S.
+
+**Proposed direction.**
+
+- Kakashi speed A; Gai speed high A, stamina S or high A.
+- Jōnin stamina floor C, taijutsu floor C, except where a person is deliberately otherwise.
+- Ito's perception to C at least.
+- Decide on age; then either let older leaders' bodies fade by rule or raise them.
+- The pool draws bodies per sensei, leaning by art, around a C median.
