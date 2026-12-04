@@ -47,63 +47,57 @@
  * matrix's eight it wins one, where it won two: noise at eight fights, re-measured after the
  * review's fixes and unchanged.
  * Where a fighter fights is read from what every card does against an equal (`fighterModel.ts`),
- * never one effect's power. The foreseer and the mimic (taijutsu at their peak) are read as close
- * fighters (Gale Heel worth 1.25 times their Ember Breath) and now close in where they used to
- * stand at mid: they run down the casters and are met on their own ground by the close
- * specialists. Over 40 fights a pair (before, then after): the illusionist beats them 10 in a
- * hundred (42), they beat the summoner 82 (60 and 70), the gate opener beats them 95 (88 and
- * 85), and the powerhouse 82 and 85 (80), past the band on the matrix's eight; their fights end
- * in about half the exchanges they did.
- * Pacing keeps chakra for the finisher that is worth most by what it does and that the tank can
- * still pay for (`pacing.ts`), never the technique whose first effect is biggest: the stalker's
- * finisher is its Moonfall Slash (its best art, 7 chakra), no longer Tide Lash (28 of its 91),
- * so it casts Tide Lash rather than hoarding for it, and beats the versatile fighter 75 in a
- * hundred over 40 fights (63). The powerhouse against the versatile fighter is where it was
- * over 40 (55, was 57) and falls past the band on the matrix's eight (13, was 25).
+ * never one effect's power, and who they are changes only on a clear edge (`IDENTITY_EDGE`). The
+ * foreseer and the mimic (taijutsu at their peak) are read as close fighters, but with Gale Heel
+ * only 1.25 times their Ember Breath they no longer make for close before anything. Over 40
+ * fights a pair (old main, then now): the gate opener beats the foreseer 85 in a hundred (88) and
+ * the mimic 88 (85), and the powerhouse beats the foreseer 75 (80): where they were, and past
+ * the band on the matrix's eight. They beat the summoner 78 (60) and the illusionist beats the
+ * foreseer 23 (42): inside the band.
+ * The powerhouse against the versatile fighter is 42 in a hundred over 40 (57 on old main) and 1
+ * in 8 on the matrix's seeds. The seeds are not correlated (each is hashed, `core/rng.ts`, and
+ * their first draws spread over the range): over 64 fights in blocks of eight the old main's
+ * pair won 1, 6, 4, 5, 6, 3, 4 and 4, so the first block's 1 is the low end of eight blocks.
+ * The pairs back inside the band at eight seeds were taken off the list when the throws, the
+ * identity edge and giving up landed (the fighter model's review).
  */
 const OUTLIERS_BY_BUILD: Readonly<Record<string, string>> = {
-  rusher:
-    'powerhouse versatile stalker sealer sensor cloner summoner puppeteer hive dust gates assassin foresight mimic illusionist areaCaster trapper medic',
+  rusher: 'versatile sealer sensor summoner puppeteer hive dust assassin areaCaster trapper medic',
   powerhouse:
-    'sealer trapper medic cloner summoner puppeteer hive dust assassin rusher areaCaster sensor shrouded foresight mimic versatile',
+    'sealer trapper medic summoner hive dust assassin rusher shrouded foresight versatile',
   versatile:
-    'rusher powerhouse stalker areaCaster sealer trapper medic sensor cloner counterer summoner puppeteer hive dust assassin foresight mimic gates',
+    'rusher powerhouse areaCaster sealer trapper medic cloner counterer summoner puppeteer hive dust assassin',
   illusionist:
-    'stalker mistBlade areaCaster sealer trapper sensor counterer shrouded summoner puppeteer hive dust gates assassin medic cloner foresight mimic',
-  stalker:
-    'powerhouse illusionist sealer trapper medic counterer shrouded summoner puppeteer hive dust assassin foresight mimic cloner areaCaster sensor versatile',
+    'stalker mistBlade areaCaster sealer trapper shrouded summoner puppeteer hive dust assassin',
+  stalker: 'illusionist sealer trapper medic summoner puppeteer hive dust assassin mimic',
   mistBlade:
-    'illusionist sealer trapper medic sensor cloner counterer summoner puppeteer hive dust assassin foresight mimic gates areaCaster rusher',
+    'illusionist sealer trapper medic sensor summoner puppeteer hive dust assassin gates areaCaster rusher',
   areaCaster:
-    'powerhouse versatile illusionist trapper medic sensor cloner counterer summoner puppeteer hive dust assassin foresight mimic rusher stalker mistBlade shrouded gates',
+    'powerhouse illusionist medic cloner counterer puppeteer hive dust assassin foresight mimic rusher stalker mistBlade shrouded gates',
   sealer:
-    'rusher powerhouse versatile illusionist stalker mistBlade medic sensor cloner counterer shrouded summoner puppeteer hive dust gates assassin foresight mimic areaCaster',
+    'rusher powerhouse versatile illusionist stalker mistBlade medic sensor cloner counterer shrouded puppeteer hive dust gates foresight mimic',
   trapper:
-    'versatile illusionist stalker mistBlade areaCaster sealer medic cloner counterer shrouded summoner puppeteer hive dust gates assassin foresight mimic rusher powerhouse sensor',
+    'versatile illusionist stalker mistBlade areaCaster medic cloner counterer shrouded summoner puppeteer hive gates assassin foresight mimic rusher powerhouse sensor',
   medic:
-    'rusher powerhouse versatile stalker mistBlade sealer trapper summoner puppeteer hive dust assassin foresight mimic areaCaster sensor illusionist cloner counterer shrouded gates',
+    'rusher powerhouse stalker mistBlade sealer trapper puppeteer hive dust assassin foresight mimic areaCaster cloner counterer shrouded gates',
   sensor:
-    'versatile illusionist mistBlade areaCaster sealer trapper cloner counterer summoner puppeteer hive assassin foresight mimic rusher medic gates',
+    'mistBlade areaCaster sealer trapper cloner counterer summoner puppeteer hive assassin rusher',
   cloner:
-    'rusher powerhouse versatile stalker mistBlade areaCaster sealer trapper medic sensor shrouded puppeteer hive dust assassin foresight mimic gates illusionist',
-  counterer:
-    'versatile illusionist stalker areaCaster sealer trapper medic cloner shrouded summoner puppeteer hive dust assassin foresight mimic rusher',
+    'versatile stalker sealer trapper medic sensor shrouded puppeteer hive dust assassin foresight mimic',
+  counterer: 'illusionist sealer trapper medic summoner puppeteer hive dust assassin',
   shrouded:
-    'illusionist sealer cloner counterer summoner puppeteer hive dust gates powerhouse areaCaster medic assassin trapper stalker',
-  summoner:
-    'powerhouse illusionist stalker trapper counterer puppeteer hive dust assassin gates areaCaster mimic rusher mistBlade cloner',
+    'illusionist sealer cloner summoner puppeteer hive dust gates powerhouse medic assassin trapper stalker',
+  summoner: 'illusionist trapper puppeteer hive dust assassin gates areaCaster rusher',
   puppeteer:
-    'rusher versatile illusionist stalker mistBlade areaCaster sealer trapper medic sensor cloner counterer shrouded dust gates assassin foresight mimic powerhouse summoner hive',
-  hive: 'rusher powerhouse versatile illusionist stalker mistBlade areaCaster sealer trapper medic sensor cloner counterer shrouded summoner puppeteer dust gates foresight mimic assassin',
-  dust: 'rusher powerhouse versatile illusionist stalker mistBlade areaCaster sealer trapper medic sensor cloner counterer shrouded summoner puppeteer hive gates assassin foresight mimic',
+    'rusher versatile illusionist stalker mistBlade areaCaster trapper medic sensor cloner shrouded gates assassin foresight mimic powerhouse hive',
+  hive: 'rusher powerhouse versatile illusionist stalker mistBlade areaCaster sealer trapper medic sensor cloner counterer shrouded summoner dust gates foresight mimic assassin',
+  dust: 'rusher powerhouse illusionist stalker mistBlade areaCaster sealer medic cloner counterer shrouded summoner puppeteer hive gates foresight mimic',
   gates:
-    'rusher illusionist stalker areaCaster sealer medic shrouded summoner puppeteer hive dust trapper assassin counterer foresight mimic',
+    'rusher areaCaster sealer medic shrouded summoner puppeteer hive dust trapper assassin counterer foresight mimic',
   assassin:
-    'rusher powerhouse versatile illusionist stalker mistBlade areaCaster sealer trapper medic sensor cloner counterer shrouded summoner hive dust gates foresight mimic puppeteer',
-  foresight:
-    'rusher powerhouse versatile illusionist mistBlade sealer trapper medic cloner puppeteer hive dust assassin areaCaster shrouded sensor gates stalker summoner',
-  mimic:
-    'rusher powerhouse versatile illusionist mistBlade sealer trapper medic cloner puppeteer hive dust assassin areaCaster shrouded gates sensor stalker summoner',
+    'rusher powerhouse versatile illusionist stalker mistBlade areaCaster trapper medic sensor cloner counterer shrouded summoner hive dust gates foresight mimic puppeteer',
+  foresight: 'versatile mistBlade sealer trapper cloner puppeteer hive dust assassin gates stalker',
+  mimic: 'mistBlade sealer trapper cloner puppeteer hive dust assassin gates sensor stalker',
 };
 
 /** The same list as `attacker>defender` pairs. */
