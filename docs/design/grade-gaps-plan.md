@@ -285,3 +285,71 @@ past; taijutsu 10 (D) unless it is their art.
 - Ito's perception to C at least.
 - Decide on age; then either let older leaders' bodies fade by rule or raise them.
 - The pool draws bodies per sensei, leaning by art, around a C median.
+
+## Content review: chūnin (to review ?)
+
+Every chūnin in both packs, authored (there is no chūnin pool). Strength / speed / stamina;
+their best art; taijutsu.
+
+| Pack     | Who                | Where          | Body               | Best art       | Taijutsu |
+| -------- | ------------------ | -------------- | ------------------ | -------------- | -------- |
+| fan      | Iruka (instructor) | home           | 11 D / 11 D / 12 D | ninjutsu 15 C  | 14 C     |
+| fan      | Izumo              | home           | 10 D / 11 D / 11 D | ninjutsu 16 C  | 11 D     |
+| fan      | Kotetsu            | home           | 15 C / 11 D / 14 C | taijutsu 16 C  | 16 C     |
+| fan      | Hana               | home           | 9 D / 14 C / 11 D  | taijutsu 15 C  | 15 C     |
+| fan      | Sōsuke             | Tanzaku        | 9 D / 10 D / 11 D  | ninjutsu 17 C  | 9 D      |
+| fan      | Mirei              | Kiri           | 7 E / 11 D / 9 D   | ninjutsu 16 C  | 10 D     |
+| fan      | Yuge               | Kiri           | 6 E / 10 D / 9 D   | genjutsu 18 C  | 8 D      |
+| fan      | Tora               | Kiri           | 18 C / 11 D / 15 C | taijutsu 17 C  | 17 C     |
+| fan      | Nami               | Kiri           | 8 D / 13 C / 10 D  | ninjutsu 16 C  | 12 D     |
+| fan      | Shiori             | Kiri           | 9 D / 10 D / 10 D  | fūinjutsu 17 C | 9 D      |
+| fan      | Kanae              | Kiri           | 16 C / 10 D / 16 C | kenjutsu 23 B  | 10 D     |
+| fan      | Sunao              | Kagerō Landing | 10 D / 10 D / 16 C | ninjutsu 16 C  | 10 D     |
+| fan      | Kiyose             | Suna           | 10 / 10 / 10 D     | ninjutsu 16 C  | 10 D     |
+| fan      | Gōzan              | Suna           | 23 B / 10 D / 16 C | taijutsu 16 C  | 16 C     |
+| fan      | Hisui              | Suna           | 10 / 10 / 10 D     | ninjutsu 23 B  | 10 D     |
+| fan      | Tsumugi            | Suna           | 10 / 10 / 10 D     | ninjutsu 23 B  | 10 D     |
+| fan      | Hayase             | Suna           | 16 / 16 / 16 C     | ninjutsu 23 B  | 10 D     |
+| fan      | Kōro               | Suna           | 10 / 10 / 10 D     | ninjutsu 23 B  | 10 D     |
+| original | Rin (instructor)   | home           | 10 / 10 / 10 D     | ninjutsu 14 C  | 13 C     |
+| original | Hotaru             | home           | 7 E / 10 D / 9 D   | genjutsu 15 C  | 8 D      |
+| original | Gen                | home           | 14 C / 13 C / 12 D | kenjutsu 18 C  | 11 D     |
+| original | Nanami             | home           | 6 E / 8 D / 8 D    | fūinjutsu 16 C | **6 E**  |
+| original | Masaru             | home           | 15 C / 11 D / 16 C | taijutsu 20 B  | 20 B     |
+| original | Nagi               | Port Shiomachi | 13 C / 11 D / 12 D | taijutsu 16 C  | 16 C     |
+| original | Tomoshi            | Port Shiomachi | 5 E / 9 D / 8 D    | genjutsu 15 C  | **6 E**  |
+| original | Kazuo              | home           | 6 E / 8 D / 8 D    | ninjutsu 16 C  | 8 D      |
+
+**Problems.**
+
+- **Chūnin are barely above genin in body.** Speed sits at 10–11 (D) for almost all of them;
+  stamina mostly D. Several Konoha genin (Lee, Sasuke, Kiba) are faster than nearly every chūnin.
+  For speed that is right (born, not ranked). For **stamina and basic taijutsu, which are
+  trained**, years of missions should show.
+- **Taijutsu at E for two chūnin** (Nanami, Tomoshi: 6) and D for most non-specialists: a chūnin
+  weaker hand-to-hand than an ordinary graduate. Kanae (kenjutsu B, taijutsu D) repeats the
+  swordsman problem.
+- **Ordinary (E) strength** for Mirei, Yuge, Hotaru, Nanami, Tomoshi, Kazuo: civilians' strength
+  in serving shinobi.
+- **Flat placeholder bodies**: Kiyose, Hisui, Tsumugi, Kōro and Rin are 10 / 10 / 10, Hayase
+  16 / 16 / 16. Written from a base value, not as people (the same issue as the sensei pool).
+
+**A principle that falls out of all four reviews.**
+
+- **Born stats don't follow rank**: speed (and perception, largely) vary by person at every rank.
+  A fast genin can outrun a chūnin; a slow jōnin stays slow.
+- **Trained stats climb with years of service**: stamina, basic taijutsu, and strength to the
+  frame's limit. Floors by rank, unless a person is deliberately otherwise:
+
+|                           | Genin | Chūnin                  | Jōnin           |
+| ------------------------- | ----- | ----------------------- | --------------- |
+| Body (strength, stamina)  | D     | high D, stamina often C | C               |
+| Taijutsu (non-specialist) | D     | C                       | C, often high C |
+
+**Proposed direction.**
+
+- Lift stamina and non-specialist taijutsu to the chūnin floor; Nanami and Tomoshi's taijutsu and
+  the E strengths to D at least.
+- Give every flat body a real one (who is quick, who is strong, who is enduring).
+- Kanae's taijutsu to C.
+- Speeds stay individual; a few chūnin may well be quicker or slower than the rest.
