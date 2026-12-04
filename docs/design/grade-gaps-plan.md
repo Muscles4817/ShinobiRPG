@@ -3,6 +3,23 @@
 Status: **direction agreed in conversation, to review before work.** Nothing here is built.
 Related: the defence question in `docs/design/clones-and-element-variants-plan.md`.
 
+> **Review this doc before relying on it.** It grew over one long conversation, and parts of it
+> are likely wrong or out of date:
+>
+> - **Most numbers are hand calculations** from the formulas (slip chances, damage multiples,
+>   outpace ratios, limits), with every stat assumed mid-grade. None is measured by a bench.
+>   Treat them as rough until the benches in "Measure first" have run.
+> - **Earlier sections were written before later decisions** and haven't been rewritten since:
+>   "The model we want" and the first content reviews predate "chakra users are superhuman from
+>   about C/B" and "real animals", so their talk of S as "beyond human" and of body grades read
+>   against athletes is stale where it disagrees.
+> - **Claims about the code** (what a rule does, which file holds it) were read at the time and
+>   may have moved; check the code, not this doc, before changing anything.
+> - **Proposed values are proposals**, not decisions, unless marked decided.
+>
+> Go through it with fresh eyes, correct it against the code and the decisions, and cut what no
+> longer holds.
+
 ## The model we want
 
 - **The body is not the rank.** Genin graduate as grown adults (18). Speed is mostly born: someone
@@ -842,3 +859,52 @@ its danger means), and keep health low where the animal is small (a kunai still 
 - `size: 'large'` for bears, big cats, sharks and the giant salamander.
 - Chakra beasts above their kin.
 - Re-set animals' danger after the change.
+
+## Content review: puppets (to review ?)
+
+A puppet is driven, not minded (`rules/puppets.ts`, `drivenAttributes`): its strength and stamina
+are the frame's own; its speed and arts are the frame's **only as far as its master's chakra
+control** works the threads; its intellect, perception and willpower are its master's.
+
+| Puppet                  | Strength / speed / stamina    | Arts                                    | Health         |
+| ----------------------- | ----------------------------- | --------------------------------------- | -------------- |
+| Karasu (fan)            | 16 / 23 / 16                  | kenjutsu 23                             | ×1.2           |
+| Kuroari (fan)           | 23 / 10 / 23                  | kenjutsu 23                             | ×1.6, armoured |
+| Father, Mother (fan)    | 23 / 23 / 16 and 16 / 23 / 16 | kenjutsu 32                             | ×1             |
+| Hiruko (fan, worn)      | 23 / 16 / 32                  | kenjutsu 32                             | ×2, armoured   |
+| Third Kazekage (fan)    | 16 / 23 / 16                  | ninjutsu 44 (iron sand, kept from life) | ×1.2           |
+| workshop doll (fan)     | 10 / 16 / 10                  | kenjutsu 16                             | ×1             |
+| lantern doll (original) | 10 / 10 / 10                  | kenjutsu 10                             | ×0.9           |
+
+Built frames (shared): light doll D / C / E, fighter C / B / C, heavy B / D / B, shell
+B / C / A (worn).
+
+**What reads right.**
+
+- **Speed capped by the master's control** is the right shape for "a body built, never minded":
+  a C-control master works a B-speed frame at C. A puppet is as quick as its puppeteer's hands,
+  not as quick as its wood.
+- The frames trade as bodies should (the heavy frame strong and slow, the fighter quick, the shell
+  enduring).
+
+**Problems.**
+
+- **A puppet's own perception is dead data.** The master's mind replaces it, so Mother's 23
+  against Father's 16 (or the lantern doll's 5) changes nothing. Drop the field from puppets, or
+  let a frame's eyes (a sensor mechanism) add to the master's.
+- **Templated values.** The fan puppets are written in grade values (10, 16, 23, 32, 44) and
+  several share bodies; the original pack has one authored puppet (the lantern doll, the weakest
+  of all) besides the built frames.
+- **Does a puppet tire?** Its stamina is its frame's endurance, but a machine has no breath. If
+  puppets draw on a breath pool in fights, that is wrong in the same way as clones tiring (the
+  clones notes decided clones don't tire). Check how breath treats puppets.
+- **Fixed frames fall behind a rising scale.** When chakra users' bodies move up, a frame's body
+  doesn't. Re-read frames and puppets (and `builtValue`'s craft and material reach) on the new
+  scale, so a master-crafted shell still stands with a jōnin's body.
+
+**Proposed direction.**
+
+- Drop or repurpose puppets' perception.
+- Puppets don't tire (no breath), like clones.
+- Re-read frame bodies against the new scale; give the original pack authored puppets beyond the
+  lantern doll.
