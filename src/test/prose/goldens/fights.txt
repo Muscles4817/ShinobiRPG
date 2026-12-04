@@ -44,6 +44,7 @@
   Asuka’s Lantern Cut carves into you. [Guarded] [−20]
   You go back to Temple-Bell Palm.
   You put your Temple-Bell Palm into Asuka, battering the guard aside. [Guard broken] [−10]
+  Asuka has seen enough of you, and keeps a Dodge ready up close now.
   You came off worse in the round.
   —— The next round begins ——
   —— First exchange ——
@@ -196,22 +197,27 @@
   You reach for Temple-Bell Palm again.
   Your Temple-Bell Palm misses the second grey wolf. [Missed] [Too quick for it]
   You are a shade too slow, and the second grey wolf’s bite nips you. [Guarded] [−3]
+  The second grey wolf shifts its stance, ready for you in some new way.
   The second grey wolf came out of the round hurt.
   —— The next round begins ——
   —— First exchange ——
-  You go back to Temple-Bell Palm.
-  The second grey wolf is simply quicker than your Temple-Bell Palm. [Missed] [Too quick for it]
-  The second grey wolf’s bite only just grazes you. [Guarded] [−3]
+  You send Temple-Bell Palm ringing out.
+  The second grey wolf twists away from your Temple-Bell Palm. [Dodged] [Too quick for it]
+  The second grey wolf’s bite only just nips you. [Guarded] [−3]
   —— Second exchange ——
   You reach for Temple-Bell Palm again.
-  Your Temple-Bell Palm crashes into the second grey wolf, smashing through the guard, and leaves come down all around it. [Guard broken] [−24]
-  The second grey wolf’s bite comes slower than it did at the start and only nips you. [Guarded] [−3]
+  Your Temple-Bell Palm crashes into the second grey wolf, and leaves come down all around it. [Dodge missed] [−24]
+  The second grey wolf’s bite comes slower than it did at the start and only grazes you. [Guarded] [−3]
   —— Third exchange ——
   Tired now, you still go to Gale Heel.
-  Your Gale Heel flays the second grey wolf with everything behind it, guard or no guard. [Guarded] [−19]
+  The second grey wolf twists away from your Gale Heel. [Dodged]
+  The second grey wolf’s bite nips you. [Guarded] [−3]
+  —— Last exchange ——
+  Tired now, you still go to Temple-Bell Palm.
+  Your Temple-Bell Palm crashes into the second grey wolf. [Dodge missed] [−19]
   The second grey wolf crashes down into the undergrowth and lies still.
   You are still on your feet, and no one is left to face you.
-  summary: You won in three rounds. You smashed through the second grey wolf’s guard in the third round, and it was over soon after.
+  summary: You won in three rounds. Once the first grey wolf went down in the first round, the second grey wolf didn’t last long.
 
 ########## a hornet swarm ##########
   The hornet swarm squares up.
