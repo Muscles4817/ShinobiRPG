@@ -128,6 +128,13 @@ describe('the fighter model', () => {
     expect(model.finishers[0]).toBe('palms');
   });
 
+  it('never makes for anywhere with no attack worth anything there (an archer with no kit)', () => {
+    const [hero] = fighters({ traits: ['archer'], techniques: [] });
+    const model = fighterModel(hero!);
+    expect(model.atBand).toEqual({ close: 0, mid: 0, far: 0 });
+    expect(model.makesForHome).toBe(false);
+  });
+
   it('keeps as finishers only what a full tank pays for', () => {
     const [hero] = fighters({ chakra: 12, maxChakra: 12 });
     const model = fighterModel(hero!);

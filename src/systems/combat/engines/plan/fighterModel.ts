@@ -153,17 +153,17 @@ const gap = (a: RangeBand, b: RangeBand) =>
 
 /**
  * Home: a kit that attacks from one distance only (a brawler) fights there; anyone else where
- * their kit leans (`homeBand`), unless their attack somewhere else is clearly worth more. Then
- * it is the nearest such distance about as good as the best (every step costs a turn).
+ * their kit leans (`homeBand`), unless their best attack is somewhere else and clearly worth
+ * more (`IDENTITY_EDGE`, the identity's own question). Where they then go is a step's question:
+ * the distance nearest the lean whose attack is about as good as the best (`STEP_WORTH`).
  */
 function homeOf(f: PlanFighter, leans: RangeBand, atBand: Record<RangeBand, number>): RangeBand {
   const bands = attackBands(f);
   if (bands.length === 1 && bands[0]) return bands[0];
   const top = Math.max(...RANGE_BANDS.map((b) => atBand[b]));
-  const worthIt = RANGE_BANDS.filter(
-    (b) => atBand[b] >= atBand[leans] * IDENTITY_EDGE && atBand[b] * STEP_WORTH >= top,
-  );
-  return worthIt.sort((a, b) => gap(a, leans) - gap(b, leans))[0] ?? leans;
+  if (!(top > atBand[leans] * IDENTITY_EDGE)) return leans;
+  const nearly = RANGE_BANDS.filter((b) => b !== leans && atBand[b] * STEP_WORTH >= top);
+  return nearly.sort((a, b) => gap(a, leans) - gap(b, leans))[0] ?? leans;
 }
 
 /**
@@ -173,7 +173,7 @@ function homeOf(f: PlanFighter, leans: RangeBand, atBand: Record<RangeBand, numb
 function makesFor(f: PlanFighter, at: Pick<FighterModel, 'lean' | 'home' | 'atBand'>): boolean {
   const { lean, home, atBand } = at;
   if (attackBands(f).length === 1 || home !== lean) return true;
-  return RANGE_BANDS.every((b) => b === home || atBand[b] * IDENTITY_EDGE <= atBand[home]);
+  return RANGE_BANDS.every((b) => b === home || atBand[b] * IDENTITY_EDGE < atBand[home]);
 }
 
 /** Technique ids by their best worth anywhere, best first; a stable sort keeps kit order. */

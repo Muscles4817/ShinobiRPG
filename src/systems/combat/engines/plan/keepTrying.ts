@@ -119,13 +119,15 @@ export function noteLostSteps(
 
 /**
  * Given up on getting where they fight, here: they kept on by the suggestion (never by their own
- * choice) and have lost `GIVE_UP_AFTER` steps running where they still stand. They fight from
- * here until the fight moves them.
+ * choice) and have lost `GIVE_UP_AFTER` steps running where they still stand, and their kit has
+ * an attack worth something here (`fighterModel.ts`). They fight from here until the fight moves
+ * them. A kit with nothing to do here (a brawler at range) has nothing to give up for: it keeps on.
  */
 export function givenUp(fighter: PlanFighter, band: RangeBand): boolean {
   const lost = fighter.lostSteps;
   if (fighter.keepTrying !== undefined || lost === undefined) return false;
-  return lost.at === band && lost.count >= GIVE_UP_AFTER;
+  if (lost.at !== band || lost.count < GIVE_UP_AFTER) return false;
+  return attackWorthAt(fighter, band) > 0;
 }
 
 /** Whether to try for where they fight this exchange, by how hard they keep trying. */

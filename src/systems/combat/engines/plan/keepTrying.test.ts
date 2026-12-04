@@ -1,4 +1,4 @@
-import type { CombatantSetup } from '../../contract';
+import type { CombatantSetup, CombatTechnique } from '../../contract';
 import { keepTryingOptions } from './keepTryingTable';
 import { GIVE_UP_AFTER, givenUp, noteLostSteps, suggestedKeepTrying, triesNow } from './keepTrying';
 import { initialFighters, plainSlots, type PlanFighter } from './state';
@@ -77,11 +77,20 @@ describe('keeping trying', () => {
 });
 
 describe('giving up on getting there', () => {
-  // Wanting to be up close from far off, with only a throw to make from where they stand.
+  // Wanting to be up close from far off, with shuriken to throw from where they stand.
+  const shuriken: CombatTechnique = {
+    id: 'shuriken',
+    name: 'Shuriken Jutsu',
+    discipline: 'taijutsu',
+    reach: ['mid', 'far'],
+    effects: [{ verb: 'damage', power: 8 }],
+    chakraCost: 3,
+  };
   const closer = (over: Partial<PlanFighter> = {}): PlanFighter =>
     wanting({
       keepAt: 'close',
-      loadout: { close: [], mid: [], far: plainSlots(['throw']) },
+      techniques: [shuriken],
+      loadout: { close: [], mid: [], far: plainSlots(['jutsu:shuriken']) },
       ...over,
     });
   const stepIn = { kind: 'step', direction: 'in' } as const;
@@ -107,5 +116,8 @@ describe('giving up on getting there', () => {
     expect(triesNow(lost, { ...at, band: 'mid' })).toBe(true);
     // Their own choice to keep trying every exchange is kept to.
     expect(triesNow({ ...lost, keepTrying: 'always' }, at)).toBe(true);
+    // With nothing worth doing from here (fists alone), there is nothing to give up for.
+    const fists = lose(lose(lose(closer({ techniques: [], loadout: wanting({}).loadout }))));
+    expect(givenUp(fists, 'far')).toBe(false);
   });
 });
