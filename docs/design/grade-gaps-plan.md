@@ -1568,3 +1568,62 @@ and what they lack (low intellect, no reads) is what lets a chakra user beat the
   naming a plain kin must stand above it in at least the stats its tier lifts.
 - The companion kinds of the beasts' lines (`shared/beastKinds.ts`) grow into a body between
   their plain kin and the wild beast, never past it.
+
+## Content review: puppets' bodies against their size (to review ?)
+
+Read from the fan pack's puppets (`duelists/suna/puppetArts.ts`), the original pack's lantern
+doll and the shared frames a built puppet is made on (`content/shared/puppetry.ts`). Their
+stats were reviewed above (puppets); this is how they stand against **size** (`rules/size.ts`).
+
+**What the game does today.** No puppet and no frame has a size; every one is `human` to the
+rules, its bulk said only by `healthScale`. Size reaches the fight in more places than health:
+toughness, slipping, a hold-off's stop, a step's weight, a huge body's reach, and whether a
+technique can **lift** it (`liftable`, `rules/tags/fits.ts`).
+
+| Puppet or frame         | Health × | Str / Spd / Sta | What it is                                      | Reads as     |
+| ----------------------- | -------- | --------------- | ----------------------------------------------- | ------------ |
+| Lantern doll (original) | 0.9      | D / D / D       | a street puppeteer's doll                       | small        |
+| Light doll frame        | 0.8      | D / C / E       | thin limbs, a hollow body                       | human, light |
+| Workshop doll           | 1        | D / C / D       | a plain fighting doll                           | human        |
+| Fighter frame           | 1.1      | C / B / C       | a fighting puppet                               | human        |
+| Karasu                  | 1.2      | C / B / C       | four arms, a body full of blades                | human        |
+| Father, Mother          | 1        | B–C / B / C     | built to hold a child, the size of adults       | human        |
+| Third Kazekage          | 1.2      | C / B / C       | a human puppet: a man's body                    | human        |
+| Heavy frame             | 1.6      | B / D / B       | a heavy fighting frame                          | large        |
+| Kuroari                 | 1.6      | B / D / B       | "a trap with legs": its belly shuts round a man | large        |
+| Shell frame (worn)      | 2        | B / C / A       | worn over its master                            | large        |
+| Hiruko (worn)           | 2        | B / C / A       | a shell Sasori lives inside                     | large        |
+
+The bodies fit their bulk (the big ones strong, slow and hardy, the light ones quick). What's
+missing is the size, and what a body of wood and steel is.
+
+**Problems.**
+
+- **Big puppets are human to the rules.** Kuroari and the heavy frame swallow and crush people,
+  and Hiruko and the shell carry a person inside them: they're large, and a hold-off should stop
+  them less, a slip come less often, and a lift (`canLift`) fail on them where it would work on a
+  person. Today a throw that lifts a person lifts Kuroari.
+- **A capture needs a body that can hold someone.** Kuroari's capture and the Capture Belly
+  (puppets' techniques review) should ask for a large frame; with sizes on frames that's one need.
+- **The light doll is lighter than its size says.** A hollow body is easy to throw and quick to
+  break: `small` (or a light trait) would say it in the rules' terms, rather than health alone.
+- **A puppet is not flesh, and health is the only way that shows.** Wood and steel don't bleed or
+  sicken, but nothing stops a poison or a bleed taking hold of a puppet (only illusions and
+  eye contact are kept off one, `fits.ts`). A size step can't say this; a `material` (or the
+  existing hit types, `rules/hits.ts`: blunt breaks wood, a cut does little to steel plates, a
+  poison or bleed nothing) would. Worth a line in the puppets' own plan.
+- **A human puppet keeps a human's size**, which is right: the Third Kazekage puppet is a man's
+  body. Its health ×1.2 is the steel and lacquer of the work.
+- **Built frames have no size either**, so a craftsman can't choose to build big or small. Size
+  on `PuppetFrameDef` would make the frame choice a real one (big and tough, or small and quick).
+
+**Proposed direction.**
+
+- A `size` on `PuppetDef` and `PuppetFrameDef` (light doll small, fighter human, heavy and shell
+  large; Kuroari and Hiruko large), under the same one health rule as summons, companions and
+  animals: size first, `healthScale` only for the material's toughness beyond it.
+- Captures and other holding mechanisms ask for a large frame.
+- What a puppet is made of decides what reaches it: no poison or bleed on wood and steel, and hit
+  types meeting the material (a separate, small rule in `rules/puppets.ts`).
+- Benches unchanged in intent: a puppeteer with a large puppet is a real advantage, as a retinue
+  is, never balanced away.
