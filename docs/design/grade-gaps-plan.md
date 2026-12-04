@@ -1307,3 +1307,70 @@ are worth a family in the fan pack, the original pack wants a few techniques tha
 - A shadow clone may not open a ladder step or pay a contract's price on its maker's behalf
   without the maker paying it (to decide).
 - A few original-pack techniques that build on Lantern Shades.
+
+## Content review: summons' bodies against their size (to review ?)
+
+Read from both packs' contracts (`ContractDef` summons). The size rules are `rules/size.ts`
+(small, human, large, huge: health ×0.85 / 1 / 1.3 / 1.7, toughness, how often it slips, how
+hard it is to stop, a step's weight, a huge body's fists reaching mid, a bigger body hitting a
+smaller one harder).
+
+**What the game does today.** A summon has `stats` and a `healthScale`, and **no size**. The
+health scale makes it hard to kill; nothing else about its bulk reaches the fight. Gamabunta is
+a person with five times the health: he slips like a person, a hold-off stops him like a person,
+his fists don't reach mid, and he hits a genin no harder for being a mountain.
+
+**Each summon read as a body** (the size is what its description says; none is written):
+
+| Summon                    | Health × | Str / Spd / Sta | Size it reads as | Notes                                                |
+| ------------------------- | -------- | --------------- | ---------------- | ---------------------------------------------------- |
+| Gamakichi                 | 0.5      | E / D / D       | small            | fine                                                 |
+| Fukasaku, Shima (perch)   | 0.4      | E / C / D       | small            | fine; perching should require small                  |
+| Pakkun                    | 0.4      | E / D / D       | small            | a pug: speed E by real animals, "swift" by trait     |
+| Kiln newt, undercroft rat | 0.5      | E / C / E–D     | small            | fine (a dog-sized rat is small beside a person)      |
+| Reanimated First, Second  | 1        | B / B–A / A     | human            | fine                                                 |
+| Six Paths                 | 1        | B / B / B       | human            | fine                                                 |
+| Kakuzu's masks            | 0.8      | C / C / B       | human            | fine                                                 |
+| Bull                      | 1.6      | C / C / C       | large            | a big dog weaker than many chūnin; strength B        |
+| Ember salamander          | 1.6      | A / D / B       | large            | fine ("as big as an ox")                             |
+| Doki (×3)                 | 1.6      | A / D / A       | large            | fine                                                 |
+| Clay bird (mount)         | 1.5      | C / A / C       | large            | fine; clay, it carries rather than fights            |
+| Great snake               | 2.5      | A / C / B       | huge             | "thick as a tree"                                    |
+| Gamaken (mount)           | 3        | S / E / A       | huge             | fine                                                 |
+| Gamahiro (mount)          | 3.5      | S / D / A       | huge             | text says "quick to draw"; speed D (a draw is skill) |
+| Katsuyu                   | 4        | A / E / S       | huge             | strength S would fit her bulk                        |
+| Kiln mother               | 4        | S / E / A       | huge             | fine                                                 |
+| Gamabunta (mount)         | 5        | S (52) / C / S  | huge, and more   | the biggest body in the game, one step with Gamaken  |
+
+The bodies mostly fit their bulk: small summons are weak and quick, huge ones strong, slow and
+hardy. The problems are in what's missing.
+
+**Problems.**
+
+- **No size, so the size rules never apply.** Every large and huge summon should carry its size:
+  slipping less, harder to stop with a hold-off, its weight in a step, and a huge one's blow
+  reaching mid and hitting a smaller body harder.
+- **Size and health scale would count twice.** The engine already scales health by size
+  (`plan/sizing.ts`); a huge summon with `healthScale` 5 and `size: 'huge'` would have 8.5. Decide
+  one source: size gives the health of an ordinary body that big, and `healthScale` only what a
+  creature adds beyond it (a slug's mass, a toad boss's hide).
+- **Huge is one step for everything past an ox.** Gamaken (3×) and Gamabunta (5×) are the same
+  size to the rules, as is a snake as thick as a tree. A "colossal" step (or more of huge's
+  advantages scaling with the health) would separate a boss summon, and later a tailed beast,
+  from a big toad.
+- **Strength by size isn't a rule.** Under the real-animals decision, a creature's strength
+  should follow its size first (small E–D, large B–A, huge S), with chakra on top. Bull (large, C)
+  is the one below it; Katsuyu (huge, A) is just under.
+- **Perch and mount have no size check.** A perch summon must be small (it sits on a shoulder),
+  and a mount large or bigger (it carries its caller). Validation could ask both.
+- **Pakkun's speed** is D for a pug; real animals says E, with `swift` doing the work (it's the
+  nose he's summoned for).
+
+**Proposed direction.**
+
+- Give every summon a `size`, validated against perch (small) and mount (large or bigger).
+- One health rule: size sets a body's health, `healthScale` only the extra a creature has beyond
+  its size (rename it to say so), with a migration of the numbers so nothing changes by accident.
+- Consider a step above huge for boss summons and beasts.
+- Creature strength follows size (a validation band per size), then chakra lifts it.
+- Fix Bull's strength and Pakkun's speed; leave the rest.
