@@ -18,7 +18,8 @@ The direction the owner set in conversation.
 1. **The game is wide, so things are introduced by the world**, at a natural moment, rather than
    all shown on day one.
 2. **Always more than one way in.** No book, place or system is reachable through a single person
-   or event.
+   or event. For village places this is **validated**: every place has at least two ways in, or
+   the build fails.
 3. **A bestiary you are given by someone in the world.** The example: you keep a part of a beast
    you killed, try to sell it, are pointed to a buyer of animal parts you didn't know of, and they
    give you a bestiary (blank, or one made for someone else, a small story through the bond).
@@ -36,7 +37,7 @@ The direction the owner set in conversation.
 A place in a village is known when any of these holds: your upbringing, clan or standing knows it;
 someone shows or sends you there (a teammate, a sensei, a shopkeeper); a job or the curriculum
 sends you; or you come across it. Built like the atlas (`game/atlas.ts`): a slice of known places,
-a happening that adds them, and a validation that **every place has at least two ways in**.
+a happening that adds them, and a validation that **every place has at least two ways in** (decided, decision 2).
 
 - **Never a dead end**: a fallback inside the world for anything (ask around at the gate, someone
   who points you anywhere for a few ryo).
