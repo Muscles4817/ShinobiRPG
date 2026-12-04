@@ -102,6 +102,17 @@ describe('the gate', () => {
     }
   });
 
+  it('keeps a blade guard ready at every distance: only an attack reaches as the weapon does', () => {
+    const guard: CombatTechnique = {
+      ...draw,
+      id: 'guard',
+      effects: [{ verb: 'substitute', power: 6 }],
+    };
+    const sword = { gear: { held: weapon('sword') } };
+    expect(reachIn(sword, guard)).toEqual(reachOf(guard));
+    expect(reachIn(sword, guard)).toEqual(['close', 'mid', 'far']);
+  });
+
   it('aims a blow only at a foe it reaches across their own distance (Lee and the clone)', () => {
     const round = field('close', { [pairKey('clone', 'lee')]: 'mid' });
     const lee = who(round, 'lee');

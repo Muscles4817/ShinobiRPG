@@ -7,7 +7,7 @@ import { heldReach } from './weaponClasses';
 /**
  * Where a technique reaches in one fighter's hands: the one answer a fight asks, for a card's
  * reach, a chain's next link, a read of a foe's kit. A technique that names its reach keeps it;
- * one worked through a weapon in hand (`needs.weapon`) reaches as far as that weapon does, the
+ * an attack worked through a weapon in hand (`needs.weapon`) reaches as far as that weapon does, the
  * same reach as the wielder's plain strike (`heldReach`: a sword up close, a spear or a chain at
  * mid as well); anything else reaches as its art does (`reachOf`). Without a fighter (a sheet, a
  * finder) `reachOf` reads a blade art as a plain blade's, up close.
@@ -17,7 +17,8 @@ export function reachIn(
   technique: CombatTechnique,
 ): readonly RangeBand[] {
   if (technique.reach) return technique.reach;
-  if (technique.needs?.weapon !== undefined) return heldReach(wielder);
+  // A guard or a parry worked through the blade is ready wherever its art's defences are.
+  if (technique.needs?.weapon !== undefined && isHarmful(technique)) return heldReach(wielder);
   return reachOf(technique);
 }
 
