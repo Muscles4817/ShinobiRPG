@@ -1166,3 +1166,56 @@ Problems:
   threads. The control cap stays on speed and aim.
 - Guard plates weigh on the frame like armour.
 - Fix the workshop doll's grade, Hiruko's shell and the dead perception.
+
+## Content review: clones' bodies (to review ?)
+
+Read from the engine (`rules/verbs/cloneKinds.ts`, `rules/verbs/clones.ts`,
+`rules/shadowClones.ts`, `engines/plan/clones.ts`, `engines/plan/shadows.ts`). Clones have no
+content of their own: their body is read from the maker. The plan for what clones should be is
+`docs/design/clones-and-element-variants-plan.md`; this is only what their bodies are today.
+
+**Two kinds of clone, two kinds of body.**
+
+- **Crowd clones** (illusion and every elemental kind, and shadow clones past the fighting few)
+  have **no body**. They are a count beside the maker. When the maker attacks, solid ones join in
+  with one blow: the maker's own strike × the kind's `blow` (0.2 to 0.35). Hits on them are a
+  roll (`sturdy`: earth 50%, the rest 0), never their toughness against the hit's force.
+- **Shadow clones that fight** are a **full copy** of the maker's fighter as it stands at the
+  moment of casting (`copyOf`): attributes, current health and breath, size, gear, pouch, perks,
+  traits, provisions, and any condition on them. Only chakra is split. They pop at the first hit.
+
+**Problems.**
+
+- **A crowd clone's blow is not physical** (`physical: false` in `cloneFollowUp`), so armour and
+  a guard's physical defence don't meet it, though it is a fist or a thrown blade. A solid clone's
+  blow should be a body's blow, met as one.
+- **A crowd clone's blow ignores the clone's substance.** An earth clone and a wind clone hit at
+  nearly the same share of the maker's strike; weight (earth) and speed (wind, lightning) don't
+  enter it. The clones plan wants them as copies of the maker's body (never stronger or faster)
+  with the substance deciding everything else.
+- **Earth's toughness is a coin flip**, not a body: a jab and a jōnin's full blow have the same
+  50% chance to leave it standing. The clones plan's force threshold (like `stopsCloser`) would
+  make it a body.
+- **Crowd clones never tire, and never spend breath** for their blows. Kept on purpose in the
+  clones plan (?), but it should be a decision, not an accident.
+- **A shadow clone copies the maker as they are, not as they're made.** A winded or wounded maker
+  makes winded or wounded clones (fine, it's a share of them); but they also copy:
+  - **The pouch.** Each clone carries the maker's tools, and what a clone throws never comes off
+    the maker's count, so clones are free shuriken (to check ?).
+  - **Conditions.** A sealed or dazed maker makes sealed or dazed clones; a pinned maker can't cast
+    anyway. Probably right, but unstated.
+  - **Power-ups.** If an empower or an open Gate lives on the fighter when the clone is made, the
+    clone copies the lifted body without paying the toll (to check ?: where boosts are held).
+- **Shadow clones hit as hard as the maker**, with the maker's strength. That is canon (a shadow
+  clone is a real body), and the clones plan keeps it; only the chakra split pays for it.
+
+**Proposed direction.**
+
+- One body for every solid clone: the maker's strength, speed and stamina (never more), with the
+  substance setting toughness (a force threshold), weight and what happens when it breaks, as
+  the clones plan proposes. Its blows are physical.
+- Decide whether clones tire (crowd and shadow alike) and write it down.
+- A shadow clone copies the body and kit but **not** the pouch's count (or spends from the
+  maker's), and pays its own toll for any power-up it carries, or is made without it.
+- A bench: clones of each kind beside an equal maker must not turn an equal fight, and a shadow
+  clone of a maker with a Gate open must not be a free Gate.
