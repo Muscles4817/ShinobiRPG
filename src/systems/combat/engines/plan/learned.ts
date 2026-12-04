@@ -69,12 +69,16 @@ function changedAt(before: PlanFighter, after: PlanFighter): RangeBand | undefin
   );
 }
 
-/** A line for each foe that changed the defence it keeps between rounds. */
+/**
+ * A line for each foe that changed the defence it keeps between rounds, against the player (named
+ * as the story names them, so a watched bout says it of them by name); nothing once they are down.
+ */
 export function adaptLines(
   before: readonly PlanFighter[],
   after: readonly PlanFighter[],
   you: PlanFighter,
 ): string[] {
+  if (!alive(you)) return [];
   return after.flatMap((foe) => {
     const was = before.find((f) => f.id === foe.id);
     const band = was && foe.side === 'enemy' && alive(foe) ? changedAt(was, foe) : undefined;
@@ -82,13 +86,16 @@ export function adaptLines(
     const id = foe.reactions?.[band];
     const card = id ? findCard(foe, id) : null;
     if (!card || !sharpEnough(you, foe)) {
-      return [tell('{f} shift{f.s} {f.their} stance, ready for you in some new way.', { f: foe })];
+      return [
+        tell('{f} shift{f.s} {f.their} stance, ready for {y} in some new way.', { f: foe, y: you }),
+      ];
     }
     const kind = defenceKind(card);
     const what = kind ? `a ${DEFENCE_WORD[kind]}` : 'a new defence';
     return [
-      tell(`{f} {f.has} seen enough of you, and keep{f.s} ${what} ready ${AT[band]} now.`, {
+      tell(`{f} {f.has} seen enough of {y}, and keep{f.s} ${what} ready ${AT[band]} now.`, {
         f: foe,
+        y: you,
       }),
     ];
   });

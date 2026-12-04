@@ -1,6 +1,7 @@
 import { alive, conditionStatuses } from '../../rules/body';
 import { screened } from '../../rules/rows';
 import { isDazed } from './daze';
+import { DAZED } from './statusNames';
 import { fieldStatuses } from './field';
 import { lingeringStatuses } from './lingering';
 import { prepStatuses } from './prep';
@@ -28,7 +29,7 @@ const TARGETED = "The foes' target";
 /** The engine's own statuses (the body's conditions are added by `viewOf`). */
 export function statuses(state: Standing, f: PlanFighter): string[] {
   return [
-    ...(isDazed(f) ? ['Dazed'] : []),
+    ...(isDazed(f) ? [DAZED] : []),
     ...(f.sealed > 0 ? ['Sealed'] : []),
     ...lingeringStatuses(f),
     ...(alive(f) && screened(f, state.fighters) ? [SCREENED] : []),

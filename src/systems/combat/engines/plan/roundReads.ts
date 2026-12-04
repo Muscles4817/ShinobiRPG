@@ -7,13 +7,17 @@ import { findCard } from './cards';
 import { eyeFor } from './fighterReads';
 import { readsInTheMoment } from './judgement';
 import { playerOf, type PlanFighter, type PlanState } from './state';
+import { caughtUnready, roundEvents } from './unready';
 
 /**
  * What the player's fighter made of the round just played, said as the next one is planned:
  * the fight as they live it (`docs/design/combat-ai-plan.md` Part 13b). A foe caught unready and
  * hurt, the worse of it going to you, a foe winded or running dry of chakra, a foe leaning on one
  * move, a foe who has your own habit read. Wits set how many of these they put together after a
- * round; a keen eye says them plainly, a dull one says how it looked. Each is a `readLine`.
+ * round; a keen eye says them plainly, a dull one says how it looked. Each is a `readLine`, a read
+ * of the round as a whole told after its last line, so none points back at a blow ("that"), and
+ * each opens with whom it is about. A foe is said to have been caught unready only when the
+ * round's events show it (`unready.ts`: dazed, a guard smashed, a counter read wrong).
  */
 
 /** Reads made after a round, by intellect grade. */
@@ -44,12 +48,15 @@ function lostShare(state: PlanState, f: PlanFighter): number {
 }
 
 function hurt(state: PlanState, self: PlanFighter, foes: readonly PlanFighter[]): Read[] {
+  const round = roundEvents(state.story);
   const theirs = foes
     .filter((f) => lostShare(state, f) >= HURT_SHARE)
     .map((about) => ({
       about,
-      sure: "{b} {b.was}n't ready for that, and it hurt.",
-      looks: 'That looked like it hurt {b}.',
+      sure: caughtUnready(round, about.id)
+        ? '{b} {b.was} caught unready in the round, and it cost {b.them}.'
+        : '{b} took the worst of the round.',
+      looks: '{b} came out of the round hurt.',
     }));
   const mine = lostShare(state, self);
   const worst = Math.max(0, ...foes.map((f) => lostShare(state, f)));
@@ -58,7 +65,7 @@ function hurt(state: PlanState, self: PlanFighter, foes: readonly PlanFighter[])
       ? [
           {
             sure: '{a} {a.is} getting the worse of this.',
-            looks: 'That round went badly for {a.them}.',
+            looks: '{a} came off worse in the round.',
           },
         ]
       : [];

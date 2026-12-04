@@ -95,8 +95,21 @@ describe('a foe changing its defence between rounds', () => {
     const before = { ...was(s), reactions: { close: 'guard', mid: null, far: null } };
     const [line] = adaptLines([before], [now(s)], hero);
     expect(told(line!).text).toBe(
+      'Goro has seen enough of hero, and keeps a Dodge ready up close now.',
+    );
+    // Told to the player as "you" only where the story speaks to them.
+    const you = { ...hero, called: 'you', grammar: 'you' as const };
+    const [toYou] = adaptLines([before], [now(s)], you);
+    expect(told(toYou!).text).toBe(
       'Goro has seen enough of you, and keeps a Dodge ready up close now.',
     );
+  });
+
+  it('says nothing once the player is down', () => {
+    const s = fight();
+    const hero = { ...s.fighters.find((f) => f.isPlayer)!, health: 0 };
+    const before = { ...was(s), reactions: { close: 'guard', mid: null, far: null } };
+    expect(adaptLines([before], [now(s)], hero)).toEqual([]);
   });
 
   it('only that it changed, to duller eyes', () => {

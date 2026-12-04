@@ -112,7 +112,8 @@ export function counterOn(round: Round, c: Coming): Countered {
     case 'late':
       return { round: say(seen, reactionLine(said, defending, 'turned-aside')), stopped: true };
     case 'missed':
-      return { round: say(seen, said), stopped: false };
+      // Read wrong, they are left open (`exposed`): said as their defence missing.
+      return { round: say(seen, reactionLine(said, defending, 'counter-missed')), stopped: false };
   }
 }
 
