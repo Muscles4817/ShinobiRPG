@@ -20,6 +20,16 @@ import { cardWorth } from './worth';
 
 /** A step costs a turn and may fail: only a clearly better attack is worth it (×). */
 export const STEP_WORTH = 1.25;
+/**
+ * Who a fighter is changes only on a clear edge (×): home leaves the kit's lean, and a fighter
+ * makes for home before anything, only when their attack there is worth this much more than
+ * elsewhere. `STEP_WORTH` prices one step for one better attack; an identity is paid for every
+ * time the fight moves them off it, and the same card read at two distances against an equal
+ * already differs by around a tenth (the far gap's harder read, a dodge's odds). So an identity
+ * asks for a step's edge past that reading's own spread: 1.25 × 1.1, rounded up to 1.4. A kit
+ * that attacks from one distance only is that distance's whatever the numbers say.
+ */
+export const IDENTITY_EDGE = 1.4;
 /** How many techniques a fighter is known by. */
 const SIGNATURE_SIZE = 3;
 
@@ -151,7 +161,7 @@ function homeOf(f: PlanFighter, leans: RangeBand, atBand: Record<RangeBand, numb
   if (bands.length === 1 && bands[0]) return bands[0];
   const top = Math.max(...RANGE_BANDS.map((b) => atBand[b]));
   const worthIt = RANGE_BANDS.filter(
-    (b) => atBand[b] > atBand[leans] * STEP_WORTH && atBand[b] * STEP_WORTH >= top,
+    (b) => atBand[b] >= atBand[leans] * IDENTITY_EDGE && atBand[b] * STEP_WORTH >= top,
   );
   return worthIt.sort((a, b) => gap(a, leans) - gap(b, leans))[0] ?? leans;
 }
@@ -163,7 +173,7 @@ function homeOf(f: PlanFighter, leans: RangeBand, atBand: Record<RangeBand, numb
 function makesFor(f: PlanFighter, at: Pick<FighterModel, 'lean' | 'home' | 'atBand'>): boolean {
   const { lean, home, atBand } = at;
   if (attackBands(f).length === 1 || home !== lean) return true;
-  return RANGE_BANDS.every((b) => b === home || atBand[b] * STEP_WORTH < atBand[home]);
+  return RANGE_BANDS.every((b) => b === home || atBand[b] * IDENTITY_EDGE <= atBand[home]);
 }
 
 /** Technique ids by their best worth anywhere, best first; a stable sort keeps kit order. */
