@@ -19,6 +19,7 @@ import { momentOf } from './voice';
 import { tell, type Cast } from '../../rules/telling';
 import { claimed, withClaims, type Claimed } from './claims';
 import { bandOf } from './distance';
+import { noteFared } from './reads';
 
 /**
  * Move and substitute in a planned fight. A move is footwork no one contests: its user is
@@ -81,19 +82,35 @@ interface Mover {
 
 const SPUN = '{t} spin{t.s} in place and turn{t.s} {a.poss} {what} aside.';
 
+/** A hold met by a spin: the round after, and whether the spin turned it aside. */
+export interface Spun {
+  readonly round: Round;
+  readonly turned: boolean;
+}
+
 /**
  * A spin ready where the fight stands turns a hold, a seal or a drain aside too (a coffin of
- * sand, a Gentle Fist's touch), paid in chakra: the round it is turned in, or null.
+ * sand, a Gentle Fist's touch), paid in chakra; an illusion, or a hold it has no chakra left for,
+ * gets past it. Null with no spin ready. A hold that isn't also a hit is noted against the spin as
+ * it is decided (`noteFared`); a hit's is noted as it lands (`react.ts`), so it counts once.
  */
-export function spunAway(round: Round, touch: Swap): Round | null {
+export function spunAway(round: Round, touch: Swap): Spun | null {
   const target = fighterIn(round, touch.target.id) ?? touch.target;
   const card = substitution(readyDefences(target, round));
-  if (!card || !spins(card.technique) || !substitutable(touch.discipline)) return null;
+  if (!card || !spins(card.technique)) return null;
+  const noted = (r: Round, stopped: number) =>
+    touch.alsoWounds ? r : noteFared(r, target, { kind: 'spin', stopped });
   const cost = spinCost(target, card.technique);
-  if (target.chakra < cost) return null;
-  const turned = { ...round, fighters: patch(round.fighters, target.id, paying(target, cost)) };
+  if (!substitutable(touch.discipline) || target.chakra < cost) {
+    return { round: noted(round, 0), turned: false };
+  }
+  const paid = { ...round, fighters: patch(round.fighters, target.id, paying(target, cost)) };
   const line = tell(SPUN, { t: target, a: touch.attacker, what: touch.what });
-  return say(turned, reactionLine(line, { by: target.id, on: touch.attacker.id }, 'swapped'));
+  const said = say(
+    noted(paid, 1),
+    reactionLine(line, { by: target.id, on: touch.attacker.id }, 'swapped'),
+  );
+  return { round: said, turned: true };
 }
 
 /** A substitution among the defences ready to react. */
@@ -115,6 +132,8 @@ export interface Swap {
   readonly element?: Element;
   /** How it came (`rules/tags/approach.ts`), for the story. */
   readonly came?: Approach;
+  /** A hold that comes with a hit of its own (`spunAway` leaves its noting to the hit). */
+  readonly alsoWounds?: boolean;
 }
 
 /** What a substitution made of a hit: escaped it, or (a broken wall) let it through. */

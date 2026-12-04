@@ -123,6 +123,18 @@ describe('hand signs up close', () => {
       subject: 'foe',
     });
   });
+
+  it('are remembered against the crowder who broke them, at the chance they were broken at', () => {
+    const round = at(fighters({ speed: 5, chakraControl: 5 }), 'close');
+    const caster = round.fighters.find((f) => f.id === 'foe')!;
+    const target = round.fighters.find((f) => f.id === 'hero')!;
+    const broken = Array.from({ length: 40 }, (_, seed) =>
+      sealsBroken(round, { actor: caster, target, rng: createRng(seed + 1) }, blast),
+    ).find((r) => r !== null);
+    const after = broken?.fighters.find((f) => f.id === 'foe');
+    const chance = crowdedChance(caster, target, signsOf(blast));
+    expect(after?.crowdedOut).toEqual({ hero: { at: chance, times: 1 } });
+  });
 });
 
 describe('rushing in', () => {

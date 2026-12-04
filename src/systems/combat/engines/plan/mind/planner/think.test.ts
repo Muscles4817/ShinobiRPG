@@ -89,6 +89,25 @@ describe('foes who think ahead', () => {
     ).toBe(false);
   });
 
+  it('keep the rule beneath their thinking, beside what the look weighed', () => {
+    const thought = announced(true).decisions.filter(
+      (d) => d.why === 'planned' || d.why === 'plan-step',
+    );
+    expect(thought.length).toBeGreaterThan(0);
+    for (const d of thought) {
+      const rule = d.reasons.find((r) => r.k === 'rule');
+      const look = d.reasons.find((r) => r.k === 'planner');
+      // The rule that would have chosen without thinking is kept, never overwritten.
+      expect(rule?.why).toBeDefined();
+      expect(rule?.why).not.toBe('planned');
+      expect(look?.k).toBe('planner');
+      if (look?.k !== 'planner') continue;
+      expect(look.best.length).toBeGreaterThan(0);
+      expect(Number.isFinite(look.bestV)).toBe(true);
+      expect(look.tried).toBeGreaterThan(0);
+    }
+  });
+
   it('keep the plan they made on the fighter', () => {
     const foe = decode(announced(true).state).fighters.find((f) => f.id === 'foe');
     expect(foe?.thinks).toBe(true);

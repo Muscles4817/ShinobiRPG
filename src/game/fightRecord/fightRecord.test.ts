@@ -72,6 +72,10 @@ describe('the fight record', () => {
     const doc = fightRecordDocument(done, naruto) as Record<string, unknown>;
     expect(doc.format).toBe('shinobi-fight-record');
     expect(doc.guide).toEqual(expect.arrayContaining([expect.stringMatching(/decisions/)]));
+    // Every choice of the bout with what it weighed, never nothing.
+    const decisions = doc.decisions as { why: string; reasons: { k: string }[] }[];
+    expect(decisions.length).toBeGreaterThan(0);
+    expect(decisions.every((d) => d.reasons.length > 0)).toBe(true);
     const story = doc.story as { n: number; kind: string; text?: string; by?: string }[];
     expect(story.length).toBe(done.fightRecord!.story.length);
     expect(story.map((e) => e.n)).toEqual(story.map((_, i) => i));

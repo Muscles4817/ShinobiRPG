@@ -140,13 +140,12 @@
   Ibuki’s Palm Strike grazes you, close enough to count. [Guarded] [−5]
   Ibuki’s illusion rides in on the blow, and your senses swim. [Their illusion rode the blow]
   Your senses lie to you, and the attack goes wide. [Off plan: nothing slotted fit]
-  Ibuki shifts her stance, ready for you in some new way.
   —— The next round begins ——
   —— First exchange ——
-  Tired now, Ibuki still goes to Palm Strike.
+  Ibuki uses Palm Strike once more.
   Ibuki’s Palm Strike misses you. [Missed] [Too quick for it]
   Hurt and running short of time, you reach for Temple-Bell Palm. [Off plan: nothing slotted fit]
-  Ibuki slips your Temple-Bell Palm and makes a point of how easily. [Dodged] [Too quick for it]
+  Ibuki is simply quicker than your Temple-Bell Palm. [Missed] [Too quick for it]
   —— Second exchange ——
   Ibuki melts back into the illusion.
   Ibuki scrapes together what chakra she can for Lantern Mirage.

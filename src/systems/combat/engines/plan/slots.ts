@@ -15,7 +15,7 @@ import { mindsMark } from './sharedMind';
 import type { PlanFighter, Round, Slot, TargetRule } from './state';
 import { attacksFrom } from './stepping';
 import type { PassReason } from './traceShape';
-import type { Odds, Why } from './whyShape';
+import type { Odds, Reason, Why } from './whyShape';
 import { bestTarget } from './targeting';
 
 /**
@@ -126,6 +126,8 @@ export interface Play {
   readonly why?: Why;
   /** A weighted pick's field (`weighing.ts`), for the decision log. */
   readonly odds?: readonly Odds[];
+  /** What the rule that chose it weighed (`whyShape.ts`), for the decision log. */
+  readonly reasons?: readonly Reason[];
 }
 
 /** A play as a plan or instinct chose it: always with its reason. */

@@ -1,4 +1,11 @@
-import { INSTINCT_WHYS, PLAN_WHYS, TURN_WHYS, type Decision, type Why } from '@/systems/combat';
+import {
+  BETWEEN_WHYS,
+  INSTINCT_WHYS,
+  PLAN_WHYS,
+  TURN_WHYS,
+  type Decision,
+  type Why,
+} from '@/systems/combat';
 
 import { castMember, type CastId } from './matrixCast';
 import { tracedSkirmish } from './runner';
@@ -9,7 +16,12 @@ import { tracedSkirmish } from './runner';
  * objective-driven planner is measured against (`docs/design/combat-ai-plan.md` Part 13).
  */
 
-export const EVERY_WHY: readonly Why[] = [...PLAN_WHYS, ...INSTINCT_WHYS, ...TURN_WHYS];
+export const EVERY_WHY: readonly Why[] = [
+  ...PLAN_WHYS,
+  ...INSTINCT_WHYS,
+  ...TURN_WHYS,
+  ...BETWEEN_WHYS,
+];
 
 /** Counts of each reason, by who decided: the player's side or the foes. */
 export interface Tally {
@@ -34,6 +46,8 @@ function counted<K extends string>(into: Partial<Record<K, number>>, key: K) {
 /** Folds one fight's decisions into a tally. */
 export function tallied(tally: Tally, decisions: readonly Decision[]): Tally {
   return decisions.reduce<Tally>((t, d) => {
+    // A defence rethought between rounds is no move (`rethink.ts`).
+    if (d.phase === 'between') return t;
     if (d.phase === 'announce') {
       return { ...t, announced: counted(t.announced, d.why), announcements: t.announcements + 1 };
     }

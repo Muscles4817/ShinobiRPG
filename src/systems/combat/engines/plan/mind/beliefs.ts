@@ -8,6 +8,7 @@ import { inSight, opponentsOf } from '../senses';
 import type { PlanFighter, Round } from '../state';
 import { NO_EVIDENCE, weighed } from './evidence';
 import type { Beliefs, Witness } from './shape';
+import { DEFENCE_KINDS } from '../readShape';
 
 /**
  * What each fighter makes of what they saw (`docs/design/combat-ai-plan.md` Part 5), folded in as
@@ -89,7 +90,7 @@ function fold(mind: PlanFighter, beliefs: Beliefs, seen: Seen, now: number): Bel
 }
 
 const STYLES = ['blow', 'flurry', 'break', 'sure', 'illusion', 'jutsu'] as const;
-const DEFENCES = ['guard', 'dodge', 'counter', 'swap'] as const;
+const DEFENCES = DEFENCE_KINDS;
 
 /** What a mind takes from one thing it saw. */
 function seenIn(mind: PlanFighter, about: Beliefs, w: Witness, clear: number): Seen[] {

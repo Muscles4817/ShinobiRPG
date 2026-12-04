@@ -1,4 +1,5 @@
-import { betweenRounds } from './adapt';
+import { betweenRounds } from './rethink';
+import { rethoughtLog } from './decisionLog';
 import { closingLine } from './falls';
 import { foeMarkFor } from './foeTeam';
 import { asRound } from './intent';
@@ -14,7 +15,7 @@ import { toldOn } from './toldPools';
 
 /**
  * The end of a round: a fight no one is winning ends in a stalemate (`tiring.ts`); otherwise
- * foes look at their team again (`restance.ts`) and rethink their defences (`adapt.ts`), saying
+ * foes look at their team again (`restance.ts`) and rethink their defences (`rethink.ts`), saying
  * so when they change one (`learned.ts`), and it is back to the card table.
  */
 
@@ -34,10 +35,10 @@ export function endOfRound(ended: PlanState): PlanState {
     return { ...next, story: toldOn(next.story, closingLine(asRound(next), next.result)) };
   const watching = next.watching ?? false;
   const restanced = foesRestanced(next.fighters);
-  const fighters = betweenRounds(restanced, next.reads, watching);
+  const { fighters, changes } = betweenRounds(restanced, next.reads, watching);
   // At plan-then-edit or orders, the mind drafts the new round around your slots (`whoPlans.ts`).
   return draftedForRound({
-    ...next,
+    ...rethoughtLog(next, changes),
     phase: watching ? 'fight' : 'loadout',
     bout: next.bout + 1,
     exchange: 0,

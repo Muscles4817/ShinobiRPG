@@ -35,7 +35,23 @@ export interface Planned {
   readonly relies: readonly (readonly Fact[])[];
   /** Real exchanges it simulated. */
   readonly simulated: number;
+  /** What it weighed, for the decision log: its best look, what it would do anyway, how many. */
+  readonly weighed: Weighed;
 }
+
+/** A plan's first card and what the look made it worth. */
+export interface Looked {
+  readonly card: CardId;
+  readonly value: number;
+}
+
+export interface Weighed {
+  readonly best: Looked;
+  readonly usual?: Looked;
+  readonly tried: number;
+}
+
+const lookOf = (c: Scored): Looked => ({ card: c.sequence.join('>'), value: c.value });
 
 /** A fixed fraction from a key: the same misjudgement every time this mind reads this foe. */
 function hash01(key: string): number {
@@ -125,11 +141,17 @@ export function planFor(request: PlanRequest): Planned | undefined {
   const widened = tier.widthOne
     ? widen(scored, all, { score, room: request.budget - forward.played() })
     : [];
-  const best = chosen(
-    [...scored, ...widened].sort((a, b) => b.value - a.value),
-    usual,
-  );
-  return best ? { ...best, simulated: forward.played() } : undefined;
+  const ranked = [...scored, ...widened].sort((a, b) => b.value - a.value);
+  const best = chosen(ranked, usual);
+  const top = ranked[0];
+  if (!best || !top) return undefined;
+  const anyway = ranked.find((c) => c.sequence.length === 1 && c.sequence[0] === usual);
+  const weighed = {
+    best: lookOf(top),
+    ...(anyway ? { usual: lookOf(anyway) } : {}),
+    tried: ranked.length,
+  };
+  return { ...best, simulated: forward.played(), weighed };
 }
 
 /** The best first card tried with every follow-up, while the budget lasts. */

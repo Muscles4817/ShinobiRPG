@@ -9,6 +9,7 @@ import {
   type CombatState,
 } from '@/systems/combat';
 
+import { assertReasoned } from './reasonsCheck';
 import { toSetup, type FighterSpec } from './fighters';
 import { benchMinds } from './minds';
 import { checkStory } from './storyCheck';
@@ -84,7 +85,10 @@ export function skirmishOnce(skirmish: Skirmish, seed: number): FightRecord {
 /** One seeded fight between groups, traced: why everyone chose each move (`decisionsOf`). */
 export function tracedSkirmish(skirmish: Skirmish, seed: number): TracedFight {
   const { record, state } = played(skirmish, seed, true);
-  return { record, decisions: decisionsOf(state) };
+  const decisions = decisionsOf(state);
+  // Every choice says what it weighed (`reasonsCheck.ts`).
+  assertReasoned(decisions);
+  return { record, decisions };
 }
 
 export interface TracedFight {

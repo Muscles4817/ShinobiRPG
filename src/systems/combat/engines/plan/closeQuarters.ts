@@ -1,7 +1,7 @@
 import { clamp } from '@/core';
 import { statTier, STAT_GRADES } from '@/systems/stats';
 
-import type { CombatTechnique } from '../../contract';
+import type { CombatTechnique, RangeBand } from '../../contract';
 import { alive } from '../../rules/body';
 import { causeLine } from '../../rules/causes';
 import { tagsOf } from '../../rules/tags';
@@ -36,6 +36,13 @@ const PER_SIGN = 0.15;
 const PER_POINT = 0.02;
 const CROWDED_MIN = 0.05;
 const CROWDED_MAX = 0.9;
+/**
+ * How much warier each time a crowder broke their seals makes a caster of a cast at least as
+ * likely to come apart: that share of the chance it holds is reckoned lost too.
+ */
+const ONCE_BITTEN = 0.3;
+/** However often a crowder broke them, a caster reckons the chance at most this much higher. */
+const BITTEN_MARGIN = 0.2;
 
 const ARTS = ['taijutsu', 'ninjutsu', 'genjutsu', 'kenjutsu', 'fuuinjutsu'] as const;
 
@@ -85,15 +92,15 @@ export function rushedIn(before: Round, after: Round, turn: Turn): Round {
   });
 }
 
-/** The foe crowding a caster up close: standing, steady, free and seeing them; the quickest. */
+/** Whether a foe could break a caster's seals: up, steady, free, not going still, and seeing them. */
+function canCrowd(foe: PlanFighter, caster: PlanFighter): boolean {
+  return alive(foe) && !isDazed(foe) && !isPinned(foe) && !foe.meditating && inSight(foe, caster);
+}
+
+/** The foe crowding a caster up close: able to (`canCrowd`) and close; the quickest. */
 export function crowder(round: Round, caster: PlanFighter): PlanFighter | undefined {
   const close = opponentsOf(round.fighters, caster).filter(
-    (f) =>
-      alive(f) &&
-      !isDazed(f) &&
-      !isPinned(f) &&
-      inSight(f, caster) &&
-      distanceBetween(round, f.id, caster.id) === 'close',
+    (f) => canCrowd(f, caster) && distanceBetween(round, f.id, caster.id) === 'close',
   );
   return close.sort((a, b) => crowding(b) - crowding(a))[0];
 }
@@ -108,13 +115,65 @@ export function crowdedChance(caster: PlanFighter, foe: PlanFighter, signs: numb
 }
 
 /**
- * The share of a technique that gets cast with this foe up close: all of it unless its seals can
- * be broken, else what is left after the chance they come apart (`survival.ts` weighs a race by it).
+ * The chance a caster reckons their seals come apart: the real chance, warier of a crowder who
+ * has broken them before at a chance no greater than this one (`crowdedOut`), by at most
+ * `BITTEN_MARGIN` however often.
+ */
+export function feltCrowding(caster: PlanFighter, foe: PlanFighter, signs: number): number {
+  const risk = crowdedChance(caster, foe, signs);
+  const bitten = caster.crowdedOut?.[foe.id];
+  if (!bitten || risk < bitten.at) return risk;
+  const warier = (1 - risk) * ONCE_BITTEN * bitten.times;
+  return Math.min(1, risk + Math.min(BITTEN_MARGIN, warier));
+}
+
+type Chance = (caster: PlanFighter, foe: PlanFighter, signs: number) => number;
+
+/** The share of a technique cast past this foe at a distance, by a chance of losing the seals. */
+function sealedShare(
+  {
+    caster,
+    foe,
+    t,
+    band,
+  }: { caster: PlanFighter; foe: PlanFighter; t: CombatTechnique; band: RangeBand },
+  chance: Chance,
+): number {
+  const signs = band === 'close' && caster.crowdable ? signsOf(t) : 0;
+  return signs === 0 || !canCrowd(foe, caster) ? 1 : 1 - chance(caster, foe, signs);
+}
+
+/**
+ * The share of a technique that gets cast with this foe up close: all of it unless an able foe
+ * could break its seals, else what is left after the chance they come apart (`survival.ts`
+ * weighs a race by it).
  */
 export function castShare(caster: PlanFighter, foe: PlanFighter, t: CombatTechnique): number {
-  const signs = signsOf(t);
-  if (!caster.crowdable || signs === 0) return 1;
-  return 1 - crowdedChance(caster, foe, signs);
+  return sealedShare({ caster, foe, t, band: 'close' }, crowdedChance);
+}
+
+/**
+ * The same share as the caster reckons it, at a distance, warier of a crowder who broke their
+ * seals before (`feltCrowding`): what a mind that reads the fight counts a cast worth (`worth.ts`).
+ */
+export function crowdShare(
+  caster: PlanFighter,
+  foe: PlanFighter,
+  t: CombatTechnique,
+  band: RangeBand,
+): number {
+  return sealedShare({ caster, foe, t, band }, feltCrowding);
+}
+
+/** A caster's memory of crowders, with one more break by this one at this chance. */
+function bittenBy(
+  actor: PlanFighter,
+  foeId: string,
+  risk: number,
+): NonNullable<PlanFighter['crowdedOut']> {
+  const was = actor.crowdedOut?.[foeId];
+  const now = { at: Math.min(was?.at ?? risk, risk), times: (was?.times ?? 0) + 1 };
+  return { ...actor.crowdedOut, [foeId]: now };
 }
 
 const CAME_APART = '{b} {b.is} on {a} before the seals are done, and {a.poss} {what} comes apart.';
@@ -131,7 +190,10 @@ export function sealsBroken(round: Round, turn: Turn, t: CombatTechnique): Round
   if (!foe || !rng.chance(crowdedChance(actor, foe, signs))) return null;
   const { pool, amount } = effortOf(actor, t);
   const spent = pool === 'chakra' ? paying(actor, amount / 2) : {};
-  const fighters = patch(round.fighters, actor.id, spent);
+  const fighters = patch(round.fighters, actor.id, {
+    ...spent,
+    crowdedOut: bittenBy(actor, foe.id, crowdedChance(actor, foe, signs)),
+  });
   const line = tell(CAME_APART, { a: actor, b: foe, what: t.name });
   return say({ ...round, fighters }, causeLine(line, 'crowded', actor.id));
 }

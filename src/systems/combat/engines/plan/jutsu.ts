@@ -17,24 +17,23 @@ import {
   type EffectUse,
 } from '../../rules/verbs';
 import { aftermath } from './blast';
-import { shieldStops } from './shield';
-import { throughBlindSpot } from './blindSpot';
 import { avoidOdds, dodgesHere, techniqueIncoming } from './avoid';
-import { noteDefence } from './reads';
+import { dodgedHere, slipNoted } from './reads';
 import { clash } from './clash';
 import { makeClones } from './clones';
 import { watchedBy } from './mimicry';
 import { combination, comboPartner } from './combo';
 import { empowering } from './meditation';
 import { castField } from './field';
-import { move, spunAway } from './footwork';
+import { move } from './footwork';
+import { turnedAway } from './holdsMet';
 import { afflict, drain, knock, pin, readyRiposte } from './lingering';
 import { holdIllusion } from './illusions';
 import { staged } from './stages';
 import { fittingTargets } from './fitting';
 import { metByCounters } from './techniqueCounters';
 import { damage, type Aimed } from './wounding';
-import { conditionOf, landsOnFoe, shakenOff } from './takingHold';
+import { conditionOf, landsOnFoe, shakenOff, type FoeVerb } from './takingHold';
 import { opponentsOf, type Turn } from './senses';
 import { conceal, sense } from './sight';
 import { canDaze, dazeIn } from './daze';
@@ -132,28 +131,19 @@ function heal(round: Round, actor: PlanFighter, use: EffectUse<'heal'>): Round {
   );
 }
 
-/**
- * A hold, a seal or a drain meets a ready spin (Palm Rotation) and then an automatic shield
- * before it can take hold; a hit meets them as it lands (`react.ts`). The round it was turned
- * aside in, or null.
- */
-function turnedAway(round: Round, aimed: Aimed, t: CombatTechnique): Round | null {
-  const { actor: attacker, target, rng } = aimed;
-  const swap = { attacker, target, what: t.name, discipline: t.discipline };
-  const illusion = t.discipline === 'genjutsu';
-  const shielded = { attacker, target, what: t.name, illusion, rng };
-  // A hold through the blind spot meets no spin (`blindSpot.ts`), but still the shield.
-  const blind = throughBlindSpot(round, { attacker, target, rng });
-  return (blind ? null : spunAway(round, swap)) ?? shieldStops(round, shielded);
-}
-
 /** One effect landing on a foe who is standing. Effects aimed at the user happen in `onSelf`. */
 function landOn(round: Round, aimed: Aimed, { technique, effect }: EffectUse): Round {
   if (!landsOnFoe(effect)) return round;
-  const stopped = conditionOf(effect) ? turnedAway(round, aimed, technique) : null;
-  if (stopped) return stopped;
-  const resisted = shakenOff(round, aimed, { technique, effect });
-  if (resisted) return resisted;
+  const met = conditionOf(effect) ? turnedAway(round, aimed, technique) : null;
+  if (met?.turned) return met.round;
+  const after = met?.round ?? round;
+  return (
+    shakenOff(after, aimed, { technique, effect }) ?? takesHold(after, aimed, { technique, effect })
+  );
+}
+
+/** An effect that reached its target and wasn't shaken off. */
+function takesHold(round: Round, aimed: Aimed, { technique, effect }: EffectUse<FoeVerb>): Round {
   switch (effect.verb) {
     case 'damage':
     case 'area':
@@ -311,9 +301,9 @@ function toldSlip(round: Round, { actor, foe, t, rng }: Slipped & { readonly rng
   if (!dodgesHere(round, foe)) {
     const seenIt = seenLine(moment, slip, t.discipline === 'genjutsu', cause);
     const seen = reactionLine(seenIt, { by: foe.id, on: actor.id }, 'missed');
-    return say(round, withCause(seen, cause, actor.id));
+    return say(slipNoted(round, foe), withCause(seen, cause, actor.id));
   }
-  const noted = noteDefence(round, foe.id, distanceBetween(round, actor.id, foe.id), 'dodge');
+  const noted = dodgedHere(round, foe, distanceBetween(round, actor.id, foe.id));
   const stamped = slipCauseBeside(cause, true);
   const told = missLine(moment, missWhy(cause, true), slip, stamped);
   const dodged = reactionLine(told, { by: foe.id, on: actor.id }, 'dodged');

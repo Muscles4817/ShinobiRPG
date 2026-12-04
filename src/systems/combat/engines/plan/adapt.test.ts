@@ -1,7 +1,8 @@
 import { createRng } from '@/core';
 
 import type { CombatantSetup, CombatTechnique } from '../../contract';
-import { beats, betweenRounds, walksInto } from './adapt';
+import { beats, walksInto } from './adapt';
+import { betweenRounds } from './rethink';
 import type { Card } from './cards';
 import { chooseCard } from './choose';
 import { useJutsu } from './jutsu';
@@ -198,7 +199,7 @@ describe('between rounds', () => {
     });
     const fighters = round.fighters.map(keepGuard);
     const reads: Reads = { hero: { defences: {}, attacks } };
-    return betweenRounds(fighters, reads);
+    return betweenRounds(fighters, reads).fighters;
   }
 
   it('a foe trades a smashed Guard for a Dodge once it has seen enough', () => {

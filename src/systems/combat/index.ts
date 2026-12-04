@@ -161,11 +161,13 @@ export {
   type CombatPhilosophy,
 } from './fightingContract';
 export {
+  BETWEEN_WHYS,
   INSTINCT_WHYS,
   PLAN_WHYS,
   TURN_WHYS,
   type Decision,
   type Odds,
+  type Reason,
   type Why,
 } from './engines/plan/whyShape';
 /** Status words the plan engine builds from a table, for the fight glossary. */

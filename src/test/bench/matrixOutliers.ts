@@ -40,6 +40,12 @@
  * opener (40, was 38), the puppeteer against the hive (85, 83), and foresight (20, 18) and the
  * mimic (13, 15) against the stalker are where they were; the change of rule moved them past the
  * band on the matrix's eight.
+ * A crowded cast is weighed against the rest of the plan, and a crowder who broke a caster's seals
+ * is reckoned likelier to again, by a bounded margin (`plan/crowding.ts`, `feltCrowding`): once the
+ * rusher has broken the mist blade's seals, it cuts rather than raise its fog again. Over 100
+ * fights the mist blade beats the rusher 34 in a hundred (38 before), inside the band; on the
+ * matrix's eight it wins one, where it won two: noise at eight fights, re-measured after the
+ * review's fixes and unchanged.
  */
 const OUTLIERS_BY_BUILD: Readonly<Record<string, string>> = {
   rusher:
@@ -53,7 +59,7 @@ const OUTLIERS_BY_BUILD: Readonly<Record<string, string>> = {
   stalker:
     'powerhouse illusionist sealer trapper medic counterer shrouded summoner puppeteer hive dust assassin foresight mimic cloner areaCaster sensor',
   mistBlade:
-    'illusionist sealer trapper medic sensor cloner counterer summoner puppeteer hive dust assassin foresight mimic gates areaCaster',
+    'illusionist sealer trapper medic sensor cloner counterer summoner puppeteer hive dust assassin foresight mimic gates areaCaster rusher',
   areaCaster:
     'powerhouse versatile illusionist trapper medic sensor cloner counterer summoner puppeteer hive dust assassin foresight mimic rusher stalker mistBlade shrouded gates',
   sealer:

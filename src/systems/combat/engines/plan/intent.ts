@@ -17,7 +17,7 @@ import {
   type DefenceCard,
 } from './cards';
 import { chooseWhy, desperate, type Choice } from './choose';
-import type { Announcement } from './decisionLog';
+import type { Announcement } from './whyShape';
 import { ownField } from './field';
 import { momentIn } from './moment';
 import { planAdherence, readsInTheMoment } from './judgement';

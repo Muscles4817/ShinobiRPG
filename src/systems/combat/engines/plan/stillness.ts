@@ -25,7 +25,8 @@ export interface StillMoment {
 
 /** The harm one foe could do this exchange to a body sitting still. */
 function worstFrom(foe: PlanFighter, still: PlanFighter, moment: StillMoment): number {
-  const where = { band: moment.band, fighters: moment.fighters };
+  // The still body crowds no one's seals: it means to sit still.
+  const where = { band: moment.band, fighters: moment.fighters, crowding: false };
   const reaching = cardsFor(foe, moment.band).filter(
     (c) =>
       isOffence(c) &&

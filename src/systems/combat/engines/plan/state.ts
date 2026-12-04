@@ -40,6 +40,7 @@ import type { Decision } from './whyShape';
 import type { Reads } from './readShape';
 import type { Minded, Witness } from './mind/shape';
 import type { OnTrial } from './trialShape';
+import type { CrowdMemory } from './crowdShape';
 import type { PlayerPlanning } from './planningShape';
 import type { ExchangeMarks } from './exchangeShape';
 import type { UnderIllusion } from './illusionShape';
@@ -127,7 +128,8 @@ export interface PlanFighter
     OnTrial,
     PlayerPlanning,
     UnderIllusion,
-    Dusty {
+    Dusty,
+    CrowdMemory {
   /** Turns a daze will still cost: a dazed fighter loses its next turn. */
   readonly stunned: number;
   readonly sealed: number;
@@ -406,6 +408,7 @@ export function patch(
       | 'meditating'
       | 'veiled'
       | 'revealed'
+      | 'crowdedOut'
     >
   >,
 ): PlanFighter[] {

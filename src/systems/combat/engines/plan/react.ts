@@ -16,7 +16,7 @@ import { AREA_RULES, brokenScale, covered, substitutable } from '../../rules/ver
 import { avoidOdds, blowSkill, type Incoming } from './avoid';
 import type { Card } from './cards';
 import { readyDefences } from './readiness';
-import { defenceKind, noteDefence } from './reads';
+import { defenceKind, noteDefence, noteFared } from './reads';
 import { throughClones } from './decoys';
 import { substituted, type Swap } from './footwork';
 import { riposteFirst } from './lingering';
@@ -228,6 +228,7 @@ function shown(ready: readonly Card[], blow: Blow, band: RangeBand): DefenceKind
     case 'counter':
       return blow.physical && band === 'close' ? kind : null;
     case 'swap':
+    case 'spin':
       return substitutable(blow.discipline) ? kind : null;
     case null:
       return null;
@@ -267,6 +268,38 @@ function waitedFor(round: Round, { attacker, target, blow, rng }: Hit): Countere
   });
 }
 
+/** How a blow went, as far as the kept defence goes. */
+type Went = 'slipped' | 'turned' | 'landed';
+
+/**
+ * The share of a blow's harm avoided while a defence was kept ready, or null when it is no
+ * measure of it: a slip an Evade made, a light blow a swap or a spin never meets (a blow a counter
+ * met first never comes here). A slip is all of it, whatever slipped it, for every kind alike, so
+ * records compare; a Guard stops what it keeps out.
+ */
+function stoppedBy(hit: Hit, kind: DefenceKind, went: Went): number | null {
+  const { attacker, target, blow } = hit;
+  if ((kind === 'swap' || kind === 'spin') && blow.light) return null;
+  // A slip is harm avoided while the defence was kept, whatever slipped it, but an Evade's.
+  if (went === 'slipped') return target.committed === 'evade' ? null : 1;
+  if (went === 'turned') return 1;
+  const guarding = kind === 'guard' && guardMeets(blow) && !blow.breaks;
+  return guarding ? 1 - guardLets(attacker, target, blow) : 0;
+}
+
+/** Notes, as a blow is decided, how the defence its target keeps ready fared (`noteFared`). */
+function faring(hit: Hit, { ready, countered }: { ready: readonly Card[]; countered: boolean }) {
+  const [kept] = ready;
+  const kind = kept && !countered ? defenceKind(kept) : null;
+  return (round: Round, went: Went): Round => {
+    const stopped = kind ? stoppedBy(hit, kind, went) : null;
+    const target = fighterIn(round, hit.target.id);
+    return stopped === null || !kind || !target
+      ? round
+      : noteFared(round, target, { kind, stopped });
+  };
+}
+
 /** Lands a blow on the target, letting their clones, ready defence and kit react. */
 export function react(start: Round, struck: Hit): Round {
   const riposted = riposteFirst(start, struck);
@@ -298,16 +331,19 @@ export function react(start: Round, struck: Hit): Round {
   const band = distanceBetween(decoyed.round, attacker.id, target.id);
   const seen = blind ? foundBlindSpot(decoyed.round, attacker, target) : decoyed.round;
   const round = noteDefence(seen, target.id, band, shown(ready, blow, band));
-  const has: Ready = (kind) => ready.some((c) => c.kind === kind);
+  // How the kept defence fared is noted as it is decided (`fared`), unless a counter met it first.
+  const fared = faring(hit, { ready, countered: answered.round !== riposted.round });
+  const has: Ready = (k) => ready.some((c) => c.kind === k);
   const evasion = exposed(target) ? { slipped: null, tried: false } : evade(round, hit, has);
-  if (evasion.slipped) return evasion.slipped;
+  if (evasion.slipped) return fared(evasion.slipped, 'slipped');
   const swap = blow.light ? { round, escaped: false } : throughSwap(round, ready, hit);
-  if (swap.escaped) return swap.round;
+  if (swap.escaped) return fared(swap.round, 'turned');
   const { guarded, smashed, lets } = guardOn(hit, has('guard'));
-  const met = Math.max(1, Math.round(kitted(swap.round, attacker, target, blow) * lets));
+  const caught = fared(swap.round, 'landed');
+  const met = Math.max(1, Math.round(kitted(caught, attacker, target, blow) * lets));
   // An automatic shield rises last, over whatever the ready defence did (`shield.ts`).
   const breaking = { what, hit: hitTypeOf(blow), breaks: blow.breaks === true };
-  const shield = shieldUp(swap.round, { attacker, target, rng: hit.rng, ...breaking }, met);
+  const shield = shieldUp(caught, { attacker, target, rng: hit.rng, ...breaking }, met);
   if (shield.force <= 0) return shield.round;
   const { round: shielded, force } = shield;
   const damage = taken(target, force);

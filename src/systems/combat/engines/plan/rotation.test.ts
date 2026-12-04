@@ -96,8 +96,8 @@ describe('a spin', () => {
   it('turns a hold aside too, but never an illusion', () => {
     const r = round({});
     const hold = { attacker: foe(r), target: neji(r), what: 'Sand Coffin' };
-    expect(spunAway(r, { ...hold, discipline: 'ninjutsu' })).not.toBeNull();
-    expect(spunAway(r, { ...hold, discipline: 'genjutsu' })).toBeNull();
+    expect(spunAway(r, { ...hold, discipline: 'ninjutsu' })?.turned).toBe(true);
+    expect(spunAway(r, { ...hold, discipline: 'genjutsu' })?.turned).toBe(false);
   });
 
   it('is kept ready ahead of a plain swap', () => {
