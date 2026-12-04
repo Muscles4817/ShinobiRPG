@@ -706,9 +706,10 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
     addition's `gear`), and in an empty hand the pack's plain weapon of the kind their arts need
     (`issuedWeapon`, the cheapest D-rank one the start village sells, as the academy issues a
     graduate a blade). Validation holds every fighter to a weapon that can work all their arts
-    (`validateMeans.ts`). A blade art reaches as far as the weapon held, the same reach as its
-    plain cut (`rules/reach.ts`, `reachIn`: a sword up close, a spear or a chain at mid too),
-    unless it names its own; ask `reachIn` with the fighter, and `reachOf` only where there is
+    (`validateMeans.ts`). A blade art's attack reaches as far as the weapon held, the same reach as
+    its plain cut (`rules/reach.ts`, `reachIn`: a sword up close, a spear or a chain at mid too),
+    unless it names its own (a leap, a dash, a cut run on past the tip, thrown steel); a blade's
+    guard or parry is ready at any distance; ask `reachIn` with the fighter, and `reachOf` only where there is
     none (a sheet, the finder). Every hit
     has a **hit type** (`rules/hits.ts`: blunt, cut, pierce, raw chakra, an element, or mind,
     which nothing stops; a weapon's from its class, else read from the attack's kind), and armour
@@ -1164,7 +1165,7 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
   for its card (`CombatOutcome.summary`, `plan/summary.ts`: a fold of the story's events,
   `plan/chronicle.ts`, carried past its trimming: a lost fight lasts until you went down, and its
   turning point is the biggest swing before the deciding fall, never the killing blow). **A
-  template declares what its words claim** (`plan/claims.ts`: who moved, a hit came clean, a
+  template declares what its words claim** (`plan/claims.ts`: who moved or held their ground, a hit came clean, a
   pool running low and whose, why it went as it did, that it points back at the line before,
   that someone stands, that it tells a fall): the chooser passes over a template the
   moment's facts don't bear out (a guarded hit is never "clean", a breath move never "scrapes
