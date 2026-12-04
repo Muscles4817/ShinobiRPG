@@ -54,18 +54,24 @@
  * hundred (42), they beat the summoner 82 (60 and 70), the gate opener beats them 95 (88 and
  * 85), and the powerhouse 82 and 85 (80), past the band on the matrix's eight; their fights end
  * in about half the exchanges they did.
+ * Pacing keeps chakra for the finisher that is worth most by what it does and that the tank can
+ * still pay for (`pacing.ts`), never the technique whose first effect is biggest: the stalker's
+ * finisher is its Moonfall Slash (its best art, 7 chakra), no longer Tide Lash (28 of its 91),
+ * so it casts Tide Lash rather than hoarding for it, and beats the versatile fighter 75 in a
+ * hundred over 40 fights (63). The powerhouse against the versatile fighter is where it was
+ * over 40 (55, was 57) and falls past the band on the matrix's eight (13, was 25).
  */
 const OUTLIERS_BY_BUILD: Readonly<Record<string, string>> = {
   rusher:
     'powerhouse versatile stalker sealer sensor cloner summoner puppeteer hive dust gates assassin foresight mimic illusionist areaCaster trapper medic',
   powerhouse:
-    'sealer trapper medic cloner summoner puppeteer hive dust assassin rusher areaCaster sensor shrouded foresight mimic',
+    'sealer trapper medic cloner summoner puppeteer hive dust assassin rusher areaCaster sensor shrouded foresight mimic versatile',
   versatile:
     'rusher powerhouse stalker areaCaster sealer trapper medic sensor cloner counterer summoner puppeteer hive dust assassin foresight mimic gates',
   illusionist:
     'stalker mistBlade areaCaster sealer trapper sensor counterer shrouded summoner puppeteer hive dust gates assassin medic cloner foresight mimic',
   stalker:
-    'powerhouse illusionist sealer trapper medic counterer shrouded summoner puppeteer hive dust assassin foresight mimic cloner areaCaster sensor',
+    'powerhouse illusionist sealer trapper medic counterer shrouded summoner puppeteer hive dust assassin foresight mimic cloner areaCaster sensor versatile',
   mistBlade:
     'illusionist sealer trapper medic sensor cloner counterer summoner puppeteer hive dust assassin foresight mimic gates areaCaster rusher',
   areaCaster:
