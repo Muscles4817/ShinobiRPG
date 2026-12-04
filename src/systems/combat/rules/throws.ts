@@ -1,0 +1,63 @@
+import type { CombatAttributes, CombatTechnique } from '../contract';
+import {
+  HELD_SHAPES,
+  shapeOf,
+  type CombatGear,
+  type CombatWeapon,
+  type WeaponClass,
+} from '../gearContract';
+import { weaponArt } from './mastery';
+import { reachOf } from './range';
+import { tagsOf } from './tags';
+import { driveOf, type EffectUse } from './verbs';
+
+/**
+ * Throws, in every fight style: the kunai card, a volley, and a technique that is steel thrown
+ * by hand (Shuriken Jutsu). A throw is the weapon art at the mastery of what is thrown, aimed by
+ * perception, whichever art a technique is filed under: a taijutsu master is no marksman for it.
+ */
+
+interface Armed {
+  readonly attributes: CombatAttributes;
+  readonly gear?: CombatGear;
+}
+
+/** Share of a throw's power that is aim (perception); the rest is the weapon art. */
+const THROW_AIM_SHARE = 0.4;
+
+/** Power behind a throw: the weapon art at the throw's mastery, aimed by perception. */
+export function throwPower(f: Armed, weaponClass: WeaponClass): number {
+  const art = weaponArt(f, weaponClass);
+  return art * (1 - THROW_AIM_SHARE) + f.attributes.perception * THROW_AIM_SHARE;
+}
+
+/** The steel a fighter throws, when they carry some that isn't held in the hand. */
+export function thrownWeapon(f: Armed): CombatWeapon | null {
+  const thrown = f.gear?.thrown;
+  return thrown && !HELD_SHAPES.includes(shapeOf(thrown)) ? thrown : null;
+}
+
+/**
+ * Steel thrown by hand: a technique that is thrown (`tagsOf`), of a body art with nothing moulded
+ * into it (no element, no chakra worked in) and thrown from off, never up close, where a "throw"
+ * is a grapple. A thrown jutsu of chakra is driven by its art like any other.
+ */
+export function isThrownSteel(t: CombatTechnique): boolean {
+  const bodyArt = t.discipline === 'taijutsu' || t.discipline === 'kenjutsu';
+  if (!bodyArt || t.moulded === true || t.element !== undefined) return false;
+  if (tagsOf(t).delivery[0] !== 'thrown') return false;
+  return !reachOf(t).includes('close');
+}
+
+/** The power a thrown technique goes with: a throw of whatever steel the thrower carries. */
+export function techniqueThrowPower(f: Armed): number {
+  return throwPower(f, thrownWeapon(f)?.weaponClass ?? 'throwing');
+}
+
+/**
+ * How strongly a fighter drives an effect: steel thrown by hand by their throw, anything else
+ * by the effect's profile (`driveOf`).
+ */
+export function driveWith(user: Armed, use: EffectUse): number {
+  return isThrownSteel(use.technique) ? techniqueThrowPower(user) : driveOf(user, use);
+}

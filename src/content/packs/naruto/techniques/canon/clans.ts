@@ -72,6 +72,8 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     clan: 'inuzuka',
     reach: ['mid', 'far'],
+    // A body spinning in, never something thrown.
+    tags: { delivery: ['charge'] },
     effects: [{ verb: 'damage', power: 24, hits: 2 }],
     chakraCost: 15,
     rank: 'B',

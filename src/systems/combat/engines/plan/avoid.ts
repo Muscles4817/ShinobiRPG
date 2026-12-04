@@ -17,17 +17,10 @@ import { FORESIGHT_SEES, FORESIGHT_SEES_THROUGH, FORESIGHT_SLIP, foreseen } from
 import { familiarScale } from '../../rules/familiarity';
 import { handsFull, HANDS_FULL_ARRIVAL, HANDS_FULL_READ } from '../../rules/blades';
 import { footingOf } from '../../rules/ground';
+import { driveWith, isThrownSteel } from '../../rules/throws';
 import { weaponSkill } from '../../rules/weapons';
 import { hasTrait, SWIFT_DODGE, type AttackKind } from '../../rules/kit';
-import {
-  areaSize,
-  driveOf,
-  dulled,
-  effectsOf,
-  isPinned,
-  landingUse,
-  PIN_SLIP,
-} from '../../rules/verbs';
+import { areaSize, dulled, effectsOf, isPinned, landingUse, PIN_SLIP } from '../../rules/verbs';
 import { committedTo } from './commitment';
 import { isGathering } from './gather';
 import { carrierOf, leapingClear } from './riding';
@@ -234,7 +227,8 @@ export function techniqueIncoming(
   const use = landingUse(t);
   if (!use) return null;
   const [area] = effectsOf(t, 'area');
-  const body = t.discipline === 'taijutsu' || t.discipline === 'kenjutsu';
+  // Steel thrown arrives at its own pace, as the kunai card does, never the thrower's body's.
+  const body = (t.discipline === 'taijutsu' || t.discipline === 'kenjutsu') && !isThrownSteel(t);
   // Only a mind that reads the fight picks up on a technique leaned on.
   const familiar = readsInTheMoment(target) ? familiarScale(attacker.uses?.[t.id] ?? 0) : 1;
   // Signs made around a drawn blade come slower and give more away (`blades.ts`).
@@ -244,7 +238,7 @@ export function techniqueIncoming(
     attacker,
     target,
     // Dust arrives at its own pace, however strong its master (`dust.ts`).
-    skill: dustArrival(attacker, t) ?? driveOf(attacker, use) * (full ? HANDS_FULL_ARRIVAL : 1),
+    skill: dustArrival(attacker, t) ?? driveWith(attacker, use) * (full ? HANDS_FULL_ARRIVAL : 1),
     discipline: t.discipline,
     familiar: familiar * (full ? HANDS_FULL_READ : 1),
     ...(t.accuracy ? { accuracy: t.accuracy } : {}),

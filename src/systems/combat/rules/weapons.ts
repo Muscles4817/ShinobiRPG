@@ -3,13 +3,7 @@ import { clamp } from '@/core';
 import type { NeededWeapon } from '@/systems/techniques';
 
 import type { CombatAttributes, CombatTechnique } from '../contract';
-import {
-  HELD_SHAPES,
-  shapeOf,
-  type CombatGear,
-  type CombatWeapon,
-  type WeaponClass,
-} from '../gearContract';
+import { HELD_SHAPES, shapeOf, type CombatGear, type CombatWeapon } from '../gearContract';
 import {
   BLOW_DAMAGE,
   blowPower,
@@ -22,6 +16,7 @@ import {
 import { rankStep } from './gearRank';
 import type { AttackKind } from './kit';
 import { weaponArt } from './mastery';
+import { throwPower, thrownWeapon } from './throws';
 import type { HitType } from './hits';
 import { classRule, hitOf, speedOf } from './weaponClasses';
 
@@ -113,15 +108,6 @@ function bluntPower(f: Armed, weapon: CombatWeapon): number {
   return art * (1 - CUT_BODY_SHARE) + f.attributes.strength * CUT_BODY_SHARE;
 }
 
-/** Share of a throw's power that is aim (perception); the rest is the weapon art. */
-const THROW_AIM_SHARE = 0.4;
-
-/** Power behind a throw: the weapon art at the throw's mastery, aimed by perception. */
-export function throwPower(f: Armed, weaponClass: WeaponClass): number {
-  const art = weaponArt(f, weaponClass);
-  return art * (1 - THROW_AIM_SHARE) + f.attributes.perception * THROW_AIM_SHARE;
-}
-
 /** A weapon's daze chance against this target: perception against perception. */
 function dazeAgainst(chance: number, attacker: Armed, defender: Armed): number {
   if (chance <= 0) return 0;
@@ -189,12 +175,6 @@ export function strikeWith(attacker: Armed, defender: Armed, roll: number): Atta
   }
   if (held) return { ...attackWith(held, blowPower(attacker), hit), what: 'strike', kind: 'blow' };
   return { ...PLAIN, raw: strikeDamage(attacker, defender, roll), what: 'strike', kind: 'blow' };
-}
-
-/** A thrown weapon, when it is one the kunai card uses. */
-function thrownWeapon(f: Armed): CombatWeapon | null {
-  const thrown = f.gear?.thrown;
-  return thrown && !HELD_SHAPES.includes(shapeOf(thrown)) ? thrown : null;
 }
 
 /** The plain kunai everyone carries: throwing steel's mastery, at no better than a strike. */

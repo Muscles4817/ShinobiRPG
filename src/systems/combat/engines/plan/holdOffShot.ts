@@ -5,9 +5,9 @@ import type { RangeBand } from '../../contract';
 import { alive } from '../../rules/body';
 import { stopsCloser } from '../../rules/size';
 import { isPinned } from '../../rules/verbs';
-import { throwPower } from '../../rules/weapons';
+import { driveWith, throwPower } from '../../rules/throws';
 import { holdOffChance, thrownHoldOffChance, type ThrownShot } from '../../rules/zoning';
-import { areaSize, driveOf, effectsOf, primaryEffect } from '../../rules/verbs';
+import { areaSize, effectsOf, primaryEffect } from '../../rules/verbs';
 import type { Card } from './cards';
 import { isDazed } from './daze';
 import { distanceBetween } from './distance';
@@ -36,7 +36,7 @@ function thrownAs(card: Card): ThrownShot | null {
 /** The holder's aim with a card: the weapon art for thrown steel, else their skill with the technique. */
 export function aimWith(holder: PlanFighter, card: Card): number {
   if (card.kind !== 'jutsu') return throwPower(holder, 'throwing');
-  return driveOf(holder, { technique: card.technique, effect: primaryEffect(card.technique) });
+  return driveWith(holder, { technique: card.technique, effect: primaryEffect(card.technique) });
 }
 
 /** How wide a technique's area is, if it has one. */

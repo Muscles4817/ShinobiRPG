@@ -1,7 +1,8 @@
 import type { CombatAttributes } from '../contract';
 import type { CombatGear, CombatWeapon } from '../gearContract';
 import { masteryShare, MASTERY_FLOOR, weaponArt } from './mastery';
-import { cutPower, throwPower, throwWith, weaponSkill } from './weapons';
+import { throwPower } from './throws';
+import { cutPower, throwWith, weaponSkill } from './weapons';
 
 const BASE: CombatAttributes = {
   strength: 10,
