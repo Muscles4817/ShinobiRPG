@@ -110,47 +110,39 @@ describe('how a kept defence fared', () => {
     expect(faredOf(volley, 'swap')).toBeUndefined();
   });
 
-  it('a slip from the stance anyone has is no defence’s', () => {
-    const r = round('guard');
+  it('a slip counts for whichever defence is kept, an Evade’s for none', () => {
     const slips: Rng = { ...createRng(1), chance: () => true, next: () => 0.5 };
     const dodgeable = { ...blow, dodgeable: true };
+    const r = round('guard');
     const slipped = react(r, { attacker: foe(r), target: keeper(r), blow: dodgeable, rng: slips });
-    expect(faredOf(slipped, 'guard')).toBeUndefined();
+    expect(faredOf(slipped, 'guard')).toEqual({ met: 1, stopped: 1 });
+    const evading = {
+      ...r,
+      fighters: r.fighters.map((f) =>
+        f.id === 'keeper' ? { ...f, committed: 'evade' as const } : f,
+      ),
+    };
+    const evaded = react(evading, {
+      attacker: foe(evading),
+      target: keeper(evading),
+      blow: dodgeable,
+      rng: slips,
+    });
+    expect(faredOf(evaded, 'guard')).toBeUndefined();
   });
 
   it('a hit with a hold counts once against a spin; an illusion counts as getting past it', () => {
-    let grasped = 0;
-    for (let seed = 1; seed <= 20; seed++) {
-      const r = round('jutsu:rotation');
-      const turn = { actor: foe(r), target: keeper(r), rng: createRng(seed) };
-      const grasp = faredOf(useJutsu(r, turn, GRASP), 'spin');
-      if (grasp) expect(grasp).toEqual({ met: 1, stopped: 1 });
-      if (grasp) grasped += 1;
-      const haze = faredOf(useJutsu(r, turn, HAZE), 'spin');
-      if (haze) expect(haze).toEqual({ met: 1, stopped: 0 });
-    }
-    expect(grasped).toBeGreaterThan(0);
     const r = round('jutsu:rotation');
-    const all = Array.from({ length: 20 }, (_, n) =>
-      faredOf(
-        useJutsu(r, { actor: foe(r), target: keeper(r), rng: createRng(n + 1) }, HAZE),
-        'spin',
-      ),
-    );
-    expect(all.some((f) => f !== undefined)).toBe(true);
+    const turn = { actor: foe(r), target: keeper(r), rng: NO_LUCK };
+    expect(faredOf(useJutsu(r, turn, GRASP), 'spin')).toEqual({ met: 1, stopped: 1 });
+    expect(faredOf(useJutsu(r, turn, HAZE), 'spin')).toEqual({ met: 1, stopped: 0 });
   });
 
   it('a hold that beats a spin out of chakra counts as getting past it', () => {
     const r = round('jutsu:rotation', { chakra: 0 });
     const hold: CombatTechnique = { ...GRASP, id: 'bind', effects: [{ verb: 'pin', power: 12 }] };
-    const all = Array.from({ length: 20 }, (_, n) =>
-      faredOf(
-        useJutsu(r, { actor: foe(r), target: keeper(r), rng: createRng(n + 1) }, hold),
-        'spin',
-      ),
-    );
-    expect(all.every((f) => f === undefined || f.stopped === 0)).toBe(true);
-    expect(all.some((f) => f?.met === 1)).toBe(true);
+    const turn = { actor: foe(r), target: keeper(r), rng: NO_LUCK };
+    expect(faredOf(useJutsu(r, turn, hold), 'spin')).toEqual({ met: 1, stopped: 0 });
   });
 
   it('a blow a counter met first is the counter’s, never the kept defence’s', () => {

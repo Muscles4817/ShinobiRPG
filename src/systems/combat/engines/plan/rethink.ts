@@ -19,7 +19,8 @@ import type { AttackStyle, DefenceKind, PlanFighter, Reactions, Reads } from './
  * attack's harm it stopped, one measure for every kind). The table is calibrated by the records
  * the fighter has (a table that promised more than the defences tried delivered promises that
  * much less of every defence, tried or not), so an untried defence isn't favoured for being
- * untried; a record grows louder the more it holds (`RECORD_WEIGHT`). So a Palm Rotation that
+ * untried; a record grows louder the more it holds (`RECORD_WEIGHT`), and a defence is changed
+ * only for one clearly better (`CHANGE_MARGIN`). So a Palm Rotation that
  * turned everything aside is kept, and a Guard that is broken every time is let go. A spin is
  * worth only as much as chakra keeps paying for it.
  */
@@ -45,6 +46,8 @@ const MEETS: Readonly<Record<DefenceKind, Readonly<Record<AttackStyle, number>>>
  * table's calibration is shrunk towards none by as many.
  */
 const RECORD_WEIGHT = 4;
+/** How much better than the defence kept another must reckon before it is kept instead. */
+const CHANGE_MARGIN = 0.1;
 /** A spin is reckoned on chakra for this many turnings; with less, it is worth that share. */
 const SPIN_TURNINGS = 3;
 
@@ -139,7 +142,8 @@ function bestAt(self: PlanFighter, band: RangeBand, mix: Mix): Chosen {
     seen.add(id);
     return [{ card: id, v: reckoned(self, card, weighing) }];
   });
-  const keptScore = scores.find((s) => s.card === keptId)?.v ?? 0;
+  // A change must be clearly better: the reckoning is noisy, and a change gives foes a new read.
+  const keptScore = (scores.find((s) => s.card === keptId)?.v ?? 0) + (keptId ? CHANGE_MARGIN : 0);
   const best = scores.reduce<Valued | null>(
     (top, s) => (s.v > (top?.v ?? keptScore) ? s : top),
     null,

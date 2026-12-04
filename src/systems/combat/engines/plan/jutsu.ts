@@ -18,7 +18,7 @@ import {
 } from '../../rules/verbs';
 import { aftermath } from './blast';
 import { avoidOdds, dodgesHere, techniqueIncoming } from './avoid';
-import { dodgedHere } from './reads';
+import { dodgedHere, slipNoted } from './reads';
 import { clash } from './clash';
 import { makeClones } from './clones';
 import { watchedBy } from './mimicry';
@@ -301,7 +301,7 @@ function toldSlip(round: Round, { actor, foe, t, rng }: Slipped & { readonly rng
   if (!dodgesHere(round, foe)) {
     const seenIt = seenLine(moment, slip, t.discipline === 'genjutsu', cause);
     const seen = reactionLine(seenIt, { by: foe.id, on: actor.id }, 'missed');
-    return say(round, withCause(seen, cause, actor.id));
+    return say(slipNoted(round, foe), withCause(seen, cause, actor.id));
   }
   const noted = dodgedHere(round, foe, distanceBetween(round, actor.id, foe.id));
   const stamped = slipCauseBeside(cause, true);

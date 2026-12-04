@@ -394,7 +394,8 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
     a foe keeps the defence that best meets what you throw, by the table of what meets each style
     blended with how each defence it kept has fared (`rethink.ts`, `noteFared`: the share of each
     attack's harm the defence that reacted stopped, written where it is decided, the table
-    calibrated by the records so an untried defence isn't favoured); a spin is its own kind of defence, worth only what its
+    calibrated by the records so an untried defence isn't favoured, and a change only for one
+    clearly better, `CHANGE_MARGIN`); a spin is its own kind of defence, worth only what its
     chakra pays for. Foes fight as a **team** when one of
     them reads a fight in the moment (`plan/foeTeam.ts`): stances like your teammates' (the
     sturdiest front-row foe covers the frailest back-row one, back-row casters with holds

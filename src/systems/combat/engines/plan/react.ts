@@ -16,7 +16,7 @@ import { AREA_RULES, brokenScale, covered, substitutable } from '../../rules/ver
 import { avoidOdds, blowSkill, type Incoming } from './avoid';
 import type { Card } from './cards';
 import { readyDefences } from './readiness';
-import { defenceKind, dodgeSlipped, noteDefence, noteFared } from './reads';
+import { defenceKind, noteDefence, noteFared } from './reads';
 import { throughClones } from './decoys';
 import { substituted, type Swap } from './footwork';
 import { riposteFirst } from './lingering';
@@ -272,14 +272,16 @@ function waitedFor(round: Round, { attacker, target, blow, rng }: Hit): Countere
 type Went = 'slipped' | 'turned' | 'landed';
 
 /**
- * The share of a blow's harm the defence kept ready stopped, or null when it is no measure of
- * that defence: a slip it didn't cause (the stance anyone has, an Evade), a light blow a swap
- * or a spin never meets, a blow a counter met first. A Guard stops what it keeps out.
+ * The share of a blow's harm avoided while a defence was kept ready, or null when it is no
+ * measure of it: a slip an Evade made, a light blow a swap or a spin never meets (a blow a counter
+ * met first never comes here). A slip is all of it, whatever slipped it, for every kind alike, so
+ * records compare; a Guard stops what it keeps out.
  */
-function stoppedBy(hit: Hit, kind: DefenceKind, went: Went, ready: readonly Card[]): number | null {
+function stoppedBy(hit: Hit, kind: DefenceKind, went: Went): number | null {
   const { attacker, target, blow } = hit;
-  if (went === 'slipped') return kind === 'dodge' && dodgeSlipped(target, ready) ? 1 : null;
   if ((kind === 'swap' || kind === 'spin') && blow.light) return null;
+  // A slip is harm avoided while the defence was kept, whatever slipped it, but an Evade's.
+  if (went === 'slipped') return target.committed === 'evade' ? null : 1;
   if (went === 'turned') return 1;
   const guarding = kind === 'guard' && guardMeets(blow) && !blow.breaks;
   return guarding ? 1 - guardLets(attacker, target, blow) : 0;
@@ -290,7 +292,7 @@ function faring(hit: Hit, { ready, countered }: { ready: readonly Card[]; counte
   const [kept] = ready;
   const kind = kept && !countered ? defenceKind(kept) : null;
   return (round: Round, went: Went): Round => {
-    const stopped = kind ? stoppedBy(hit, kind, went, ready) : null;
+    const stopped = kind ? stoppedBy(hit, kind, went) : null;
     const target = fighterIn(round, hit.target.id);
     return stopped === null || !kind || !target
       ? round

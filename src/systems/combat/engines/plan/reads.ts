@@ -127,16 +127,20 @@ export function noteFared(
 }
 
 /**
- * Whether a slip is the kept Dodge's doing: it is ready, and no Evade (a commitment of its own)
- * took the turn. A slip from the stance anyone has is no defence's.
+ * An attack slipped while a defence was kept ready: all its harm avoided while that defence was
+ * kept (a Dodge's slips and the stance anyone has alike, for every kind, so the records compare),
+ * unless an Evade, a commitment of its own, took the turn; never against a swap or a spin for a
+ * light blow they don't meet.
  */
-export function dodgeSlipped(target: PlanFighter, ready: readonly Card[]): boolean {
-  return ready.some((c) => c.kind === 'dodge') && target.committed !== 'evade';
+export function slipNoted(round: Round, target: PlanFighter, light = false): Round {
+  const [kept] = readyDefences(target, round);
+  const kind = kept ? defenceKind(kept) : null;
+  if (!kind || target.committed === 'evade') return round;
+  if (light && (kind === 'swap' || kind === 'spin')) return round;
+  return noteFared(round, target, { kind, stopped: 1 });
 }
 
-/** A ready Dodge seen to slip a technique: the defence given away and, its doing, its record. */
+/** A ready Dodge seen to slip a technique: the defence given away, and the slip on its record. */
 export function dodgedHere(round: Round, foe: PlanFighter, band: RangeBand): Round {
-  const seen = noteDefence(round, foe.id, band, 'dodge');
-  const ready = readyDefences(foe, round);
-  return dodgeSlipped(foe, ready) ? noteFared(seen, foe, { kind: 'dodge', stopped: 1 }) : seen;
+  return slipNoted(noteDefence(round, foe.id, band, 'dodge'), foe);
 }
