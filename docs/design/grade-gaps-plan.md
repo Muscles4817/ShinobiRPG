@@ -607,3 +607,71 @@ the limits, `game/aptitude.ts`). Only body stats shown; arts and mind left out.
 - Turn body penalties into training tilts, or drop them.
 - Give the other villages' clans bodies by who they are; `size` for the big-bodied.
 - Check every clan's start bonus against its limit, after the floor rises.
+
+## Content review: builds and talents (to review ?)
+
+Shared by both packs (`shared/builds.ts`, `shared/talents.ts`). How far a body can go is set by
+`stats/limits.ts`: with ordinary talent, **speed** gets a fixed +5 over where it started (about
+a grade), **strength** room of 1.1× its start and **stamina** 1× its start (so they can roughly
+double), plus any `limitBonus`.
+
+### Builds (the frame, a free choice at creation)
+
+| Build    | Start                   | Limits                | Other                                         |
+| -------- | ----------------------- | --------------------- | --------------------------------------------- |
+| slight   | speed +1                | speed +6, strength −6 | comfortable strength 9                        |
+| wiry     | speed +1, stamina +1    | speed +3, strength −3 | stamina grows ×1.15; comfortable 11           |
+| balanced |                         |                       | comfortable 13                                |
+| sturdy   | strength +1, stamina +1 | strength +3, speed −3 | comfortable 16                                |
+| heavy    | strength +2             | strength +6, speed −6 | stamina grows ×0.9; eats more; comfortable 20 |
+
+### Talents that touch the body (9 of 25)
+
+| Talent          | Weight | Body effect                                   |
+| --------------- | ------ | --------------------------------------------- |
+| sprinter        | major  | speed +1; speed limit +3; stamina grows ×0.85 |
+| hard worker     | major  | stamina grows ×1.2 (and taijutsu, kenjutsu)   |
+| prodigy         | major  | stamina −2                                    |
+| perfect control | minor  | strength −1                                   |
+| sensor          | minor  | strength −1 (perception +3)                   |
+| tactician       | minor  | speed −1                                      |
+| iron stomach    | minor  | speed grows ×0.9                              |
+| frail           | flaw   | stamina grows ×0.85, strength ×0.9            |
+
+**Problems.**
+
+- **The frame decides speed more than talent does.** Slight against heavy is 12 points of speed
+  limit, more than two grades in the D–C range, and slight alone (+6) is more than ordinary
+  talent's whole speed headroom (+5). A light frame helps, but under "speed is born" the born
+  talent should lead and the frame lean.
+- **Sprinter, a major note, is worth less than a free build**: +3 to the speed limit against
+  slight's +6. The talent for being born fast should be the strongest way to be fast.
+- **Incidental body penalties on mind talents**: sensor and perfect control cost strength,
+  tactician speed, iron stomach slows speed growth, prodigy costs stamina. None follows from the
+  talent; they are counterweights, and under the born model they read as "a clever person is
+  born weaker". Weigh a talent by its weight class, not by a body tax; drop these, or give a
+  counterweight that belongs to the talent.
+- **Stamina's limit is a share of where it started**, so a low start stays low: a graduate at
+  stamina 5 can never pass about 10 (D) with ordinary talent, though endurance is what anyone
+  can build with hard work. Give stamina a fixed step as well as a share (as speed has a step),
+  so the low starter can still reach C, with diminishing returns past it. Strength the same,
+  to a lesser degree (the frame matters more there).
+- **Frail works only on growth.** A frail body is born: it may want a lower limit, not just slower
+  growth (and still the stamina step above, so frail can be trained out of the worst).
+- **Missing kinds of born body**: no talent for natural strength (a big, strong frame beyond the
+  build) or natural endurance (tireless). With speed, these are the three born advantages the
+  model talks about.
+
+**What reads right.**
+
+- Nobody reaches S speed naturally: median start, slight, sprinter and high talent together top
+  out around high B to A. S stays for boosts.
+- Bulk costing speed lives in the build (`comfortStrength`) and the bulk rule together.
+
+**Proposed direction.**
+
+- Halve the builds' speed limits (about ±3); make sprinter the biggest speed lever (+6, a grade).
+- Drop incidental body penalties from mind talents.
+- Stamina (and some strength) limits get a fixed step so anyone can train endurance.
+- Frail lowers limits a little as well as growth.
+- Add born-strength and born-endurance talents.
