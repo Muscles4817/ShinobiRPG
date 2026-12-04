@@ -84,3 +84,21 @@ didn't finish inside 30 seconds.
 **Cost:** the whole bench suite took about 34 minutes thinking against about 9 by instinct, most
 of it the bestiary and foreign shinobi benches. Their per-test time limits are set for instinct,
 so a thinking run shows some as timeouts until those limits read the run.
+
+## After the fighter model (December 2026)
+
+The planner's sense of home (`planner/value.ts`, `control-distance`) now reads where the fighter
+model says they fight (`keepAt`, else `homeOfFighter`), not the first effect's lean. A run of the
+benches thinking was stopped after more than an hour, so this is what it had shown by then:
+
+- **Who each fighter is** (`fighterHomes.test.ts`) reads the same thinking as by instinct: the
+  roster's lines match the kept file exactly. The model is read from kit and body alone, so
+  thinking can't move it. (In an agent's worktree the file snapshot can't be written or read and
+  the test reports a snapshot-state error either way; it is not a thinking difference.)
+- **The bestiary**: 22 of 78 failed before the run was stopped. The one looked into (the samurai
+  archer at its own scale) breaks the honesty check, "tells of player, already down": a thinking
+  foe's line after the player has fallen ("catches the thread of the illusion and finds" them). It
+  fails the same way on the main branch before the fighter model (335143cf), so it is a thinking
+  bug of its own, for the event stream, not this change. The rest weren't looked into one by one.
+- **Cost**: the bestiary alone ran 29 minutes thinking (about 10 by instinct for the whole
+  suite); the matrix, foreign shinobi and team benches hadn't finished.
