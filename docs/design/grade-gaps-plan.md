@@ -1627,3 +1627,25 @@ missing is the size, and what a body of wood and steel is.
   types meeting the material (a separate, small rule in `rules/puppets.ts`).
 - Benches unchanged in intent: a puppeteer with a large puppet is a real advantage, as a retinue
   is, never balanced away.
+
+## Content review: clones' bodies against their size (to review ?)
+
+Short, because most of it follows from the clones' bodies review above.
+
+- **Shadow clones copy the maker's size**, which is right: a copy of you is your size.
+- **They very likely copy a growth too** (to check ?). Expansion's growth lives on the fighter
+  (`empowered`, read by `sizeOf` in `rules/size.ts`), and `copyOf` doesn't drop it, so a shadow
+  clone of an expanded Akimichi would be expanded without paying for it. The same question as
+  Gates and other power-ups on a clone: the clone should have its maker's unchanged body, or
+  pay for the change.
+- **Crowd clones have no body, so no size.** Once elemental clones become bodies (the clones plan),
+  they take the maker's size like shadow clones.
+- **Some "clones" aren't copies of the maker.** Earth Golem and the original pack's Shrine
+  Guardians are rock figures bigger than a person; Water Mirror's copy is of the **foe**; Kite Day's
+  clones are kites. As clones they take the maker's body (or none). They read better as
+  constructs: summon-like bodies with a size and stats of their own (a golem large and strong and
+  slow), or, for Water Mirror, a copy of the foe's body.
+
+**Proposed direction.** A clone has its maker's size and unchanged body. Anything that isn't a
+copy of the maker (golems, guardians, kites, a mirror of the foe) is a construct with its own
+size and body, not a clone kind.
