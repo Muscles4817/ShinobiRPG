@@ -1499,3 +1499,72 @@ follow the "size first" rule proposed for summons and companions; the plain anim
   little, areas and fire a lot.
 - Strength bands by size for creatures, then chakra beasts above their plain kin.
 - Re-set danger once size and bodies move (the bestiary bench).
+
+## Content review: chakra beasts' bodies against their size (to review ?)
+
+Read from `content/shared/bestiary/chakraBeasts.ts` and `chakraBeastsWater.ts` (19 beasts, every
+pack takes them), against `docs/design/chakra-beasts-plan.md`'s three tiers (**touched**: one
+trick; **changed**: an element; **elder**: the only one of its kind) and the decided scale: real
+animals, with chakra users lifted beyond their ordinary kin from about C/B.
+
+| Beast (tier)                | Size  | Health × | Str / Spd / Sta | Plain kin, same reading     | Reads as       |
+| --------------------------- | ----- | -------- | --------------- | --------------------------- | -------------- |
+| Moss-backed bear (elder)    | huge  | 1        | 24 B / D / B    | old cave bear 28 A, ×1.7    | huge           |
+| Sand-sea turtle (elder)     | huge  | 1        | 22 B / E / B    | none                        | huge           |
+| Old owl of the pass (elder) | human | 0.7      | E / C / D       | none (eagle 4 / 20 / 8)     | tiny to small  |
+| Marsh serpent (changed)     | large | 1        | 14 C / D / C    | none                        | large          |
+| Dune serpent (changed)      | large | 1        | 13 C / D / D    | none                        | large          |
+| Ember-tusk boar (changed)   | human | 1.2      | 15 C / D / C    | wild boar 10 / 8 / 9        | large          |
+| Stone serow (changed)       | human | 0.9      | 13 C / D / C    | none                        | small to human |
+| Thunder kite (changed)      | human | 0.6      | E / 20 B / D    | mountain eagle, the same 20 | tiny           |
+| Tide crab (changed)         | human | 0.9      | 14 C / E / C    | shore crab, the same        | small          |
+| Lightning eel (changed)     | human | 0.6      | D / D / D       | moray 8 / 10 / 8            | small          |
+| Glass scorpion (changed)    | human | 0.5      | D / D / D       | none                        | tiny           |
+| Mist fox (touched)          | human | 0.5      | E / C / D       | the companion fox, stronger | tiny           |
+| Echo shrike (touched)       | human | 0.3      | E / C / E       | none                        | tiny           |
+| Mist toad (touched)         | human | 0.6      | D / E / D       | none                        | small          |
+| Ink squid (touched)         | human | 0.5      | D / D / E       | none                        | small          |
+| Storm gull flock (touched)  | human | 0.5      | E / C / E       | none                        | a swarm        |
+| Bell-nest wasps (touched)   | human | 0.4      | E / C / E       | hornet swarm, the same      | a swarm        |
+| Lantern moths (touched)     | human | 0.3      | E / D / E       | none                        | a swarm        |
+
+**What's right.** The tiers read in the order of danger (touched petty, changed armed, elders
+deadly or elite), the big ones are on the size rule already (health from size, scale left at 1),
+and what they lack (low intellect, no reads) is what lets a chakra user beat them.
+
+**Problems.**
+
+- **Chakra doesn't lift the body.** The plan says a changed animal sits above its plain kin, as
+  a chakra user sits above an ordinary person. In the numbers it mostly doesn't: the thunder kite
+  is exactly the eagle (speed 20), the tide crab exactly the shore crab, the wasps exactly the
+  hornets, the eel a point over the moray, and the wild mist fox weaker than the companion fox
+  kit grows into. Only the ember-tusk boar is clearly above its kin.
+- **The elder bear is weaker than a plain bear.** Moss-backed bear: huge, strength 24 B, health
+  ×1.7 by size. Old cave bear: human-sized, strength 28 A, health ×1.7 by scale. The only one of
+  its kind should dwarf any plain bear: by size (huge) and by strength (S, past a plain bear's A).
+- **The elders' strength is low for huge.** Huge with strength B (bear 24, turtle 22) is a strong
+  man's grade on a body the size of a bank or a dune. Under the bands proposed for creatures, huge
+  is S, and an elder at the top of it.
+- **The old owl is an elder with an owl's body**, which is right (its power is foresight and
+  illusion, not bulk), but it should be on the size rule like the other elders: tiny or small,
+  hard to hit, easy to kill once caught.
+- **Big changed beasts aren't sized.** The ember-tusk boar (a boar that scorches where it beds)
+  and the stone serow read as large and small-to-human; they sit at `human` with a scale.
+- **Small changed beasts aren't sized either**, the same problem as the plain animals: a glass
+  scorpion or the kite slips no better than a person.
+- **Swarms** (gulls, wasps, moths) are one body, as with the plain hornets; the wasps already
+  carry a hive (`EnemyDef.hive`), the right shape for all three.
+
+**Proposed direction.**
+
+- One rule for every animal: size first; a chakra beast's body is its plain kin's real body
+  lifted by its tier (touched a little, changed a grade in what its element favours, an elder
+  past anything of its kind).
+- The moss-backed bear and the sand-sea turtle at huge S strength; consider them for the step
+  above huge proposed for boss summons.
+- Size the rest: the boar large, the serow human, the crab, eel, toad and squid small, the fox,
+  shrike, kite, scorpion and owl tiny; swarms as hives.
+- Every chakra beast checked against its kin by validation (`validateChakraBeasts.ts`): a beast
+  naming a plain kin must stand above it in at least the stats its tier lifts.
+- The companion kinds of the beasts' lines (`shared/beastKinds.ts`) grow into a body between
+  their plain kin and the wild beast, never past it.
