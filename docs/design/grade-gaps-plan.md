@@ -353,3 +353,81 @@ their best art; taijutsu.
 - Give every flat body a real one (who is quick, who is strong, who is enduring).
 - Kanae's taijutsu to C.
 - Speeds stay individual; a few chūnin may well be quicker or slower than the rest.
+
+## Content review: foes (to review ?)
+
+Read from both packs as the game builds them: 518 foes (petty 49, armed 135, deadly 237, elite
+99). Body grades as above.
+
+### Human foes
+
+| Danger | Count | Median strength / speed / stamina | Median taijutsu | Taijutsu at E |
+| ------ | ----- | --------------------------------- | --------------- | ------------- |
+| petty  | 6     | 8 / 10 / 8                        | 5               | all           |
+| armed  | 98    | 9 / 9 / 9                         | 7               | 65%           |
+| deadly | 219   | 11 / 13 / 11                      | 11              | 2%            |
+| elite  | 95    | 14 / 15 / 15                      | 16              | none          |
+
+**Foreign shinobi and their missing-nin** (`shared/foreignShinobi/archetypes.ts`, every village
+alike), e.g. the scout: genin 8 / 10 / 8, chūnin 11 / 13 / 11, jōnin 14 / 16 / 14; the
+frontliner 11 / 8 / 11 → 14 / 11 / 14 → 17 / 14 / 17; sensor, medic and trapper taijutsu 6 (E)
+as genin, 10 (D) as chūnin, 14–15 (C) as jōnin.
+
+- **Every stat, speed and perception included, rises by the same 3 points per rank.** That is
+  the opposite of "born stats don't follow rank". The archetypes' leanings are right (a scout
+  quick, a frontliner strong, a sensor sharp-eyed); the rank step should lift only trained stats
+  (stamina, taijutsu, strength towards the frame) and the art.
+- **Every village's scout is the same body**, and every encounter with one is too. Vary by
+  village (a lean in the `ShinobiVillage`) and by person (a draw by hash per foe or per fight).
+- **Non-fighter archetypes' taijutsu sits under the floors** proposed for genin, chūnin and jōnin.
+- **Foreign jōnin are C in body and B in their art** (24–25), below most authored jōnin (A).
+  Reasonable for an ordinary jōnin, as long as it is deliberate.
+
+**The pooled sensei foes** (each composed sensei's past has a foe): **all share one body**,
+11 / 13 / 11, perception 12, whatever the past or art. The same issue as the sensei pool.
+
+**Ordinary people** (bandits, pirates, thieves, mercenaries, samurai): E–D bodies and E taijutsu
+are right for civilians with weapons; E is allowed outside the shinobi. But **trained
+professional fighters** are not civilians: the samurai (8 / 8 / 9, taijutsu 7), spear footmen
+and mercenary blades should be at least as fit as a graduate (D, stamina D–C). Their leaders
+(ronin, retainer captain, wandering sword saint at speed 20 B) read right.
+
+**Lifting the graduate floor moves these too.** If graduates rise to mid D, armed foes at 8–10
+fall behind and the danger bands drift. The bestiary bench (`bestiary.test.ts`) and the
+foreign shinobi bench fight each danger at its scale; re-tune the bands with the floor, not after.
+
+### Animals and spirits
+
+Animals are read on the same human scale, and mostly read as people:
+
+| Animal         | Strength / speed / stamina  | Size, health |
+| -------------- | --------------------------- | ------------ |
+| grey wolf      | 6 / 10 / 10                 | human, ×0.7  |
+| desert lion    | 11 / 9 / 7                  | human, ×1.1  |
+| reef shark     | 14 / 13 / 12                | human, ×1.2  |
+| old cave bear  | 28 A / 11 / 17              | human, ×1.7  |
+| mountain eagle | 4 / 20 B / 8, perception 22 | human        |
+| hornet swarm   | 1 / 18 / 4                  | human        |
+
+- **A lion as strong as a fit genin and slower than Lee; a wolf with an athletic human's speed.**
+  Real animals are beyond human in speed or strength (S on this scale). Under today's maths that
+  would blitz genin; under the proposed S rule it still would.
+- **A decision to make** (?): animals as they are in life, with beyond-human bodies made fair by
+  what they lack (no arts or skill, so no skilled guard and no reads; a low mind and judgement;
+  trickable, trappable, they flee), so a genin is right not to meet a lion head-on in the open;
+  or animals tuned to their danger, unreal in body. Leaning towards the first, after the grade
+  change lands, since "the body is born" should hold for animals too.
+- **Big animals don't use size.** The cave bear, lion and shark are `human` size with a bigger
+  `healthScale`; `size: 'large'` (`rules/size.ts`) already gives toughness, weight in a step and a
+  harder body to hold off. Only the chakra beasts (moss-backed bear, sand-sea turtle, serpents)
+  use it.
+- Spirits and ghosts have almost no body (strength 1–5): right, they aren't bodies.
+
+### Proposed direction
+
+- Foreign shinobi and rogues: rank lifts trained stats and the art only; speed and perception by
+  archetype, varied by village and by person.
+- Pooled sensei foes: a body drawn per foe, leaning by their art.
+- Samurai, soldiers and mercenaries: a trained fighter's body (D, stamina D–C).
+- Big animals get `size`; decide how real animal bodies are.
+- Re-tune danger bands alongside the graduate floor.
