@@ -675,3 +675,48 @@ double), plus any `limitBonus`.
 - Stamina (and some strength) limits get a fixed step so anyone can train endurance.
 - Frail lowers limits a little as well as growth.
 - Add born-strength and born-endurance talents.
+
+## Content review: upbringings (to review ?)
+
+Shared by both packs (`shared/upbringings.ts`). Early training is development points on the
+academy file (a step is +2 to a stat, dearer as it climbs, `systems/profile/development.ts`); a
+`focus` says where some must go; a `soloEfficiencyFloor` keeps solo training paying.
+
+| Upbringing         | Early training | Where it must go                  | Body effect                                                               |
+| ------------------ | -------------- | --------------------------------- | ------------------------------------------------------------------------- |
+| civilian family    | 0              |                                   | none (self-taught floor in the arts only)                                 |
+| shinobi family     | 2              | anywhere                          | only if spent there                                                       |
+| orphan             | 2              | 2 into strength, speed or stamina | the only upbringing that builds the body; self-taught floor in body stats |
+| clan branch family | 3              | 2 into the clan's arts            | body only for a physical clan (Akimichi, Inuzuka, Kurogane, Hibana)       |
+| clan main house    | 4              | 3 into the clan's arts            | as the branch                                                             |
+
+**What reads right.**
+
+- The orphan: tough and quick from the streets, its points going into the body and its body
+  training paying on its own. Early training into speed is consistent with "speed is born":
+  it happens before graduation, while the body is still growing.
+
+**Problems.**
+
+- **A civilian childhood gives the body nothing.** A farmer's, fisher's or carpenter's child grew
+  up working: strength and stamina from labour, no techniques. Today they start with the least
+  of anyone and their only edge is in arts they were never taught. A small body focus (strength
+  and stamina) would make the civilian start a different start, not only a poorer one.
+- **No sheltered start.** The idea that class shapes a child (the clan heir who never carried
+  their own shopping, the poor kid who worked) has no body side: every clan child is drilled in
+  the clan's arts, and none is soft. A pampered upbringing (a noble or merchant house: more
+  money, connections, less body) would give the class theme a physical edge, and pairs with the
+  discovery notes (`docs/design/discovery-and-books-plan.md`: what you know of the village by
+  upbringing).
+- **Clan children's bodies depend on the clan's arts.** A main-house Akimichi child gets three
+  more points of body; a main-house Hyūga child none, though Gentle Fist drills the body from
+  childhood. That is the clans' arts (see the clan review), not the upbringing, but the two read
+  together.
+- **Small numbers.** A step of +2 matters a lot on today's low median and less once the floor
+  rises; re-read the points then.
+
+**Proposed direction.**
+
+- Civilian: a small body focus from work (strength, stamina), keeping the self-taught floor.
+- Consider a sheltered or wealthy upbringing (body down a little, money or standing up).
+- Re-read early training's size after the graduate floor moves.
