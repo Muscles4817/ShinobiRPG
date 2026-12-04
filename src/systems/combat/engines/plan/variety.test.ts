@@ -89,3 +89,42 @@ describe('changing up', () => {
     expect(played(round(5, 3))).toBe('bolt');
   });
 });
+
+describe('changing up a style', () => {
+  const cut: CombatTechnique = {
+    id: 'cut',
+    name: 'cut',
+    discipline: 'kenjutsu',
+    needs: { weapon: 'blade' },
+    effects: [{ verb: 'damage', power: 18 }],
+    chakraCost: 0,
+  };
+  const palm: CombatTechnique = { ...jutsu('palm', 14), reach: ['close'] };
+
+  it('reads a strike slot played as a move of the style as the attack leaned on', () => {
+    // A swordsman's strike plays as their cut (`repertoire.ts`): leaned on, it is changed up
+    // from like any slotted attack, so another move gets its turn.
+    const caster = {
+      ...setup('caster', 40),
+      attributes: { ...sharp, kenjutsu: 30 },
+      techniques: [cut, palm],
+      gear: { held: { name: 'Katana', weaponClass: 'sword', rank: 'D' } },
+    } satisfies CombatantSetup;
+    const fighters = initialFighters({
+      player: setup('foe', 40),
+      allies: [],
+      enemies: [caster],
+      canFlee: true,
+    }).map((f): PlanFighter =>
+      f.id === 'caster'
+        ? {
+            ...f,
+            loadout: { close: [{ card: 'strike' }, { card: 'jutsu:palm' }], mid: [], far: [] },
+            streak: { card: 'jutsu:cut', turns: 2 },
+          }
+        : f,
+    );
+    const r: Round = { number: 3, fighters, range: 'close', story: [], seen: {}, intents: {} };
+    expect(played(r)).toBe('palm');
+  });
+});

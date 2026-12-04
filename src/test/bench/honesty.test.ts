@@ -60,6 +60,12 @@ describe('the honesty check', () => {
     expect(check(line({ claims: { moved: 'neji' }, moved: ['you', 'neji'] }))).not.toThrow();
   });
 
+  it('holds a line that says someone held their ground to a turn that moved none of theirs', () => {
+    expect(check(line({ claims: { stayed: 'neji' } }))).not.toThrow();
+    expect(check(line({ claims: { stayed: 'neji' }, moved: ['you'] }))).not.toThrow();
+    expect(check(line({ claims: { stayed: 'neji' }, moved: ['you', 'neji'] }))).toThrow(/ground/);
+  });
+
   it('tells nothing of the fallen but the blow, their fall and the close', () => {
     const down: CombatEvent[] = [
       { kind: 'health', who: 'neji', to: 0, cause: 'hit', by: 'you' },

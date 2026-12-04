@@ -18,7 +18,7 @@ import {
   techniquePower,
 } from '../../rules/verbs';
 import {
-  cardBlocked,
+  meansMissing,
   cardId,
   cardsFor,
   fitsBand,
@@ -82,7 +82,8 @@ function withStyle(fighter: PlanFighter, band: RangeBand, attacks: readonly Card
   const style = styleMoves(fighter).map((t) => t.id);
   const strike = strikeCard(fighter);
   const inStyle = (c: Card) => c.kind === 'jutsu' && style.includes(c.technique.id);
-  if (style.length === 0 || !fitsBand(strike, band) || !attacks.some(inStyle)) return [...attacks];
+  if (style.length === 0 || !fitsBand(strike, band, fighter) || !attacks.some(inStyle))
+    return [...attacks];
   const first = attacks.findIndex(inStyle);
   return attacks.flatMap((c, i) => (i === first ? [strike] : inStyle(c) ? [] : [c]));
 }
@@ -228,7 +229,7 @@ function callsToMake(fighter: PlanFighter, summons: readonly Card[]): Card[] {
 function defaultFor(fighter: PlanFighter, band: RangeBand, facing: Facing): Slot[] {
   const reaches = canAttackFrom(fighter, band);
   const usable = cardsFor(fighter, band).filter(
-    (c) => (!isOffence(c) || attacksFrom(fighter, c, band)) && cardBlocked(fighter, c) === null,
+    (c) => (!isOffence(c) || attacksFrom(fighter, c, band)) && meansMissing(fighter, c) === null,
   );
   // A ladder's openings take no slot: the fighter climbs from the kit (`climbing.ts`), so the
   // plan keeps the arts of the steps they can reach.

@@ -228,15 +228,15 @@ export function volleyWith(attacker: Armed, defender: Armed, roll: number): Atta
 
 /**
  * Why a technique can't be used with what the fighter holds: its `needs.weapon` (every blade
- * art needs a blade, validated). Only fighters whose gear is known are held to it (foes and
- * teammates are armed as their techniques suggest).
+ * art needs a blade, validated). Everyone is held to it: no gear is empty hands, and the game
+ * arms every fighter as they set out (`game/carried.ts`).
  */
 export function weaponMissing(
   f: Pick<Armed, 'gear'>,
   technique: Pick<CombatTechnique, 'needs'>,
 ): string | null {
   const needed = technique.needs?.weapon;
-  if (f.gear === undefined || needed === undefined) return null;
-  const held = f.gear.held;
+  if (needed === undefined) return null;
+  const held = f.gear?.held;
   return held && shapeOf(held) === needed ? null : NEEDS_WEAPON[needed];
 }

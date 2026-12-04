@@ -92,7 +92,7 @@ export function counterOn(round: Round, c: Coming): Countered {
   const odds = counterOdds({ ...reading, familiar });
   const read = counterOutcome(odds, c.rng.next());
   // An answer that can't reach them (behind their front row) only turns the attack aside.
-  const reaches = canHit({ kind: 'counter', waits }, c.attacker, round.fighters);
+  const reaches = canHit(c.target, { kind: 'counter', waits }, c.attacker, round.fighters);
   const outcome = read === 'clean' && !reaches ? 'late' : read;
   // A counter answers the first attack it waits for; read wrong, they are open until their turn.
   const spent = patch(round.fighters, c.target.id, {

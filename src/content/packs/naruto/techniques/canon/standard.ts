@@ -201,6 +201,8 @@ export const CANON_STANDARD: readonly TechniqueDef[] = [
     description: 'A sword cut delivered on the dash, before they see you have closed in.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    // Cut on the dash: it closes from mid as well as cutting up close.
+    reach: ['close', 'mid'],
     effects: [
       { verb: 'move', power: 8, to: 'close' },
       { verb: 'damage', power: 20 },

@@ -14,6 +14,7 @@ import type { TechniqueDef } from '@/systems/techniques';
 
 import { playerCombatant } from './combatants';
 import type { GameContext } from './context';
+import { combatGear } from './gear';
 import type { GameState } from './state';
 
 /**
@@ -81,7 +82,7 @@ export function noteNewMoves(before: GameState, state: GameState, ctx: GameConte
 export function chainIds(state: GameState, ctx: GameContext): readonly (readonly string[])[] {
   if (state.techniques.chains) return state.techniques.chains;
   const you = playerCombatant(state, ctx);
-  return defaultChains(you.techniques, you.attributes);
+  return defaultChains(you.techniques, you.attributes, you);
 }
 
 /** A chain's moves, as the pack has them (unknown ids left out). */
@@ -96,7 +97,9 @@ export function chainBlocker(
   ids: readonly string[],
 ): string | null {
   if (ids.some((id) => !state.techniques.known.includes(id))) return 'You don’t know every move.';
-  return chainProblem(chainLinks(ids, ctx), state.character.stats);
+  return chainProblem(chainLinks(ids, ctx), state.character.stats, {
+    gear: combatGear(state, ctx),
+  });
 }
 
 /** How many chains you keep in the art of this one, and whether there is room for another. */

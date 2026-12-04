@@ -1,7 +1,7 @@
 import type { CombatOption, RangeBand } from '../../contract';
 import { RANGE_BANDS, RANGE_LABEL } from '../../rules/range';
 import {
-  cardBlocked,
+  meansMissing,
   cardId,
   cardsFor,
   findCard,
@@ -74,7 +74,7 @@ const AIM_LABEL: Readonly<Record<TargetRule, string>> = {
 
 /** Why a card can't go in a slot: you can't use it, slots full, or a tool you have none of. */
 function slotBlocker(player: PlanFighter, card: Card, full: boolean): string | null {
-  const blocked = cardBlocked(player, card);
+  const blocked = meansMissing(player, card);
   if (blocked) return blocked;
   if (full) return 'Slots full. Take a card out first.';
   return card.kind === 'item' && card.item.count <= 0 ? `No ${card.item.name} left.` : null;
@@ -167,7 +167,7 @@ function slotOptions(player: PlanFighter, band: RangeBand, team: boolean): Comba
   const cards = cardsFor(player, band).map((card): CombatOption => {
     const id = cardId(card);
     const rank = rankOf(player, band, id);
-    const blocker = rank >= 0 ? cardBlocked(player, card) : slotBlocker(player, card, full);
+    const blocker = rank >= 0 ? meansMissing(player, card) : slotBlocker(player, card, full);
     return {
       id: entryId(band, id),
       label: cardLabel(card, player),

@@ -54,7 +54,7 @@ export function eyeFor(f: Pick<PlanFighter, 'attributes'>): number {
 }
 
 function armed(foe: PlanFighter): Read | null {
-  const held = foe.gear?.held;
+  const held = foe.gear.held;
   if (!held) return null;
   const what = WEAPON_WORDS[held.weaponClass];
   return {
@@ -64,7 +64,7 @@ function armed(foe: PlanFighter): Read | null {
 }
 
 function armoured(foe: PlanFighter): Read | null {
-  const level = foe.gear?.armour?.level;
+  const level = foe.gear.armour?.level;
   const heavy = level === 'heavy' || level === 'plate' || hasTrait(foe, 'armoured');
   if (!heavy) return null;
   return {

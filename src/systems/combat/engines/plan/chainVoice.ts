@@ -11,7 +11,7 @@ import { told, type Bank, type Moment } from './fresh';
  */
 
 /** Why a chain stopped before its last link. */
-export type ChainBreak = 'missed' | 'countered' | 'out-of-reach' | 'winded';
+export type ChainBreak = 'missed' | 'countered' | 'out-of-reach' | 'barred' | 'winded';
 
 const LINKS_BY_ART: Readonly<Record<'taijutsu' | 'kenjutsu', readonly string[]>> = {
   taijutsu: [
@@ -44,6 +44,11 @@ const BREAKS: Readonly<Record<ChainBreak, readonly Template[]>> = {
   'out-of-reach': [
     '{a.poss} chain breaks off there: the next move would only find air.',
     '{t} {t.is} out of reach now, and {a.poss} chain ends there.',
+  ],
+  // The gate refuses the next move for another reason: no weapon for it, a line in the way.
+  barred: [
+    '{a} can’t carry the chain on to {t}, and it ends there.',
+    '{a.poss} chain breaks off there: the next move has no way through to {t}.',
   ],
   winded: [
     claimed('{a} {a.has} no breath left for the next move, and {a.their} chain breaks off there.', {

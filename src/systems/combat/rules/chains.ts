@@ -3,7 +3,9 @@ import type { Verb } from '@/systems/techniques';
 
 import type { CombatantSetup, CombatTechnique, RangeBand } from '../contract';
 import { BODY_ARTS, isBodyArt, isBodyMove, type BodyArt } from './breath';
-import { inReach, reachOf } from './range';
+import type { CombatGear } from '../gearContract';
+import { inReach } from './range';
+import { reachIn } from './reach';
 import { effectsOf, hasVerb, techniquePower } from './verbs';
 
 /**
@@ -55,9 +57,14 @@ export function bandAfter(t: CombatTechnique, band: RangeBand): RangeBand {
   return effectsOf(t, 'knock')[0]?.to ?? band;
 }
 
+/** Whose hands a chain is in: a blade move reaches as far as the weapon held (`reach.ts`). */
+interface Wielder {
+  readonly gear?: CombatGear;
+}
+
 /** Whether a move can follow from where the last left the fight: it reaches, or carries you in. */
-export function reachesAfter(next: CombatTechnique, band: RangeBand): boolean {
-  return inReach(reachOf(next), band) || hasVerb(next, 'move');
+export function reachesAfter(next: CombatTechnique, band: RangeBand, by: Wielder): boolean {
+  return inReach(reachIn(by, next), band) || hasVerb(next, 'move');
 }
 
 /** A fighter's grades in the arts a chain may keep to. */
@@ -81,6 +88,7 @@ function makeupProblem(links: readonly CombatTechnique[]): string | null {
 export function chainProblem(
   links: readonly CombatTechnique[],
   skills: ChainSkills,
+  by: Wielder,
 ): string | null {
   const makeup = makeupProblem(links);
   const art = links[0]?.discipline;
@@ -90,7 +98,7 @@ export function chainProblem(
   if (links.length > length) return `At your ${art} grade a chain has ${length} moves at most.`;
   let band = CHAIN_OPENS_AT;
   for (const [i, link] of links.entries()) {
-    if (!reachesAfter(link, band)) {
+    if (!reachesAfter(link, band, by)) {
       const before = links[i - 1]?.name ?? 'The chain';
       return `${before} leaves them at ${band}, and ${link.name} can’t reach there.`;
     }
@@ -100,12 +108,16 @@ export function chainProblem(
 }
 
 /** The chain a moveset builds from one opener: the strongest moves that follow, as long as allowed. */
-function builtFrom(opener: CombatTechnique, moves: readonly CombatTechnique[], length: number) {
+function builtFrom(
+  opener: CombatTechnique,
+  moves: readonly CombatTechnique[],
+  { length, by }: { length: number; by: Wielder },
+) {
   const chain = [opener];
   let [last, band] = [opener, bandAfter(opener, CHAIN_OPENS_AT)];
   while (chain.length < length && setsUp(last)) {
     const next = moves
-      .filter((m) => !chain.includes(m) && reachesAfter(m, band))
+      .filter((m) => !chain.includes(m) && reachesAfter(m, band, by))
       .sort((a, b) => techniquePower(b) - techniquePower(a))[0];
     if (!next) break;
     chain.push(next);
@@ -122,6 +134,7 @@ function builtFrom(opener: CombatTechnique, moves: readonly CombatTechnique[], l
 export function defaultChains(
   techniques: readonly CombatTechnique[],
   skills: ChainSkills,
+  by: Wielder,
 ): string[][] {
   const power = (chain: readonly CombatTechnique[]) =>
     chain.reduce((sum, t) => sum + techniquePower(t), 0);
@@ -130,8 +143,8 @@ export function defaultChains(
     const moves = techniques.filter((t) => fitsChain(t) && t.discipline === art);
     if (length < 2) return [];
     return moves
-      .filter((t) => setsUp(t) && reachesAfter(t, CHAIN_OPENS_AT))
-      .map((opener) => builtFrom(opener, moves, length))
+      .filter((t) => setsUp(t) && reachesAfter(t, CHAIN_OPENS_AT, by))
+      .map((opener) => builtFrom(opener, moves, { length, by }))
       .filter((chain) => chain.length >= 2)
       .sort((a, b) => power(b) - power(a))
       .slice(0, CHAINS_KEPT)

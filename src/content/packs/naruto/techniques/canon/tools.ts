@@ -23,6 +23,8 @@ export const CANON_TOOL_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     moulded: true,
     needs: { weapon: 'blade' },
+    // Thrown steel from the scrolls: it flies at mid and far, as thrown blades do.
+    reach: ['mid', 'far'],
     effects: [{ verb: 'damage', power: 22, hits: 4 }],
     chakraCost: 15,
     rank: 'B',

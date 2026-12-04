@@ -47,15 +47,15 @@ interface Armed {
 }
 
 /**
- * A blade in hand: the one equipped, or, for a fighter whose gear isn't known (foes and
- * teammates are armed as their techniques suggest), any blade art they know.
+ * A blade in hand: the one held. Gear is always known (none is empty hands), so this is the one
+ * answer to "has a blade", a blade counter's included (`plan/cards.ts`).
  */
-export function bladeInHand(f: Armed): boolean {
-  if (f.gear !== undefined) return f.gear.held !== undefined && shapeOf(f.gear.held) === 'blade';
-  return f.techniques.some((t) => t.needs?.weapon === 'blade');
+export function bladeInHand(f: Pick<Armed, 'gear'>): boolean {
+  const held = f.gear?.held;
+  return held !== undefined && shapeOf(held) === 'blade';
 }
 
-/** The weapon of the weapon art in hand (a blade, a staff, a club), when the gear is known. */
+/** The weapon of the weapon art in hand (a blade, a staff, a club). */
 function armedWith(f: Armed): CombatWeapon | null {
   const held = f.gear?.held;
   return held && WEAPON_ART_SHAPES.includes(shapeOf(held)) ? held : null;

@@ -3,7 +3,8 @@ import type { CombatGear } from '../gearContract';
 import { wornArmourKept } from './armour';
 import { shroudKept, type ShroudMemory } from './shrouds';
 import { hitTypeOf, isPhysicalHit, type AttackKind, type HitType } from './hits';
-import { preferredRange, RANGE_BANDS } from './range';
+import { RANGE_BANDS } from './range';
+import { preferredRange } from './reach';
 
 /**
  * What a fighter's traits mean in any fight style: where they can attack from, where they

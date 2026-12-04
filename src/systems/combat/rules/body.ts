@@ -17,6 +17,7 @@ import type {
 import type { CombatGear } from '../gearContract';
 import type { CombatMind } from '../mindContract';
 import { armouredAttributes } from './armour';
+import { savedGear } from './savedGear';
 import { chakraWorth } from './worth';
 import { startsHidden } from './conditions';
 import { unstableCostScale } from './unstable';
@@ -63,8 +64,8 @@ export interface Body {
   readonly chains?: readonly (readonly string[])[];
   /** Tools still in the pouch (only the player carries any). */
   readonly items: readonly CombatItem[];
-  /** Equipped gear; absent for fighters armed as their kit suggests (`gearContract.ts`). */
-  readonly gear?: CombatGear;
+  /** Equipped gear (`gearContract.ts`): always known, none being empty hands and no armour. */
+  readonly gear: CombatGear;
   /** A body bigger or smaller than a human's (`size.ts`); absent for human-sized. */
   readonly size?: BodySize;
   /** What a meal brought into the fight (`provisions.ts`); absent for most. */
@@ -91,12 +92,16 @@ export function bodyFrom(setup: CombatantSetup, side: CombatSide, isPlayer = fal
     hidden: startsHidden({ traits }) || setup.mind?.source === true,
     confused: 0,
     items: setup.items ?? [],
+    gear: setup.gear ?? {},
   };
 }
 
-type KitField = 'traits' | 'hidden' | 'confused' | 'items';
+type KitField = 'traits' | 'hidden' | 'confused' | 'items' | 'gear';
 
-/** Bodies from saves made before traits and tools existed lack those fields; fill them in. */
+/**
+ * Bodies from saves made before traits, tools and known gear lack those fields; fill them in (a
+ * body with no gear is armed for its arts, `savedGear.ts`).
+ */
 export function withKit<B extends Omit<Body, KitField>>(
   b: B & Partial<Pick<Body, KitField>>,
 ): B & Pick<Body, KitField> {
@@ -106,6 +111,7 @@ export function withKit<B extends Omit<Body, KitField>>(
     hidden: b.hidden ?? false,
     confused: b.confused ?? 0,
     items: b.items ?? [],
+    gear: savedGear(b),
   };
 }
 

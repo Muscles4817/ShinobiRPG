@@ -43,6 +43,8 @@ export const LANTERN_KENJUTSU2: readonly TechniqueDef[] = [
       'The river in flood: no warning, no wading, just the bank gone and the blade already through.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    // The rush carries it: it closes from mid as well as cutting up close.
+    reach: ['close', 'mid'],
     accuracy: 'sure',
     effects: [
       { verb: 'move', power: 8, to: 'close' },
@@ -75,6 +77,8 @@ export const LANTERN_KENJUTSU2: readonly TechniqueDef[] = [
       'Cross the gap like the last ferry leaving the bank, and the blade is out and back before it lands.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    // Crossing the gap carries it: it closes from mid as well as cutting up close.
+    reach: ['close', 'mid'],
     accuracy: 'sure',
     effects: [
       { verb: 'move', power: 8, to: 'close' },
@@ -107,6 +111,8 @@ export const LANTERN_KENJUTSU2: readonly TechniqueDef[] = [
       'Everything you have folded into the steel over a lifetime, let out in one step and one cut.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    // The step carries it: it closes from mid as well as cutting up close.
+    reach: ['close', 'mid'],
     accuracy: 'sure',
     effects: [
       { verb: 'move', power: 8, to: 'close' },

@@ -20,7 +20,7 @@ interface Armed {
 /** The share of the weapon art a class lets through, for this fighter. */
 export function masteryShare(f: Armed, weaponClass: WeaponClass): number {
   const mastery = f.gear?.mastery;
-  // Fighters whose gear isn't known are armed as their techniques suggest, and at home with it.
+  // A fighter whose kit names no mastery is at home with whatever they carry.
   if (mastery === undefined) return 1;
   const known = Math.min(1, Math.max(0, mastery[weaponClass] ?? 0));
   return MASTERY_FLOOR + (1 - MASTERY_FLOOR) * known;

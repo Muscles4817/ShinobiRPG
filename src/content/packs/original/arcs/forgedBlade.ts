@@ -34,6 +34,7 @@ export const FORGED_BLADE_FOE: EnemyDef = {
   },
   maxChakra: 70,
   techniqueIds: ['moonfall-slash', 'bleeding-cut', 'cut-the-wick', 'riverbank-draw'],
+  carries: { gearIds: ['kurogane-katana'] },
   traits: ['swift'],
 };
 

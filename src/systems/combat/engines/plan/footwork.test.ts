@@ -215,6 +215,23 @@ describe('plan & watch verbs: move', () => {
     expect(distanceBetween(useJutsu(round, turn, away), 'hero', 'foe')).toBe('far');
   });
 
+  it('tells no move that wasn’t made: already in close, a flicker holds its ground', () => {
+    const inClose = technique('in', [{ verb: 'move', power: 8, to: 'close' }]);
+    const story = (range: Round['range']) => {
+      const round = roundOf({}, range);
+      const turn = { actor: hero(round), target: foeOf(round), rng: createRng(1) };
+      return useJutsu(round, turn, inClose).story;
+    };
+    const told = (range: Round['range']) => textOf(story(range)).join(' ');
+    const claims = (range: Round['range']) =>
+      story(range).flatMap((e) => (e.kind === 'told' && e.claims ? [e.claims] : []));
+    expect(told('close')).not.toMatch(/right in close/);
+    expect(told('close')).toMatch(/holds .* ground/);
+    expect(claims('close')).toContainEqual({ stayed: 'hero' });
+    expect(told('mid')).toMatch(/suddenly right in close/);
+    expect(claims('mid')).toContainEqual({ moved: 'hero' });
+  });
+
   it('is footwork, never slotted: the way to where you fight, and not played once there', () => {
     const round = roundOf({}, 'far');
     const flickering = hero(round);

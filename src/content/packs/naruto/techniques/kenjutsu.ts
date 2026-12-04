@@ -82,6 +82,8 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     moulded: true,
     needs: { weapon: 'blade' },
+    // The chakra runs on past the tip: it cuts at mid as well as up close.
+    reach: ['close', 'mid'],
     effects: [
       { verb: 'damage', power: 15 },
       { verb: 'move', power: 6, to: 'mid' },
@@ -169,6 +171,8 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     school: 'Leaf Sword',
     needs: { weapon: 'blade' },
+    // A draw on the run: it crosses mid to cut, whatever the blade.
+    reach: ['close', 'mid'],
     effects: [
       { verb: 'move', power: 8, to: 'close' },
       { verb: 'break', power: 26 },
@@ -199,6 +203,8 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     moulded: true,
     needs: { weapon: 'blade', control: 'C' },
+    // The blink to the marker carries it: it reaches a foe at mid as well as up close.
+    reach: ['close', 'mid'],
     effects: [
       { verb: 'move', power: 8, to: 'close' },
       { verb: 'damage', power: 22 },

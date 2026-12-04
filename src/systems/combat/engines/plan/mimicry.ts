@@ -21,7 +21,7 @@ function withCopy(loadout: Loadout, f: PlanFighter, t: CombatTechnique): Loadout
   const slot = { card: cardId(card) };
   const add = (band: RangeBand) => {
     const slots = loadout[band];
-    if (!fitsBand(card, band)) return slots;
+    if (!fitsBand(card, band, f)) return slots;
     return [...slots.slice(0, 1), slot, ...slots.slice(1)].slice(0, slotLimit(f));
   };
   const [close = [], mid = [], far = []] = RANGE_BANDS.map(add);

@@ -9,6 +9,7 @@ import type {
 } from '@/systems/combat';
 import { STAT_IDS, STAT_READING, type StatId, type Stats } from '@/systems/stats';
 import { maxChakra, MAX_HEALTH } from '@/systems/vitals';
+import { armedFor } from '@/game/carried';
 import { ctx } from '@/test/gameFixtures';
 
 /**
@@ -65,7 +66,7 @@ export interface FighterSpec {
   readonly row?: CombatRow;
   /** As a teammate, the stance they fight in (their kit's when absent). */
   readonly stance?: CombatStance;
-  /** What they wear into the fight (step 4.3); absent: armed as their kit suggests. */
+  /** What they wear into the fight (step 4.3); absent: armed as the game arms anyone (`armedFor`). */
   readonly gear?: CombatGear;
   /** What else they bring, laid over the setup: summons or puppets to call, a hive, dust. */
   readonly extend?: (setup: CombatantSetup) => CombatantSetup;
@@ -123,7 +124,8 @@ export function toSetup(spec: FighterSpec, id: string): CombatantSetup {
     ...(spec.perks ? { perks: spec.perks } : {}),
     ...(spec.row ? { row: spec.row } : {}),
     ...(spec.stance ? { stance: spec.stance } : {}),
-    ...(spec.gear ? { gear: spec.gear } : {}),
+    // Armed as the game arms everyone it sets up: a plain blade for a blade art (`carried.ts`).
+    gear: armedFor(spec.gear, spec.techniques, ctx),
   };
   return spec.extend ? spec.extend(setup) : setup;
 }

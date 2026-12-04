@@ -1,6 +1,7 @@
 import { isPinned } from '../../rules/verbs';
 import { cardsFor, isOffence, playable, type Card } from './cards';
 import { crowdedChance, crowder, signsOf } from './closeQuarters';
+import { canTarget } from './gate';
 import { readsInTheMoment } from './judgement';
 import type { Chosen } from './slots';
 import type { PlanFighter, Round } from './state';
@@ -52,6 +53,7 @@ function quietAttack({ round, self, foe, risk }: Weighing, cast: Card): Card | n
   const worth = (c: Card) => cardWorth(self, foe, c, where) ?? 0;
   const quiet = cardsFor(self, 'close')
     .filter((c) => isOffence(c) && !needsSigns(c) && playable(self, c))
+    .filter((c) => canTarget(round, self, c, foe) === null)
     .sort((a, b) => worth(b) - worth(a))[0];
   if (!quiet) return null;
   return worth(quiet) > worth(cast) * (1 - risk) ? quiet : null;

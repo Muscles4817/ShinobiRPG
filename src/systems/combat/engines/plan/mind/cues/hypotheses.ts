@@ -102,7 +102,7 @@ export function candidates(
   const { actor } = read;
   const out = new Map<string, Hypothesis>();
   const add = (card: Card | null, prior: number) => {
-    if (!card || !fitsBand(card, s.band) || prior <= 0) return;
+    if (!card || !fitsBand(card, s.band, actor) || prior <= 0) return;
     const id = cardId(card);
     if (out.has(id)) return;
     const habit = (read.habits[id] ?? 0) * HABIT;

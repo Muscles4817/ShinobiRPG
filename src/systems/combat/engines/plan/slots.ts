@@ -1,4 +1,3 @@
-import { fitsTarget } from './fitting';
 import type { NarrationOffPlan } from '../../rules/narration';
 import { alive } from '../../rules/body';
 import { hasVerb, isHindering, isPinned, isWounding } from '../../rules/verbs';
@@ -11,6 +10,7 @@ import { finisherTargets, isOpen, needsOpenTarget } from './finishers';
 import { needed } from './needed';
 import { spendsReserve } from './pacing';
 import { hittable } from './rows';
+import { reachesAnyone, targetsFor } from './gate';
 import { mindsMark } from './sharedMind';
 import type { PlanFighter, Round, Slot, TargetRule } from './state';
 import { attacksFrom } from './stepping';
@@ -46,7 +46,7 @@ function threatening(foe: PlanFighter, self: PlanFighter, round: Round): boolean
   const backRow = round.fighters.filter(
     (f) => f.side === self.side && alive(f) && f.row === 'back',
   );
-  return backRow.length === 0 || hittable(card, backRow, round.fighters).length > 0;
+  return backRow.length === 0 || hittable(foe, card, backRow, round.fighters).length > 0;
 }
 
 function nonEmpty(foes: readonly PlanFighter[]): readonly PlanFighter[] | null {
@@ -93,11 +93,21 @@ export function aimAt(
   }
 }
 
+/**
+ * Whether a card reaches anyone from here: an aimed one any foe across the distance between
+ * them (`gate.ts`), anything else the distance the fighter stands at.
+ */
+function inReachNow(self: PlanFighter, card: Card, round: Round): boolean {
+  if (needsAim(card)) return reachesAnyone(round, self, card);
+  const band = bandOf(round, self);
+  return fitsBand(card, band, self) && (!isOffence(card) || attacksFrom(self, card, band));
+}
+
 /** Why a card wouldn't do anything now, or null when it would. */
 function uselessBecause(self: PlanFighter, card: Card, round: Round): PassReason | null {
   if (!playable(self, card)) return 'cannot-use';
   if (spendsReserve(self, card)) return 'saving';
-  if (isOffence(card) && !attacksFrom(self, card, bandOf(round, self))) return 'out-of-reach';
+  if (!inReachNow(self, card, round)) return 'out-of-reach';
   return needed(self, card, round) ? null : 'not-needed';
 }
 
@@ -140,7 +150,6 @@ export type SlotVerdict = { readonly plays: Play } | { readonly passed: PassReas
 export function slotVerdict(self: PlanFighter, round: Round, slot: Slot): SlotVerdict {
   const card = findCard(self, slot.card);
   if (!card) return { passed: 'missing' };
-  if (!fitsBand(card, bandOf(round, self))) return { passed: 'out-of-reach' };
   const useless = uselessBecause(self, card, round);
   if (useless) return { passed: useless };
   const held = whenHolds(self, round, slot.when);
@@ -150,9 +159,8 @@ export function slotVerdict(self: PlanFighter, round: Round, slot: Slot): SlotVe
   // A finisher that needs an opening waits for an open foe (`finishers.ts`).
   const foes = finisherTargets(card, fresh);
   if (needsOpenTarget(card) && foes.length === 0) return { passed: 'no-target' };
-  const inReach = needsAim(card)
-    ? hittable(card, foes, round.fighters).filter((f) => fitsTarget(round, self, card, f))
-    : foes;
+  // Only at a foe the gate lets it at: in reach across their distance, past their line (`gate.ts`).
+  const inReach = needsAim(card) ? targetsFor(round, self, card, foes) : foes;
   const target = aimAt(inReach, slot.target, self, round);
   return needsAim(card) && !target ? { passed: 'no-target' } : { plays: { card, target } };
 }

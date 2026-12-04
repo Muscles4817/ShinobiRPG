@@ -118,7 +118,7 @@ describe('a set-up', () => {
   it('hides first, holds from hiding, then finishes the held', () => {
     const r = round();
     const play = (state: Round) =>
-      kindOf(setupPlay(one(state, 'kakashi'), { band: 'close', foes: [one(state, 'guy')] }));
+      kindOf(setupPlay(one(state, 'kakashi'), { round: state, foes: [one(state, 'guy')] }));
     expect(play(r)).toBe('mole');
     expect(play(round({ hidden: true }))).toBe('fang');
     expect(play(round({ hidden: true }, { stunned: 1 }))).toBe('blade');

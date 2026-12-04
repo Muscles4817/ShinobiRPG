@@ -38,18 +38,21 @@ export const KAKASHI_ARSENAL: PersonArsenal = {
   veiled: ['foresight', 'mimicry'],
 };
 
-/** His canon trench-knife jutsu (wind chakra flowed through the blades) and Burning Ash. */
+/**
+ * His canon trench-knife jutsu (wind chakra flowed through the blades) and Burning Ash. The
+ * knives are knuckles in hand, so the sword art of Chakra Flow is no part of his kit.
+ */
 export const ASUMA_ARSENAL: PersonArsenal = {
   techniqueIds: [
     'flying-swallow',
     'chakra-blade-straight-line',
     'verdant-mountain-gale',
-    'chakra-flow',
     'ash-pile-burning',
     'substitution-jutsu',
     'dust-cloud',
     'thousand-armed-murder',
   ],
+  gearIds: ['trench-knives'],
 };
 
 /** The Strong Fist as Guy fought with it in Part I: the kicks, the Lotuses and the first gates. */

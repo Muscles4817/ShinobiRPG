@@ -4,6 +4,7 @@ import { createRng } from '@/core';
 import type { CombatantSetup, CombatTechnique } from '../../contract';
 import { defaultLoadout } from './defaults';
 import { plannedPlay } from './priority';
+import { useJutsu } from './jutsu';
 import { charge } from './steps';
 import { initialFighters, type PlanFighter, type Round } from './state';
 import { isEntry } from './stepping';
@@ -133,5 +134,28 @@ describe('closing in', () => {
     });
     expect(charged.every((c) => !c.stopped)).toBe(true);
     expect(charged.every((c) => c.round.fighters[0]!.committed === 'brace')).toBe(true);
+  });
+
+  it('announces a charge that came through the fire as the fight stood before it', () => {
+    // Hurt by the shot it came through, the charger is told reaching for the entry as they were
+    // before it, as the shot is told after the announcement (`Turn.announcedAmong`).
+    const claimsLow = (announced: boolean) =>
+      Array.from({ length: 20 }, (_, i) => {
+        const start = atMid(false);
+        const [fresh, caster] = start.fighters;
+        const hurt = { ...fresh!, health: 10 };
+        const round = { ...start, number: 2, fighters: [hurt, caster!] };
+        const turn = {
+          actor: hurt,
+          target: caster,
+          rng: createRng(i + 1),
+          ...(announced ? { announcedAmong: start.fighters } : {}),
+        };
+        // The announcement: what follows is told after the shot, hurt as they are by then.
+        const [announcement] = linesOf(useJutsu(round, turn, entry).story);
+        return announcement?.claims?.low?.who === 'brawler';
+      }).some(Boolean);
+    expect(claimsLow(false)).toBe(true);
+    expect(claimsLow(true)).toBe(false);
   });
 });

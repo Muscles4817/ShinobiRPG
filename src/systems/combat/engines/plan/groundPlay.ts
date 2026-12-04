@@ -49,11 +49,21 @@ export function movedTo(round: Round, to: RangeBand, line: string): Round {
   return { ...say(everyone, at === to ? line : walls(to)), range: at };
 }
 
-/** Some pairs moved, each as far as the ground lets it; every other pair keeps its distance. */
-export function pairsMoved(round: Round, moves: readonly PairMove[], line: string): Round {
+/**
+ * Some pairs moved, each as far as the ground lets it; every other pair keeps its distance. The
+ * line tells a move only when one happened: with no pair changed, the story says `still` (what
+ * happened instead), or nothing, never a move that wasn't made.
+ */
+export function pairsMoved(
+  round: Round,
+  moves: readonly PairMove[],
+  line: string,
+  still?: string,
+): Round {
   const held = moves.map((move) => ({ ...move, to: withinGround(round.ground, move.to) }));
   const short = moves.find((move, i) => held[i]?.to !== move.to);
   const changed = held.filter((move) => distanceBetween(round, move.a, move.b) !== move.to);
+  if (changed.length === 0 && !short) return still === undefined ? round : say(round, still);
   const told = say(round, short ? walls(short.to) : line);
   return changed.length === 0 ? told : { ...told, distances: withMoves(round, changed) };
 }

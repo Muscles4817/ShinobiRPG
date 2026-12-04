@@ -138,11 +138,14 @@ describe('plan & watch rows: reach', () => {
       effects: [{ verb: 'area', power: 10 }],
       chakraCost: 4,
     };
-    const card = findCard({ techniques: [quake], items: [] }, 'jutsu:quake')!;
+    const card = findCard({ techniques: [quake], items: [], gear: {} }, 'jutsu:quake')!;
     const field = [hero!, wall!, archer!];
-    expect(hittable(card, [wall!, archer!], field).map((f) => f.id)).toEqual(['wall', 'archer']);
-    const punch = findCard({ techniques: [], items: [] }, 'strike')!;
-    expect(hittable(punch, [wall!, archer!], field).map((f) => f.id)).toEqual(['wall']);
+    expect(hittable(hero!, card, [wall!, archer!], field).map((f) => f.id)).toEqual([
+      'wall',
+      'archer',
+    ]);
+    const punch = findCard({ techniques: [], items: [], gear: {} }, 'strike')!;
+    expect(hittable(hero!, punch, [wall!, archer!], field).map((f) => f.id)).toEqual(['wall']);
   });
 
   it('a slot aimed only at a foe out of reach is passed over', () => {

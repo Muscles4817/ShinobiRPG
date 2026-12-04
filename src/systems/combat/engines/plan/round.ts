@@ -24,7 +24,7 @@ import { cloneFollowUp } from './clones';
 import { afterEmpowers } from './empower';
 import { fieldAfter, lostInField } from './field';
 import { byIntent, intendedCard, keepsTo } from './intent';
-import { aimFitting } from './fitting';
+import { aimFitting, turnedBack } from './gate';
 import { castAfter } from './cast';
 import { momentIn } from './moment';
 import { recovered } from './tiring';
@@ -131,11 +131,16 @@ function remember(seen: Round['seen'], fighterId: string, id: string): Round['se
   return known.includes(id) ? seen : { ...seen, [fighterId]: [...known, id] };
 }
 
-/** Nobody in sight to attack: rather than stand idle, look for whoever is hiding. */
+/**
+ * Nobody the card can be used on: rather than stand idle, look for whoever is hiding; with
+ * foes in sight that it can't reach, say so (`gate.ts`).
+ */
 function unseen(round: Round, turn: Turn): Round {
-  const hiding = opponentsOf(round.fighters, turn.actor).some((f) => f.hidden);
-  if (hiding) return search(round, turn);
-  return say(round, tell('{a} can’t find a target.', { a: turn.actor }));
+  const foes = opponentsOf(round.fighters, turn.actor);
+  if (foes.some((f) => f.hidden)) return search(round, turn);
+  const there = foes.some((f) => alive(f) && inSight(turn.actor, f));
+  const line = there ? '{a} can’t reach anyone from there.' : '{a} can’t find a target.';
+  return say(round, tell(line, { a: turn.actor }));
 }
 
 /**
@@ -169,6 +174,9 @@ function revealed(round: Round, { actor: before, target, rng }: Turn): Round {
 function attempt(round: Round, turn: Turn, card: Card): Round {
   const { actor, target, rng } = turn;
   if (needsAim(card) && !target) return unseen(round, turn);
+  // Nothing lands that the gate refuses, whoever chose it (`gate.ts`).
+  const refused = turnedBack(round, turn, card);
+  if (refused) return refused;
   if (card.kind === 'item' || !isOffence(card)) return play(round, turn, card);
   if (misfires(actor, rng)) {
     const line = tell('{a.poss} senses lie to {a.them}, and the attack goes wide.', { a: actor });
@@ -179,7 +187,9 @@ function attempt(round: Round, turn: Turn, card: Card): Round {
   if (lost !== null) return revealed(say(round, lost), turn);
   const charged = charge(round, turn, card);
   if (charged.stopped) return charged.round;
-  const played = afterTheCast(play(charged.round, turn, card), charged);
+  // Told before the fire that met it, the charge is announced as the fight stood before it.
+  const announced = charged.after.length > 0 ? { ...turn, announcedAmong: round.fighters } : turn;
+  const played = afterTheCast(play(charged.round, announced, card), charged);
   return cloneFollowUp(revealed(played, turn), turn, card);
 }
 
@@ -283,6 +293,12 @@ function stagedTurn(round: Round, id: string, rng: Rng): Round {
   return staged(round, tracedTurn(round, turn(round, id, rng), id), id);
 }
 
+/** The fight's first breach of the gate (`gate.ts`): the one kept, or this exchange's. */
+function firstBreach(state: PlanState, end: Round): Pick<PlanState, 'breach'> {
+  const breach = state.breach ?? end.breach;
+  return breach ? { breach } : {};
+}
+
 /** Resolves one exchange. */
 export function resolveExchange(state: PlanState, rng: Rng): PlanState {
   // Whoever moved first (the fight's opening) acts first in the first exchange.
@@ -364,5 +380,6 @@ export function resolveExchange(state: PlanState, rng: Rng): PlanState {
     ...(field ? { field } : {}),
     ...(end.slotTrace ? { slotTrace: end.slotTrace } : {}),
     ...(end.decisions ? { decisions: [...(state.decisions ?? []), ...end.decisions] } : {}),
+    ...firstBreach(state, end),
   };
 }

@@ -4,7 +4,7 @@ import type { LowPool, NarrationCause, ToldClaims } from '../../storyContract';
 
 /**
  * What a template's words claim of the fight, declared beside the words (never read from them):
- * that someone moved, that a hit met no guard, that someone is running low on a pool (which
+ * that someone moved or held their ground, that a hit met no guard, that someone is running low on a pool (which
  * one, of whom), why it went as it did, whom it speaks to, that it points back at the line
  * before, that it tells a fall. A template that claims nothing is a plain string. The chooser
  * (`fresh.ts`) passes over a template whose claims the moment's facts don't bear out, and the
@@ -15,6 +15,8 @@ import type { LowPool, NarrationCause, ToldClaims } from '../../storyContract';
 export interface Claims {
   /** The fighter in this slot moved: their distance from someone changed. */
   readonly moved?: string;
+  /** The fighter in this slot held their ground: no distance of theirs changed. */
+  readonly stayed?: string;
   readonly unguarded?: true;
   /** A pool running low, of the fighter in slot `of` (`a` when unsaid). */
   readonly low?: { readonly pool: LowPool; readonly of?: string };
@@ -87,6 +89,7 @@ export function fits(template: Template, cast: Cast, facts: Facts): boolean {
   const claims = claimsOf(template);
   return (
     (!claims.moved || facts.moving === true) &&
+    (!claims.stayed || facts.moving === false) &&
     (!claims.unguarded || facts.guarded === false) &&
     lowHolds(claims, cast, facts) &&
     causeHolds(claims, facts) &&
@@ -96,15 +99,17 @@ export function fits(template: Template, cast: Cast, facts: Facts): boolean {
 
 /** A template's claims, about the fighters the cast fills its slots with. */
 function resolved(claims: Claims, cast: Cast): ToldClaims {
-  const { low, standing, moved, ...rest } = claims;
+  const { low, standing, moved, stayed, ...rest } = claims;
   const who = low ? slotOf(cast, low.of ?? 'a') : null;
   const up = standing ? slotOf(cast, standing) : null;
   const mover = moved ? slotOf(cast, moved) : null;
+  const still = stayed ? slotOf(cast, stayed) : null;
   return {
     ...rest,
     ...(low && who ? { low: { pool: low.pool, who: who.id } } : {}),
     ...(up ? { standing: up.id } : {}),
     ...(mover ? { moved: mover.id } : {}),
+    ...(still ? { stayed: still.id } : {}),
   };
 }
 

@@ -1,9 +1,10 @@
 import type { CombatTechnique } from '../../contract';
 import { alive } from '../../rules/body';
 import { maxBreath } from '../../rules/breath';
-import { chainLength, chainProblem, defaultChains, reachesAfter } from '../../rules/chains';
-import { techniquePower } from '../../rules/verbs';
-import { fitsBand, playable, type Card } from './cards';
+import { chainLength, chainProblem, defaultChains } from '../../rules/chains';
+import { hasVerb, techniquePower } from '../../rules/verbs';
+import { playable, type Card } from './cards';
+import { canTarget } from './gate';
 import { breakLine, type ChainBreak } from './chainVoice';
 import { breathOf, effortOf } from './effort';
 import { useJutsu } from './jutsu';
@@ -11,7 +12,6 @@ import { jutsu, strikeScore, styleArt } from './repertoire';
 import { opponentsOf, type Turn } from './senses';
 import { fighterIn, say, type PlanFighter, type Round } from './state';
 import { momentOf } from './voice';
-import { distanceBetween } from './distance';
 
 /**
  * Chains in a fight (`rules/chains.ts`): when a strike plays, a chain whose opener suits the
@@ -37,10 +37,12 @@ export interface Opened {
 export function chainsOf(f: PlanFighter): CombatTechnique[][] {
   const art = styleArt(f);
   const byId = new Map(f.techniques.map((t) => [t.id, t]));
-  const built = f.chains ?? defaultChains(f.techniques, f.attributes);
+  const built = f.chains ?? defaultChains(f.techniques, f.attributes, f);
   return built
     .map((ids) => ids.flatMap((id) => byId.get(id) ?? []))
-    .filter((links) => links[0]?.discipline === art && chainProblem(links, f.attributes) === null)
+    .filter(
+      (links) => links[0]?.discipline === art && chainProblem(links, f.attributes, f) === null,
+    )
     .map((links) => links.slice(0, chainLength(f.attributes[art])));
 }
 
@@ -65,8 +67,7 @@ export function opened(round: Round, turn: Turn, planned: Card, single: Card): O
   const spare = breathOf(actor) - maxBreath(actor.attributes) * SPARE_SHARE;
   const ready = chainsOf(actor).flatMap(([opener, ...rest]) => {
     const card = opener && jutsu(opener);
-    const fits =
-      card && fitsBand(card, distanceBetween(round, actor.id, foe.id)) && playable(actor, card);
+    const fits = card && canTarget(round, actor, card, foe) === null && playable(actor, card);
     return fits && breathFor(actor, [opener, ...rest]) <= spare ? [{ opener, rest }] : [];
   });
   const worth = (c: ReadyChain) =>
@@ -98,7 +99,11 @@ function breakOf({ prev, now, actor, target }: Link, link: CombatTechnique): Cha
   const self = fighterIn(prev, actor.id);
   if (self && actor.health < self.health) return 'countered';
   if (!landed(prev, now, target.id)) return 'missed';
-  if (!reachesAfter(link, distanceBetween(now, actor.id, target.id))) return 'out-of-reach';
+  // The gate, as for any card (`gate.ts`); a link that carries its thrower in may follow from
+  // out of reach (`reachesAfter`).
+  const barred = canTarget(now, actor, jutsu(link), target);
+  const carried = barred === 'out-of-reach' && hasVerb(link, 'move');
+  if (barred && !carried) return barred === 'out-of-reach' ? 'out-of-reach' : 'barred';
   return playable(actor, jutsu(link)) ? null : 'winded';
 }
 

@@ -45,6 +45,8 @@ export const SMALL_LAND_ARTS: readonly TechniqueDef[] = [
       'He is past them before the blade seems to leave the scabbard, and chakra in the edge cuts what steel alone would not.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    // A draw on the run: it crosses mid to cut, whatever the blade.
+    reach: ['close', 'mid'],
     accuracy: 'sure',
     effects: [
       { verb: 'move', power: 8, to: 'close' },

@@ -97,7 +97,8 @@ export const WIKI_KENJUTSU: readonly TechniqueDef[] = [
       'A sudden dash closes the gap and the blade is through the foe before they can move.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
-    reach: ['close'],
+    // The dash closes the gap: it reaches a foe at mid as well as up close.
+    reach: ['close', 'mid'],
     accuracy: 'sure',
     effects: [{ verb: 'damage', power: 24 }],
     chakraCost: 0,

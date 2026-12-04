@@ -27,9 +27,9 @@ describe('what foes carry into a fight', () => {
     expect(scout.gear).toBeDefined();
   });
 
-  it('a foe that carries nothing is armed as its kit suggests', () => {
+  it('a foe that carries nothing goes in empty-handed', () => {
     const wolf = foe('grey-wolf');
-    expect(wolf.gear).toBeUndefined();
+    expect(wolf.gear).toEqual({});
     expect(wolf.items).toBeUndefined();
   });
 });

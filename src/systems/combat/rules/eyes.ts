@@ -1,5 +1,7 @@
 import type { CombatAttributes, CombatPerk, CombatTechnique } from '../contract';
+import type { CombatGear } from '../gearContract';
 import { isHarmful } from './verbs';
+import { weaponMissing } from './weapons';
 
 /**
  * Eyes in a fight: what an awakened bloodline (or a transplanted eye) brings beyond reading foes
@@ -97,6 +99,8 @@ export interface Copier extends Eyed {
   readonly attributes: CombatAttributes;
   readonly techniques: readonly Pick<CombatTechnique, 'id'>[];
   readonly nature?: CombatTechnique['element'];
+  /** What they hold: a copied blade art needs a blade of their own. */
+  readonly gear?: CombatGear;
   /** Techniques already copied this fight. */
   readonly copied?: readonly string[];
 }
@@ -108,7 +112,9 @@ function carriedMeans(t: CombatTechnique): boolean {
 
 function copyable(t: CombatTechnique, copier: Copier): boolean {
   if (!isHarmful(t) || t.oncePerFight || t.combo || t.needsOpen || t.clan) return false;
-  if (carriedMeans(t)) return false;
+  // Eyes copy the movement, never the means: a blade art needs a blade in their own hand, the
+  // same answer the gate asks (`plan/gate.ts`).
+  if (carriedMeans(t) || weaponMissing(copier, t) !== null) return false;
   const nature = t.needs?.nature;
   return nature === undefined || nature === copier.nature;
 }

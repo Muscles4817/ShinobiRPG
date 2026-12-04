@@ -2,7 +2,7 @@ import { withKitAdditions, withShelfAdditions } from '../../../kitAdditions';
 import type { LocationDef, PersonDef } from '../../../types';
 import { FILL_KEPT, FILL_KITS } from './fill';
 import { CANON_KITS } from './kits';
-import { CANON_SHELVED, CANON_TEACHES, KIT_KEPT } from './sources';
+import { CANON_GEAR, CANON_SHELVED, CANON_TEACHES, KIT_KEPT } from './sources';
 
 /**
  * The fan pack's fighters with their kits laid over them: first the canon kits read from
@@ -15,7 +15,7 @@ import { CANON_SHELVED, CANON_TEACHES, KIT_KEPT } from './sources';
 /*#__NO_SIDE_EFFECTS__*/
 export function withCanonKits(people: readonly PersonDef[]): PersonDef[] {
   return withKitAdditions(people, [
-    { adds: CANON_KITS, kept: KIT_KEPT, teaches: CANON_TEACHES },
+    { adds: CANON_KITS, kept: KIT_KEPT, teaches: CANON_TEACHES, gear: CANON_GEAR },
     { adds: FILL_KITS, kept: FILL_KEPT },
   ]);
 }

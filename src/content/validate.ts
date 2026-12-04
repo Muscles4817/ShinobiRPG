@@ -5,6 +5,7 @@ import { canGoWithCrew, daysAway, MIN_RYO_PER_DAY_AWAY } from '@/systems/mission
 import { duplicateIds } from './catalog';
 import { validateArsenals } from './validateArsenals';
 import { validateFoesCarried } from './validateCarried';
+import { validateMeans } from './validateMeans';
 import { validateChakraBeasts } from './validateChakraBeasts';
 import { validateTags } from './validateTags';
 import { validateDuelists } from './validateDuelists';
@@ -60,6 +61,7 @@ export function validateContent(pack: ContentPack): string[] {
     ...validateCrews(pack),
     ...validateRetinues(pack),
     ...validateFoesCarried(pack),
+    ...validateMeans(pack),
     ...validateChakraBeasts(pack),
     ...validateTags(pack),
     ...validateCompanions(pack),

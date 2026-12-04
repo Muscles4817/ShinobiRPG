@@ -18,6 +18,7 @@ import { setHealth } from './health';
 import { cloneCount, cloneKindFor, isWounding, type EffectUse } from '../../rules/verbs';
 import { EMPTY_LOADOUT, fighterIn, patch, say, type PlanFighter, type Round } from './state';
 import { seesTheRealBody } from '../../rules/eyes';
+import { targetsFor } from './gate';
 
 /**
  * Shadow clones in a planned fight (`rules/shadowClones.ts`): the technique splits its maker's
@@ -152,7 +153,8 @@ export function misled(
 ): PlanFighter | undefined {
   // Eyes that see the chakra see which body is the maker (`rules/eyes.ts`).
   if (!target || !needsAim(card) || seesTheRealBody(actor)) return target;
-  const clones = shadowsOf(round, target.id);
+  // Only a clone the attack could reach takes it in the maker's place (`gate.ts`).
+  const clones = targetsFor(round, actor, card, shadowsOf(round, target.id));
   const odds = misleadChance(clones.length, {
     eyes: actor.attributes.perception,
     skill: target.attributes.ninjutsu,

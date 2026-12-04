@@ -112,7 +112,7 @@ export function intendedCard(
 ): Card | undefined {
   const id = intents[actor.id];
   const card = id === undefined ? null : findCard(actor, id);
-  if (!card || !fitsBand(card, band) || !playable(actor, card)) return undefined;
+  if (!card || !fitsBand(card, band, actor) || !playable(actor, card)) return undefined;
   if (desperate(actor, band) && !(card.kind === 'jutsu' && isTrump(card.technique))) {
     return undefined;
   }

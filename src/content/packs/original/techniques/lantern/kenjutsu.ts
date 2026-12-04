@@ -36,6 +36,8 @@ export const LANTERN_KENJUTSU: readonly TechniqueDef[] = [
     description: 'Two steps across the shallows and the blade comes out on the far bank.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    // The two steps across carry it: it closes from mid as well as cutting up close.
+    reach: ['close', 'mid'],
     effects: [
       { verb: 'move', power: 6, to: 'close' },
       { verb: 'damage', power: 11 },

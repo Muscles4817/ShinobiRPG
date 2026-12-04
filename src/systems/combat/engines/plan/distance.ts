@@ -32,17 +32,20 @@ export function distanceBetween(spacing: Spacing, a: string, b: string): RangeBa
  * from it, their footwork moves from it, and the screen says it of them. With no foe left
  * standing, the fight's distance.
  */
-export function bandOf(spacing: Field, fighter: Pick<PlanFighter, 'id' | 'side'>): RangeBand {
+export function bandOf(
+  spacing: FieldSpacing,
+  fighter: Pick<PlanFighter, 'id' | 'side'>,
+): RangeBand {
   const foe = facing(spacing, fighter);
   return foe ? distanceBetween(spacing, fighter.id, foe.id) : spacing.range;
 }
 
 /** A fight's spacing with the fighters in it. */
-type Field = Spacing & { readonly fighters: readonly PlanFighter[] };
+export type FieldSpacing = Spacing & { readonly fighters: readonly PlanFighter[] };
 
 /** The foe a fighter faces: the nearest still standing (the first named, between equals). */
 export function facing(
-  spacing: Field,
+  spacing: FieldSpacing,
   fighter: Pick<PlanFighter, 'id' | 'side'>,
 ): PlanFighter | undefined {
   const near = (foe: PlanFighter) =>
@@ -74,7 +77,7 @@ export function withMoves(spacing: Spacing, moves: readonly PairMove[]): Distanc
  * fight's distance.
  */
 export function joinedBeside(
-  spacing: Field,
+  spacing: FieldSpacing,
   joinerIds: readonly string[],
   beside: PlanFighter,
 ): Pick<Spacing, 'distances'> {

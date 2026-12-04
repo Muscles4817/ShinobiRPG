@@ -36,6 +36,7 @@ export const SWORD_SCHOOL_FOE: EnemyDef = {
   },
   maxChakra: 60,
   techniqueIds: ['samurai-sabre', 'swallow-return', 'decapitating-sweep', 'iaido-draw'],
+  carries: { gearIds: ['katana'] },
   traits: ['armoured'],
 };
 

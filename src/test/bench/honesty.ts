@@ -15,7 +15,8 @@ import type { PlanState } from '@/systems/combat/engines/plan/state';
  * carries them; this holds each against the events around it, after every act the benches and
  * the golden fights already play, so it costs no fights of its own:
  *
- * - a line that says someone moved is told in a turn that changed their distance from a foe;
+ * - a line that says someone moved is told in a turn that changed their distance from a foe, and
+ *   one that says they held their ground in a turn that changed none of theirs;
  * - no line is told with a template that didn't fit the moment (`unfit`);
  * - a line that says a hit came clean has no guard on it;
  * - a line that says someone is low on a pool is told while that pool is low;
@@ -77,13 +78,22 @@ function pointsBackHolds(t: Telling, line: ToldEvent): void {
   if (!same || line.actor === undefined) fail('points back at a line of another turn', line);
 }
 
-/** What the line says of the blow it tells: that someone moved, that no guard met it. */
+/** What the line says of where someone went: that they moved, or held their ground. */
+function footingHolds(line: ToldEvent): void {
+  const { moved, stayed } = line.claims ?? {};
+  const changed = line.moved ?? [];
+  if (moved && !changed.includes(moved))
+    fail(`says ${moved} moved, and their distance didn’t change`, line);
+  if (stayed && changed.includes(stayed))
+    fail(`says ${stayed} held their ground, and their distance changed`, line);
+}
+
+/** What the line says of the blow it tells: where someone went, that no guard met it. */
 function blowHolds(line: ToldEvent): void {
   const claims = line.claims ?? {};
   const reactions = (line.reactions ?? []).map((r) => r.reaction);
   if (claims.unfit) fail('was told with no template that fit the moment', line);
-  if (claims.moved && !(line.moved ?? []).includes(claims.moved))
-    fail(`says ${claims.moved} moved, and their distance didn’t change`, line);
+  footingHolds(line);
   if (claims.unguarded && (reactions.includes('guarded') || reactions.includes('guard-broken')))
     fail('says a guarded hit came clean', line);
   if (claims.cause && !claims.cause.some((c) => c === line.cause?.cause))

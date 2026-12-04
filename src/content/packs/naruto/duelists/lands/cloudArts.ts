@@ -226,7 +226,8 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     description: 'The Cloud’s sword style: a leap and a cut straight down from overhead.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
-    reach: ['close'],
+    // The leap carries it, as Moonfall Slash's does: it falls on a foe at mid as well.
+    reach: ['close', 'mid'],
     effects: [{ verb: 'damage', power: 18 }],
     chakraCost: 8,
     rank: 'C',

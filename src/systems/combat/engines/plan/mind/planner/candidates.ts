@@ -80,7 +80,7 @@ function pairs(
     if (!ca || made.length === 0) return [];
     return sets.all.flatMap((b): Candidate[] => {
       const cb = findCard(self, b);
-      const used = cb ? enabledBy(cb, made, now) : null;
+      const used = cb ? enabledBy(cb, made, now, self) : null;
       return cb && used && pairsFor(self, [ca, cb], tier)
         ? [{ sequence: [a, b], relies: [[], used] }]
         : [];

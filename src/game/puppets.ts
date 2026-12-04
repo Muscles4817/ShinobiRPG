@@ -2,6 +2,7 @@ import type { PuppetDef } from '@/content';
 import type { CombatantSetup, CombatCall } from '@/systems/combat';
 import { MAX_HEALTH } from '@/systems/vitals';
 
+import { armed } from './carried';
 import { attributesOf } from './combatants';
 import type { GameContext } from './context';
 import { personDust } from './dust/dust';
@@ -17,20 +18,24 @@ const PUPPET_TAG = 'Puppet';
 function puppetBody(puppet: PuppetDef, ctx: GameContext): CombatantSetup {
   const health = Math.max(1, Math.round(MAX_HEALTH * puppet.healthScale));
   const dust = personDust({ clan: undefined, dustId: puppet.dust }, ctx);
-  return {
-    id: puppet.id,
-    name: puppet.name,
-    grammar: 'it',
-    tag: PUPPET_TAG,
-    attributes: attributesOf(puppet.stats),
-    health,
-    maxHealth: health,
-    chakra: puppet.maxChakra,
-    maxChakra: puppet.maxChakra,
-    techniques: puppet.techniqueIds.map((id) => ctx.content.techniques.require(id)),
-    ...(puppet.traits ? { traits: puppet.traits } : {}),
-    ...(dust ? { dust } : {}),
-  };
+  // Its blades are built in: armed as its techniques ask (`carried.ts`).
+  return armed(
+    {
+      id: puppet.id,
+      name: puppet.name,
+      grammar: 'it',
+      tag: PUPPET_TAG,
+      attributes: attributesOf(puppet.stats),
+      health,
+      maxHealth: health,
+      chakra: puppet.maxChakra,
+      maxChakra: puppet.maxChakra,
+      techniques: puppet.techniqueIds.map((id) => ctx.content.techniques.require(id)),
+      ...(puppet.traits ? { traits: puppet.traits } : {}),
+      ...(dust ? { dust } : {}),
+    },
+    ctx,
+  );
 }
 
 /** A puppet as a call its unsealing technique makes. */

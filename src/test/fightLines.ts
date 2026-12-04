@@ -99,7 +99,7 @@ export function linksLine(said: Said, actor: string, technique: string): boolean
   return line(['link-[a-z]+'], actor, technique).test(said);
 }
 
-/** A chain breaking off, for one reason (`missed`, `countered`, `out-of-reach`, `winded`) or any. */
+/** A chain breaking off, for one reason (`missed`, `countered`, `out-of-reach`, `barred`, `winded`) or any. */
 export function chainBreaks(why = '[a-z-]+'): LineTest {
   return line([`chain-break-${why}`]);
 }

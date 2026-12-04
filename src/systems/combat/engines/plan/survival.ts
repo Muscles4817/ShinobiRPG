@@ -16,6 +16,7 @@ import { readsInTheMoment } from './judgement';
 import { opponentsOf } from './senses';
 import type { PlanFighter, Round } from './state';
 import { distanceBetween } from './distance';
+import { canTarget } from './gate';
 import { castShare } from './closeQuarters';
 
 /**
@@ -72,7 +73,7 @@ export function heaviest(attacker: PlanFighter, target: PlanFighter, band?: Rang
   const crowded = band === 'close';
   const techniques = attacker.techniques
     .map((technique): Card => ({ kind: 'jutsu', technique }))
-    .filter((c) => playable(attacker, c) && (band === undefined || fitsBand(c, band)))
+    .filter((c) => playable(attacker, c) && (band === undefined || fitsBand(c, band, attacker)))
     .map((c) => {
       if (c.kind !== 'jutsu') return 0;
       const share = crowded ? castShare(attacker, target, c.technique) : 1;
@@ -163,7 +164,7 @@ function holdOn(self: PlanFighter, killer: PlanFighter, moment: SurvivalMoment):
   return self.techniques
     .filter(holds)
     .map((technique): Card => ({ kind: 'jutsu', technique }))
-    .find((c) => fitsBand(c, distanceBetween(moment, self.id, killer.id)) && playable(self, c));
+    .find((c) => canTarget(moment, self, c, killer) === null && playable(self, c));
 }
 
 /**

@@ -10,7 +10,7 @@ import { playable, type Card } from './cards';
 import { intendedCard } from './intent';
 import { plannedPlay } from './priority';
 import { decided } from './decisionLog';
-import { canHit } from './rows';
+import { canTarget } from './gate';
 import { inSight, type Turn } from './senses';
 import { fighterIn, patch, say, type PlanFighter, type Round } from './state';
 import { damage } from './wounding';
@@ -50,7 +50,7 @@ function pendingAt(round: Round, answerer: PlanFighter, attacker: PlanFighter): 
   if (answerer.side === 'enemy') {
     const band = distanceBetween(round, answerer.id, attacker.id);
     const card = intendedCard(answerer, round.intents, band);
-    return card && canHit(card, attacker, round.fighters) ? card : undefined;
+    return card && canTarget(round, answerer, card, attacker) === null ? card : undefined;
   }
   const play = plannedPlay(answerer, round);
   return play.target?.id === attacker.id ? play.card : undefined;

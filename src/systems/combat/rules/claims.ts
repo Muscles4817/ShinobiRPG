@@ -1,6 +1,6 @@
 /**
  * What a line's words claim of the fight (`ToldClaims`), written on the line as it is told and
- * read into its event with the rest (`narration.ts`): whether someone moved, a hit met no guard,
+ * read into its event with the rest (`narration.ts`): whether someone moved or held their ground, a hit met no guard,
  * someone is running low on a pool, why it went as it did, whom it speaks to, whether it points
  * back at the line before, and whether it tells a fall. The claims are declared on the templates
  * (`engines/plan/claims.ts`), never read from the words. Part of the narration module: only it
@@ -33,10 +33,11 @@ function isCause(word: string): word is NarrationCause {
 }
 
 function written(claims: ToldClaims): string[] {
-  const { low, cause, standing, moved } = claims;
+  const { low, cause, standing, moved, stayed } = claims;
   return [
     ...FLAGS.filter((flag) => claims[flag]),
     ...(moved ? [`moved=${moved}`] : []),
+    ...(stayed ? [`stayed=${stayed}`] : []),
     ...(standing ? [`standing=${standing}`] : []),
     ...(low ? [`low=${low.pool}|${low.who}`] : []),
     ...(cause ? [`cause=${cause.join('+')}`] : []),
@@ -53,6 +54,7 @@ function readPart(claims: ToldClaims, part: string): ToldClaims {
   const [key = '', value = ''] = part.split('=');
   if (isFlag(key)) return { ...claims, [key]: true };
   if (key === 'moved' && value) return { ...claims, moved: value };
+  if (key === 'stayed' && value) return { ...claims, stayed: value };
   if (key === 'cause') return { ...claims, cause: value.split('+').filter(isCause) };
   if (key === 'standing' && value) return { ...claims, standing: value };
   const [pool, who] = value.split('|');

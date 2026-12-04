@@ -118,4 +118,22 @@ describe('chains in a fight', () => {
     const after = followThrough(before, knocked, turnIn(before), [heel]);
     expect(chainBreaks('out-of-reach').test(linesOf(after.story).at(-1)!)).toBe(true);
   });
+
+  it('ask the gate of every link: one it refuses breaks the chain, one that carries in follows', () => {
+    const before = roundOf();
+    const hurt = { ...before, fighters: atHealth(before.fighters, 'foe', 90) };
+    // Empty hands: a link worked through a blade is refused, as any card would be (`gate.ts`).
+    const bladed: CombatTechnique = { ...heel, id: 'bladed', needs: { weapon: 'blade' } };
+    const refused = followThrough(before, hurt, turnIn(before), [bladed]);
+    expect(chainBreaks('barred').test(linesOf(refused.story).at(-1)!)).toBe(true);
+    expect(refused.fighters[0]!.uses?.bladed).toBeUndefined();
+    // Knocked to mid, a link that carries its thrower in still follows.
+    const dash: CombatTechnique = {
+      ...heel,
+      id: 'dash',
+      effects: [{ verb: 'move', to: 'close', power: 6 }, ...heel.effects],
+    };
+    const apart = { ...hurt, range: 'mid' as const };
+    expect(followThrough(before, apart, turnIn(before), [dash]).fighters[0]!.uses?.dash).toBe(1);
+  });
 });

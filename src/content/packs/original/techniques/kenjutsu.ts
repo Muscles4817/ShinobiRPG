@@ -52,6 +52,8 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'Leap high, and come down with the whole weight of the night.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    // The leap carries it: it falls on a foe at mid as well as up close, whatever the blade.
+    reach: ['close', 'mid'],
     effects: [{ verb: 'damage', power: 20 }],
     chakraCost: 10,
     rank: 'C',
@@ -63,6 +65,8 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'Cross the distance in one long stride, and draw on the last step.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    // The long stride carries it: it closes from mid as well as cutting up close.
+    reach: ['close', 'mid'],
     effects: [
       { verb: 'move', to: 'close', power: 6 },
       { verb: 'damage', power: 17 },
@@ -92,6 +96,8 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'Vanish into the flash of your own blade, then come out of it edge first.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    // Gone in the flash and out of it beside them: it reaches a foe at mid as well.
+    reach: ['close', 'mid'],
     effects: [
       { verb: 'conceal', power: 10, scaling: { drive: ['kenjutsu', 'speed'] } },
       { verb: 'damage', power: 20 },

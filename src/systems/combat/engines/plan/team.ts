@@ -2,7 +2,8 @@ import { shellOf } from './puppets';
 import type { RangeBand } from '../../contract';
 import { alive } from '../../rules/body';
 import { canAttackFrom, hasTrait, homeBand } from '../../rules/kit';
-import { inReach, RANGE_BANDS, reachOf } from '../../rules/range';
+import { inReach, RANGE_BANDS } from '../../rules/range';
+import { reachIn } from '../../rules/reach';
 import { coverChance } from '../../rules/team';
 import { isHindering, isWounding } from '../../rules/verbs';
 import type { CombatStance } from '../../teamContract';
@@ -10,7 +11,7 @@ import { findCard, isOffence, needsAim, type Card } from './cards';
 import { withoutLoneCombos } from './combo';
 import { defaultLoadout, defaultReadiness } from './defaults';
 import { setsOthersUp } from './roles';
-import { canHit } from './rows';
+import { canTarget } from './gate';
 import type { Turn } from './senses';
 import { isDazed } from './daze';
 import { say, type Loadout, type PlanFighter, type Round, type Slot } from './state';
@@ -103,7 +104,7 @@ function homeFor(f: PlanFighter, stance: CombatStance): RangeBand {
   if (stance.kind === 'fall-back') return 'far';
   if (stance.kind !== 'press' || !canAttackFrom(f, 'close')) return homeBand(f);
   const wounding = f.techniques.filter(isWounding);
-  const reachClose = wounding.some((t) => inReach(reachOf(t), 'close'));
+  const reachClose = wounding.some((t) => inReach(reachIn(f, t), 'close'));
   return wounding.length === 0 || reachClose ? 'close' : homeBand(f);
 }
 
@@ -184,8 +185,12 @@ export function stanceStatus(f: PlanFighter, fighters: readonly PlanFighter[]): 
   }
 }
 
-/** A standing teammate covering this fighter who could get in front of this card. */
-function coverFor(round: Round, target: PlanFighter, card: Card): PlanFighter | undefined {
+/** A standing teammate covering this fighter who could get in front of this card (`gate.ts`). */
+function coverFor(
+  round: Round,
+  { actor, target }: { actor: PlanFighter; target: PlanFighter },
+  card: Card,
+): PlanFighter | undefined {
   return round.fighters.find(
     (f) =>
       f.id !== target.id &&
@@ -194,7 +199,7 @@ function coverFor(round: Round, target: PlanFighter, card: Card): PlanFighter | 
       !isDazed(f) &&
       f.stance?.kind === 'cover' &&
       f.stance.covers === target.id &&
-      canHit(card, f, round.fighters),
+      canTarget(round, actor, card, f) === null,
   );
 }
 
@@ -215,7 +220,7 @@ export function intercept(round: Round, turn: Turn, card: Card): Aim {
   const shell = shellOf(round, target);
   const illusion = card.kind === 'jutsu' && card.technique.discipline === 'genjutsu';
   if (shell && !illusion) return { round, target: shell };
-  const cover = coverFor(round, target, card);
+  const cover = coverFor(round, { actor, target }, card);
   // A rider stands on their mount: it is in the way of what comes at them far more often.
   const carries = cover?.mount === true && cover.summoner === target.id;
   const chance = cover ? coverChance(cover, actor) + (carries ? MOUNT_COVER : 0) : 0;
