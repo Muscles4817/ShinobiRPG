@@ -6,6 +6,7 @@ import { isEntry } from './attacking';
 import { fitsBand, isFootwork, playable, strikeCard, type Card } from './cards';
 import { attackWorthAt, homeOfFighter, STEP_WORTH } from './fighterModel';
 import { moveDestination } from './footwork';
+import { givenUp } from './keepTrying';
 import type { PlanFighter } from './state';
 
 /**
@@ -63,7 +64,9 @@ export function improvise(self: PlanFighter, band: RangeBand): Card {
   const home = homeOfFighter(self);
   const reaches = canAttackFrom(self, band);
   const better = attackWorthAt(self, home) > attackWorthAt(self, band) * STEP_WORTH;
-  if (band !== home && (!reaches || better)) return footworkTowards(self, band, home);
+  // Given up on getting home from here (`keepTrying.ts`), they fight where they stand.
+  const goes = band !== home && (!reaches || better) && !givenUp(self, band);
+  if (goes) return footworkTowards(self, band, home);
   const strike = strikeCard(self);
   // A long weapon in hand is the fighter's own; at mid it beats a kunai.
   return fitsBand(strike, band, self) ? strike : { kind: 'throw' };

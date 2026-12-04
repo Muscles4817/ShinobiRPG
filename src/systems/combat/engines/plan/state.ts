@@ -41,6 +41,7 @@ import type { Reads } from './readShape';
 import type { Minded, Witness } from './mind/shape';
 import type { OnTrial } from './trialShape';
 import type { CrowdMemory } from './crowdShape';
+import type { LostSteps } from './keepTryingShape';
 import type { PlayerPlanning } from './planningShape';
 import type { ExchangeMarks } from './exchangeShape';
 import type { UnderIllusion } from './illusionShape';
@@ -153,6 +154,8 @@ export interface PlanFighter
   readonly reactions?: Reactions;
   /** The distance they make for; absent: wherever they stand. */
   readonly keepAt?: RangeBand;
+  /** Steps towards `keepAt` lost running where they stand (`keepTrying.ts`). */
+  readonly lostSteps?: LostSteps;
   /** Front or back row of their side (see `rules/rows.ts`); fixed for the fight. */
   readonly row: CombatRow;
   /** How hard they are to find while hidden, once a conceal set it (`concealmentOf`). */

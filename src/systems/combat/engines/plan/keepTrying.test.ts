@@ -1,6 +1,6 @@
 import type { CombatantSetup } from '../../contract';
 import { keepTryingOptions } from './keepTryingTable';
-import { suggestedKeepTrying, triesNow } from './keepTrying';
+import { GIVE_UP_AFTER, givenUp, noteLostSteps, suggestedKeepTrying, triesNow } from './keepTrying';
 import { initialFighters, plainSlots, type PlanFighter } from './state';
 
 /** How hard to keep trying to get where you fight: the three ways, and the one suggested. */
@@ -73,5 +73,39 @@ describe('keeping trying', () => {
     ]);
     expect(options.find((o) => o.selected)?.detail).toMatch(/Suggested/);
     expect(options.at(-1)?.detail).toMatch(/might never go/);
+  });
+});
+
+describe('giving up on getting there', () => {
+  // Wanting to be up close from far off, with only a throw to make from where they stand.
+  const closer = (over: Partial<PlanFighter> = {}): PlanFighter =>
+    wanting({
+      keepAt: 'close',
+      loadout: { close: [], mid: [], far: plainSlots(['throw']) },
+      ...over,
+    });
+  const stepIn = { kind: 'step', direction: 'in' } as const;
+  const lose = (f: PlanFighter) => noteLostSteps(f, stepIn, { band: 'far', moved: false });
+
+  it('counts steps towards where they fight lost running, and starts over once moved', () => {
+    const twice = lose(lose(closer()));
+    expect(twice.lostSteps).toEqual({ count: 2, at: 'far' });
+    expect(noteLostSteps(twice, stepIn, { band: 'far', moved: true }).lostSteps).toBeUndefined();
+    // A throw in between doesn't start them over: they still stand where they lost them.
+    const thrown = noteLostSteps(twice, { kind: 'throw' }, { band: 'far', moved: false });
+    expect(thrown.lostSteps).toEqual({ count: 2, at: 'far' });
+  });
+
+  it('gives up after losing three running, and fights from where they stand', () => {
+    const at = { exchange: 1, foes: [foe!], band: 'far' as const };
+    const lost = lose(lose(lose(closer())));
+    expect(GIVE_UP_AFTER).toBe(3);
+    expect(givenUp(lose(lose(closer())), 'far')).toBe(false);
+    expect(givenUp(lost, 'far')).toBe(true);
+    expect(triesNow(lost, at)).toBe(false);
+    // Moved elsewhere by the fight, it is a new situation: they try again.
+    expect(triesNow(lost, { ...at, band: 'mid' })).toBe(true);
+    // Their own choice to keep trying every exchange is kept to.
+    expect(triesNow({ ...lost, keepTrying: 'always' }, at)).toBe(true);
   });
 });

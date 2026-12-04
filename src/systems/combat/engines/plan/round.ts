@@ -72,6 +72,7 @@ import { closingLine } from './falls';
 import { tell } from '../../rules/telling';
 import { keepsOffField, mindsAfter, stillFighting } from './sharedMind';
 import { bandOf, spacingOf } from './distance';
+import { afterTurn } from './turnMemory';
 
 /**
  * One exchange of a planned fight: everyone acts in speed order, playing a card slotted for
@@ -281,8 +282,8 @@ function turn(start: Round, actorId: string, rng: Rng): Round {
   const noted = noteAttack(played, actor.id, card);
   const acted = [...(noted.acted ?? []), actor.id];
   const id = cardId(card);
-  const turns = actor.streak?.card === id ? actor.streak.turns + 1 : 1;
-  const fighters = patch(noted.fighters, actor.id, { streak: { card: id, turns } });
+  const turned = { before: aim.round, after: played };
+  const fighters = noted.fighters.map((f) => (f.id === actor.id ? afterTurn(f, card, turned) : f));
   const seen = remember(noted.seen, actor.id, id);
   const at = aimed.target ? { aimedAt: aimed.target.id } : {};
   return { ...noted, fighters, acted, seen, played: id, ...at, ...offPlanOf(actor, chosen) };

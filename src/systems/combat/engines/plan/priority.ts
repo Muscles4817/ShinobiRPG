@@ -182,7 +182,8 @@ export function plannedPlay(self: PlanFighter, round: Round): Chosen {
   // How hard they keep trying to get there decides whether they try now (`keepTrying.ts`).
   const facing = opponentsOf(round.fighters, self).filter((f) => inSight(self, f));
   const odds = stepOdds(round, self);
-  const at = { exchange: round.number, foes: facing, ...(odds === null ? {} : { odds }) };
+  const band = bandOf(round, self);
+  const at = { exchange: round.number, foes: facing, band, ...(odds === null ? {} : { odds }) };
   const trying = !isPinned(self) && triesNow(self, at);
   const footwork = trying ? makingFor(self, bandOf(round, self)) : null;
   if (footwork) {
