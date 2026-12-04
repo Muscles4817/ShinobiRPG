@@ -135,9 +135,24 @@ describe('the fighter model', () => {
     expect(model.finishers).not.toContain('wall');
   });
 
-  it('is read once for a body and kept', () => {
+  // The invariant: the model is the kit and body's alone, whenever and wherever it is read.
+  it('is the same mid-fight, and after a round trip through a save or the worker', () => {
     const [hero] = fighters();
-    expect(fighterModel({ ...hero!, health: 10 })).toBe(fighterModel(hero!));
+    const fresh = fighterModel(hero!);
+    const worn: PlanFighter = {
+      ...hero!,
+      health: 30,
+      chakra: 5,
+      breath: 1,
+      stunned: 1,
+      openUntil: 3,
+      uses: { palms: 6, wall: 6, shuriken: 6 },
+      hidden: true,
+    };
+    // A copy, as a reload or the worker's structured clone makes, with its own techniques array.
+    const copied = JSON.parse(JSON.stringify(worn)) as PlanFighter; // a test's own round trip
+    expect(fighterModel(copied)).toEqual(fresh);
+    expect(fighterModel(worn)).toEqual(fresh);
   });
 
   it('reads what a card does, never the risk of the equal crowding its seals', () => {

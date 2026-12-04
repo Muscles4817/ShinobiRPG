@@ -49,16 +49,58 @@ interface Weighed {
   readonly worth: number;
 }
 
-/** The fighter at the fight's start: every pool full, nothing holding them. */
-function fresh(f: PlanFighter): PlanFighter {
-  const { breath: _breath, ...rest } = f;
-  return { ...rest, chakra: f.maxChakra, sealed: 0 };
+/** A pool as it is before a fight spends it. */
+function full<P extends { readonly count: number; readonly cap: number }>(pool: P): P {
+  return { ...pool, count: pool.cap };
 }
 
-/** The equal a kit is weighed against: the fighter themself, across the field. */
-function equalOf(f: PlanFighter): PlanFighter {
-  const side = f.side === 'enemy' ? 'player' : 'enemy';
-  return { ...f, id: `${f.id}~equal`, side, isPlayer: false, hidden: false, perks: [], traits: [] };
+/**
+ * The fighter's kit and body alone, every pool full: nothing the fight has done to them (uses,
+ * holds, dazes, clones, a revealed eye, an empower's memory), so the model is the same whenever
+ * and wherever it is read (a reload, the worker's copy). Built up from what is kit and body,
+ * never by taking fight state away, so a new field of fight state can't leak in.
+ */
+function bodyOf(f: PlanFighter): PlanFighter {
+  const kit: PlanFighter = {
+    id: f.id,
+    name: f.name,
+    side: f.side,
+    isPlayer: false,
+    attributes: f.attributes,
+    // A body for a reckoning, never put in the fight: no change of health to record.
+    health: f.maxHealth,
+    maxHealth: f.maxHealth,
+    chakra: f.maxChakra,
+    maxChakra: f.maxChakra,
+    techniques: f.techniques,
+    perks: f.perks,
+    traits: f.traits,
+    hidden: false,
+    confused: 0,
+    items: [],
+    gear: f.gear,
+    stunned: 0,
+    sealed: 0,
+    loadout: { close: [], mid: [], far: [] },
+    row: 'front',
+  };
+  return {
+    ...kit,
+    ...(f.nature === undefined ? {} : { nature: f.nature }),
+    ...(f.size === undefined ? {} : { size: f.size }),
+    ...(f.swarm === undefined ? {} : { swarm: full(f.swarm) }),
+    ...(f.dust === undefined ? {} : { dust: full(f.dust) }),
+  };
+}
+
+/**
+ * The equal a kit is weighed against: the same stat line across the field, with none of their
+ * gifts, traits, hive or dust, so a card is read for what it does to a body like theirs.
+ */
+function equalOf(self: PlanFighter): PlanFighter {
+  const side = self.side === 'enemy' ? 'player' : 'enemy';
+  const { swarm: _swarm, dust: _dust, ...rest } = self;
+  return { ...rest, id: `${self.id}~equal`, side, perks: [], traits: [] };
 }
 
 /** Whether a card attacks from this distance in this kit, and is theirs to pay for. */
@@ -70,8 +112,8 @@ function attacksHere(f: PlanFighter, card: Card, band: RangeBand): boolean {
   return reaches && affords(f, card.technique);
 }
 
-function weighAll(f: PlanFighter): Weighed[] {
-  const self = fresh(f);
+/** Every attack of the body (`bodyOf`) at every distance, weighed against an equal. */
+function weighAll(self: PlanFighter): Weighed[] {
   const equal = equalOf(self);
   const fighters = [self, equal];
   // What a card does, not the risk of a crowder breaking its seals: that is weighed in the moment,
@@ -154,28 +196,29 @@ function modelFor(f: PlanFighter): FighterModel {
 }
 
 /**
- * Kept per fighter for as long as their kit and body are the same: the techniques array a fight
- * gives each fighter (`bodyFrom`) lives as long as the fight, and a body that changes (an empower,
- * a technique copied) is read afresh.
+ * The model is a function of the kit and body alone (`bodyOf`), so keeping it changes nothing:
+ * by the fighter as they stand (read many times in one choice), else by their kit (the techniques
+ * array a fight gives them) and everything else of the body, read afresh when either differs.
  */
-const MODELS = new WeakMap<readonly CombatTechnique[], Map<string, FighterModel>>();
+const BY_FIGHTER = new WeakMap<PlanFighter, FighterModel>();
+const BY_KIT = new WeakMap<readonly CombatTechnique[], Map<string, FighterModel>>();
 
-function keyOf(f: PlanFighter): string {
-  const held = f.gear.held?.weaponClass ?? '';
-  return [f.id, f.maxChakra, f.size ?? '', held, f.traits.join(), ...Object.values(f.attributes)]
-    .map(String)
-    .join('|');
+function keyOf(body: PlanFighter): string {
+  const { techniques: _kit, ...rest } = body;
+  return JSON.stringify(rest);
 }
 
-/** This fighter's model, read once and kept. */
+/** This fighter's model: the same whenever it is read, kept so it is worked out once. */
 export function fighterModel(f: PlanFighter): FighterModel {
-  const byBody = MODELS.get(f.techniques) ?? new Map<string, FighterModel>();
-  MODELS.set(f.techniques, byBody);
-  const key = keyOf(f);
-  const known = byBody.get(key);
-  if (known) return known;
-  const model = modelFor(f);
+  const seen = BY_FIGHTER.get(f);
+  if (seen) return seen;
+  const body = bodyOf(f);
+  const byBody = BY_KIT.get(f.techniques) ?? new Map<string, FighterModel>();
+  BY_KIT.set(f.techniques, byBody);
+  const key = keyOf(body);
+  const model = byBody.get(key) ?? modelFor(body);
   byBody.set(key, model);
+  BY_FIGHTER.set(f, model);
   return model;
 }
 
