@@ -65,6 +65,8 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'Cross the distance in one long stride, and draw on the last step.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    // The long stride carries it: it closes from mid as well as cutting up close.
+    reach: ['close', 'mid'],
     effects: [
       { verb: 'move', to: 'close', power: 6 },
       { verb: 'damage', power: 17 },

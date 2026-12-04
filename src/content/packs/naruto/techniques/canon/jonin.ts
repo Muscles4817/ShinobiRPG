@@ -72,6 +72,8 @@ export const CANON_JONIN_TECHNIQUES: readonly TechniqueDef[] = [
     school: 'Leaf Sword',
     accuracy: 'sure',
     needs: { weapon: 'blade' },
+    // The dash carries it: it closes from mid as well as cutting up close.
+    reach: ['close', 'mid'],
     effects: [
       { verb: 'move', power: 8, to: 'close' },
       { verb: 'damage', power: 20 },
@@ -97,6 +99,8 @@ export const CANON_JONIN_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     school: 'Leaf Sword',
     needs: { weapon: 'blade' },
+    // The rush in behind the afterimages carries it to a foe at mid as well.
+    reach: ['close', 'mid'],
     effects: [
       { verb: 'conceal', power: 8, scaling: { drive: ['kenjutsu', 'speed'] } },
       { verb: 'damage', power: 18 },
