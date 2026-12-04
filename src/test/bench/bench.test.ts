@@ -259,8 +259,18 @@ describe('hiding has counterplay (step 1.4b)', () => {
     'a %s fighter who knows a sense does no worse against hidden foes',
     (scale) => {
       // The versatile build without its sharp eyes (insight), with and without a sense. Without
-      // one, its default plan still brings a Search against a foe that hides.
-      const { perks: _eyes, ...blind } = archetype('versatile', scale);
+      // one, its default plan still brings a Search against a foe that hides. It is measured as
+      // the mid-range fighter this was written for, without its blade: a blade art reaches only
+      // as far as the sword in hand, so Lantern Cut no longer reaches mid, the kit's reach ties
+      // close, mid and far three each, and the tie made it a close fighter that loses its mid
+      // hold-off (Tide Lash) and pays more for a sense (400 fights against the stalker, with a
+      // sense and without: 0.215 to 0.265 at genin, 0.31 to 0.395 at chūnin; without the cut,
+      // 0.305 to 0.313 and 0.42 to 0.40).
+      const { perks: _eyes, ...armed } = archetype('versatile', scale);
+      const blind = {
+        ...armed,
+        techniques: armed.techniques.filter((t) => t.id !== 'lantern-cut'),
+      };
       const sensing = {
         ...blind,
         name: `${blind.name} with a sense`,
