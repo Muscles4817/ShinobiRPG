@@ -1502,7 +1502,7 @@ follow the "size first" rule proposed for summons and companions; the plain anim
 
 ## Content review: chakra beasts' bodies against their size (to review ?)
 
-Read from `content/shared/bestiary/chakraBeasts.ts` and `chakraBeastsWater.ts` (19 beasts, every
+Read from `content/shared/bestiary/chakraBeasts.ts` and `chakraBeastsWater.ts` (18 beasts, every
 pack takes them), against `docs/design/chakra-beasts-plan.md`'s three tiers (**touched**: one
 trick; **changed**: an element; **elder**: the only one of its kind) and the decided scale: real
 animals, with chakra users lifted beyond their ordinary kin from about C/B.
