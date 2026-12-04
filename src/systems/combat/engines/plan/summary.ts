@@ -4,7 +4,14 @@ import type { CombatResult } from '../../contract';
 import { alive } from '../../rules/body';
 import { tell } from '../../rules/telling';
 import { plainText } from '../../rules/narration';
-import { chronicled, NO_CHRONICLE, settled, type Chronicle, type Swing } from './chronicle';
+import {
+  chronicled,
+  NO_CHRONICLE,
+  settled,
+  SWING_WINDOW,
+  type Chronicle,
+  type Swing,
+} from './chronicle';
 import { HEAVY_BELOW } from './hitVoice';
 import { playerOf, type PlanFighter, type PlanState } from './state';
 
@@ -17,9 +24,6 @@ import { playerOf, type PlanFighter, type PlanState } from './state';
  * story (`chronicle.ts` folds its events), never from its dice or the words, and in words:
  * story text carries no numbers.
  */
-
-/** A swing this many exchanges or fewer before a fall is what swung it. */
-const SWING_WINDOW = 3;
 
 function roundsWords(rounds: number): string {
   return rounds <= 1 ? 'a single round' : `${numberWord(rounds)} rounds`;
@@ -37,6 +41,11 @@ interface Told {
   readonly fighters: readonly PlanFighter[];
   readonly story: Chronicle;
   readonly maxHealth: (id: string) => number;
+  /**
+   * The story's start was let go before the chronicle was kept (a save from before it): which
+   * round anything happened in can't be told, so the card says none.
+   */
+  readonly partial: boolean;
 }
 
 const fallOf = (told: Told, who: string) => told.story.falls.find((f) => f.who === who);
@@ -55,7 +64,7 @@ function foesFell(told: Told, foes: readonly PlanFighter[]): string | null {
   const last = down.at(-1);
   if (!first || !last) return null;
   if (down.length === 1) {
-    const round = fallOf(told, first.id)?.round;
+    const round = told.partial ? undefined : fallOf(told, first.id)?.round;
     const when = round ? ` in the ${ordinalWord(round)} round` : '';
     return tell(`{t} went down${when}.`, { t: first });
   }
@@ -130,7 +139,7 @@ function firstToFall(told: Told, down: readonly PlanFighter[], foes: boolean): s
 /** The fight's turning point, when it had one. */
 function turningPoint(told: Told, result: CombatResult): string | null {
   const player = playerOf(told);
-  if (result === 'escaped' || result === 'stalemate') return null;
+  if (result === 'escaped' || result === 'stalemate' || told.partial) return null;
   const won = result === 'victory';
   const losers = fallen(
     told,
@@ -146,7 +155,7 @@ function turningPoint(told: Told, result: CombatResult): string | null {
 
 /** How long the fight lasted as the card tells it: until you went down, if you lost. */
 function roundsLasted(told: Told, state: PlanState, result: CombatResult): number {
-  const fell = result === 'defeat' ? fallOf(told, playerOf(told).id) : undefined;
+  const fell = result === 'defeat' && !told.partial ? fallOf(told, playerOf(told).id) : undefined;
   return fell?.round ?? state.bout;
 }
 
@@ -156,7 +165,8 @@ export function fightSummary(state: PlanState, result: CombatResult): string {
   const cast = state.cast ?? [];
   const maxHealth = (id: string) =>
     (state.fighters.find((f) => f.id === id) ?? cast.find((c) => c.id === id))?.maxHealth ?? 1;
-  const told: Told = { fighters: state.fighters, story, maxHealth };
+  const partial = (state.storyDropped ?? 0) > 0 && state.chronicle === undefined;
+  const told: Told = { fighters: state.fighters, story, maxHealth, partial };
   const foes = state.fighters.filter((f) => f.side === 'enemy');
   const rounds = roundsWords(roundsLasted(told, state, result));
   const opening = tell(OPENINGS[result], { a: playerOf(told), rounds });

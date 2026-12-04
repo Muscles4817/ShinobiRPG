@@ -1,5 +1,5 @@
 import type { CombatCastMember } from '../../contract';
-import { chronicled } from './chronicle';
+import { chronicled, pruned } from './chronicle';
 import { LOG_LIMIT, type PlanFighter, type PlanState } from './state';
 
 /**
@@ -50,6 +50,6 @@ export function trimmedStory(state: PlanState): PlanState {
     story: state.story.slice(over),
     storyDropped: (state.storyDropped ?? 0) + over,
     // What the summary needs of the events let go is kept, folded (`chronicle.ts`).
-    chronicle: chronicled(state.story.slice(0, over), state.chronicle),
+    chronicle: pruned(chronicled(state.story.slice(0, over), state.chronicle)),
   };
 }

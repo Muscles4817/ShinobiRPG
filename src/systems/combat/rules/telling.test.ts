@@ -75,4 +75,24 @@ describe('telling a fight', () => {
       'Gōran watches Sakura, and her blade comes.',
     );
   });
+
+  it('names a fighter again where their pronoun would be someone else’s too', () => {
+    const thug = { id: 'thug', name: 'Thug', called: 'the thug', grammar: 'he' } as const;
+    const line = '{b} hit{b.s} {t} hard, and {t.they} never came back from it.';
+    expect(text(tell(line, { b: goran, t: thug }))).toBe(
+      'Gōran hits the thug hard, and the thug never came back from it.',
+    );
+    expect(text(tell(line, { b: you, t: thug }))).toBe(
+      'You hit the thug hard, and he never came back from it.',
+    );
+    // An ending that agrees with the pronoun agrees with the name in its place.
+    const feels = '{a} hit{a.s} {t}, and {t.they} feel{t.ps} it.';
+    expect(text(tell(feels, { a: goran, t: thug }))).toBe(
+      'Gōran hits the thug, and the thug feels it.',
+    );
+    const set = "{a} hit{a.s} {t} before {t.they}{t.'s} set.";
+    expect(text(tell(set, { a: goran, t: thug }))).toBe(
+      'Gōran hits the thug before the thug is set.',
+    );
+  });
 });

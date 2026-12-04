@@ -11,6 +11,9 @@ import { DAZED } from './statusNames';
 
 export type SwingKind = 'dazed' | 'broken' | 'hit';
 
+/** A swing this many exchanges or fewer before a fall is what swung it (`summary.ts`). */
+export const SWING_WINDOW = 3;
+
 /** A swing against `on`, by `by`, in a round and exchange, and the harm it did. */
 export interface Swing {
   readonly kind: SwingKind;
@@ -134,6 +137,16 @@ function folded(c: Chronicle, e: CombatEvent): Chronicle {
     case 'leave':
       return c;
   }
+}
+
+/**
+ * The chronicle with the swings too old to have swung anything still to come let go, so what a
+ * long fight keeps (saved mid-fight, sent to the worker each step) stays small.
+ */
+export function pruned(c: Chronicle): Chronicle {
+  const from = c.exchanges - SWING_WINDOW;
+  const swings = c.swings.filter((s) => s.exchange >= from);
+  return swings.length === c.swings.length ? c : { ...c, swings };
 }
 
 /** The chronicle with the hits no line has settled yet counted as they are. */

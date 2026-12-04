@@ -1,6 +1,7 @@
 import type { CombatEvent } from '../../storyContract';
 import type { PlanFighter, PlanState } from './state';
 import { DAZED } from './statusNames';
+import { trimmedStory } from './cast';
 import { fightSummary } from './summary';
 
 /** A fighter as the summary reads one: who, which side, and whether still up at the end. */
@@ -132,6 +133,60 @@ describe('the fight summed up from its story', () => {
     ];
     expect(fightSummary(stateOf(fighters, 3, s.events), 'defeat')).toBe(
       'You lasted three rounds before going down. Once the dog went down in the first round, it turned against you.',
+    );
+  });
+
+  it('says how long a stalemate and an escape went, and no turning point', () => {
+    const s = story().exchange(PAIR, true).hit('wolf', 'player', 40).exchange(PAIR, true);
+    const fighters = [body('player', 'player'), body('wolf', 'enemy')];
+    expect(fightSummary(stateOf(fighters, 2, s.events), 'stalemate')).toBe(
+      'You fought two rounds to a standstill. The wolf was still standing.',
+    );
+    expect(fightSummary(stateOf(fighters, 2, s.events), 'escaped')).toBe(
+      'You got away after two rounds. The wolf was still standing.',
+    );
+  });
+
+  it('names the one hit again where two would both be "he"', () => {
+    const man = (id: string, side: 'player' | 'enemy', down = false) =>
+      ({
+        ...body(id, side, down),
+        called: undefined,
+        name: id,
+        grammar: 'he',
+      }) as unknown as PlanFighter;
+    const ids = ['player', 'Goran', 'Thug'];
+    const s = story().exchange(ids, true).hit('Goran', 'Thug', 60).hit('player', 'Thug', 40);
+    const fighters = [body('player', 'player'), man('Goran', 'player'), man('Thug', 'enemy', true)];
+    expect(fightSummary(stateOf(fighters, 1, s.events), 'victory')).toBe(
+      'You won in a single round. Goran hit Thug hard in the first round, and Thug never came back from it.',
+    );
+  });
+
+  it('sums up a fight whose story was trimmed as it would the whole of it', () => {
+    const ids = ['player', 'wolf'];
+    const s = story();
+    for (let round = 0; round < 12; round += 1) {
+      s.exchange(ids, true).hit('wolf', 'player', 1).exchange(ids).hit('player', 'wolf', 1);
+      s.exchange(ids).exchange(ids);
+    }
+    s.exchange(ids, true).hit('player', 'wolf', 60, true).exchange(ids).hit('player', 'wolf', 50);
+    const fighters = [body('player', 'player'), body('wolf', 'enemy', true)];
+    const whole = stateOf(fighters, 13, s.events);
+    const trimmed = trimmedStory(whole);
+    expect(trimmed.storyDropped).toBeGreaterThan(0);
+    expect(fightSummary(trimmed, 'victory')).toBe(fightSummary(whole, 'victory'));
+    expect(fightSummary(whole, 'victory')).toMatch(/smashed through the wolf’s guard/);
+    // What it keeps of the trimmed part is only what could still swing the end.
+    expect(trimmed.chronicle?.swings.length).toBeLessThan(8);
+  });
+
+  it('says no round words for a save trimmed before the chronicle was kept', () => {
+    const s = story().exchange(PAIR, true).hit('wolf', 'player', 100);
+    const fighters = [body('player', 'player', true), body('wolf', 'enemy')];
+    const old = { ...stateOf(fighters, 7, s.events), storyDropped: 40 } as PlanState;
+    expect(fightSummary(old, 'defeat')).toBe(
+      'You lasted seven rounds before going down. The wolf was still standing.',
     );
   });
 });
