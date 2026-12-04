@@ -1,6 +1,6 @@
 import { chakraCost } from '../../rules/body';
 import type { CombatantSetup, CombatTechnique } from '../../contract';
-import { spendsReserve } from './pacing';
+import { keptFor, spendsReserve } from './pacing';
 import { plannedPlay } from './priority';
 import { initialFighters, plainSlots, type PlanFighter, type Round } from './state';
 import { bestTarget, targetWorth } from './targeting';
@@ -116,6 +116,19 @@ describe('chakra pacing', () => {
     expect(spendsReserve(bandit, card(big))).toBe(false);
     expect(spendsReserve({ ...bandit, chakra: both }, card(small))).toBe(false);
     expect(spendsReserve(bandit, card(jab))).toBe(false);
+  });
+
+  it('says what it keeps back, and for which finisher (the decision log reads it)', () => {
+    const fighter = planned(find(against([], deep), 'bandit'));
+    const bandit = {
+      ...fighter,
+      chakra: chakraCost(fighter, small) + chakraCost(fighter, big) - 1,
+    };
+    expect(keptFor(bandit, card(small))).toEqual({
+      finisher: 'finisher',
+      reserve: chakraCost(fighter, big),
+    });
+    expect(keptFor(bandit, card(big))).toBeNull();
   });
 
   // The invariant: pacing never asks for more than can be reached. A reserve is at most what a

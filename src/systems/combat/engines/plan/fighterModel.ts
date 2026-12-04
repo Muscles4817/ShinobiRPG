@@ -74,6 +74,9 @@ function weighAll(f: PlanFighter): Weighed[] {
   const self = fresh(f);
   const equal = equalOf(self);
   const fighters = [self, equal];
+  // What a card does, not the risk of a crowder breaking its seals: that is weighed in the moment,
+  // against the foe really in reach (`crowding.ts`), so the equal never crowds.
+  const where = { fighters, crowding: false } as const;
   const cards: Card[] = [
     strikeCard(self),
     ...self.techniques.map((technique): Card => ({ kind: 'jutsu', technique })),
@@ -84,7 +87,7 @@ function weighAll(f: PlanFighter): Weighed[] {
       .map((card) => ({
         card,
         band,
-        worth: cardWorth(self, equal, card, { band, fighters }) ?? 0,
+        worth: cardWorth(self, equal, card, { ...where, band }) ?? 0,
       })),
   );
 }

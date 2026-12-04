@@ -4,6 +4,7 @@ import { fighterModel } from './fighterModel';
 import { identityOf } from './mind';
 import { plannedPlay } from './priority';
 import { initialFighters, type PlanFighter, type Round } from './state';
+import { cardWorth } from './worth';
 
 /**
  * One model of how a fighter fights (`fighterModel.ts`), read from what every card does. The kit
@@ -138,5 +139,32 @@ describe('the fighter model', () => {
   it('is read once for a body and kept', () => {
     const [hero] = fighters();
     expect(fighterModel({ ...hero!, health: 10 })).toBe(fighterModel(hero!));
+  });
+
+  it('reads what a card does, never the risk of the equal crowding its seals', () => {
+    // A cast made with hand signs, up close: a crowder could break it (`crowding.ts`).
+    const burst: CombatTechnique = {
+      id: 'burst',
+      name: 'Burst',
+      discipline: 'ninjutsu',
+      reach: ['close', 'mid'],
+      effects: [{ verb: 'damage', power: 30 }],
+      chakraCost: 10,
+      rank: 'C',
+    };
+    const [hero] = fighters({
+      traits: [],
+      techniques: [burst],
+      attributes: { ...attributes, ninjutsu: 30 },
+    });
+    // Seals can come apart up close in this fight (`trialShape.ts`).
+    const self = { ...hero!, crowdable: true as const };
+    const equal = { ...self, id: 'equal', side: 'enemy' as const, isPlayer: false, perks: [] };
+    const card = { kind: 'jutsu', technique: burst } as const;
+    const at = { band: 'close', fighters: [self, equal] } as const;
+    const crowded = cardWorth(self, equal, card, at) ?? 0;
+    const clear = cardWorth(self, equal, card, { ...at, crowding: false }) ?? 0;
+    expect(crowded).toBeLessThan(clear);
+    expect(fighterModel(self).atBand.close).toBe(clear);
   });
 });

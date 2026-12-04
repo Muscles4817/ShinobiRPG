@@ -1,4 +1,5 @@
-import { cardId } from './cards';
+import { cardId, findCard } from './cards';
+import { keptFor } from './pacing';
 import type { Chosen } from './slots';
 import type { CombatState } from '../../contract';
 import { bandOf } from './distance';
@@ -77,9 +78,13 @@ function walked(self: PlanFighter, round: Round, pick: Picked): Reason[] {
   const rule = pick.reasons?.find((r) => r.k === 'rule');
   // Kept even empty (nothing slotted here): a plan's pick always says what its slots did.
   const slots = traceTurn(self, round, rule?.card ?? pick.card);
-  const saving = slots.flatMap((s): Reason[] =>
-    s.verdict === 'saving' ? [{ k: 'saving', card: s.card, chakra: rounded(self.chakra) }] : [],
-  );
+  const saving = slots.flatMap((s): Reason[] => {
+    const card = s.verdict === 'saving' ? findCard(self, s.card) : null;
+    const kept = card ? keptFor(self, card) : null;
+    if (!kept) return [];
+    const { finisher, reserve } = kept;
+    return [{ k: 'saving', card: s.card, chakra: rounded(self.chakra), finisher, reserve }];
+  });
   return [{ k: 'slots', band: bandOf(round, self), slots }, ...saving];
 }
 
