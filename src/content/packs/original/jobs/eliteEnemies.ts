@@ -66,6 +66,8 @@ export const ELITE_ENEMIES: readonly EnemyDef[] = [
     },
     maxChakra: 135,
     techniqueIds: ['tile-splitting-cut', 'moonfall-slash', 'crescent-drop', 'quenching-thrust'],
+    // The village's best sword, taken with him.
+    carries: { gearIds: ['kurogane-katana'] },
     traits: ['swift'],
   },
   {

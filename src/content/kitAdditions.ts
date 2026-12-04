@@ -33,11 +33,17 @@ function joined(first: readonly string[], more: readonly string[]): string[] {
   return [...first, ...more.filter((id) => !first.includes(id))];
 }
 
+/** The gear the kit gives a person, unless their arsenal already names some. */
+/*#__NO_SIDE_EFFECTS__*/
+function kitGear(person: PersonDef, kit: KitAdditions): readonly string[] | undefined {
+  return person.arsenal?.gearIds ? undefined : kit.gear?.[person.id];
+}
+
 /** A person's arsenal with the kit's techniques and gear laid over it. */
 /*#__NO_SIDE_EFFECTS__*/
 function arsenalWith(person: PersonDef, kit: KitAdditions): PersonDef['arsenal'] {
   const adds = kit.adds[person.id];
-  const gear = person.arsenal?.gearIds ? undefined : kit.gear?.[person.id];
+  const gear = kitGear(person, kit);
   const held = person.arsenal?.techniqueIds ?? kit.kept?.[person.id] ?? [];
   const fights = adds ? { ...person.arsenal, techniqueIds: joined(held, adds) } : person.arsenal;
   return gear ? { techniqueIds: held, ...fights, gearIds: gear } : fights;
@@ -46,8 +52,7 @@ function arsenalWith(person: PersonDef, kit: KitAdditions): PersonDef['arsenal']
 /*#__NO_SIDE_EFFECTS__*/
 function withKit(person: PersonDef, kit: KitAdditions): PersonDef {
   const teaches = kit.teaches?.[person.id];
-  const gear = person.arsenal?.gearIds ? undefined : kit.gear?.[person.id];
-  if (!kit.adds[person.id] && !teaches && !gear) return person;
+  if (!kit.adds[person.id] && !teaches && !kitGear(person, kit)) return person;
   const arsenal = arsenalWith(person, kit);
   const teacher =
     teaches && person.teacher

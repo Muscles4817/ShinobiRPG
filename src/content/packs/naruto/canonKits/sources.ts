@@ -53,11 +53,19 @@ export const KIT_KEPT: Readonly<Record<string, readonly string[]>> = {
  * worked through these. Anyone else with a blade art is handed the pack's plain one.
  */
 export const CANON_GEAR: Readonly<Record<string, readonly string[]>> = {
+  // Suna jōnin who cut with a sword when they cut at all.
+  baki: ['ninjato'],
+  // The puppet master's own hands: a short blade.
+  chiyo: ['tanto'],
   danzo: ['tanto'],
   hayate: ['katana'],
+  // The gunbai that turns a technique back (Uchiha Return).
+  madara: ['war-fan'],
   masaru: ['katana'],
   orochimaru: ['katana'],
   raido: ['ninjato'],
+  rasa: ['ninjato'],
+  sasori: ['ninjato'],
   sasuke: ['katana'],
   tenten: ['ninjato'],
   yugao: ['ninjato'],
