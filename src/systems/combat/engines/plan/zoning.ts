@@ -2,7 +2,7 @@ import { toldAs } from './toldPools';
 import type { RangeBand } from '../../contract';
 import { payFor } from './effort';
 import { alive } from '../../rules/body';
-import { homeBand } from '../../rules/kit';
+import { fighterModel } from './fighterModel';
 import { RANGE_BANDS } from '../../rules/range';
 import { effectsOf, isWounding, techniquePower } from '../../rules/verbs';
 import { holdOffReason } from '../../rules/zoning';
@@ -68,7 +68,7 @@ function strongest(cards: readonly Card[]): JutsuCard | undefined {
  * fighter holds off with nothing.
  */
 export function defaultHoldOff(fighter: PlanFighter): HoldOff {
-  if (homeBand(fighter) === 'close') return NO_HOLD_OFF;
+  if (fighterModel(fighter).lean === 'close') return NO_HOLD_OFF;
   const pick = (band: RangeBand): string | null => {
     const choices = holdOffChoices(fighter, band);
     const areas = choices.filter(

@@ -102,6 +102,9 @@ describe('the fighter model', () => {
     const [hero] = fighters();
     const model = fighterModel(hero!);
     expect(model.home).toBe('close');
+    // It leans close too, so it holds no one off (`zoning.ts`).
+    expect(model.lean).toBe('close');
+    expect(defaultReadiness(hero!).holdOff).toEqual({ close: null, mid: null, far: null });
     expect(model.makesForHome).toBe(true);
     expect(defaultReadiness(hero!).keepAt).toBe('close');
     // The mind and the planner read the same home.

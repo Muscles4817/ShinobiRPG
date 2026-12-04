@@ -24,7 +24,14 @@ export const STEP_WORTH = 1.25;
 const SIGNATURE_SIZE = 3;
 
 export interface FighterModel {
-  /** The distance they fight from. */
+  /**
+   * Where the kit leans: the distance most of its attacks reach (`homeBand`: a trait, else a vote
+   * of the attacks). Not where they fight, but what they have to throw from range: a kit that
+   * leans close holds no one off (`zoning.ts`), and a move with nowhere named lands here
+   * (`footwork.ts`, which reads `homeBand` itself: it sits below this model).
+   */
+  readonly lean: RangeBand;
+  /** The distance they fight from: the lean, unless their worth is clearly elsewhere. */
   readonly home: RangeBand;
   /** Whether they make for home before anything else (`keepAt`). */
   readonly makesForHome: boolean;
@@ -94,10 +101,9 @@ const gap = (a: RangeBand, b: RangeBand) =>
  * their kit leans (`homeBand`), unless their attack somewhere else is clearly worth more. Then
  * it is the nearest such distance about as good as the best (every step costs a turn).
  */
-function homeOf(f: PlanFighter, atBand: Record<RangeBand, number>): RangeBand {
+function homeOf(f: PlanFighter, leans: RangeBand, atBand: Record<RangeBand, number>): RangeBand {
   const bands = attackBands(f);
   if (bands.length === 1 && bands[0]) return bands[0];
-  const leans = homeBand(f);
   const top = Math.max(...RANGE_BANDS.map((b) => atBand[b]));
   const worthIt = RANGE_BANDS.filter(
     (b) => atBand[b] > atBand[leans] * STEP_WORTH && atBand[b] * STEP_WORTH >= top,
@@ -109,8 +115,9 @@ function homeOf(f: PlanFighter, atBand: Record<RangeBand, number>): RangeBand {
  * They make for home first when their kit attacks from nowhere else, home isn't where the kit
  * leans, or nothing anywhere else comes close to what they do there.
  */
-function makesFor(f: PlanFighter, home: RangeBand, atBand: Record<RangeBand, number>): boolean {
-  if (attackBands(f).length === 1 || home !== homeBand(f)) return true;
+function makesFor(f: PlanFighter, at: Pick<FighterModel, 'lean' | 'home' | 'atBand'>): boolean {
+  const { lean, home, atBand } = at;
+  if (attackBands(f).length === 1 || home !== lean) return true;
   return RANGE_BANDS.every((b) => b === home || atBand[b] * STEP_WORTH < atBand[home]);
 }
 
@@ -128,10 +135,12 @@ function modelFor(f: PlanFighter): FighterModel {
   const weighed = weighAll(f);
   const atBand = { close: 0, mid: 0, far: 0 };
   for (const band of RANGE_BANDS) atBand[band] = bestAt(weighed, band);
-  const home = homeOf(f, atBand);
+  const lean = homeBand(f);
+  const home = homeOf(f, lean, atBand);
   return {
+    lean,
     home,
-    makesForHome: makesFor(f, home, atBand),
+    makesForHome: makesFor(f, { lean, home, atBand }),
     atBand,
     signature: ranked(
       weighed.filter((w) => w.band === home),

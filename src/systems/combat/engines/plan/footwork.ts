@@ -41,7 +41,11 @@ export function substitutionsReady(fighters: readonly PlanFighter[]): PlanFighte
 
 type JutsuCard = Extract<Card, { kind: 'jutsu' }>;
 
-/** Where a move technique would take this fighter, or null when it isn't one. */
+/**
+ * Where a move technique would take this fighter, or null when it isn't one: where it names, else
+ * where their kit leans (the fighter model's `lean`, read here from `homeBand` itself because the
+ * model, which weighs cards, sits above footwork).
+ */
 export function moveDestination(fighter: PlanFighter, t: CombatTechnique): RangeBand | null {
   return moveGoal(t, homeBand(fighter));
 }
