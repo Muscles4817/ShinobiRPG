@@ -60,6 +60,16 @@
  * pair won 1, 6, 4, 5, 6, 3, 4 and 4, so the first block's 1 is the low end of eight blocks.
  * The pairs back inside the band at eight seeds were taken off the list when the throws, the
  * identity edge and giving up landed (the fighter model's review).
+ * A fighter gives up on getting home only for a distance their plan fights from nearly as well
+ * (`keepTrying.ts`, `FALLBACK_SHARE`), never for any attack worth something there. The
+ * puppeteer, forced up close by the sealer, used to give up after three steps back and trade
+ * plain blows (worth a fifth of its Lantern Doll's at mid); now it keeps stepping back to the
+ * doll and beats the sealer 90 in a hundred over 40 fights (65 before). Instinct weighs a
+ * technique by how hard it hits, never its price (`weighing.ts`, `choose.ts`); over 40 fights
+ * (before the review's fixes, then now) the stalker beats the area caster 73 in a hundred (70),
+ * the sensor the gate opener 40 (35), and the foreseer and the mimic the medic 70 each (65):
+ * inside the band, and past it on the matrix's eight. The cloner against the shrouded fighter
+ * (80, was 78) and the gate opener against the medic (90, 93) came inside on the eight.
  */
 const OUTLIERS_BY_BUILD: Readonly<Record<string, string>> = {
   rusher: 'versatile sealer sensor summoner puppeteer hive dust assassin areaCaster trapper medic',
@@ -69,7 +79,8 @@ const OUTLIERS_BY_BUILD: Readonly<Record<string, string>> = {
     'rusher powerhouse areaCaster sealer trapper medic cloner counterer summoner puppeteer hive dust assassin',
   illusionist:
     'stalker mistBlade areaCaster sealer trapper shrouded summoner puppeteer hive dust assassin',
-  stalker: 'illusionist sealer trapper medic summoner puppeteer hive dust assassin mimic',
+  stalker:
+    'illusionist sealer trapper medic summoner puppeteer hive dust assassin mimic areaCaster',
   mistBlade:
     'illusionist sealer trapper medic sensor summoner puppeteer hive dust assassin gates areaCaster rusher',
   areaCaster:
@@ -81,23 +92,24 @@ const OUTLIERS_BY_BUILD: Readonly<Record<string, string>> = {
   medic:
     'rusher powerhouse stalker mistBlade sealer trapper puppeteer hive dust assassin foresight mimic areaCaster cloner counterer shrouded gates',
   sensor:
-    'mistBlade areaCaster sealer trapper cloner counterer summoner puppeteer hive assassin rusher',
+    'mistBlade areaCaster sealer trapper cloner counterer summoner puppeteer hive assassin rusher gates',
   cloner:
-    'versatile stalker sealer trapper medic sensor shrouded puppeteer hive dust assassin foresight mimic',
+    'versatile stalker sealer trapper medic sensor puppeteer hive dust assassin foresight mimic',
   counterer: 'illusionist sealer trapper medic summoner puppeteer hive dust assassin',
   shrouded:
     'illusionist sealer cloner summoner puppeteer hive dust gates powerhouse medic assassin trapper stalker',
   summoner: 'illusionist trapper puppeteer hive dust assassin gates areaCaster rusher',
   puppeteer:
-    'rusher versatile illusionist stalker mistBlade areaCaster trapper medic sensor cloner shrouded gates assassin foresight mimic powerhouse hive',
+    'rusher versatile illusionist stalker mistBlade areaCaster trapper medic sensor cloner shrouded gates assassin foresight mimic powerhouse hive sealer',
   hive: 'rusher powerhouse versatile illusionist stalker mistBlade areaCaster sealer trapper medic sensor cloner counterer shrouded summoner dust gates foresight mimic assassin',
   dust: 'rusher powerhouse illusionist stalker mistBlade areaCaster sealer medic cloner counterer shrouded summoner puppeteer hive gates foresight mimic',
   gates:
-    'rusher areaCaster sealer medic shrouded summoner puppeteer hive dust trapper assassin counterer foresight mimic',
+    'rusher areaCaster sealer shrouded summoner puppeteer hive dust trapper assassin counterer foresight mimic',
   assassin:
     'rusher powerhouse versatile illusionist stalker mistBlade areaCaster trapper medic sensor cloner counterer shrouded summoner hive dust gates foresight mimic puppeteer',
-  foresight: 'versatile mistBlade sealer trapper cloner puppeteer hive dust assassin gates stalker',
-  mimic: 'mistBlade sealer trapper cloner puppeteer hive dust assassin gates sensor stalker',
+  foresight:
+    'versatile mistBlade sealer trapper cloner puppeteer hive dust assassin gates stalker medic',
+  mimic: 'mistBlade sealer trapper cloner puppeteer hive dust assassin gates sensor stalker medic',
 };
 
 /** The same list as `attacker>defender` pairs. */

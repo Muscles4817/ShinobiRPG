@@ -1,7 +1,9 @@
 import type { Rng } from '@/core';
 
+import type { CombatTechnique } from '../../contract';
+
 import { repeatWeight } from '../../rules/familiarity';
-import { chakraWorth } from '../../rules/worth';
+import { harmPower } from '../../rules/verbs';
 import { beats, seenDefence, walksInto } from './adapt';
 import { cardId, isOffence, type Card } from './cards';
 import { beatsWeight, readsInTheMoment, worthSharpness } from './judgement';
@@ -37,8 +39,18 @@ export interface Weighed {
   readonly odds: readonly Odds[];
 }
 
+/**
+ * A technique's pull before its worth against this foe: how hard it hits (`harmPower`), else its
+ * strongest effect. Never its price (`chakraWorth`), which a wide or sure technique multiplies
+ * many times over for what it is to land, so a mind that barely weighs would reach for blasts.
+ */
+function pullOf(technique: CombatTechnique): number {
+  const harm = harmPower(technique);
+  return harm > 0 ? harm : Math.max(0, ...technique.effects.map((e) => e.power));
+}
+
 function baseWeight(card: Card): number {
-  if (card.kind === 'jutsu') return Math.max(BASIC_WEIGHT, chakraWorth(card.technique) / 2);
+  if (card.kind === 'jutsu') return Math.max(BASIC_WEIGHT, pullOf(card.technique) / 2);
   return card.kind === 'step' ? STEP_WEIGHT : BASIC_WEIGHT;
 }
 

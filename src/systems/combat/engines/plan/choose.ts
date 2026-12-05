@@ -2,7 +2,14 @@ import type { Rng } from '@/core';
 
 import type { CombatTechnique, RangeBand } from '../../contract';
 import { isTrump, lastDitch, outmatched } from '../../rules/trumps';
-import { hasVerb, isHarmful, isHindering, isPinned, isWounding } from '../../rules/verbs';
+import {
+  harmPower,
+  hasVerb,
+  isHarmful,
+  isHindering,
+  isPinned,
+  isWounding,
+} from '../../rules/verbs';
 import { isOffence, playable, slotted, type Card } from './cards';
 import { partnered } from './combo';
 import { chakraWorth } from '../../rules/worth';
@@ -45,10 +52,19 @@ const LOW_HEALTH = 0.35;
 const DAZE_FIRST_CHANCE = 0.6;
 /** A mind that reckons reaches for a hold first only if it is worth this share of its best attack. */
 const DAZE_WORTH_SHARE = 0.5;
-function jutsu(cards: readonly Card[], test: (t: CombatTechnique) => boolean): Card | undefined {
+/**
+ * The best technique on offer that passes a test: by what it does (`chakraWorth`), or for a
+ * finisher on a foe who can't get clear, by how hard it hits (`harmPower`): what a sure or wide
+ * blow is worth over a plain one is getting it to land, and an open foe takes either.
+ */
+function jutsu(
+  cards: readonly Card[],
+  test: (t: CombatTechnique) => boolean,
+  by: (t: CombatTechnique) => number = chakraWorth,
+): Card | undefined {
   return cards
     .flatMap((c) => (c.kind === 'jutsu' && test(c.technique) ? [c] : []))
-    .sort((a, b) => chakraWorth(b.technique) - chakraWorth(a.technique))[0];
+    .sort((a, b) => by(b.technique) - by(a.technique))[0];
 }
 
 /** A move technique that would take them somewhere else: footwork, like a step. */
@@ -174,7 +190,7 @@ function onTheMove(self: PlanFighter, harmful: readonly Card[], moment: Moment, 
   ) {
     return { card: daze, why: 'daze-first' };
   }
-  const finisher = jutsu(harmful, isWounding);
+  const finisher = jutsu(harmful, isWounding, harmPower);
   if (finisher && foe && isDazed(foe)) return { card: finisher, why: 'finisher' };
   const usual = harmful.filter((c) => c !== daze || fresh);
   const picked = weighted(self, usual, rng, moment);
