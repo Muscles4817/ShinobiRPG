@@ -24,7 +24,7 @@ import { attacksFrom, isEntry } from './attacking';
 import { improvise, makingFor, readiesTheCharge } from './stepping';
 import { canDaze, isDazed } from './daze';
 import type { Moment } from './moment';
-import { stillPlayed } from './keepTrying';
+import { chargesStopped, playableFrom } from './keepTrying';
 import { landsAt } from './goal';
 import type { PlanFighter } from './state';
 import { weighted } from './weighing';
@@ -218,10 +218,10 @@ export function chooseWhy(self: PlanFighter, moment: Moment, rng: Rng): Choice {
   const fighters = moment.fighters ?? [];
   // A trump is held back (from every instinct, an empower's too) until its moment.
   const trumpNow = trumpTime(self, moment.foe);
+  const stopped = chargesStopped(self, moment.band);
   const ready = slotted(self, moment.band).filter(
     (c) =>
-      playable(self, c) &&
-      stillPlayed(self, c, moment.band) &&
+      playableFrom(self, c, moment.band, stopped) &&
       !spendsReserve(self, c) &&
       (trumpNow || !trumpCard(c)) &&
       (!needsOpenTarget(c) || openFoes(self, fighters).length > 0) &&

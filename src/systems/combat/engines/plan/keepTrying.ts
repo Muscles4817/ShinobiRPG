@@ -2,7 +2,7 @@ import type { RangeBand } from '../../contract';
 import { RANGE_BANDS, stepIn, stepTowards } from '../../rules/range';
 import { attacksFrom, isEntry } from './attacking';
 import { attackWorthAt, cardWorthAt } from './fighterModel';
-import { findCard, isOffence, type Card } from './cards';
+import { findCard, isOffence, playable, type Card } from './cards';
 import { goalFrom, goalOf } from './goal';
 import { isOpen } from './finishers';
 import type { KeepTrying, LostSteps } from './keepTryingShape';
@@ -29,8 +29,7 @@ const FALLBACK_SHARE = 0.6;
  * attack slotted there that attacks from it (`attacksFrom`) is worth `FALLBACK_SHARE` of their
  * best at home (`fighterModel.ts`). A kunai thrown for want of better is worth nothing there.
  */
-function fightsFrom(fighter: Planned, band: RangeBand): boolean {
-  const home = goalOf(fighter).band;
+function fightsFrom(fighter: Planned, band: RangeBand, home = goalOf(fighter).band): boolean {
   if (band === home) return false;
   const needed = attackWorthAt(fighter, home) * FALLBACK_SHARE;
   return fighter.loadout[band].some((slot) => {
@@ -99,8 +98,8 @@ function towardsHome(fighter: PlanFighter, card: Card, band: RangeBand): boolean
 }
 
 /** Tries lost somewhere else, or towards somewhere they no longer make for (a re-plan, a draft). */
-function staleFor(lost: LostSteps, fighter: PlanFighter, band: RangeBand): boolean {
-  return lost.at !== band || lost.goal !== goalOf(fighter).band;
+function staleFor(lost: LostSteps, goal: RangeBand, band: RangeBand): boolean {
+  return lost.at !== band || lost.goal !== goal;
 }
 
 /**
@@ -115,7 +114,7 @@ function lostStepsAfter(
   if (turn.moved) return null;
   const goal = goalOf(fighter).band;
   const was = fighter.lostSteps;
-  const lost = was && !staleFor(was, fighter, turn.band) ? was : null;
+  const lost = was && !staleFor(was, goal, turn.band) ? was : null;
   if (!towardsHome(fighter, card, turn.band)) return lost;
   return { count: (lost?.count ?? 0) + 1, at: turn.band, goal };
 }
@@ -141,8 +140,18 @@ export function noteLostSteps(
 export function givenUp(fighter: PlanFighter, band: RangeBand): boolean {
   const lost = fighter.lostSteps;
   if (fighter.keepTrying !== undefined || lost === undefined) return false;
-  if (staleFor(lost, fighter, band) || lost.count < GIVE_UP_AFTER) return false;
-  return fightsFrom(fighter, band);
+  const goal = goalOf(fighter).band;
+  if (staleFor(lost, goal, band) || lost.count < GIVE_UP_AFTER) return false;
+  return fightsFrom(fighter, band, goal);
+}
+
+/**
+ * Whether this fighter charges no more from here: given up on getting where they make for
+ * (`givenUp`), unless it is the player's own plan (`ownPlan`), which stays theirs. Asked once a
+ * decision and handed to `stillPlayed` for each card weighed.
+ */
+export function chargesStopped(fighter: PlanFighter, band: RangeBand): boolean {
+  return !fighter.ownPlan && givenUp(fighter, band);
 }
 
 /**
@@ -151,9 +160,23 @@ export function givenUp(fighter: PlanFighter, band: RangeBand): boolean {
  * a try lost as a step is, so giving up on the steps and charging on would keep them losing tries.
  * The player's own plan stays theirs (`ownPlan`): a charge they slotted is played as they slotted it.
  */
-export function stillPlayed(fighter: PlanFighter, card: Card, band: RangeBand): boolean {
-  if (fighter.ownPlan) return true;
-  return !towardsHome(fighter, card, band) || !givenUp(fighter, band);
+export function stillPlayed(
+  fighter: PlanFighter,
+  card: Card,
+  band: RangeBand,
+  stopped = chargesStopped(fighter, band),
+): boolean {
+  return !stopped || !towardsHome(fighter, card, band);
+}
+
+/** Whether a card can be played, and is still played from here (`stillPlayed`). */
+export function playableFrom(
+  fighter: PlanFighter,
+  card: Card,
+  band: RangeBand,
+  stopped = chargesStopped(fighter, band),
+): boolean {
+  return playable(fighter, card) && stillPlayed(fighter, card, band, stopped);
 }
 
 /** Whether to try for where they fight this exchange, by how hard they keep trying. */

@@ -1,6 +1,7 @@
 import type { CombatantSetup, CombatTechnique } from '../../contract';
 import { keepTryingOptions } from './keepTryingTable';
 import {
+  chargesStopped,
   GIVE_UP_AFTER,
   givenUp,
   noteLostSteps,
@@ -215,5 +216,7 @@ describe('giving up on getting there', () => {
     expect(stillPlayed(minded, { kind: 'jutsu', technique: shuriken }, 'mid')).toBe(true);
     expect(gaveUp.ownPlan).toBe(true);
     expect(stillPlayed(gaveUp, { kind: 'jutsu', technique: kick }, 'mid')).toBe(true);
+    expect(chargesStopped(minded, 'mid')).toBe(true);
+    expect(chargesStopped(gaveUp, 'mid')).toBe(false);
   });
 });
