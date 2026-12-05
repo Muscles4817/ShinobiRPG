@@ -3,6 +3,7 @@ import { createRng } from '@/core';
 import type { CombatantSetup, CombatTechnique } from '../../contract';
 import { chakraWorth } from '../../rules/worth';
 import { chooseWhy } from './choose';
+import { fighterModel } from './fighterModel';
 import { initialFighters, plainSlots, type PlanFighter } from './state';
 import { weighted } from './weighing';
 
@@ -92,5 +93,15 @@ describe('what instinct reaches for', () => {
     const choice = chooseWhy(dull, moment, createRng(1));
     expect(choice.why).toBe('finisher');
     expect(choice.card).toEqual({ kind: 'jutsu', technique: smash });
+  });
+
+  it('finishes an open foe with the finisher a paced fighter keeps chakra for', () => {
+    const [dull, foe] = pair([blow, blast, smash]);
+    const dazed = { ...foe, stunned: 1 };
+    const moment = { band: 'close', foe: dazed, fighters: [dull, dazed], exchange: 1 } as const;
+    const choice = chooseWhy(dull, moment, createRng(1));
+    expect(choice.why).toBe('finisher');
+    const picked = choice.card.kind === 'jutsu' ? choice.card.technique.id : null;
+    expect(picked).toBe(fighterModel(dull).finishers[0]);
   });
 });

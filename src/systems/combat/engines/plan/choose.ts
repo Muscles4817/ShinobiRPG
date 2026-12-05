@@ -2,16 +2,10 @@ import type { Rng } from '@/core';
 
 import type { CombatTechnique, RangeBand } from '../../contract';
 import { isTrump, lastDitch, outmatched } from '../../rules/trumps';
-import {
-  harmPower,
-  hasVerb,
-  isHarmful,
-  isHindering,
-  isPinned,
-  isWounding,
-} from '../../rules/verbs';
+import { hasVerb, isHarmful, isHindering, isPinned } from '../../rules/verbs';
 import { isOffence, playable, slotted, type Card } from './cards';
 import { strongest } from './strongest';
+import { finisherAmong } from './finisher';
 import { partnered } from './combo';
 import { spendsReserve } from './pacing';
 import { readsInTheMoment } from './judgement';
@@ -175,10 +169,9 @@ function onTheMove(self: PlanFighter, harmful: readonly Card[], moment: Moment, 
   ) {
     return { card: daze, why: 'daze-first' };
   }
-  // How hard it hits, not what it does: what a sure or wide blow is worth over a plain one is
-  // getting it to land, and an open foe takes either.
-  const [finisher] = strongest(harmful, isWounding, harmPower);
-  if (finisher && foe && isDazed(foe)) return { card: finisher, why: 'finisher' };
+  // Their finisher (`finisher.ts`): the one a paced fighter keeps chakra for.
+  const finisher = foe && isDazed(foe) ? finisherAmong(self, harmful) : null;
+  if (finisher) return { card: finisher, why: 'finisher' };
   const usual = harmful.filter((c) => c !== daze || fresh);
   const picked = weighted(self, usual, rng, moment);
   return picked ? { ...picked, why: 'weighted' } : { card: fallback(self, moment), why: 'nothing' };
