@@ -74,8 +74,9 @@ const WATCHED_ROUNDS_MAX = 20;
 const FIGHT_BEGINS = '— The fight begins —';
 
 function read(state: CombatState): PlanState {
-  const upgraded = upgradeLegacy(withKits(withStory(decode(state))));
-  return withSetUps(withRows(withIntents(withSlots(upgraded))));
+  // The body as set up comes before the old plan's default cards, which read the fighter's model.
+  const upgraded = upgradeLegacy(withSetUps(withKits(withStory(decode(state)))));
+  return withRows(withIntents(withSlots(upgraded)));
 }
 
 /** The fight's story brought level with the fight as it stands, as an act hands back. */
