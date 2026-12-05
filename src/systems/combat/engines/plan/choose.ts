@@ -2,21 +2,14 @@ import type { Rng } from '@/core';
 
 import type { CombatTechnique, RangeBand } from '../../contract';
 import { isTrump, lastDitch, outmatched } from '../../rules/trumps';
-import {
-  harmPower,
-  hasVerb,
-  isHarmful,
-  isHindering,
-  isPinned,
-  isWounding,
-} from '../../rules/verbs';
+import { hasVerb, isHarmful, isHindering, isPinned } from '../../rules/verbs';
 import { isOffence, playable, slotted, type Card } from './cards';
 import { strongest } from './strongest';
+import { finisherAmong } from './finisher';
 import { partnered } from './combo';
 import { spendsReserve } from './pacing';
 import { readsInTheMoment } from './judgement';
 import { cardWorth } from './worth';
-import { moveDestination } from './footwork';
 import { toolInstinct } from './pouch';
 import { prepInstinct } from './prep';
 import { kitCall } from './calling';
@@ -31,6 +24,8 @@ import { attacksFrom, isEntry } from './attacking';
 import { improvise, makingFor, readiesTheCharge } from './stepping';
 import { canDaze, isDazed } from './daze';
 import type { Moment } from './moment';
+import { chargesStopped, playableFrom } from './keepTrying';
+import { landsAt } from './goal';
 import type { PlanFighter } from './state';
 import { weighted } from './weighing';
 import type { InstinctWhy, Odds, Why } from './whyShape';
@@ -55,7 +50,7 @@ const DAZE_WORTH_SHARE = 0.5;
 /** A move technique that would take them somewhere else: footwork, like a step. */
 function flickers(self: PlanFighter, card: Card, band: RangeBand): boolean {
   if (card.kind !== 'jutsu') return false;
-  const to = moveDestination(self, card.technique);
+  const to = landsAt(self, card.technique);
   return to !== null && to !== band;
 }
 
@@ -175,10 +170,9 @@ function onTheMove(self: PlanFighter, harmful: readonly Card[], moment: Moment, 
   ) {
     return { card: daze, why: 'daze-first' };
   }
-  // How hard it hits, not what it does: what a sure or wide blow is worth over a plain one is
-  // getting it to land, and an open foe takes either.
-  const [finisher] = strongest(harmful, isWounding, harmPower);
-  if (finisher && foe && isDazed(foe)) return { card: finisher, why: 'finisher' };
+  // Their finisher (`finisher.ts`): the one a paced fighter keeps chakra for.
+  const finisher = foe && isDazed(foe) ? finisherAmong(self, harmful) : null;
+  if (finisher) return { card: finisher, why: 'finisher' };
   const usual = harmful.filter((c) => c !== daze || fresh);
   const picked = weighted(self, usual, rng, moment);
   return picked ? { ...picked, why: 'weighted' } : { card: fallback(self, moment), why: 'nothing' };
@@ -224,9 +218,10 @@ export function chooseWhy(self: PlanFighter, moment: Moment, rng: Rng): Choice {
   const fighters = moment.fighters ?? [];
   // A trump is held back (from every instinct, an empower's too) until its moment.
   const trumpNow = trumpTime(self, moment.foe);
+  const stopped = chargesStopped(self, moment.band);
   const ready = slotted(self, moment.band).filter(
     (c) =>
-      playable(self, c) &&
+      playableFrom(self, c, moment.band, stopped) &&
       !spendsReserve(self, c) &&
       (trumpNow || !trumpCard(c)) &&
       (!needsOpenTarget(c) || openFoes(self, fighters).length > 0) &&

@@ -31,6 +31,8 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 2,
     rank: 'E',
     difficulty: 25,
+    // A blow "thrown" is still a blow.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'bridge-knee',
@@ -69,6 +71,8 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'D',
     difficulty: 55,
+    // A blow "thrown" is still a blow.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'millstone-throw',
@@ -159,6 +163,8 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'A',
     difficulty: 135,
+    // "drum" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'river-turning-throw',
@@ -175,5 +181,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'A',
     difficulty: 135,
+    // "charge" in its words is not how it reaches.
+    tags: { delivery: ['grapple'] },
   },
 ];

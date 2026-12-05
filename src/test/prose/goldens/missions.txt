@@ -439,7 +439,7 @@ view:
   The storehouse wraith’s illusion rides in on the blow, and your senses swim. [Their illusion rode the blow]
   You catch the thread of the illusion and find the storehouse wraith.
   —— Third exchange ——
-  You send Temple-Bell Palm ringing out. [Off plan: nothing slotted fit]
+  You launch into Temple-Bell Palm. [Off plan: nothing slotted fit]
   You put your Temple-Bell Palm into the storehouse wraith, smashing through the guard. [Guard broken] [−9]
   The storehouse wraith’s cover takes the edge off it.
   The storehouse wraith’s touch brushes you. [Guarded] [−1]
@@ -461,7 +461,7 @@ view:
 
 --- combat (day 2, slot 1) ---
   —— First exchange ——
-  You send Temple-Bell Palm ringing out. [Off plan: nothing slotted fit]
+  You launch into Temple-Bell Palm. [Off plan: nothing slotted fit]
   You land your Temple-Bell Palm on the storehouse wraith, smashing through the guard. [Guard broken] [−9]
   The storehouse wraith’s cover takes the edge off it.
   The storehouse wraith fades out of sight again.
@@ -1822,7 +1822,7 @@ view:
   Your Gale Heel hurls aside the first bandit thug, guard or no guard, and he’s nearly knocked off his feet. [Guarded] [−100]
   The first bandit thug goes down and stays down.
   Asuka keeps low and comes in under the second bandit thug’s guard, inside his reach.
-  Gōran sends Lantern Wind Flurry ringing out.
+  Gōran launches into Lantern Wind Flurry.
   The second bandit thug can do little as Gōran’s Lantern Wind Flurry drives through him, through the guard all the same. [Guarded] [−35]
   Gōran’s Lantern Wind Flurry flattens the second bandit thug again with everything behind it. [−41]
   Gōran’s Lantern Wind Flurry smashes into the second bandit thug once more, and the second bandit thug is nearly knocked off his feet. [−24]

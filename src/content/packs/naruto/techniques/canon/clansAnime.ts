@@ -85,6 +85,8 @@ export const CANON_ANIME_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'C',
     difficulty: 75,
+    // A blow "thrown" is still a blow.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'insect-tornado',

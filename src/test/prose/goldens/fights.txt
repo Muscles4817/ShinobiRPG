@@ -32,7 +32,7 @@
   —— Second exchange ——
   Steel flashes as Asuka looses Lantern Cut.
   Asuka’s Lantern Cut carves into you, harder than a spar calls for. [Guarded] [−20]
-  Temple-Bell Palm rings out from you.
+  You launch into Temple-Bell Palm.
   Your Temple-Bell Palm catches Asuka, battering the guard aside, through an opening you learned on the training ground with them. [Guard broken] [−10]
   —— Third exchange ——
   Asuka uses Lantern Cut once more.
@@ -57,102 +57,85 @@
   Ibuki squares up.
   —— The fight begins ——
   —— First exchange ——
-  Ibuki can’t reach anyone from there.
+  Ibuki has been keeping Guiding Light for this, and uses it now.
+  Ibuki’s Guiding Light never takes hold of you. [Missed] [Got lucky]
   You set off a flash that lights every corner of the field.
   —— Second exchange ——
   Ibuki catches the eye and lets Lantern Mirage unfold.
-  Ibuki’s Lantern Mirage never takes hold of you. [Missed] [Ready for it]
-  You keep low and come in under Ibuki’s guard, inside her reach.
+  Ibuki puts her Lantern Mirage into you. [Guarded] [−9]
+  The blow carries Ibuki’s illusion with it, and you lose the field. [Their illusion rode the blow]
+  Ibuki cuts you off before you can close in. [Outpaced]
   —— Third exchange ——
   Ibuki melts back into the illusion.
   Ibuki reaches for Lantern Mirage again.
   Ibuki’s Lantern Mirage sinks into you, and she lets you know it. [Guarded] [−15]
   You trace the illusion back to Ibuki.
-  You throw your whole weight into Gale Heel.
-  Your Gale Heel slices across Ibuki. [Guarded] [−11]
+  You dart in close.
   —— Last exchange ——
-  You are on Ibuki before the seals are done, and her Lantern Mirage comes apart. [No room for the seals]
-  You go back to Gale Heel.
-  You land your Gale Heel on Ibuki. [Guarded] [−11]
+  Ibuki catches the eye and lets Guiding Light unfold.
+  Ibuki’s Guiding Light never takes hold of you. [Missed] [Ready for it]
+  You commit everything to Gale Heel.
+  Your Gale Heel misses Ibuki. [Missed] [Too quick for it]
   —— The next round begins ——
   —— First exchange ——
-  The air around Ibuki wavers as Guiding Light takes hold.
-  You shake the illusion off. [Resisted]
-  You use Gale Heel once more.
-  Your Gale Heel misses Ibuki. [Missed] [Too quick for it]
+  The air around Ibuki wavers as Lantern Mirage takes hold.
+  Ibuki puts her Lantern Mirage into you. [Guarded] [−10]
+  With the blow comes Ibuki’s illusion, folding the world around you. [Their illusion rode the blow]
+  You bite down and the world snaps back into place.
+  You have been keeping Gale Heel for this, and use it now.
+  You catch Ibuki with your Gale Heel. [Guarded] [−12]
   —— Second exchange ——
   Ibuki melts back into the illusion.
   The air around Ibuki wavers as Lantern Mirage takes hold.
-  Ibuki lands her Lantern Mirage on you. [Guarded] [−14]
+  Ibuki lands her Lantern Mirage on you. [Guarded] [−15]
   You follow the blow back to Ibuki.
   You throw your whole weight into Gale Heel.
-  Your Gale Heel misses Ibuki. [Missed] [Too quick for it]
+  You catch Ibuki with your Gale Heel. [Guarded] [−12]
   —— Third exchange ——
   Ibuki uses Lantern Mirage once more.
   Ibuki’s Lantern Mirage grips you, and she lets you know it. [Guarded] [−11]
-  Your hands blur through the seals, and Shadow Feint comes.
-  Your Shadow Feint never takes hold of Ibuki. [Missed] [Too quick for it]
+  Ibuki’s illusion rides in on the blow, and your senses swim. [Their illusion rode the blow]
+  You break free of the illusion.
+  You commit everything to Gale Heel.
+  You catch Ibuki with your Gale Heel. [Guarded] [−12]
   —— Last exchange ——
-  Ibuki reaches for Lantern Mirage again.
-  Ibuki lands her Lantern Mirage on you. [Guarded] [−11]
-  You have been keeping Temple-Bell Palm for this, and use it now. [Off plan: nothing slotted fit]
-  You put your Temple-Bell Palm into Ibuki, battering the guard aside. [Guard broken] [−9]
+  Ibuki catches the eye and lets Lantern Mirage unfold.
+  Ibuki lands her Lantern Mirage on you. [Guarded] [−10]
+  Ibuki is on you before the seals are done, and your Shadow Feint comes apart. [No room for the seals]
   You came off worse in the round.
   —— The next round begins ——
   —— First exchange ——
   Ibuki is gone again, and the air where she stood is empty.
-  Ibuki has been keeping Lantern Mirage for this, and uses it now.
-  Ibuki’s Lantern Mirage grips you. [Guarded] [−13]
-  The blow carries Ibuki’s illusion with it, and you lose the field. [Their illusion rode the blow]
-  You pick out Ibuki. [Off plan: no one in sight]
-  —— Second exchange ——
   Ibuki has been keeping Palm Strike for this, and uses it now.
-  You are simply quicker than Ibuki’s Palm Strike. [Missed] [Too quick for it]
-  You shake off the illusion. [Off plan: nothing slotted fit]
-  Temple-Bell Palm rings out from you.
+  Ibuki’s Palm Strike grazes you, close enough to count. [Guarded] [−7]
+  You search the field and find no one. [Off plan: no one in sight]
+  —— Second exchange ——
+  Ibuki uses Palm Strike once more.
+  Ibuki’s Palm Strike comes slower than it did at the start and only glances off you. [Guarded] [−7]
+  You trace the illusion back to Ibuki.
+  You launch into Temple-Bell Palm. [Off plan: nothing slotted fit]
   Your Temple-Bell Palm misses Ibuki. [Missed] [Too quick for it]
   —— Third exchange ——
-  Tired now, Ibuki still goes to Lantern Mirage.
-  Ibuki’s Lantern Mirage takes hold of you, and she lets you know it. [Guarded] [−10]
-  You scrape together what chakra you can for Shadow Feint.
-  Ibuki reels, the world spinning.
-  —— Last exchange ——
-  Ibuki is gone again, and the air where she stood is empty.
-  Ibuki shakes her head, still reeling.
-  You scan the field and see nothing. [Off plan: no one in sight]
-  —— The next round begins ——
-  —— First exchange ——
   Ibuki has been keeping Lantern Mirage for this, and uses it now.
   You catch the first sign of Ibuki’s Lantern Mirage and shake it off before it settles. [Missed] [Ready for it]
-  You spot Ibuki. [Off plan: no one in sight]
-  —— Second exchange ——
-  Ibuki fixes her eyes on the field and casts Guiding Light.
-  You were braced for an illusion, and Ibuki’s Guiding Light slides off. [Missed] [Ready for it]
-  You send Temple-Bell Palm ringing out. [Off plan: nothing slotted fit]
-  Ibuki is simply quicker than your Temple-Bell Palm. [Missed] [Too quick for it]
-  —— Third exchange ——
-  Ibuki fades out of sight again.
-  Ibuki has been keeping Palm Strike for this, and uses it now.
-  Ibuki’s Palm Strike only just clips you. [Guarded] [−7]
-  You pick out Ibuki. [Off plan: no one in sight]
+  Hurt and running short of time, you reach for Shadow Feint.
+  Ibuki shakes the illusion off. [Resisted]
   —— Last exchange ——
-  Ibuki goes back to Palm Strike.
-  Ibuki’s Palm Strike grazes you, close enough to count. [Guarded] [−5]
-  Ibuki’s illusion rides in on the blow, and your senses swim. [Their illusion rode the blow]
-  Your senses lie to you, and the attack goes wide. [Off plan: nothing slotted fit]
+  Ibuki is gone again, and the air where she stood is empty.
+  Ibuki reaches for Lantern Mirage again.
+  Ibuki’s Lantern Mirage sinks into you. [Guarded] [−13]
+  Ibuki’s illusion takes hold of you, and the field swims. [Their illusion rode the blow]
+  You follow the blow back to Ibuki.
+  You launch into Temple-Bell Palm. [Off plan: nothing slotted fit]
+  You find the strength from somewhere, and your Temple-Bell Palm lands on Ibuki, battering the guard aside. [Guard broken] [−10]
+  You came off worse in the round.
   —— The next round begins ——
   —— First exchange ——
-  Ibuki uses Palm Strike once more.
-  Ibuki’s Palm Strike misses you. [Missed] [Too quick for it]
-  Hurt and running short of time, you reach for Temple-Bell Palm. [Off plan: nothing slotted fit]
-  Ibuki is simply quicker than your Temple-Bell Palm. [Missed] [Too quick for it]
-  —— Second exchange ——
-  Ibuki melts back into the illusion.
-  Ibuki scrapes together what chakra she can for Lantern Mirage.
-  Ibuki’s Lantern Mirage takes hold of you, and she lets you know it. [Guarded] [−14]
-  You go down hard, and it costs you more than the fall.
+  Ibuki has been keeping Palm Strike for this, and uses it now.
+  Ibuki’s Palm Strike grazes you. [Guarded] [−3]
+  You go down and stay down.
   Ibuki stands over you long enough to be sure you know who won.
-  summary: You lasted five rounds before going down. Ibuki was still standing.
+  summary: You lasted four rounds before going down. Ibuki was still standing.
 
 ########## wolves in a forest ##########
   Two grey wolves square up.
@@ -184,7 +167,7 @@
   Your Gale Heel misses the second grey wolf. [Missed] [Too quick for it]
   You are a shade too slow, and the second grey wolf’s bite snaps at you. [Guarded] [−3]
   —— Second exchange ——
-  Temple-Bell Palm rings out from you.
+  You commit everything to Temple-Bell Palm.
   The second grey wolf is simply quicker than your Temple-Bell Palm. [Missed] [Too quick for it]
   The second grey wolf’s bite only just nips you. [Guarded] [−3]
   —— Third exchange ——
@@ -322,7 +305,7 @@
   The storehouse wraith came out of the round hurt.
   —— The next round begins ——
   —— First exchange ——
-  Temple-Bell Palm rings out from you. [Off plan: nothing slotted fit]
+  You commit everything to Temple-Bell Palm. [Off plan: nothing slotted fit]
   You put your Temple-Bell Palm into the storehouse wraith, battering the guard aside. [Guard broken] [−9]
   Some of it glances off the storehouse wraith.
   The storehouse wraith sinks into the floorboards and does not come back up.

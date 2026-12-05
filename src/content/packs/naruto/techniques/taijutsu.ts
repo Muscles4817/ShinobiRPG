@@ -12,6 +12,8 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 3,
     rank: 'E',
     difficulty: 20,
+    // Steel thrown by hand: its damage and aim go by the throw (`rules/throws.ts`).
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'leaf-whirlwind',
@@ -40,6 +42,8 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'D',
     difficulty: 55,
+    // A blow "thrown" is still a blow.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'shadow-dancing-leaf',
@@ -114,6 +118,8 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'B',
     difficulty: 105,
+    // "ring" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'drunken-fist',
@@ -178,6 +184,8 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     rank: 'C',
     needs: { control: 'D' },
     difficulty: 85,
+    // "ground" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'reverse-lotus',

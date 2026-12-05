@@ -1,3 +1,5 @@
+import type { Discipline } from '@/systems/techniques';
+
 import type { CombatAttributes, CombatTechnique } from '../contract';
 import {
   HELD_SHAPES,
@@ -8,8 +10,7 @@ import {
 } from '../gearContract';
 import { plainBodyArt } from './bodyArts';
 import { weaponArt } from './mastery';
-import { readDelivery } from './tags';
-import { driveOf, type EffectUse } from './verbs';
+import { readingOf } from './tags/tags';
 
 /**
  * Throws, in every fight style: the kunai card, a volley, and a technique that is steel thrown
@@ -38,16 +39,18 @@ export function thrownWeapon(f: Armed): CombatWeapon | null {
 }
 
 /**
- * Steel thrown by hand: a technique that is thrown, as its tags were written or its words say
- * (`readDelivery`, the delivery alone of `readingOf`: never a guess from its art), of a body art
- * with nothing moulded into it (no element, no chakra worked in). A needle flicked up close is
- * thrown steel too; a body thrown is a grapple, and a thrown jutsu of chakra is driven by its art
- * like any other. Read on every hit, so it reads the delivery and nothing else.
+ * Steel thrown by hand: a technique whose tags say, surely, it is thrown (`readingOf`: written by
+ * hand on every such technique, `content/thrownSteel.test.ts`, since a body art is never read as
+ * thrown from its words and a guess from its art never counts), of a body art with nothing moulded
+ * into it (no element, no chakra worked in). A needle flicked up close is thrown steel too; a body
+ * thrown is a grapple, and a thrown jutsu of chakra is driven by its art like any other. Read on
+ * every hit, so each technique is read once.
  */
 export function isThrownSteel(t: CombatTechnique): boolean {
   const known = THROWN.get(t);
   if (known !== undefined) return known;
-  const thrown = plainBodyArt(t) && throwsSteel(t);
+  const reading = plainBodyArt(t) ? readingOf(t) : null;
+  const thrown = reading !== null && reading.sure && reading.tags.delivery[0] === 'thrown';
   THROWN.set(t, thrown);
   return thrown;
 }
@@ -55,22 +58,16 @@ export function isThrownSteel(t: CombatTechnique): boolean {
 /** Techniques are never changed once made, so each is read once. */
 const THROWN = new WeakMap<CombatTechnique, boolean>();
 
-function throwsSteel(t: CombatTechnique): boolean {
-  const written = t.tags?.delivery;
-  if (written !== undefined) return written[0] === 'thrown';
-  const read = readDelivery(t);
-  return read.sure && read.value === 'thrown';
+/**
+ * The art behind a technique: the throw for steel thrown by hand (`isThrownSteel`), whatever art
+ * it is filed under, else that art. What drives it, what a focus sharpens, the body behind its
+ * power and the pace it arrives at all key on this.
+ */
+export function artBehind(t: CombatTechnique): Discipline | 'throw' {
+  return isThrownSteel(t) ? 'throw' : t.discipline;
 }
 
 /** The power a thrown technique goes with: a throw of whatever steel the thrower carries. */
 export function techniqueThrowPower(f: Armed): number {
   return throwPower(f, thrownWeapon(f)?.weaponClass ?? 'throwing');
-}
-
-/**
- * How strongly a fighter drives an effect: steel thrown by hand by their throw, anything else
- * by the effect's profile (`driveOf`).
- */
-export function driveWith(user: Armed, use: EffectUse): number {
-  return isThrownSteel(use.technique) ? techniqueThrowPower(user) : driveOf(user, use);
 }

@@ -11,13 +11,17 @@ import { sizedBody } from './sizing';
 export type SetUpBody = Pick<Body, 'attributes' | 'perks'>;
 
 export interface SetUpMemory {
-  /** The body as the fight set it up; absent in fights saved before: as it is now. */
-  readonly setUp?: SetUpBody;
+  /** The body as the fight set it up (a fight saved before it is given it as it stood, `withSetUps`). */
+  readonly setUp: SetUpBody;
+}
+
+/** What of a body is kept as it was set up. */
+export function setUpOf({ attributes, perks }: SetUpBody): SetUpBody {
+  return { attributes, perks };
 }
 
 /** A body as it comes into the fight: sized (`sizing.ts`), and kept as it was set up. */
 export function asSetUp<B extends Body>(body: B): B & SetUpMemory {
   const sized = sizedBody(body);
-  const { attributes, perks } = sized;
-  return { ...sized, setUp: { attributes, perks } };
+  return { ...sized, setUp: setUpOf(sized) };
 }

@@ -3,7 +3,8 @@ import { techniqueDamage } from './damage';
 import { conditionResist } from './avoidance';
 import { resistChance } from './defence';
 import { readingOf } from './tags';
-import { driveWith, isThrownSteel, techniqueThrowPower, throwPower } from './throws';
+import { isThrownSteel, techniqueThrowPower, throwPower } from './throws';
+import { driveOf } from './verbs';
 
 /** A thrown technique is a throw, whatever art it is filed under. */
 
@@ -27,8 +28,8 @@ function even(value: number, over: Partial<CombatAttributes> = {}) {
   return { attributes: { ...attributes, ...over } };
 }
 
-/** Steel thrown by hand, filed under taijutsu as the academy teaches it. */
-const shuriken: CombatTechnique = {
+/** A body technique out of reach up close that says nothing of how it reaches. */
+const unsaid: CombatTechnique = {
   id: 'shuriken-jutsu',
   name: 'Shuriken Jutsu',
   discipline: 'taijutsu',
@@ -37,33 +38,44 @@ const shuriken: CombatTechnique = {
   chakraCost: 3,
   rank: 'E',
 };
+/** Steel thrown by hand, filed under taijutsu as the academy teaches it, and written so. */
+const shuriken: CombatTechnique = { ...unsaid, tags: { delivery: ['thrown'] } };
 const shot = { technique: shuriken, effect: { verb: 'damage', power: 8 } } as const;
 const hit = (attacker: ReturnType<typeof even>) => techniqueDamage(attacker, even(10), shot, 0.5);
 
 describe('thrown steel', () => {
   it('reads a thrown body technique as a throw, and a grapple, a moulded or an elemental one not', () => {
     expect(isThrownSteel(shuriken)).toBe(true);
-    // A shoulder throw is up close: a grapple, never something thrown.
-    expect(isThrownSteel({ ...shuriken, name: 'Shoulder Throw', reach: ['close'] })).toBe(false);
+    // A shoulder throw is up close: a grapple, never something thrown, as its tags say.
+    const shoulder = { ...shuriken, name: 'Shoulder Throw', reach: ['close'] } as const;
+    expect(isThrownSteel({ ...shoulder, tags: { delivery: ['grapple'] } })).toBe(false);
     expect(isThrownSteel({ ...shuriken, moulded: true })).toBe(false);
     expect(isThrownSteel({ ...shuriken, element: 'wind' })).toBe(false);
     expect(isThrownSteel({ ...shuriken, discipline: 'ninjutsu' })).toBe(false);
     // A needle flicked up close is still thrown steel.
     const needle = { ...shuriken, name: 'Senbon Needles', reach: ['close', 'mid'] } as const;
     expect(isThrownSteel(needle)).toBe(true);
-    // A kick "thrown with the whole body" is a blow; a body loaded on a hip, a grapple.
+    // Words alone never make a body art thrown steel: it is written, never read.
+    const hurled = { ...unsaid, name: 'Senbon Needles', description: 'Hurled.' };
+    expect(isThrownSteel(hurled)).toBe(false);
+    // A kick "thrown with the whole body" is a blow, as its tags say; a body loaded on a hip, a
+    // grapple.
     const kick = { ...shuriken, name: 'Dynamic Entry', description: 'A flying kick thrown.' };
-    expect(isThrownSteel({ ...kick, reach: ['close', 'mid'] })).toBe(false);
-    const hip = { ...shuriken, name: 'Hip Throw', description: 'Load them onto your hip.' };
+    const written = { ...kick, reach: ['close', 'mid'], tags: { delivery: ['strike'] } } as const;
+    expect(isThrownSteel(written)).toBe(false);
+    const hip = { ...unsaid, name: 'Hip Throw', description: 'Load them onto your hip.' };
     expect(isThrownSteel(hip)).toBe(false);
   });
 
-  it('never reads a body art as thrown from a guess: what is thrown has to be said', () => {
-    // Out of reach up close and said nothing of: the art's guess is "thrown", and that is not enough.
-    const spin = { ...shuriken, name: 'Fang', description: 'Spins blind at the target.' };
+  it('reads what its tags say, and a delivery written by hand decides', () => {
+    // Said nothing of, out of reach up close: the art's guess is "thrown", but a guess never
+    // makes thrown steel (content writes it on every one, `content/thrownSteel.test.ts`).
+    const spin = { ...unsaid, name: 'Fang', description: 'Spins blind at the target.' };
     expect(readingOf(spin).sure).toBe(false);
     expect(readingOf(spin).tags.delivery[0]).toBe('thrown');
     expect(isThrownSteel(spin)).toBe(false);
+    expect(isThrownSteel({ ...spin, tags: { delivery: ['strike'] } })).toBe(false);
+    expect(isThrownSteel({ ...spin, tags: { delivery: ['thrown'] } })).toBe(true);
   });
 
   it('takes hold by the throw too: a thrown daze is resisted against the throw, not the art', () => {
@@ -76,8 +88,16 @@ describe('thrown steel', () => {
       conditionResist(even(10), even(10), use),
     );
     expect(resistChance(master, even(10), dart)).toBe(resistChance(even(10), even(10), dart));
-    // Its aim (what the avoid roll and a hold-off read) is the throw.
-    expect(driveWith(marksman, use)).toBe(techniqueThrowPower(marksman));
+    // Its aim (what the avoid roll and a hold-off read) is the throw: the art it is driven by.
+    expect(driveOf(marksman, use)).toBe(techniqueThrowPower(marksman));
+  });
+
+  it('is never sharpened by a focus for the art it is filed under', () => {
+    const marksman = even(10, { kenjutsu: 30, perception: 30 });
+    const charm = { name: 'Charm', rank: 'C', boosts: { discipline: 'taijutsu' } } as const;
+    const focused = { ...marksman, gear: { focus: charm } };
+    expect(driveOf(focused, shot)).toBe(driveOf(marksman, shot));
+    expect(driveOf(focused, shot)).toBe(techniqueThrowPower(marksman));
   });
 
   it('a throwing class never held lets half the weapon art through', () => {

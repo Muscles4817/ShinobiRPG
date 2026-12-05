@@ -105,6 +105,8 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 55,
+    // It throws them off from the body, not through the air.
+    tags: { delivery: ['burst'] },
   },
   {
     id: 'protecting-sixty-four-palms',

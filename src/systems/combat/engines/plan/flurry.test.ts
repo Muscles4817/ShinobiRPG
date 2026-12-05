@@ -116,3 +116,52 @@ describe('flurries, reach and accuracy in plan & watch', () => {
     expect(steady).toBeLessThan(wild);
   });
 });
+
+describe('a turn whose maker falls part-way', () => {
+  // Bug: a riposte that felled the thrower of a flurry left the flurry's later blows landing, and
+  // told, after the thrower's fall.
+  it('lands nothing more of a flurry once a riposte has felled its thrower', () => {
+    const start = roundWith();
+    const riposte = {
+      name: 'Return Current',
+      discipline: 'taijutsu',
+      power: 40,
+      until: 5,
+    } as const;
+    const fighters = start.fighters.map((f): PlanFighter =>
+      f.id === 'hero' ? { ...f, health: 1 } : { ...f, riposte },
+    );
+    const felled = Array.from({ length: 30 }, (_, i) =>
+      use({ ...start, fighters }, kick(3), i + 1),
+    ).filter((after) => fighterIn(after, 'hero')!.health === 0);
+    expect(felled.length).toBeGreaterThan(5);
+    for (const after of felled) expect(fighterIn(after, 'bandit')!.health).toBe(100);
+  });
+
+  // Review: the blows that landed before the maker fell still count against the target (an
+  // element's hit kept for combos, a hive thinned, dust scattered); only the rest of the turn
+  // and its combo line go.
+  it('keeps what the blows that landed did when a lightning clone’s shock fells the thrower', () => {
+    const start = roundWith();
+    const clones = {
+      techniqueId: 'clone',
+      count: 1,
+      skill: 1,
+      strikes: false,
+      kind: 'lightning',
+    } as const;
+    const fighters = start.fighters.map((f): PlanFighter =>
+      f.id === 'hero' ? { ...f, health: 1 } : { ...f, clones },
+    );
+    const windKick = { ...kick(3), element: 'wind' } as const;
+    const felledAfterLanding = Array.from({ length: 60 }, (_, i) =>
+      use({ ...start, fighters }, windKick, i + 1),
+    ).filter(
+      (after) => fighterIn(after, 'hero')!.health === 0 && fighterIn(after, 'bandit')!.health < 100,
+    );
+    expect(felledAfterLanding.length).toBeGreaterThan(0);
+    for (const after of felledAfterLanding) {
+      expect(after.hits).toContainEqual({ targetId: 'bandit', fighterId: 'hero', element: 'wind' });
+    }
+  });
+});

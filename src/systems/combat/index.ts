@@ -150,6 +150,8 @@ export { potencyOf as fieldPotencyOf } from './rules/verbs/field';
 export { AFFLICT_EXCHANGES } from './rules/verbs/lingering';
 export { stepToll, type StepToll } from './rules/verbs/tolls';
 export { wearsBody } from './rules/verbs/ladders';
+export { isHarmful } from './rules/verbs/profiles';
+export { landingProblem } from './rules/verbs/footwork';
 export { createDuelEngine } from './engines/duel/engine';
 /** Shelved: kept compiling and tested, but not offered as a fight style (see `game/context.ts`). */
 export { createDeckEngine } from './engines/deck/engine';

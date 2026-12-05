@@ -81,6 +81,8 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
+    // "ring" in its words is not how it reaches.
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'fire-dragon-bullet',
@@ -111,6 +113,8 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'B',
     difficulty: 115,
+    // "shadow" in its words is not how it reaches.
+    tags: { delivery: ['body'] },
   },
   {
     id: 'rending-drill-fang',
@@ -186,6 +190,8 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'B',
     difficulty: 120,
+    // "shadow" in its words is not how it reaches.
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'earth-wave',

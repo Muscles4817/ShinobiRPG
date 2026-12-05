@@ -3,7 +3,7 @@ import { chakraTaken } from './effort';
 import { lastDitch } from '../../rules/trumps';
 import { playable, slotted, type Card } from './cards';
 import { RANGE_BANDS } from '../../rules/range';
-import { fighterModel } from './fighterModel';
+import { finisherAmong } from './finisher';
 import { readsInTheMoment } from './judgement';
 import type { PlanFighter } from './state';
 
@@ -16,21 +16,21 @@ import type { PlanFighter } from './state';
  */
 
 /**
- * A fighter's finisher: of the wounding techniques their model ranks by what each does
- * (`fighterModel.ts`), the first their plan could play now. Chakra kept for one that is never
- * slotted, waits on a step not open or a partner not there, or is out of reach of what they
- * hold, is chakra wasted: the next best is kept for instead.
+ * A fighter's finisher (`finisher.ts`): the first of their model's that their plan could play
+ * now. Chakra kept for one that is never slotted, waits on a step not open or a partner not
+ * there, or is out of reach of what they hold, is chakra wasted: the next best is kept for
+ * instead.
  */
 function finisherOf(self: PlanFighter): CombatTechnique | null {
   const known = FINISHERS.get(self);
   if (known !== undefined) return known;
-  const plan = RANGE_BANDS.flatMap((band) => slotted(self, band)).flatMap((c) =>
-    c.kind === 'jutsu' ? [c.technique] : [],
-  );
+  const plan = RANGE_BANDS.flatMap((band) => slotted(self, band));
   const finisher =
-    fighterModel(self)
-      .finishers.map((id) => plan.find((t) => t.id === id))
-      .find((t) => t !== undefined && playable(self, { kind: 'jutsu', technique: t })) ?? null;
+    finisherAmong(
+      self,
+      // Only a technique can be a finisher: the rest aren't asked whether they can be played.
+      plan.filter((c) => c.kind === 'jutsu' && playable(self, c)),
+    )?.technique ?? null;
   FINISHERS.set(self, finisher);
   return finisher;
 }

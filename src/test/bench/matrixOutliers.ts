@@ -70,11 +70,19 @@
  * the sensor the gate opener 40 (35), and the foreseer and the mimic the medic 70 each (65):
  * inside the band, and past it on the matrix's eight. The cloner against the shrouded fighter
  * (80, was 78) and the gate opener against the medic (90, 93) came inside on the eight.
+ * Giving up reaches instinct and charges too (the behaviour bench, `behaviourCheck.ts`): a fighter
+ * who has given up on getting home from where they stand no longer makes for it by instinct, nor
+ * charges in with an entry, slotted, chosen or announced (`makingFor`, `stillPlayed`), where before
+ * they lost try after try. Over 40 fights a pair (before, then after): the powerhouse beats the
+ * puppeteer 95 in a hundred (93), the medic the versatile fighter 93 (88) and the area caster the
+ * sensor 13 (15). All three were already past the band over 40 and inside it on the eight by one
+ * fight (6, 6 and 2 of 8); they are now 7, 7 and 1 of 8. One goal, a flicker landing at the
+ * model's home and the body as set up kept on load moved none of them (measured at each commit).
  */
 const OUTLIERS_BY_BUILD: Readonly<Record<string, string>> = {
   rusher: 'versatile sealer sensor summoner puppeteer hive dust assassin areaCaster trapper medic',
   powerhouse:
-    'sealer trapper medic summoner hive dust assassin rusher shrouded foresight versatile',
+    'sealer trapper medic summoner hive dust assassin rusher shrouded foresight versatile puppeteer',
   versatile:
     'rusher powerhouse areaCaster sealer trapper medic cloner counterer summoner puppeteer hive dust assassin',
   illusionist:
@@ -84,13 +92,13 @@ const OUTLIERS_BY_BUILD: Readonly<Record<string, string>> = {
   mistBlade:
     'illusionist sealer trapper medic sensor summoner puppeteer hive dust assassin gates areaCaster rusher',
   areaCaster:
-    'powerhouse illusionist medic cloner counterer puppeteer hive dust assassin foresight mimic rusher stalker mistBlade shrouded gates',
+    'powerhouse illusionist medic cloner counterer puppeteer hive dust assassin foresight mimic rusher stalker mistBlade shrouded gates sensor',
   sealer:
     'rusher powerhouse versatile illusionist stalker mistBlade medic sensor cloner counterer shrouded puppeteer hive dust gates foresight mimic',
   trapper:
     'versatile illusionist stalker mistBlade areaCaster medic cloner counterer shrouded summoner puppeteer hive gates assassin foresight mimic rusher powerhouse sensor',
   medic:
-    'rusher powerhouse stalker mistBlade sealer trapper puppeteer hive dust assassin foresight mimic areaCaster cloner counterer shrouded gates',
+    'rusher powerhouse stalker mistBlade sealer trapper puppeteer hive dust assassin foresight mimic areaCaster cloner counterer shrouded gates versatile',
   sensor:
     'mistBlade areaCaster sealer trapper cloner counterer summoner puppeteer hive assassin rusher gates',
   cloner:

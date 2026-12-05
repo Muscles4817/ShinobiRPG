@@ -7,7 +7,7 @@ import { elementMultiplier } from './elements';
 import { driveOf, isWoundingEffect, toughnessKept, type EffectUse } from './verbs';
 import { sizeOf, sizeToughness } from './size';
 import { catchScale, tagsOf } from './tags';
-import { isThrownSteel, techniqueThrowPower } from './throws';
+import { artBehind } from './throws';
 
 /**
  * How hard hits land and how much heals restore, shared by the engines built on `rules/`.
@@ -162,12 +162,12 @@ const BODY_POWER: Readonly<Record<CombatTechnique['discipline'], ((f: Rated) => 
 
 /**
  * Power behind an effect: the stats driving it, with body stats for the physical arts. Steel
- * thrown by hand goes with the throw alone, as the kunai card does (`throws.ts`).
+ * thrown by hand goes with the throw alone (its drive, `driveOf`), as the kunai card does.
  */
 function effectPower(attacker: Rated, use: EffectUse): number {
-  if (isThrownSteel(use.technique)) return techniqueThrowPower(attacker);
   const drive = driveOf(attacker, use);
-  const body = BODY_POWER[use.technique.discipline];
+  const art = artBehind(use.technique);
+  const body = art === 'throw' ? null : BODY_POWER[art];
   return body ? drive * (1 - BODY_SHARE) + body(attacker) * BODY_SHARE : drive;
 }
 

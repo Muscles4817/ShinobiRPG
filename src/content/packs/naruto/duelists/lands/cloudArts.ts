@@ -100,6 +100,8 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     rank: 'S',
     difficulty: 180,
     afterCost: { kind: 'exhaustion', days: 3 },
+    // "ground" in its words is not how it reaches.
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'octopus-ink',
@@ -157,6 +159,8 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 110,
+    // "fingertips" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'two-tails-blue-fire',

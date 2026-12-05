@@ -180,6 +180,8 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     moulded: true,
     reach: ['mid'],
+    // Fired, not struck; moulded bone, so never thrown steel (`rules/throws.ts`).
+    tags: { delivery: ['thrown'] },
     effects: [{ verb: 'damage', power: 14, hits: 2 }],
     chakraCost: 8,
     rank: 'C',

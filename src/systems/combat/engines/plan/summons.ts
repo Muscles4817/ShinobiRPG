@@ -165,7 +165,7 @@ const PUPPET_LINES: Readonly<Record<SummonFate, string>> = {
 };
 
 const SAVED_LINE =
-  '{a} release{a.s} {s} before {s.they} {s.is} lost, and {s.they} vanish{s.es} in a puff of smoke.';
+  "{a} release{a.s} {s} before {s.they}{s.'s} lost: a puff of smoke, and {s.they}{s.'s} gone.";
 const SPARED_LINE = '{a} let{a.s} {s} go home in a puff of smoke, to spare {a.their} chakra.';
 
 function leaves(round: Round, summon: Fighter, going: Going): Round {

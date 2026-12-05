@@ -32,6 +32,8 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 70,
+    // "eyes" in its words is not how it reaches.
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'transformation',

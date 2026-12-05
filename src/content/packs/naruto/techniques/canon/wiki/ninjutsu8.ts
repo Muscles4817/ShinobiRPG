@@ -39,6 +39,8 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    // "touch" in its words is not how it reaches.
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'infinite-sand-cloud',
@@ -137,6 +139,8 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    // "ring" in its words is not how it reaches.
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'wind-waves',
@@ -199,6 +203,8 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    // "wood" in its words is not how it reaches.
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'hand-tool-manipulation',

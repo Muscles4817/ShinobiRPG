@@ -1,7 +1,6 @@
 import { blowsOf } from '@/systems/techniques';
 
 import type { CombatTechnique } from '../../contract';
-import { alive } from '../../rules/body';
 import { techniqueDamage } from '../../rules/damage';
 import { groundElementScale } from '../../rules/ground';
 import { attackKindOf } from '../../rules/kit';
@@ -10,12 +9,14 @@ import { LETHAL_SCALE, strikesToKill } from '../../rules/lethal';
 import { killingMoment } from './avoid';
 import { areaSize, type EffectUse } from '../../rules/verbs';
 import { elementBoost, recordHit } from './combo';
-import { react, type Blow } from './react';
+import type { Blow } from './react';
+import { blowByBlow } from './blows';
 import type { Turn } from './senses';
 import { isDazed } from './daze';
 import { swarmPower, swarmStruck } from './swarm';
 import { dustLanded, dustPower, dustStruck } from './dust';
 import { fighterIn, say, type PlanFighter, type Round } from './state';
+import { turnGoesOn } from './turnGoesOn';
 import { approachOf } from '../../rules/tags';
 
 /**
@@ -72,15 +73,6 @@ function blowsFor(aimed: Aimed, use: Wounding, { scale, kills }: Force): Blow[] 
   );
 }
 
-/** Each blow in turn, while the target still stands. */
-function strike(round: Round, aimed: Aimed, blows: readonly Blow[]): Round {
-  return blows.reduce((now, blow) => {
-    const target = fighterIn(now, aimed.target.id);
-    if (!target || !alive(target)) return now;
-    return react(now, { attacker: aimed.actor, target, blow, rng: aimed.rng });
-  }, round);
-}
-
 /**
  * A wounding effect: harder on a foe left open by a daze or held by a seal (set-up and
  * payoff), in an element combo, and in a combination technique. A flurry lands as several
@@ -97,11 +89,12 @@ export function damage(round: Round, aimed: Aimed, use: Wounding): Round {
   const kills = strikesToKill(t, killingMoment(actor, target, round.fighters));
   const kill = kills ? LETHAL_SCALE : 1;
   const scale = finisherScale({ open }) * (combo?.scale ?? 1) * (boost ?? 1) * ground * pool * kill;
-  const hit = strike(round, aimed, blowsFor(aimed, use, { scale, kills }));
+  const hit = blowByBlow(round, aimed, blowsFor(aimed, use, { scale, kills }));
   const after = fighterIn(hit, target.id)?.health ?? target.health;
-  const landed = after !== target.health;
-  const told = landed && combo ? say(hit, combo.line) : hit;
-  if (!landed) return told;
+  if (after === target.health) return hit;
+  // Felled part-way by what met it (a riposte), its maker's turn is over and its combo goes
+  // untold, but the blows that already landed did what they did to the target.
+  const told = combo && turnGoesOn(hit, actor.id) ? say(hit, combo.line) : hit;
   const dealt = target.health - after;
   const stung = swarmStruck(recordHit(told, actor, target.id, t), target.id, t, dealt);
   const felt = {

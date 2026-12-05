@@ -10,7 +10,6 @@ import {
   withSap,
   type Affliction,
 } from './lingering';
-import { driveOf } from './use';
 
 const even = (value: number, over: Partial<CombatAttributes> = {}) => ({
   attributes: {
@@ -31,8 +30,8 @@ const even = (value: number, over: Partial<CombatAttributes> = {}) => ({
 });
 
 const needle: CombatTechnique = {
-  id: 'needle',
-  name: 'Needle',
+  id: 'venom-strike',
+  name: 'Venom Strike',
   discipline: 'taijutsu',
   effects: [{ verb: 'afflict', power: 10, harm: 'poison' }],
   chakraCost: 2,
@@ -50,13 +49,13 @@ describe('lingering rules', () => {
       technique: needle,
       effect: { verb: 'afflict', power: 10, harm: 'poison' },
     } as const;
-    const equal = afflictionFrom(even(10), use, driveOf(even(10), use)).perExchange;
-    expect(
-      afflictionFrom(even(10), use, driveOf(even(10, { taijutsu: 20 }), use)).perExchange,
-    ).toBeGreaterThan(equal);
-    expect(
-      afflictionFrom(even(10, { stamina: 20 }), use, driveOf(even(10), use)).perExchange,
-    ).toBeLessThan(equal);
+    const equal = afflictionFrom(even(10), even(10), use).perExchange;
+    expect(afflictionFrom(even(10, { taijutsu: 20 }), even(10), use).perExchange).toBeGreaterThan(
+      equal,
+    );
+    expect(afflictionFrom(even(10), even(10, { stamina: 20 }), use).perExchange).toBeLessThan(
+      equal,
+    );
   });
 
   it('bleeds stack up to a limit; a burn refreshes and keeps the stronger', () => {
@@ -86,9 +85,7 @@ describe('lingering rules', () => {
       technique: { ...needle, effects: [{ verb: 'drain', power: 10 }] },
       effect: { verb: 'drain', power: 10 },
     } as const;
-    expect(drainAmount(even(10), use, driveOf(even(10), use))).toBe(10);
-    expect(
-      drainAmount(even(10, { chakraControl: 2 }), use, driveOf(even(10), use)),
-    ).toBeGreaterThan(10);
+    expect(drainAmount(even(10), even(10), use)).toBe(10);
+    expect(drainAmount(even(10), even(10, { chakraControl: 2 }), use)).toBeGreaterThan(10);
   });
 });

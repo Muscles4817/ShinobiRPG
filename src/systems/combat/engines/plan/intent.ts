@@ -23,6 +23,7 @@ import { momentIn } from './moment';
 import { planAdherence, readsInTheMoment } from './judgement';
 import { needed } from './needed';
 import { plannedPlay } from './priority';
+import { playableFrom } from './keepTrying';
 import { inSight, opponentsOf } from './senses';
 import { attacksFrom } from './attacking';
 import { cardLabel } from './wording';
@@ -112,7 +113,8 @@ export function intendedCard(
 ): Card | undefined {
   const id = intents[actor.id];
   const card = id === undefined ? null : findCard(actor, id);
-  if (!card || !fitsBand(card, band, actor) || !playable(actor, card)) return undefined;
+  // Announced before they gave up on getting in from here, a charge is passed over now.
+  if (!card || !fitsBand(card, band, actor) || !playableFrom(actor, card, band)) return undefined;
   if (desperate(actor, band) && !(card.kind === 'jutsu' && isTrump(card.technique))) {
     return undefined;
   }

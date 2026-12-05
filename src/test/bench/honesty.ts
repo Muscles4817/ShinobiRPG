@@ -9,6 +9,8 @@ import { maxBreath } from '@/systems/combat/rules/breath';
 import { LOW_BELOW } from '@/systems/combat/engines/plan/scene';
 import type { PlanState } from '@/systems/combat/engines/plan/state';
 
+import { invariantBroken } from './invariant';
+
 /**
  * The honesty invariant: what a line's words claim holds of the fight as it stood when the line
  * was told. Each template declares its claims (`engines/plan/claims.ts`) and the told event
@@ -31,7 +33,7 @@ import type { PlanState } from '@/systems/combat/engines/plan/state';
 
 function fail(what: string, line: ToldEvent, before?: ToldEvent | null): never {
   const after = before ? `\nafter: ${before.text}` : '';
-  throw new Error(`Honesty invariant broken: ${what}${after}\n${JSON.stringify(line, null, 1)}`);
+  return invariantBroken('Honesty', `${what}${after}`, line);
 }
 
 /** What a pool tops out at for a fighter, as far as the fight's end still knows them. */

@@ -111,6 +111,8 @@ export const LANTERN_FUUINJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     clan: 'shimenawa',
+    // "ground" in its words is not how it reaches.
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'wick-drawing-seal',

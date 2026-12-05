@@ -70,6 +70,8 @@ export const LANTERN_NINJUTSU5: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    // "ground" in its words is not how it reaches.
+    tags: { delivery: ['body'] },
   },
   {
     id: 'hibana-short-fuse',

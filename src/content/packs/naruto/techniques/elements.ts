@@ -61,6 +61,8 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'E',
     difficulty: 40,
+    // "breath" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'dragon-fire',
@@ -171,6 +173,8 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 17,
     rank: 'B',
     difficulty: 115,
+    // "around them" in its words is not how it reaches.
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'water-wall',

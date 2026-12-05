@@ -9,7 +9,7 @@ import { nextOpening } from './climbing';
 import { setupPlay } from './setups';
 import { survivalPlay } from './survival';
 import { counterPlay } from './counterRead';
-import { triesNow } from './keepTrying';
+import { chargesStopped, stillPlayed, triesNow } from './keepTrying';
 import { stepOdds } from './stepOdds';
 import { readsInTheMoment } from './judgement';
 import { styleOf } from './reads';
@@ -175,7 +175,13 @@ function fromThePlan(self: PlanFighter, round: Round, first: Play): Chosen {
  */
 export function plannedPlay(self: PlanFighter, round: Round): Chosen {
   const band = bandOf(round, self);
-  const slots = self.loadout[band];
+  const held = self.loadout[band].map((slot) => ({ slot, card: findCard(self, slot.card) }));
+  // Given up on getting in from here, a foe or teammate charges no more than they step; the
+  // player's own plan stays theirs (`chargesStopped`).
+  const kept = chargesStopped(self, band)
+    ? held.filter(({ card }) => card === null || stillPlayed(self, card, band, true))
+    : held;
+  const slots = kept.map(({ slot }) => slot);
   const emergency = firstPlay(self, round, slots.filter(urgent));
   if (emergency) return { ...emergency, why: 'emergency' };
   const kit = kitPlay(self, round);
@@ -188,10 +194,9 @@ export function plannedPlay(self: PlanFighter, round: Round): Chosen {
   const footwork = trying ? makingFor(self, band) : null;
   if (footwork) {
     // Ready the charge first: power up or make clones, or go in with an entry.
-    const charging = slots.filter((s) => {
-      const card = findCard(self, s.card);
-      return card !== null && readiesTheCharge(self, card, band);
-    });
+    const charging = kept
+      .filter(({ card }) => card !== null && readiesTheCharge(self, card, band))
+      .map(({ slot }) => slot);
     const charge = firstPlay(self, round, charging);
     return charge
       ? { ...charge, why: 'charge' }

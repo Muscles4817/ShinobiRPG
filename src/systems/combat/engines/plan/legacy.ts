@@ -3,6 +3,7 @@ import { withKit } from '../../rules/body';
 import { formed, preferredRow } from '../../rules/rows';
 import { upgradeTechnique } from '../../rules/verbs';
 import { defaultLoadout, defaultReadiness } from './defaults';
+import { setUpOf } from './setUpBody';
 import type { RangeBand } from '../../contract';
 import { EMPTY_LOADOUT, type CardId, type PlanFighter, type PlanState, type Slot } from './state';
 
@@ -103,6 +104,23 @@ export function withSlots(state: PlanState): PlanState {
       mid: f.loadout.mid.map(slotOf),
       far: f.loadout.far.map(slotOf),
     },
+  }));
+  return { ...state, fighters };
+}
+
+/**
+ * Fights saved before the body as set up was kept (`setUpBody.ts`) are given it as each fighter
+ * stands on load, once, so what they are (`fighterModel.ts`) holds from here on.
+ */
+export function withSetUps(state: PlanState): PlanState {
+  // Saved state may predate `setUp`; the field is checked before use.
+  const raw = state.fighters as readonly (Omit<PlanFighter, 'setUp'> & {
+    readonly setUp?: PlanFighter['setUp'];
+  })[];
+  if (raw.every((f) => f.setUp !== undefined)) return state;
+  const fighters = raw.map((f) => ({
+    ...f,
+    setUp: f.setUp ?? setUpOf(f),
   }));
   return { ...state, fighters };
 }

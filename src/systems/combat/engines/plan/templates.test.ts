@@ -7,7 +7,9 @@
  * - a fighter named twice in a sentence is named the second time by pronoun ("…, and {t.they}"),
  *   save a possessive, which `tell` makes the pronoun itself;
  * - no "you" written into the words: the player is "you" only through a slot, so a watched bout
- *   tells them by name.
+ *   tells them by name;
+ * - a verb after a fighter's subject pronoun agrees with the pronoun (`{a.they} land{a.ps}`,
+ *   `{a.they}{a.'s}`), never with the name (`{a.they} {a.is}` is "they is").
  */
 
 const SOURCES: Readonly<Record<string, string>> = import.meta.glob(
@@ -18,6 +20,8 @@ const SOURCES: Readonly<Record<string, string>> = import.meta.glob(
 const PRONOUN_FORMS = ['they', 'them', 'their', 'theirs', 'themself', 'ps', "'s"];
 const SLOT = /\{([a-z]+)(?:\.([a-z']+))?\}/g;
 const SENTENCE = /(?:\{[^}]*\}|[^.!?{])+(?:[.!?]+|$)/g;
+/** A subject pronoun followed by a verb ending that agrees with the name instead. */
+const NAME_AGREEING_AFTER_PRONOUN = /\{([a-z]+)\.they\} ?[a-z’']*\{\1\.(s|es|is|was|has|does)\}/g;
 
 /** The source with its comments taken out, so doc comments' examples aren't read as lines. */
 function code(source: string): string {
@@ -46,6 +50,9 @@ function problems(template: string): string[] {
         named.add(key);
       }
     }
+  }
+  for (const [slip] of template.matchAll(NAME_AGREEING_AFTER_PRONOUN)) {
+    found.push(`${slip}: a verb after a pronoun agreeing with the name`);
   }
   if (/\b[Yy]ou(r|rs|rself)?\b/.test(template.replace(/\$\{[^}]*\}/g, ''))) {
     found.push('"you" written into the words');
@@ -76,5 +83,8 @@ describe('the planned fight’s templates', () => {
       '"you" written into the words',
     ]);
     expect(problems('{a} find{a.s} the strength, and {a.poss} {what} lands.')).toEqual([]);
+    expect(problems('{a} release{a.s} {s} before {s.they} {s.is} lost.')).toHaveLength(1);
+    expect(problems('{a} strike{a.s} as {a.they} land{a.s}.')).toHaveLength(1);
+    expect(problems('{a} strike{a.s} as {a.they} land{a.ps}.')).toEqual([]);
   });
 });

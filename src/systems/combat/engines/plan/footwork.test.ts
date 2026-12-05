@@ -7,7 +7,8 @@ import type { CombatantSetup, CombatTechnique } from '../../contract';
 import { raiseField } from '../../rules/verbs';
 import { cardsFor, playable, reactionsFor } from './cards';
 import { createPlanEngine } from './engine';
-import { moveDestination, substitutionsReady } from './footwork';
+import { substitutionsReady } from './footwork';
+import { landsAt } from './goal';
 import { defaultReactions } from './readiness';
 import { footworkTowards, makingFor } from './stepping';
 import { useJutsu } from './jutsu';
@@ -208,6 +209,15 @@ describe('plan & watch verbs: move', () => {
     }
   });
 
+  it('takes its user to the distance their plan keeps, where the planner says it lands', () => {
+    const round = roundOf({}, 'close');
+    const keeper = { ...hero(round), keepAt: 'far' as const };
+    const kept = { ...round, fighters: round.fighters.map((f) => (f.id === 'hero' ? keeper : f)) };
+    const turn = { actor: keeper, target: foeOf(round), rng: createRng(1) };
+    expect(landsAt(keeper, flicker)).toBe('far');
+    expect(distanceBetween(useJutsu(kept, turn, flicker), 'hero', 'foe')).toBe('far');
+  });
+
   it('goes to the distance it names', () => {
     const away = technique('away', [{ verb: 'move', power: 8, to: 'far' }]);
     const round = roundOf();
@@ -238,7 +248,7 @@ describe('plan & watch verbs: move', () => {
     expect(
       cardsFor(flickering, 'far').some((c) => c.kind === 'jutsu' && c.technique === flicker),
     ).toBe(false);
-    const home = moveDestination(flickering, flicker)!;
+    const home = landsAt(flickering, flicker)!;
     expect(footworkTowards(flickering, 'far', home)).toEqual({
       kind: 'jutsu',
       technique: flicker,

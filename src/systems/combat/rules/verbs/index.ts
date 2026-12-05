@@ -1,11 +1,10 @@
 // Verbs: what techniques do, each rule and scaling profile defined once for every engine.
-export { VERB_PROFILES, profileOf, type VerbAim, type VerbProfile } from './profiles';
+export { VERB_PROFILES, isHarmful, profileOf, type VerbAim, type VerbProfile } from './profiles';
 export {
   driveOf,
   effectsOf,
   hasVerb,
   ILLUSION_CONTROL_SHARE,
-  isHarmful,
   isHindering,
   isWounding,
   isWoundingEffect,
@@ -33,7 +32,7 @@ export {
   type FieldRule,
   type FieldSource,
 } from './field';
-export { moveGoal, spins, substitutable } from './footwork';
+export { landingProblem, moveGoal, namedMoveGoal, spins, substitutable } from './footwork';
 export { AREA_RULES, afterBlast, areaSize, type AreaRule } from './area';
 export {
   BREAK_ARMOUR,

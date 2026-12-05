@@ -35,6 +35,8 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     chakraCost: 26,
     rank: 'A',
     difficulty: 150,
+    // "shadow" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'planetary-rasengan',
@@ -62,6 +64,8 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     chakraCost: 26,
     rank: 'A',
     difficulty: 150,
+    // "shadow" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'wind-rasengan',

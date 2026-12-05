@@ -6,8 +6,7 @@ import { evadeFocus, EVADE_MAX, EVADE_STANCE } from './commitment';
 import { paceLeft } from './pace';
 import { gapRatio } from './damage';
 import { accuracyScale, SLIP_MAX, slipChance } from './defence';
-import { driveWith } from './throws';
-import { AREA_RULES, resistOf, type EffectUse } from './verbs';
+import { AREA_RULES, driveOf, resistOf, type EffectUse } from './verbs';
 
 /**
  * Whether an attack reaches its target, and whether a condition then takes hold
@@ -168,6 +167,6 @@ export function avoidCeiling(evading: boolean, seesAll = false): number {
 export function conditionResist(attacker: Rated, defender: Rated, use: EffectUse): number {
   const resist = resistOf(defender, use);
   if (resist <= 0) return 0;
-  const gap = Math.log(gapRatio(resist, driveWith(attacker, use)));
+  const gap = Math.log(gapRatio(resist, driveOf(attacker, use)));
   return clamp(CONDITION_TOP * logistic(gap * CONDITION_STEEPNESS), CONDITION_FLOOR, CONDITION_TOP);
 }

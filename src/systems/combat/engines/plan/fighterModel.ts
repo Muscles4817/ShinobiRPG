@@ -1,5 +1,6 @@
 import type { CombatTechnique, RangeBand } from '../../contract';
-import { attackBands, canAttackFrom, homeBand, namesReach } from '../../rules/kit';
+import { attackBands, homeBand } from '../../rules/kit';
+import { reachesFrom } from './attacking';
 import { RANGE_BANDS } from '../../rules/range';
 import { isWounding } from '../../rules/verbs';
 import { affords } from './effort';
@@ -37,8 +38,8 @@ export interface FighterModel {
   /**
    * Where the kit leans: the distance most of its attacks reach (`homeBand`: a trait, else a vote
    * of the attacks). Not where they fight, but what they have to throw from range: a kit that
-   * leans close holds no one off (`zoning.ts`), and a move with nowhere named lands here
-   * (`footwork.ts`, which reads `homeBand` itself: it sits below this model).
+   * leans close holds no one off (`zoning.ts`). A move with nowhere named lands where they make
+   * for (`landsAt` in `goal.ts`), not here.
    */
   readonly lean: RangeBand;
   /** The distance they fight from: the lean, unless their worth is clearly elsewhere. */
@@ -75,13 +76,14 @@ function full<P extends { readonly count: number; readonly cap: number }>(pool: 
  */
 function bodyOf(f: PlanFighter): PlanFighter {
   // As set up, never as the fight has changed them (an empower, a shroud, a sap, a Sense).
-  const { attributes, perks } = f.setUp ?? f;
+  const { attributes, perks } = f.setUp;
   const kit: PlanFighter = {
     id: f.id,
     name: f.name,
     side: f.side,
     isPlayer: false,
     attributes,
+    setUp: f.setUp,
     // A body for a reckoning, never put in the fight: no change of health to record.
     health: f.maxHealth,
     maxHealth: f.maxHealth,
@@ -118,13 +120,15 @@ function equalOf(self: PlanFighter): PlanFighter {
   return { ...rest, id: `${self.id}~equal`, side, perks: [], traits: [] };
 }
 
-/** Whether a card attacks from this distance in this kit, and is theirs to pay for. */
+/**
+ * Whether a card attacks from this distance in this kit (`reachesFrom`: an entry is weighed where
+ * it lands), wounds, and is theirs to pay for.
+ */
 function attacksHere(f: PlanFighter, card: Card, band: RangeBand): boolean {
   if (!fitsBand(card, band, f) || meansMissing(f, card) !== null) return false;
-  if (card.kind === 'strike') return canAttackFrom(f, band);
-  if (card.kind !== 'jutsu' || !isWounding(card.technique)) return false;
-  const reaches = canAttackFrom(f, band) || namesReach(card.technique, band);
-  return reaches && affords(f, card.technique);
+  if (!reachesFrom(f, card, band)) return false;
+  if (card.kind === 'strike') return true;
+  return card.kind === 'jutsu' && isWounding(card.technique) && affords(f, card.technique);
 }
 
 /** Every attack of the body (`bodyOf`) at every distance, weighed against an equal. */
@@ -238,24 +242,19 @@ function modelFor(f: PlanFighter): FighterModel {
  * The model is a function of the kit and body alone (`bodyOf`), so keeping it changes nothing:
  * by the fighter as they stand (read many times in one choice), else by the body as set up (the
  * object a fight keeps on them, `setUpBody.ts`), their kit (the techniques array a fight gives
- * them) and the rest of the body (gear, size, pools), read afresh when any differs. A fighter
- * from a fight saved before `setUp` keys their stats and gifts in the rest.
+ * them) and the rest of the body (gear, size, pools), read afresh when any differs.
  */
 type ByKit = WeakMap<readonly CombatTechnique[], Map<string, FighterModel>>;
 const BY_FIGHTER = new WeakMap<PlanFighter, FighterModel>();
 const BY_SET_UP = new WeakMap<SetUpBody, ByKit>();
-const NOT_SET_UP: ByKit = new WeakMap();
 
 /** The rest of the body as a key: everything but the kit, and what `setUp` keys already. */
-function restOf(body: PlanFighter, setUp: boolean): string {
-  const { techniques: _kit, ...rest } = body;
-  if (!setUp) return JSON.stringify(rest);
-  const { attributes: _a, perks: _p, ...others } = rest;
+function restOf(body: PlanFighter): string {
+  const { techniques: _kit, attributes: _a, perks: _p, setUp: _s, ...others } = body;
   return JSON.stringify(others);
 }
 
-function byKitFor(setUp: SetUpBody | undefined): ByKit {
-  if (setUp === undefined) return NOT_SET_UP;
+function byKitFor(setUp: SetUpBody): ByKit {
   const known = BY_SET_UP.get(setUp);
   if (known) return known;
   const made: ByKit = new WeakMap();
@@ -271,7 +270,7 @@ export function fighterModel(f: PlanFighter): FighterModel {
   const byKit = byKitFor(f.setUp);
   const byRest = byKit.get(f.techniques) ?? new Map<string, FighterModel>();
   byKit.set(f.techniques, byRest);
-  const key = restOf(body, f.setUp !== undefined);
+  const key = restOf(body);
   const model = byRest.get(key) ?? modelFor(body);
   byRest.set(key, model);
   BY_FIGHTER.set(f, model);

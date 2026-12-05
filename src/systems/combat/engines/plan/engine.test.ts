@@ -308,6 +308,31 @@ describe('plan & watch engine', () => {
     expect(engine.act(legacy, { optionId: 'begin' }, createRng(1)).ok).toBe(true);
   });
 
+  it('a fight saved before bouts and before the body as set up was kept still loads', () => {
+    // Older than both: no loadout, no bout, no `setUp`. Its default cards read the fighter's
+    // model, which reads the body as set up, so that is given before the cards are dealt.
+    const fighters = bodies().map(({ loadout: _l, setUp: _s, ...f }) => ({
+      ...f,
+      guarding: false,
+    }));
+    const legacy = encode({
+      phase: 'fight',
+      tactic: 'rush',
+      round: 3,
+      fighters,
+      range: 'mid',
+      trumpUsed: false,
+      log: ['Old fight.'],
+      result: null,
+      canFlee: true,
+    } as never);
+    expect(engine.view(legacy).prompt).toBe(PROMPT);
+    const begun = engine.act(legacy, { optionId: 'begin' }, createRng(1));
+    if (!begun.ok) throw new Error(begun.error);
+    // Typed as always there; a save from before it is where that has to be made true.
+    expect(decode(begun.value).fighters.map((f) => f.setUp)).not.toContain(undefined);
+  });
+
   it('a fight saved before gear was known keeps its blade arts', () => {
     const cut: CombatTechnique = {
       id: 'cut',

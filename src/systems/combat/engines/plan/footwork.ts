@@ -3,10 +3,9 @@ import type { Discipline, Element } from '@/systems/techniques';
 import type { CombatTechnique, RangeBand } from '../../contract';
 import { chakraCost, spinCost } from '../../rules/body';
 import { matchup } from '../../rules/elements';
-import { homeBand } from '../../rules/kit';
 import { reactionLine } from '../../rules/narration';
 import { RANGE_LABEL } from '../../rules/range';
-import { hasVerb, isHarmful, isPinned, moveGoal, spins, substitutable } from '../../rules/verbs';
+import { hasVerb, isHarmful, isPinned, spins, substitutable } from '../../rules/verbs';
 import type { Card } from './cards';
 import { pairsMoved } from './groundPlay';
 import { movesFor } from './pairMoves';
@@ -41,15 +40,6 @@ export function substitutionsReady(fighters: readonly PlanFighter[]): PlanFighte
 
 type JutsuCard = Extract<Card, { kind: 'jutsu' }>;
 
-/**
- * Where a move technique would take this fighter, or null when it isn't one: where it names, else
- * where their kit leans (the fighter model's `lean`, read here from `homeBand` itself because the
- * model, which weighs cards, sits above footwork).
- */
-export function moveDestination(fighter: PlanFighter, t: CombatTechnique): RangeBand | null {
-  return moveGoal(t, homeBand(fighter));
-}
-
 /** Lines that say the mover moved: `pairsMoved` tells them only where a pair changed. */
 const ENTRY = claimed('{a} cross{a.es} the distance in a blink.', { moved: 'a' });
 const FLICKER_IN = claimed('{a} {a.is} suddenly right in close.', { moved: 'a' });
@@ -65,9 +55,10 @@ const toldWith = (template: Claimed, cast: Cast) =>
  * A move puts its user at the distance it takes them to from the foe they go for (else the foe
  * they face); other foes keep theirs (`pairMoves.ts`).
  */
-export function move(round: Round, { actor, target }: Mover, t: CombatTechnique): Round {
+export function move(round: Round, mover: Mover, t: CombatTechnique): Round {
+  const { actor, target } = mover;
   if (isPinned(actor)) return say(round, tell('{a} strain{a.s} against the hold.', { a: actor }));
-  const to = moveDestination(actor, t) ?? bandOf(round, actor);
+  const to = mover.to ?? bandOf(round, actor);
   const where = RANGE_LABEL[to].toLowerCase();
   // An entry carries its user in to strike; a body flicker simply puts them there.
   const told = isHarmful(t)
@@ -82,6 +73,11 @@ export function move(round: Round, { actor, target }: Mover, t: CombatTechnique)
 interface Mover {
   readonly actor: PlanFighter;
   readonly target: PlanFighter | undefined;
+  /**
+   * Where the move takes them (`landsAt` in `goal.ts`: where it names, else where they make for;
+   * the model sits above footwork), or null to stay where they stand.
+   */
+  readonly to: RangeBand | null;
 }
 
 const SPUN = '{t} spin{t.s} in place and turn{t.s} {a.poss} {what} aside.';
