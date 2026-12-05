@@ -2,9 +2,11 @@ import type { CombatantSetup, CombatTechnique } from '../../contract';
 import { defaultLoadout, defaultReadiness } from './defaults';
 import { empowerSelf } from './empower';
 import { fighterModel } from './fighterModel';
+import { landsAt } from './goal';
+import { withSetUps } from './legacy';
 import { identityOf } from './mind';
 import { plannedPlay } from './priority';
-import { initialFighters, type PlanFighter, type Round } from './state';
+import { initialFighters, type PlanFighter, type PlanState, type Round } from './state';
 import { cardWorth } from './worth';
 
 /**
@@ -122,6 +124,33 @@ describe('the fighter model', () => {
     });
   });
 
+  it('lands a move that names nowhere at the home it reads, not the lean', () => {
+    // An archer's kit leans far, but the one blow worth throwing is up close: home is close, and
+    // a body flicker with nowhere named took them far, away from it, before footwork read the home.
+    const smash: CombatTechnique = {
+      id: 'smash',
+      name: 'Smash',
+      discipline: 'taijutsu',
+      reach: ['close'],
+      effects: [{ verb: 'damage', power: 40 }],
+      chakraCost: 8,
+      rank: 'C',
+    };
+    const flicker: CombatTechnique = {
+      id: 'flicker',
+      name: 'Flicker',
+      discipline: 'ninjutsu',
+      effects: [{ verb: 'move', power: 6 }],
+      chakraCost: 4,
+      rank: 'E',
+    };
+    const [hero] = fighters({ traits: ['archer'], techniques: [smash, shuriken, flicker] });
+    const model = fighterModel(hero!);
+    expect(model.lean).toBe('far');
+    expect(model.home).toBe('close');
+    expect(landsAt(hero!, flicker)).toBe('close');
+  });
+
   it('weighs every effect of a card, not its first: the flurry that seals and drains leads', () => {
     const [hero] = fighters();
     const model = fighterModel(hero!);
@@ -195,6 +224,19 @@ describe('the fighter model', () => {
     expect(lifted.attributes).not.toEqual(hero!.attributes);
     const reloaded = JSON.parse(JSON.stringify(lifted)) as PlanFighter; // a fresh kit array
     expect(fighterModel(reloaded)).toEqual(fresh);
+  });
+
+  it('holds for a fighter from a fight saved before the body as set up was kept', () => {
+    const [hero, foe] = fighters();
+    const fresh = fighterModel(hero!);
+    // As a fight saved before `setUp` comes back: no set-up body on anyone.
+    const { setUp: _kept, ...saved } = JSON.parse(JSON.stringify(hero)) as PlanFighter; // a save
+    const old = { phase: 'loadout', fighters: [saved, foe!] } as unknown as PlanState; // a save
+    const loaded = withSetUps(old).fighters[0]!;
+    expect(loaded.setUp).toEqual({ attributes: hero!.attributes, perks: hero!.perks });
+    // Lifted by an empower once loaded, they are who they were when the fight came back.
+    const lifted = { ...loaded, attributes: { ...attributes, ninjutsu: 40, taijutsu: 4 } };
+    expect(fighterModel(lifted)).toEqual(fresh);
   });
 
   it('reads what a card does, never the risk of the equal crowding its seals', () => {

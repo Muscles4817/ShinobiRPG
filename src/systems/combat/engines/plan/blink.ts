@@ -5,9 +5,9 @@ import { isPinned } from '../../rules/verbs';
 import { tell } from '../../rules/telling';
 import { isFootwork, type Card } from './cards';
 import { bandOf, facing, withMoves } from './distance';
-import { moveDestination } from './footwork';
 import { movesFor } from './pairMoves';
 import { isEntry } from './attacking';
+import { landsAt } from './goal';
 import { fighterIn, say, type PlanFighter, type Round } from './state';
 
 /**
@@ -44,12 +44,12 @@ export function blinksReady(fighters: readonly PlanFighter[], opening: boolean):
 function goalOf(actor: PlanFighter, card: Card, at: RangeBand): RangeBand | null {
   // An entry's way in is footwork too: they blink in, then strike from there.
   if (card.kind === 'jutsu' && isEntry(actor, card, at)) {
-    return moveDestination(actor, card.technique);
+    return landsAt(actor, card.technique);
   }
   if (!isFootwork(card)) return null;
   if (actor.keepAt && actor.keepAt !== at) return actor.keepAt;
   if (card.kind === 'step') return card.direction === 'in' ? stepIn(at) : stepBack(at);
-  return card.kind === 'jutsu' ? moveDestination(actor, card.technique) : null;
+  return card.kind === 'jutsu' ? landsAt(actor, card.technique) : null;
 }
 
 /**

@@ -118,6 +118,8 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 75,
+    // "thread" in its words is not how it reaches.
+    tags: { delivery: ['along-ground'] },
   },
   {
     id: 'shadow-imitation-shuriken',
@@ -160,6 +162,8 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 110,
+    // "slap" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'mind-clone-switch',

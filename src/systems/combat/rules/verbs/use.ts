@@ -10,6 +10,7 @@ import type { CombatAttributes, CombatTechnique } from '../../contract';
 import type { CombatGear } from '../../gearContract';
 import { focusDrive } from '../focus';
 import { weaponArt } from '../mastery';
+import { isThrownSteel, techniqueThrowPower } from '../throws';
 import { profileOf } from './profiles';
 
 /**
@@ -55,8 +56,13 @@ function bindBreaker(attributes: CombatAttributes, discipline: Discipline): numb
   }
 }
 
-/** The art behind a technique: a blade art is fought at the mastery of the weapon in hand. */
-function artOf(fighter: Fighter, discipline: Discipline): number {
+/**
+ * The art behind a technique: steel thrown by hand is the throw, whatever art it is filed under
+ * (`throws.ts`), and a blade art is fought at the mastery of the weapon in hand.
+ */
+function artOf(fighter: Fighter, technique: CombatTechnique): number {
+  if (isThrownSteel(technique)) return techniqueThrowPower(fighter);
+  const discipline = technique.discipline;
   const held = fighter.gear?.held;
   if (discipline === 'kenjutsu' && held) return weaponArt(fighter, held.weaponClass);
   const { attributes } = fighter;
@@ -70,7 +76,7 @@ function artOf(fighter: Fighter, discipline: Discipline): number {
 
 function statValue(fighter: Fighter, stat: ScalingStat, technique: CombatTechnique): number {
   const { attributes } = fighter;
-  if (stat === 'art') return artOf(fighter, technique.discipline);
+  if (stat === 'art') return artOf(fighter, technique);
   if (stat === 'guard') {
     return technique.discipline === 'genjutsu' ? mindGuard(attributes) : attributes.perception;
   }
@@ -125,11 +131,6 @@ export function isHindering(technique: CombatTechnique): boolean {
   return technique.effects.some(
     (e) => e.verb === 'daze' || e.verb === 'seal' || e.verb === 'confuse' || e.verb === 'pin',
   );
-}
-
-/** Aimed at a foe (it hurts or hinders), rather than only at the user. */
-export function isHarmful(technique: CombatTechnique): boolean {
-  return technique.effects.some((e) => profileOf(e).aim === 'foe');
 }
 
 /**

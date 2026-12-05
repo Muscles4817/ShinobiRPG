@@ -8,6 +8,7 @@ import { canDaze, dazeIn } from './daze';
 import { blowWord } from './scene';
 import { RUSH_SCALE } from './rushing';
 import { fighterIn, patch, say, type PlanFighter, type Round } from './state';
+import { turnGoesOn } from './turnGoesOn';
 import { plainApproach } from '../../rules/tags';
 
 /**
@@ -101,9 +102,11 @@ function attackLands(round: Round, turn: Turn, { attack, thrown, light }: Landin
   );
   const after = blows.reduce((now, blow) => {
     const struck = fighterIn(now, target.id);
-    if (!struck || !alive(struck)) return now;
+    if (!struck || !alive(struck) || !turnGoesOn(now, actor.id)) return now;
     return react(now, { attacker: actor, target: struck, blow, rng });
   }, round);
+  // Felled by what met the blow (a riposte), its maker's turn is over.
+  if (!turnGoesOn(after, actor.id)) return after;
   const damage = landed(target, after);
   if (damage <= 0) return after;
   const dazed = dazeOnHit(after, turn, attack.daze);

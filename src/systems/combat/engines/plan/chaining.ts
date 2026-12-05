@@ -11,6 +11,7 @@ import { useJutsu } from './jutsu';
 import { jutsu, strikeScore, styleArt } from './repertoire';
 import { opponentsOf, type Turn } from './senses';
 import { fighterIn, say, type PlanFighter, type Round } from './state';
+import { turnGoesOn } from './turnGoesOn';
 import { momentOf } from './voice';
 
 /**
@@ -122,7 +123,7 @@ export function followThrough(
   for (const link of follow) {
     const actor = fighterIn(now, turn.actor.id);
     const target = targetId === undefined ? undefined : fighterIn(now, targetId);
-    if (!actor || !target || !alive(actor) || !alive(target)) return now;
+    if (!actor || !target || !turnGoesOn(now, actor.id) || !alive(target)) return now;
     const why = breakOf({ prev, now, actor, target }, link);
     if (why) return say(now, breakLine(momentOf(now, actor.id), { actor, target }, why));
     [prev, now] = [now, useJutsu(now, { actor, target, rng: turn.rng, linked: true }, link)];

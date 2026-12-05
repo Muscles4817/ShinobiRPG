@@ -59,8 +59,8 @@ export function mindsMark(
 }
 
 const RAISED_LINE = '{b} stir{b.s} where {b.they} fell and stand{b.s} up again.';
-const SEALED_LINE = 'The seal on {b} holds, and {b.they} stay{b.s} down.';
-const BODIES_DROP_LINE = 'With {s} down, {b} drop{b.s} where {b.they} stand{b.s}.';
+const SEALED_LINE = 'The seal on {b} holds, and {b.they} stay{b.ps} down.';
+const BODIES_DROP_LINE = 'With {s} down, {b} drop{b.s} where {b.they} stand{b.ps}.';
 const SOURCE_YIELDS_LINE = 'With nothing left to fight with, {s} give{s.s} up the fight.';
 
 function raised(round: Round, raiser: PlanFighter, body: PlanFighter): Round {

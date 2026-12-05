@@ -11,6 +11,8 @@ export const ROSTER_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 70,
+    // "eyes" in its words is not how it reaches.
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'moth-needle',
@@ -24,6 +26,8 @@ export const ROSTER_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 4,
     rank: 'D',
     difficulty: 50,
+    // Steel thrown by hand: its damage and aim go by the throw (`rules/throws.ts`).
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'pitch-snare',

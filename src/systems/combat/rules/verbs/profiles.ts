@@ -67,6 +67,11 @@ export const VERB_PROFILES: Readonly<Record<Verb, VerbProfile>> = {
   shroud: { aim: 'self', drive: ['art'], resist: [] },
 };
 
+/** Aimed at a foe (it hurts or hinders), rather than only at the user. */
+export function isHarmful(technique: { readonly effects: readonly TechniqueEffect[] }): boolean {
+  return technique.effects.some((e) => profileOf(e).aim === 'foe');
+}
+
 /** The profile an effect scales by: its verb's, with the effect's own overrides on top. */
 export function profileOf(effect: TechniqueEffect): VerbProfile {
   const base = VERB_PROFILES[effect.verb];

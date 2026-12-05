@@ -11,8 +11,8 @@ import { sizedBody } from './sizing';
 export type SetUpBody = Pick<Body, 'attributes' | 'perks'>;
 
 export interface SetUpMemory {
-  /** The body as the fight set it up; absent in fights saved before: as it is now. */
-  readonly setUp?: SetUpBody;
+  /** The body as the fight set it up (a fight saved before it is given it as it stood, `withSetUps`). */
+  readonly setUp: SetUpBody;
 }
 
 /** A body as it comes into the fight: sized (`sizing.ts`), and kept as it was set up. */

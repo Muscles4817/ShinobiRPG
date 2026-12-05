@@ -70,9 +70,9 @@ interface Attack {
   readonly band: RangeBand;
 }
 
-/** Every attack Neji makes in one watched bout, and the distance he made it from. */
-function attacksIn(foe: string, seed: number): Attack[] {
-  const made = createVersus(naruto, { side: ['person:neji'], foes: [foe], seed, watch: true });
+/** Every attack a fighter (Neji unless named) makes in one watched bout, and from where. */
+function attacksIn(foe: string, seed: number, who = 'person:neji'): Attack[] {
+  const made = createVersus(naruto, { side: [who], foes: [foe], seed, watch: true });
   if (!made.ok) throw new Error(made.error);
   const engine = naruto.engines[0]!;
   const rng = createRng(seed);
@@ -117,6 +117,46 @@ describe('Neji in a bout', () => {
       `Neji: ${all.length} attacks; close ${share((a) => a.band === 'close').toFixed(2)}, ` +
         `Gentle Fist ${share(gentle).toFixed(2)}, ` +
         `shuriken ${share((a) => a.card === 'jutsu:shuriken-jutsu').toFixed(2)}`,
+    );
+  });
+});
+
+/**
+ * Other signature fighters, one close and one who fights from mid, each against a fair foe: each
+ * makes most of their attacks from where their model says they fight, and most with the art they
+ * are known by. Rock Lee's is his taijutsu (his style plays as his strike, `repertoire.ts`);
+ * Gaara's his sand, read from what each technique spends or draws (`dustCost`, `dustDraw`).
+ */
+const KNOWN = [
+  { who: 'person:lee', foe: 'person:neji', home: 'close', art: 'taijutsu' },
+  { who: 'person:gaara', foe: 'person:lee', home: 'mid', art: 'sand' },
+] as const;
+const KNOWN_SEEDS = [1, 2] as const;
+
+describe.each(KNOWN)('$who in a bout', ({ who, foe, home, art }) => {
+  const made = createVersus(naruto, { side: [who], foes: [foe], seed: 1 });
+  if (!made.ok) throw new Error(made.error);
+  const self = decode(made.value.combat!).fighters.find((f) => f.isPlayer)!;
+  const all = KNOWN_SEEDS.flatMap((seed) => attacksIn(foe, seed, who));
+  const known = (a: Attack): boolean => {
+    if (a.card === 'strike') return art === 'taijutsu';
+    if (!a.card.startsWith('jutsu:')) return false;
+    const t = technique(self, a.card.slice(6));
+    if (art === 'sand') return (t.dustCost ?? 0) > 0 || (t.dustDraw ?? 0) > 0;
+    return t.discipline === 'taijutsu';
+  };
+  const share = (test: (a: Attack) => boolean) => all.filter(test).length / all.length;
+
+  it('is read as fighting where they are known to, and fights there', () => {
+    expect(fighterModel(self).home).toBe(home);
+    expect(share((a) => a.band === home)).toBeGreaterThan(MOST);
+  });
+
+  it('fights with the art they are known by', () => {
+    expect(share(known)).toBeGreaterThan(MOST);
+    console.warn(
+      `${who}: ${all.length} attacks; at ${home} ${share((a) => a.band === home).toFixed(2)}, ` +
+        `by their ${art} ${share(known).toFixed(2)}`,
     );
   });
 });

@@ -7,7 +7,8 @@ import type { CombatantSetup, CombatTechnique } from '../../contract';
 import { raiseField } from '../../rules/verbs';
 import { cardsFor, playable, reactionsFor } from './cards';
 import { createPlanEngine } from './engine';
-import { moveDestination, substitutionsReady } from './footwork';
+import { substitutionsReady } from './footwork';
+import { landsAt } from './goal';
 import { defaultReactions } from './readiness';
 import { footworkTowards, makingFor } from './stepping';
 import { useJutsu } from './jutsu';
@@ -238,7 +239,7 @@ describe('plan & watch verbs: move', () => {
     expect(
       cardsFor(flickering, 'far').some((c) => c.kind === 'jutsu' && c.technique === flicker),
     ).toBe(false);
-    const home = moveDestination(flickering, flicker)!;
+    const home = landsAt(flickering, flicker)!;
     expect(footworkTowards(flickering, 'far', home)).toEqual({
       kind: 'jutsu',
       technique: flicker,

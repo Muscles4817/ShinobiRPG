@@ -28,6 +28,8 @@ export const SEVEN_WICKS: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'B',
     difficulty: 105,
+    // A blow "thrown" is still a blow.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'marrow-wick',

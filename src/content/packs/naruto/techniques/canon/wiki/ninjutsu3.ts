@@ -22,6 +22,8 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    // "ring" in its words is not how it reaches.
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'flame-bullet',
@@ -147,6 +149,8 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     oncePerFight: true,
+    // "throws" in its words is not how it reaches.
+    tags: { delivery: ['charge'] },
   },
   {
     id: 'kakuan-bliss-hands',
@@ -200,6 +204,8 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     dustCost: 40,
     rank: 'S',
     difficulty: 175,
+    // "sand" in its words is not how it reaches.
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'jet-booster-jump',
@@ -243,5 +249,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    // "around them" in its words is not how it reaches.
+    tags: { delivery: ['breath'] },
   },
 ];

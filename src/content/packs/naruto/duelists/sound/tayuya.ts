@@ -69,6 +69,8 @@ export const TAYUYA_ARTS: readonly TechniqueDef[] = [
     chakraCost: 4,
     rank: 'C',
     difficulty: 70,
+    // "flute" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
 ];
 

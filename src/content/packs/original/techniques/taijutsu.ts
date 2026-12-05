@@ -33,6 +33,8 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'D',
     difficulty: 55,
+    // "bell" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'crescent-drop',

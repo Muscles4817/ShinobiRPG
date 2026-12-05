@@ -16,6 +16,7 @@ import { isDazed } from './daze';
 import { swarmPower, swarmStruck } from './swarm';
 import { dustLanded, dustPower, dustStruck } from './dust';
 import { fighterIn, say, type PlanFighter, type Round } from './state';
+import { turnGoesOn } from './turnGoesOn';
 import { approachOf } from '../../rules/tags';
 
 /**
@@ -72,11 +73,11 @@ function blowsFor(aimed: Aimed, use: Wounding, { scale, kills }: Force): Blow[] 
   );
 }
 
-/** Each blow in turn, while the target still stands. */
+/** Each blow in turn, while the target and its maker still stand. */
 function strike(round: Round, aimed: Aimed, blows: readonly Blow[]): Round {
   return blows.reduce((now, blow) => {
     const target = fighterIn(now, aimed.target.id);
-    if (!target || !alive(target)) return now;
+    if (!target || !alive(target) || !turnGoesOn(now, aimed.actor.id)) return now;
     return react(now, { attacker: aimed.actor, target, blow, rng: aimed.rng });
   }, round);
 }
@@ -100,6 +101,8 @@ export function damage(round: Round, aimed: Aimed, use: Wounding): Round {
   const hit = strike(round, aimed, blowsFor(aimed, use, { scale, kills }));
   const after = fighterIn(hit, target.id)?.health ?? target.health;
   const landed = after !== target.health;
+  // Felled by what met it (a riposte), its maker's turn is over: nothing more of it is told.
+  if (!turnGoesOn(hit, actor.id)) return hit;
   const told = landed && combo ? say(hit, combo.line) : hit;
   if (!landed) return told;
   const dealt = target.health - after;

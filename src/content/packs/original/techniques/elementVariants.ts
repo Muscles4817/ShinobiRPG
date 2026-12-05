@@ -66,6 +66,8 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'fire', control: 'C' },
     difficulty: 140,
+    // "breath" in its words is not how it reaches.
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'canal-whip',
@@ -141,6 +143,8 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'D',
     difficulty: 60,
+    // "thrown" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'quarry-spikes',
@@ -186,6 +190,8 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 55,
+    // "sing" in its words is not how it reaches.
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'kite-string-blades',
@@ -293,5 +299,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'lightning', control: 'B' },
     difficulty: 145,
+    // "charge" in its words is not how it reaches.
+    tags: { delivery: ['from-above'] },
   },
 ];

@@ -1,6 +1,15 @@
 import type { CombatantSetup, CombatTechnique } from '../../contract';
 import { keepTryingOptions } from './keepTryingTable';
-import { GIVE_UP_AFTER, givenUp, noteLostSteps, suggestedKeepTrying, triesNow } from './keepTrying';
+import {
+  GIVE_UP_AFTER,
+  givenUp,
+  noteLostSteps,
+  stillPlayed,
+  suggestedKeepTrying,
+  triesNow,
+} from './keepTrying';
+import { goalOf } from './goal';
+import { improvise, makingFor } from './stepping';
 import { initialFighters, plainSlots, type PlanFighter } from './state';
 
 /** How hard to keep trying to get where you fight: the three ways, and the one suggested. */
@@ -53,7 +62,7 @@ describe('keeping trying', () => {
   });
 
   it('tries by the way chosen', () => {
-    const at = { exchange: 1, foes: [foe!] };
+    const at = { exchange: 1, foes: [foe!], band: 'close' as const };
     expect(triesNow(wanting({ keepTrying: 'always' }), { ...at, odds: 0.1 })).toBe(true);
     expect(triesNow(wanting({ keepTrying: 'odds' }), { ...at, odds: 0.3 })).toBe(false);
     expect(triesNow(wanting({ keepTrying: 'odds' }), { ...at, odds: 0.6 })).toBe(true);
@@ -112,6 +121,9 @@ describe('giving up on getting there', () => {
     expect(givenUp(lose(lose(closer())), 'far')).toBe(false);
     expect(givenUp(lost, 'far')).toBe(true);
     expect(triesNow(lost, at)).toBe(false);
+    // Instinct asks the same: it makes for there no more from here (`makingFor`).
+    expect(makingFor(lose(lose(closer())), 'far')).toEqual(stepIn);
+    expect(makingFor(lost, 'far')).toBeNull();
     // Moved elsewhere by the fight, it is a new situation: they try again.
     expect(triesNow(lost, { ...at, band: 'mid' })).toBe(true);
     // Their own choice to keep trying every exchange is kept to.
@@ -149,6 +161,26 @@ describe('giving up on getting there', () => {
     expect(lose(replanned).lostSteps).toEqual({ count: 1, at: 'far', goal: 'mid' });
   });
 
+  it('gives up on the home their model reads as on one their plan sets: one goal', () => {
+    // Bug: with no distance set, the step home improvised for want of anything slotted asked
+    // whether they had given up, but lost steps were counted only towards a set distance, so
+    // they never had: a fighter kited at far stepped in, and lost, every exchange.
+    const kick: CombatTechnique = {
+      id: 'kick',
+      name: 'Kick',
+      discipline: 'taijutsu',
+      effects: [{ verb: 'damage', power: 12 }],
+      chakraCost: 3,
+    };
+    const { keepAt: _set, ...unset } = closer({ techniques: [kick, shuriken] });
+    expect(goalOf(unset)).toEqual({ band: 'close', set: false });
+    const lost = lose(lose(lose(unset)));
+    expect(lost.lostSteps).toEqual({ count: 3, at: 'far', goal: 'close' });
+    expect(givenUp(lost, 'far')).toBe(true);
+    expect(improvise(lose(lose(unset)), 'far')).toEqual(stepIn);
+    expect(improvise(lost, 'far')).not.toEqual(stepIn);
+  });
+
   it('counts an entry stopped by a hold-off as a try lost', () => {
     const kick: CombatTechnique = {
       id: 'kick',
@@ -171,5 +203,13 @@ describe('giving up on getting there', () => {
       },
     );
     expect(charged.lostSteps).toEqual({ count: 1, at: 'mid', goal: 'close' });
+    // Given up on getting in from there, they charge no more than they step.
+    const lostAtMid = (f: PlanFighter) =>
+      noteLostSteps(f, { kind: 'jutsu', technique: kick }, { band: 'mid', moved: false });
+    const midShuriken = { close: [], mid: plainSlots(['jutsu:shuriken']), far: [] };
+    const gaveUp = lostAtMid(lostAtMid(lostAtMid(closer({ ...charger, loadout: midShuriken }))));
+    expect(givenUp(gaveUp, 'mid')).toBe(true);
+    expect(stillPlayed(gaveUp, { kind: 'jutsu', technique: kick }, 'mid')).toBe(false);
+    expect(stillPlayed(gaveUp, { kind: 'jutsu', technique: shuriken }, 'mid')).toBe(true);
   });
 });

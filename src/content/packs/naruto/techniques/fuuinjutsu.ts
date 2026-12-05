@@ -41,6 +41,8 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 50,
+    // "underfoot" in its words is not how it reaches.
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'smoke-tag',
@@ -71,6 +73,8 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 75,
+    // "ground" in its words is not how it reaches.
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'evil-sealing-method',
@@ -84,6 +88,8 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'A',
     difficulty: 135,
+    // "ring" in its words is not how it reaches.
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'chain-detonation',
@@ -97,6 +103,8 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 80,
+    // "chain" in its words is not how it reaches.
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'four-violet-flames',
@@ -137,6 +145,8 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 115,
+    // "tree" in its words is not how it reaches.
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'eight-trigrams-seal',

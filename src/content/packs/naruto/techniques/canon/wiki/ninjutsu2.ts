@@ -146,6 +146,8 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    // "earth" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'subterranean-voyage',
@@ -237,5 +239,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    // "song" in its words is not how it reaches.
+    tags: { delivery: ['breath'] },
   },
 ];

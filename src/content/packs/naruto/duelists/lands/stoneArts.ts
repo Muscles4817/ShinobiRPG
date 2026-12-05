@@ -170,5 +170,7 @@ export const STONE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'A',
     difficulty: 135,
+    // A blow "thrown" is still a blow.
+    tags: { delivery: ['strike'] },
   },
 ];

@@ -27,6 +27,8 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 110,
+    // "shadow" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'two-thousand-combo',
@@ -55,6 +57,8 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 135,
+    // "ring" in its words is not how it reaches.
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'clone-body-blow',
@@ -70,6 +74,8 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 135,
+    // "shadow" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'harem-technique',
@@ -84,6 +90,8 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 135,
+    // "shadow" in its words is not how it reaches.
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'shuriken-shadow-clone',
@@ -96,6 +104,8 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 135,
+    // "shadow" in its words is not how it reaches.
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'spiralling-serial-spheres',
@@ -169,6 +179,8 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'C',
     difficulty: 85,
+    // "kunai" in its words is not how it reaches.
+    tags: { delivery: ['body'] },
   },
   {
     id: 'parachute',
