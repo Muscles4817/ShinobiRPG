@@ -96,7 +96,7 @@ export function pin(round: Round, { actor, target }: Aim, use: EffectUse<'pin'>)
 
 export function drain(round: Round, { actor, target }: Aim, use: EffectUse<'drain'>): Round {
   if (use.effect.will) return drainWill(round, { actor, target }, use);
-  const taken = Math.min(target.chakra, drainAmount(actor, target, use, driveWith(actor, use)));
+  const taken = Math.min(target.chakra, drainAmount(target, use, driveWith(actor, use)));
   if (taken <= 0) return say(round, tell('{t} {t.has} no chakra left to draw.', { t: target }));
   const drained = patch(round.fighters, target.id, { chakra: target.chakra - taken });
   if (!use.effect.absorb) {
@@ -132,7 +132,7 @@ function withAntidoteOn(target: PlanFighter, list: readonly Affliction[]): Affli
 }
 
 export function afflict(round: Round, { actor, target }: Aim, use: EffectUse<'afflict'>): Round {
-  const fresh = afflictionFrom(actor, target, use, driveWith(actor, use));
+  const fresh = afflictionFrom(target, use, driveWith(actor, use));
   const afflictions = withAntidoteOn(target, afflicted(target.afflictions ?? [], fresh));
   const sapping = fresh.harm === 'poison' && !target.sapped;
   const sapped = sapping ? poisonSap(target.attributes) : undefined;

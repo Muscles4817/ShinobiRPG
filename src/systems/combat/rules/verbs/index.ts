@@ -8,11 +8,13 @@ export {
   isHarmful,
   isHindering,
   isWounding,
+  isWoundingEffect,
   landingUse,
   primaryEffect,
   resistOf,
   techniquePower,
   harmPower,
+  peakPower,
   type EffectUse,
 } from './use';
 export { upgradeTechnique } from './legacy';

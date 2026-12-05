@@ -4,6 +4,7 @@ import { type TechniqueEffect, type Verb } from '@/systems/techniques';
 import type { CombatTechnique, RangeBand } from '../../contract';
 import { conditionResist } from '../../rules/avoidance';
 import { BLOW_DAMAGE, techniqueDamage } from '../../rules/damage';
+import { isWoundingEffect } from '../../rules/verbs';
 import { attackKindOf } from '../../rules/kit';
 import { strikeWith, throwWith } from '../../rules/weapons';
 import { avoidOdds, blowSkill, techniqueIncoming } from './avoid';
@@ -44,11 +45,6 @@ function sketch(fighters: readonly PlanFighter[], band: RangeBand): Round {
   return { number: 1, fighters: [...fighters], range: band, story: [], seen: {}, intents: {} };
 }
 
-/** Whether an effect takes health. */
-function wounds(e: TechniqueEffect): boolean {
-  return e.verb === 'damage' || e.verb === 'area' || e.verb === 'break';
-}
-
 /** What one effect is worth if it reaches its target. */
 function effectWorth(
   self: PlanFighter,
@@ -76,7 +72,9 @@ function techniqueWorth(
   if (!incoming) return 0;
   const reaches = 1 - avoidOdds(round, incoming);
   const worths = t.effects.map((e) => ({ e, worth: effectWorth(self, foe, t, e) }));
-  const dealt = worths.filter(({ e }) => wounds(e)).reduce((sum, { worth }) => sum + worth, 0);
+  const dealt = worths
+    .filter(({ e }) => isWoundingEffect(e))
+    .reduce((sum, { worth }) => sum + worth, 0);
   const hurts = worths.reduce((sum, { worth }) => sum + worth, 0);
   const does = hurts + hiveToll(foe, t, dealt) * WHOLE_HIVE_WORTH;
   const { pool, amount } = effortOf(self, t);

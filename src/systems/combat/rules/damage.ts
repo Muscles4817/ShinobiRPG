@@ -1,11 +1,10 @@
 import { clamp } from '@/core';
 import { STAT_GRADES, type StatGrade } from '@/systems/stats';
-import { type EffectOf, type TechniqueEffect } from '@/systems/techniques';
 
 import type { BodySize, CombatAttributes, CombatantSetup, CombatTechnique } from '../contract';
 import type { CombatGear } from '../gearContract';
 import { elementMultiplier } from './elements';
-import { driveOf, toughnessKept, type EffectUse } from './verbs';
+import { driveOf, isWoundingEffect, toughnessKept, type EffectUse } from './verbs';
 import { sizeOf, sizeToughness } from './size';
 import { catchScale, tagsOf } from './tags';
 import { isThrownSteel, techniqueThrowPower } from './throws';
@@ -217,10 +216,6 @@ export function healAmount(user: Rated, use: EffectUse<'heal'>): number {
 
 /** Health every human has (`MAX_HEALTH`), for reads against an equal. */
 const EQUAL_HEALTH = 100;
-
-function isWoundingEffect(e: TechniqueEffect): e is EffectOf<'damage' | 'area' | 'break'> {
-  return e.verb === 'damage' || e.verb === 'area' || e.verb === 'break';
-}
 
 /**
  * The share of an equal's health one use of a technique takes (a copy of the fighter, the

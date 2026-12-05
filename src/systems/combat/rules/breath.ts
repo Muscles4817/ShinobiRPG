@@ -4,6 +4,7 @@ import type { Verb } from '@/systems/techniques';
 import type { CombatantSetup, CombatTechnique } from '../contract';
 import { chakraCost } from './body';
 import { areaCostScale } from './chakra';
+import { isBodyArt, plainBodyArt, type BodyArt } from './bodyArts';
 import { unstableCostScale } from './unstable';
 
 /**
@@ -14,9 +15,7 @@ import { unstableCostScale } from './unstable';
  * moulds chakra (an element, a Gate, a drain or a seal) still costs chakra.
  */
 
-/** The arts worked by the body (and the weapon in its hand), not moulded: their moves cost breath. */
-export const BODY_ARTS = ['taijutsu', 'kenjutsu'] as const;
-export type BodyArt = (typeof BODY_ARTS)[number];
+export { BODY_ARTS, isBodyArt, plainBodyArt, type BodyArt } from './bodyArts';
 
 /** What a body move may do: strike, throw, hold, move and wait for an opening… */
 const STRIKING_VERBS: readonly Verb[] = [
@@ -34,11 +33,6 @@ const BODY_VERBS: Readonly<Record<BodyArt, ReadonlySet<Verb>>> = {
   taijutsu: new Set(STRIKING_VERBS),
   kenjutsu: new Set<Verb>([...STRIKING_VERBS, 'afflict']),
 };
-
-/** Whether an art is one the body works (taijutsu, or kenjutsu's weapon forms). */
-export function isBodyArt(art: string): art is BodyArt {
-  return (BODY_ARTS as readonly string[]).includes(art);
-}
 
 /** Breath everyone has… */
 const BREATH_BASE = 10;
@@ -60,9 +54,8 @@ type Effortful = Pick<CombatTechnique, 'discipline' | 'chakraCost' | 'effects'> 
  * breath rather than chakra.
  */
 export function isBodyMove(t: Effortful): boolean {
+  if (!plainBodyArt(t) || t.needsOpen !== undefined) return false;
   const art = t.discipline;
-  if (!isBodyArt(art) || t.moulded || t.element !== undefined) return false;
-  if (t.needsOpen !== undefined) return false;
   return t.effects.every((e) => BODY_VERBS[art].has(e.verb));
 }
 

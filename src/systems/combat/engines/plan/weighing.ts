@@ -3,7 +3,7 @@ import type { Rng } from '@/core';
 import type { CombatTechnique } from '../../contract';
 
 import { repeatWeight } from '../../rules/familiarity';
-import { harmPower } from '../../rules/verbs';
+import { harmPower, peakPower } from '../../rules/verbs';
 import { beats, seenDefence, walksInto } from './adapt';
 import { cardId, isOffence, type Card } from './cards';
 import { beatsWeight, readsInTheMoment, worthSharpness } from './judgement';
@@ -46,7 +46,7 @@ export interface Weighed {
  */
 function pullOf(technique: CombatTechnique): number {
   const harm = harmPower(technique);
-  return harm > 0 ? harm : Math.max(0, ...technique.effects.map((e) => e.power));
+  return harm > 0 ? harm : peakPower(technique);
 }
 
 function baseWeight(card: Card): number {

@@ -6,6 +6,7 @@ import {
   type CombatWeapon,
   type WeaponClass,
 } from '../gearContract';
+import { plainBodyArt } from './bodyArts';
 import { weaponArt } from './mastery';
 import { readDelivery } from './tags';
 import { driveOf, type EffectUse } from './verbs';
@@ -44,8 +45,17 @@ export function thrownWeapon(f: Armed): CombatWeapon | null {
  * like any other. Read on every hit, so it reads the delivery and nothing else.
  */
 export function isThrownSteel(t: CombatTechnique): boolean {
-  const bodyArt = t.discipline === 'taijutsu' || t.discipline === 'kenjutsu';
-  if (!bodyArt || t.moulded === true || t.element !== undefined) return false;
+  const known = THROWN.get(t);
+  if (known !== undefined) return known;
+  const thrown = plainBodyArt(t) && throwsSteel(t);
+  THROWN.set(t, thrown);
+  return thrown;
+}
+
+/** Techniques are never changed once made, so each is read once. */
+const THROWN = new WeakMap<CombatTechnique, boolean>();
+
+function throwsSteel(t: CombatTechnique): boolean {
   const written = t.tags?.delivery;
   if (written !== undefined) return written[0] === 'thrown';
   const read = readDelivery(t);

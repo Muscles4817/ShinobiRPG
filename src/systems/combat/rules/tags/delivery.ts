@@ -1,6 +1,7 @@
 import type { Delivery, Verb } from '@/systems/techniques';
 
 import type { CombatTechnique } from '../../contract';
+import { isBodyArt } from '../bodyArts';
 import { reachOf } from '../range';
 
 /**
@@ -88,13 +89,14 @@ function byVerbs(t: Tech): Delivery | null {
   return null;
 }
 
+/** The words read for a body art: all but a bare "throw" (`THROW_WORD`). */
+const BODY_ART_WORDS = WORDS.filter(([, words]) => words !== THROW_WORD);
+
 /** What the description's words say that makes sense for the art, if anything. */
 function byWords(t: Tech): Delivery | null {
   const text = `${t.name ?? ''}. ${t.description ?? ''}`;
-  const bodyArt = t.discipline === 'taijutsu' || t.discipline === 'kenjutsu';
-  const said = ([delivery, words]: (typeof WORDS)[number]) =>
-    words.test(text) && fits(t, delivery) && !(bodyArt && words === THROW_WORD);
-  return WORDS.find(said)?.[0] ?? null;
+  const read = isBodyArt(t.discipline) ? BODY_ART_WORDS : WORDS;
+  return read.find(([delivery, words]) => words.test(text) && fits(t, delivery))?.[0] ?? null;
 }
 
 /** What the art and reach suggest when nothing else does: a guess. */

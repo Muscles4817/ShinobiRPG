@@ -18,7 +18,7 @@ import {
 } from '../../rules/swarms';
 import { harmLine } from '../../rules/narration';
 import { tell } from '../../rules/telling';
-import { ABSORB_SHARE, areaSize, effectsOf } from '../../rules/verbs';
+import { ABSORB_SHARE, areaSize, effectsOf, peakPower } from '../../rules/verbs';
 import type { Hive } from './hive';
 import { fighterIn, patch, say, type PlanFighter, type Round } from './state';
 import { taken, wound } from './wound';
@@ -71,10 +71,6 @@ function unsettled(f: PlanFighter): PlanFighter {
   return rest;
 }
 
-function power(t: CombatTechnique): number {
-  return Math.max(0, ...t.effects.map((e) => e.power));
-}
-
 /** A swarm technique reached these foes: its user's insects settle on those still standing. */
 export function settleOn(
   round: Round,
@@ -86,7 +82,7 @@ export function settleOn(
   if (!host?.swarm || !t.swarmCost) return round;
   const settled = {
     hostId: host.id,
-    perExchange: settleDrain(host.swarm, power(t)),
+    perExchange: settleDrain(host.swarm, peakPower(t)),
     exchanges: SETTLE_EXCHANGES,
   };
   return foes.reduce((now, foe) => {
