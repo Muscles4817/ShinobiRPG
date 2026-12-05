@@ -28,7 +28,8 @@ function finisherOf(self: PlanFighter): CombatTechnique | null {
   const finisher =
     finisherAmong(
       self,
-      plan.filter((c) => playable(self, c)),
+      // Only a technique can be a finisher: the rest aren't asked whether they can be played.
+      plan.filter((c) => c.kind === 'jutsu' && playable(self, c)),
     )?.technique ?? null;
   FINISHERS.set(self, finisher);
   return finisher;

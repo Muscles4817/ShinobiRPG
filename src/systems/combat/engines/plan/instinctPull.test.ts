@@ -85,23 +85,14 @@ describe('what instinct reaches for', () => {
     expect(a).toBeCloseTo(b!, 5);
   });
 
-  it('finishes an open foe with the heaviest blow, not the priciest', () => {
+  it('finishes an open foe with the heaviest blow, the finisher a paced fighter keeps chakra for, not the priciest', () => {
     expect(chakraWorth(blast)).toBeGreaterThan(chakraWorth(smash));
-    const [dull, foe] = pair([blast, smash]);
-    const dazed = { ...foe, stunned: 1 };
-    const moment = { band: 'close', foe: dazed, fighters: [dull, dazed], exchange: 1 } as const;
-    const choice = chooseWhy(dull, moment, createRng(1));
-    expect(choice.why).toBe('finisher');
-    expect(choice.card).toEqual({ kind: 'jutsu', technique: smash });
-  });
-
-  it('finishes an open foe with the finisher a paced fighter keeps chakra for', () => {
     const [dull, foe] = pair([blow, blast, smash]);
     const dazed = { ...foe, stunned: 1 };
     const moment = { band: 'close', foe: dazed, fighters: [dull, dazed], exchange: 1 } as const;
     const choice = chooseWhy(dull, moment, createRng(1));
     expect(choice.why).toBe('finisher');
-    const picked = choice.card.kind === 'jutsu' ? choice.card.technique.id : null;
-    expect(picked).toBe(fighterModel(dull).finishers[0]);
+    expect(choice.card).toEqual({ kind: 'jutsu', technique: smash });
+    expect(fighterModel(dull).finishers[0]).toBe(smash.id);
   });
 });
