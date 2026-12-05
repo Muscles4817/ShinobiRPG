@@ -100,11 +100,10 @@ export function damage(round: Round, aimed: Aimed, use: Wounding): Round {
   const scale = finisherScale({ open }) * (combo?.scale ?? 1) * (boost ?? 1) * ground * pool * kill;
   const hit = strike(round, aimed, blowsFor(aimed, use, { scale, kills }));
   const after = fighterIn(hit, target.id)?.health ?? target.health;
-  const landed = after !== target.health;
-  // Felled by what met it (a riposte), its maker's turn is over: nothing more of it is told.
-  if (!turnGoesOn(hit, actor.id)) return hit;
-  const told = landed && combo ? say(hit, combo.line) : hit;
-  if (!landed) return told;
+  if (after === target.health) return hit;
+  // Felled part-way by what met it (a riposte), its maker's turn is over and its combo goes
+  // untold, but the blows that already landed did what they did to the target.
+  const told = combo && turnGoesOn(hit, actor.id) ? say(hit, combo.line) : hit;
   const dealt = target.health - after;
   const stung = swarmStruck(recordHit(told, actor, target.id, t), target.id, t, dealt);
   const felt = {
