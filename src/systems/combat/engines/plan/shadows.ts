@@ -46,6 +46,20 @@ export function shadowsOf(round: Pick<Round, 'fighters'>, makerId: string): Plan
 }
 
 /** A copy of its maker, holding its share of their chakra, with a mind and a plan of its own. */
+/**
+ * A shadow clone's kit: its maker's, but for making more of them. One array a maker's kit, so
+ * every clone of theirs shares it (and the fighter model it keys, `fighterModel.ts`).
+ */
+function shadowKit(kit: readonly CombatTechnique[]): readonly CombatTechnique[] {
+  const known = SHADOW_KITS.get(kit);
+  if (known) return known;
+  const made = kit.filter((t) => !makesShadows(t));
+  SHADOW_KITS.set(kit, made);
+  return made;
+}
+
+const SHADOW_KITS = new WeakMap<readonly CombatTechnique[], readonly CombatTechnique[]>();
+
 function copyOf(maker: PlanFighter, index: number, chakra: number): PlanFighter {
   const {
     called: _called,
@@ -72,7 +86,7 @@ function copyOf(maker: PlanFighter, index: number, chakra: number): PlanFighter 
     chakra,
     row: 'front',
     loadout: EMPTY_LOADOUT,
-    techniques: maker.techniques.filter((t) => !makesShadows(t)),
+    techniques: shadowKit(maker.techniques),
     used: [],
     uses: {},
     committed: null,

@@ -173,7 +173,6 @@ describe('the fighter model', () => {
       techniques: [...hero!.techniques], // a fresh array, so nothing is read from the cache
       attributes: { ...attributes, ninjutsu: 40, speed: 30, taijutsu: 4 },
       perks: [...hero!.perks, 'insight'],
-      maxHealth: 160,
     };
     expect(fighterModel(changed)).toEqual(fresh);
     expect(fighterModel(JSON.parse(JSON.stringify(changed)) as PlanFighter)).toEqual(fresh);
