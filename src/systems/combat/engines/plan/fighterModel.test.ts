@@ -3,9 +3,10 @@ import { defaultLoadout, defaultReadiness } from './defaults';
 import { empowerSelf } from './empower';
 import { fighterModel } from './fighterModel';
 import { landsAt } from './goal';
+import { withSetUps } from './legacy';
 import { identityOf } from './mind';
 import { plannedPlay } from './priority';
-import { initialFighters, type PlanFighter, type Round } from './state';
+import { initialFighters, type PlanFighter, type PlanState, type Round } from './state';
 import { cardWorth } from './worth';
 
 /**
@@ -223,6 +224,19 @@ describe('the fighter model', () => {
     expect(lifted.attributes).not.toEqual(hero!.attributes);
     const reloaded = JSON.parse(JSON.stringify(lifted)) as PlanFighter; // a fresh kit array
     expect(fighterModel(reloaded)).toEqual(fresh);
+  });
+
+  it('holds for a fighter from a fight saved before the body as set up was kept', () => {
+    const [hero, foe] = fighters();
+    const fresh = fighterModel(hero!);
+    // As a fight saved before `setUp` comes back: no set-up body on anyone.
+    const { setUp: _kept, ...saved } = JSON.parse(JSON.stringify(hero)) as PlanFighter; // a save
+    const old = { phase: 'loadout', fighters: [saved, foe!] } as unknown as PlanState; // a save
+    const loaded = withSetUps(old).fighters[0]!;
+    expect(loaded.setUp).toEqual({ attributes: hero!.attributes, perks: hero!.perks });
+    // Lifted by an empower once loaded, they are who they were when the fight came back.
+    const lifted = { ...loaded, attributes: { ...attributes, ninjutsu: 40, taijutsu: 4 } };
+    expect(fighterModel(lifted)).toEqual(fresh);
   });
 
   it('reads what a card does, never the risk of the equal crowding its seals', () => {

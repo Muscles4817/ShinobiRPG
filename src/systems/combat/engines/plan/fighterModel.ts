@@ -76,7 +76,7 @@ function full<P extends { readonly count: number; readonly cap: number }>(pool: 
  */
 function bodyOf(f: PlanFighter): PlanFighter {
   // As set up, never as the fight has changed them (an empower, a shroud, a sap, a Sense).
-  const { attributes, perks } = f.setUp ?? f;
+  const { attributes, perks } = f.setUp;
   const kit: PlanFighter = {
     id: f.id,
     name: f.name,
@@ -241,24 +241,19 @@ function modelFor(f: PlanFighter): FighterModel {
  * The model is a function of the kit and body alone (`bodyOf`), so keeping it changes nothing:
  * by the fighter as they stand (read many times in one choice), else by the body as set up (the
  * object a fight keeps on them, `setUpBody.ts`), their kit (the techniques array a fight gives
- * them) and the rest of the body (gear, size, pools), read afresh when any differs. A fighter
- * from a fight saved before `setUp` keys their stats and gifts in the rest.
+ * them) and the rest of the body (gear, size, pools), read afresh when any differs.
  */
 type ByKit = WeakMap<readonly CombatTechnique[], Map<string, FighterModel>>;
 const BY_FIGHTER = new WeakMap<PlanFighter, FighterModel>();
 const BY_SET_UP = new WeakMap<SetUpBody, ByKit>();
-const NOT_SET_UP: ByKit = new WeakMap();
 
 /** The rest of the body as a key: everything but the kit, and what `setUp` keys already. */
-function restOf(body: PlanFighter, setUp: boolean): string {
-  const { techniques: _kit, ...rest } = body;
-  if (!setUp) return JSON.stringify(rest);
-  const { attributes: _a, perks: _p, ...others } = rest;
+function restOf(body: PlanFighter): string {
+  const { techniques: _kit, attributes: _a, perks: _p, ...others } = body;
   return JSON.stringify(others);
 }
 
-function byKitFor(setUp: SetUpBody | undefined): ByKit {
-  if (setUp === undefined) return NOT_SET_UP;
+function byKitFor(setUp: SetUpBody): ByKit {
   const known = BY_SET_UP.get(setUp);
   if (known) return known;
   const made: ByKit = new WeakMap();
@@ -274,7 +269,7 @@ export function fighterModel(f: PlanFighter): FighterModel {
   const byKit = byKitFor(f.setUp);
   const byRest = byKit.get(f.techniques) ?? new Map<string, FighterModel>();
   byKit.set(f.techniques, byRest);
-  const key = restOf(body, f.setUp !== undefined);
+  const key = restOf(body);
   const model = byRest.get(key) ?? modelFor(body);
   byRest.set(key, model);
   BY_FIGHTER.set(f, model);

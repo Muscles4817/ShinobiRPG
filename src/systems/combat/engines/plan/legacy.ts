@@ -108,6 +108,23 @@ export function withSlots(state: PlanState): PlanState {
 }
 
 /**
+ * Fights saved before the body as set up was kept (`setUpBody.ts`) are given it as each fighter
+ * stands on load, once, so what they are (`fighterModel.ts`) holds from here on.
+ */
+export function withSetUps(state: PlanState): PlanState {
+  // Saved state may predate `setUp`; the field is checked before use.
+  const raw = state.fighters as readonly (Omit<PlanFighter, 'setUp'> & {
+    readonly setUp?: PlanFighter['setUp'];
+  })[];
+  if (raw.every((f) => f.setUp !== undefined)) return state;
+  const fighters = raw.map((f) => ({
+    ...f,
+    setUp: f.setUp ?? { attributes: f.attributes, perks: f.perks },
+  }));
+  return { ...state, fighters };
+}
+
+/**
  * Fights saved before rows stand in the formation their kits give them, as a fight started now
  * would. Runs after `withKits`, since placement reads traits.
  */

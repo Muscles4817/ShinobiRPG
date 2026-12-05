@@ -23,7 +23,7 @@ import { asRound } from './intent';
 import { foresee, withThinking } from './mind/planner/think';
 import { objectivesAfter } from './mind';
 import { announced } from './decisionLog';
-import { upgradeLegacy, withIntents, withKits, withRows, withSlots } from './legacy';
+import { upgradeLegacy, withIntents, withKits, withRows, withSetUps, withSlots } from './legacy';
 import { openFight } from './opening';
 import { presentAtStart } from './present';
 import { trimmedStory } from './cast';
@@ -74,7 +74,8 @@ const WATCHED_ROUNDS_MAX = 20;
 const FIGHT_BEGINS = '— The fight begins —';
 
 function read(state: CombatState): PlanState {
-  return withRows(withIntents(withSlots(upgradeLegacy(withKits(withStory(decode(state)))))));
+  const upgraded = upgradeLegacy(withKits(withStory(decode(state))));
+  return withSetUps(withRows(withIntents(withSlots(upgraded))));
 }
 
 /** The fight's story brought level with the fight as it stands, as an act hands back. */
