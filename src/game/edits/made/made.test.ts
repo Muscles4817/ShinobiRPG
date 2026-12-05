@@ -87,6 +87,21 @@ describe('a made technique', () => {
     expect(keepTechnique(naruto, unfinished, null)).toBeNull();
   });
 
+  it('asks a move that strikes where it lands, and lets a move alone go where they fight best', () => {
+    const rush: TechniqueDraft = {
+      ...BLANK_DRAFT,
+      name: 'Lantern Rush',
+      effects: [
+        { verb: 'move', power: 5, options: {} },
+        { verb: 'damage', power: 10, options: {} },
+      ],
+    };
+    expect(draftProblems(rush)).toEqual(['A move that strikes must say where it lands.']);
+    const landed = { ...rush.effects[0]!, options: { to: 'close' } };
+    expect(draftProblems({ ...rush, effects: [landed, rush.effects[1]!] })).toEqual([]);
+    expect(draftProblems({ ...rush, effects: [rush.effects[0]!] })).toEqual([]);
+  });
+
   it('is offered to every fighter, marked as made', () => {
     const { edits, id } = kept();
     const offered = fighterEditor(edited(edits), KAKASHI)!.choices.find((t) => t.id === id);

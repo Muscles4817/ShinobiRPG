@@ -1,3 +1,4 @@
+import { isHarmful } from '@/systems/combat';
 import type { StatGrade } from '@/systems/stats';
 import type {
   Accuracy,
@@ -219,6 +220,18 @@ export function effectReady(effect: DraftEffect): boolean {
   return effectProblems(effect, 1).length === 0;
 }
 
+/**
+ * A move that strikes is an entry, and an entry names where it lands: the fight reads one that
+ * named nowhere as no entry at all (`isEntry`, below the fighter model that knows their home).
+ */
+function landingProblems(effects: readonly DraftEffect[]): string[] {
+  const made = effects.map(effectOf);
+  const unlanded = made.some((e) => e.verb === 'move' && e.to === undefined);
+  return unlanded && isHarmful({ effects: made })
+    ? ['A move that strikes must say where it lands.']
+    : [];
+}
+
 /** Why a draft can't be kept yet, in words; none when it is ready. */
 export function draftProblems(draft: TechniqueDraft): string[] {
   const { effects } = draft;
@@ -227,6 +240,7 @@ export function draftProblems(draft: TechniqueDraft): string[] {
     ...(effects.length === 0 ? ['Give it something to do.'] : []),
     ...(effects.length > MAX_EFFECTS ? [`Keep it to ${MAX_EFFECTS} effects.`] : []),
     ...effects.flatMap((e, i) => effectProblems(e, i + 1)),
+    ...landingProblems(effects),
     ...(draft.reach?.length === 0 ? ['Let it reach at least one distance.'] : []),
     ...(draft.lethal && !effects.some((e) => WOUNDING.includes(e.verb))
       ? ['Only a technique that wounds can kill in one strike.']
