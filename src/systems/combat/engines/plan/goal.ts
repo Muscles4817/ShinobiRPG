@@ -1,6 +1,6 @@
 import type { CombatTechnique, RangeBand } from '../../contract';
 import { homeOfFighter } from './fighterModel';
-import { effectsOf } from '../../rules/verbs';
+import { moveGoal } from '../../rules/verbs';
 import type { PlanFighter } from './state';
 
 /**
@@ -37,7 +37,5 @@ export function goalFrom(fighter: PlanFighter, band: RangeBand): Goal | null {
  * flicker lands where the fighter makes for.
  */
 export function landsAt(fighter: PlanFighter, t: CombatTechnique): RangeBand | null {
-  const [move] = effectsOf(t, 'move');
-  if (!move) return null;
-  return move.to ?? goalOf(fighter).band;
+  return moveGoal(t, () => goalOf(fighter).band);
 }

@@ -1,4 +1,4 @@
-import { isHarmful } from '@/systems/combat';
+import { landingProblem } from '@/systems/combat';
 import type { StatGrade } from '@/systems/stats';
 import type {
   Accuracy,
@@ -225,11 +225,9 @@ export function effectReady(effect: DraftEffect): boolean {
  * named nowhere as no entry at all (`isEntry`, below the fighter model that knows their home).
  */
 function landingProblems(effects: readonly DraftEffect[]): string[] {
-  const made = effects.map(effectOf);
-  const unlanded = made.some((e) => e.verb === 'move' && e.to === undefined);
-  return unlanded && isHarmful({ effects: made })
-    ? ['A move that strikes must say where it lands.']
-    : [];
+  return landingProblem({ effects: effects.map(effectOf) }) === null
+    ? []
+    : ['A move that strikes must say where it lands.'];
 }
 
 /** Why a draft can't be kept yet, in words; none when it is ready. */

@@ -1,6 +1,7 @@
 import type { Discipline } from '@/systems/techniques';
 
 import type { CombatTechnique, RangeBand } from '../../contract';
+import { isHarmful } from './profiles';
 import { effectsOf } from './use';
 
 /**
@@ -11,10 +12,29 @@ import { effectsOf } from './use';
  * illusion strikes the mind, so it can't.
  */
 
-/** Where a technique's move takes its user, or null when it has none. */
-export function moveGoal(technique: CombatTechnique, home: RangeBand): RangeBand | null {
-  const [move] = effectsOf(technique, 'move');
-  return move ? (move.to ?? home) : null;
+/** Where a technique's move says it lands, or null when it has no move or names nowhere. */
+export function namedMoveGoal(technique: CombatTechnique): RangeBand | null {
+  return effectsOf(technique, 'move')[0]?.to ?? null;
+}
+
+/**
+ * Where a technique's move takes its user, or null when it has none: where it names, else
+ * `home` (asked only then, since where a fighter makes for takes reading their whole kit).
+ */
+export function moveGoal(technique: CombatTechnique, home: () => RangeBand): RangeBand | null {
+  if (effectsOf(technique, 'move').length === 0) return null;
+  return namedMoveGoal(technique) ?? home();
+}
+
+/**
+ * Why a technique's move can't work as written, or null. A move that strikes is an entry, and an
+ * entry names where it lands: a fight reads its landing below the fighter's model (`isEntry`),
+ * where a move that named nowhere could not ask where its user makes for. A move that only puts
+ * its user somewhere (a body flicker) may name nowhere and lands where they make for.
+ */
+export function landingProblem(technique: Pick<CombatTechnique, 'effects'>): string | null {
+  const unnamed = technique.effects.some((e) => e.verb === 'move' && e.to === undefined);
+  return unnamed && isHarmful(technique) ? 'a move that strikes and names nowhere to land' : null;
 }
 
 /**

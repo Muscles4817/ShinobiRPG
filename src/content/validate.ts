@@ -1,4 +1,5 @@
 import { costIsSane, effectProblem } from '@/systems/techniques';
+import { landingProblem } from '@/systems/combat';
 import { validateTravel } from './validateTravel';
 import { canGoWithCrew, daysAway, MIN_RYO_PER_DAY_AWAY } from '@/systems/missions';
 
@@ -240,6 +241,10 @@ function numberProblems(pack: ContentPack): string[] {
         return problem ? [`technique "${t.id}" has ${problem}`] : [];
       }),
     ),
+    ...pack.techniques.flatMap((t) => {
+      const problem = landingProblem(t);
+      return problem ? [`technique "${t.id}" has ${problem}`] : [];
+    }),
     ...pack.techniques
       .filter((t) => t.afterCost && (!t.oncePerFight || !costIsSane(t.afterCost)))
       .map(

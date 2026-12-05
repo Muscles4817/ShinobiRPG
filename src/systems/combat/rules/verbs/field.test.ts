@@ -7,7 +7,9 @@ import {
   fieldLeft,
   fieldMissChance,
   fieldPotency,
+  landingProblem,
   moveGoal,
+  namedMoveGoal,
   raiseField,
   substitutable,
 } from '.';
@@ -95,10 +97,23 @@ describe('move and substitute', () => {
   });
 
   it('a move goes where it says, else where its user fights best', () => {
-    expect(moveGoal(flicker('far'), 'close')).toBe('far');
-    expect(moveGoal(flicker(), 'close')).toBe('close');
+    const home = () => 'close' as const;
+    expect(moveGoal(flicker('far'), home)).toBe('far');
+    expect(moveGoal(flicker(), home)).toBe('close');
     const punch = { ...flicker(), effects: [{ verb: 'damage' as const, power: 8 }] };
-    expect(moveGoal(punch, 'close')).toBeNull();
+    expect(moveGoal(punch, home)).toBeNull();
+    expect(namedMoveGoal(flicker('far'))).toBe('far');
+    expect(namedMoveGoal(flicker())).toBeNull();
+  });
+
+  it('a move that strikes names where it lands; a move alone may name nowhere', () => {
+    const kick = (to?: 'close') => ({
+      ...flicker(to),
+      effects: [...flicker(to).effects, { verb: 'damage' as const, power: 8 }],
+    });
+    expect(landingProblem(kick())).not.toBeNull();
+    expect(landingProblem(kick('close'))).toBeNull();
+    expect(landingProblem(flicker())).toBeNull();
   });
 
   it('a substitution swaps out of blows and ninjutsu, never an illusion', () => {

@@ -1,7 +1,7 @@
 import type { RangeBand } from '../../contract';
 import { canAttackFrom, namesReach } from '../../rules/kit';
 import { RANGE_BANDS } from '../../rules/range';
-import { effectsOf, isHarmful } from '../../rules/verbs';
+import { isHarmful, namedMoveGoal } from '../../rules/verbs';
 import type { Card } from './cards';
 import type { PlanFighter } from './state';
 
@@ -19,7 +19,7 @@ import type { PlanFighter } from './state';
  */
 export function isEntry(fighter: PlanFighter, card: Card, band: RangeBand): boolean {
   if (card.kind !== 'jutsu' || !isHarmful(card.technique)) return false;
-  const to = effectsOf(card.technique, 'move')[0]?.to ?? null;
+  const to = namedMoveGoal(card.technique);
   if (to === null || RANGE_BANDS.indexOf(to) >= RANGE_BANDS.indexOf(band)) return false;
   return canAttackFrom(fighter, to);
 }
