@@ -1,3 +1,5 @@
+import type { Discipline } from '@/systems/techniques';
+
 import type { CombatAttributes, CombatTechnique } from '../contract';
 import {
   HELD_SHAPES,
@@ -55,6 +57,15 @@ export function isThrownSteel(t: CombatTechnique): boolean {
 
 /** Techniques are never changed once made, so each is read once. */
 const THROWN = new WeakMap<CombatTechnique, boolean>();
+
+/**
+ * The art behind a technique: the throw for steel thrown by hand (`isThrownSteel`), whatever art
+ * it is filed under, else that art. What drives it, what a focus sharpens, the body behind its
+ * power and the pace it arrives at all key on this.
+ */
+export function artBehind(t: CombatTechnique): Discipline | 'throw' {
+  return isThrownSteel(t) ? 'throw' : t.discipline;
+}
 
 /** The power a thrown technique goes with: a throw of whatever steel the thrower carries. */
 export function techniqueThrowPower(f: Armed): number {

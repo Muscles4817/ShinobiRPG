@@ -10,7 +10,7 @@ import type { CombatAttributes, CombatTechnique } from '../../contract';
 import type { CombatGear } from '../../gearContract';
 import { focusDrive } from '../focus';
 import { weaponArt } from '../mastery';
-import { isThrownSteel, techniqueThrowPower } from '../throws';
+import { artBehind, techniqueThrowPower } from '../throws';
 import { profileOf } from './profiles';
 
 /**
@@ -61,8 +61,8 @@ function bindBreaker(attributes: CombatAttributes, discipline: Discipline): numb
  * (`throws.ts`), and a blade art is fought at the mastery of the weapon in hand.
  */
 function artOf(fighter: Fighter, technique: CombatTechnique): number {
-  if (isThrownSteel(technique)) return techniqueThrowPower(fighter);
-  const discipline = technique.discipline;
+  const discipline = artBehind(technique);
+  if (discipline === 'throw') return techniqueThrowPower(fighter);
   const held = fighter.gear?.held;
   if (discipline === 'kenjutsu' && held) return weaponArt(fighter, held.weaponClass);
   const { attributes } = fighter;
@@ -97,9 +97,8 @@ function average(fighter: Fighter, stats: readonly ScalingStat[], t: CombatTechn
  * hand is the throw alone (`throws.ts`): a focus for the art it is filed under never sharpens it.
  */
 export function driveOf(user: Fighter, use: EffectUse): number {
-  const focus = isThrownSteel(use.technique)
-    ? 1
-    : focusDrive(user, use.effect.verb, use.technique.discipline);
+  const art = artBehind(use.technique);
+  const focus = art === 'throw' ? 1 : focusDrive(user, use.effect.verb, art);
   return average(user, profileOf(use.effect).drive, use.technique) * focus;
 }
 

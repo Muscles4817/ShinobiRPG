@@ -18,7 +18,7 @@ import { familiarScale } from '../../rules/familiarity';
 import { handsFull, HANDS_FULL_ARRIVAL, HANDS_FULL_READ } from '../../rules/blades';
 import { footingOf } from '../../rules/ground';
 import { isBodyArt } from '../../rules/breath';
-import { isThrownSteel } from '../../rules/throws';
+import { artBehind } from '../../rules/throws';
 import { weaponSkill } from '../../rules/weapons';
 import { hasTrait, SWIFT_DODGE, type AttackKind } from '../../rules/kit';
 import {
@@ -236,7 +236,8 @@ export function techniqueIncoming(
   if (!use) return null;
   const [area] = effectsOf(t, 'area');
   // Steel thrown arrives at its own pace, as the kunai card does, never the thrower's body's.
-  const body = isBodyArt(t.discipline) && !isThrownSteel(t);
+  const art = artBehind(t);
+  const body = art !== 'throw' && isBodyArt(art);
   // Only a mind that reads the fight picks up on a technique leaned on.
   const familiar = readsInTheMoment(target) ? familiarScale(attacker.uses?.[t.id] ?? 0) : 1;
   // Signs made around a drawn blade come slower and give more away (`blades.ts`).

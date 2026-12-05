@@ -7,7 +7,7 @@ import { elementMultiplier } from './elements';
 import { driveOf, isWoundingEffect, toughnessKept, type EffectUse } from './verbs';
 import { sizeOf, sizeToughness } from './size';
 import { catchScale, tagsOf } from './tags';
-import { isThrownSteel } from './throws';
+import { artBehind } from './throws';
 
 /**
  * How hard hits land and how much heals restore, shared by the engines built on `rules/`.
@@ -166,7 +166,8 @@ const BODY_POWER: Readonly<Record<CombatTechnique['discipline'], ((f: Rated) => 
  */
 function effectPower(attacker: Rated, use: EffectUse): number {
   const drive = driveOf(attacker, use);
-  const body = isThrownSteel(use.technique) ? null : BODY_POWER[use.technique.discipline];
+  const art = artBehind(use.technique);
+  const body = art === 'throw' ? null : BODY_POWER[art];
   return body ? drive * (1 - BODY_SHARE) + body(attacker) * BODY_SHARE : drive;
 }
 
