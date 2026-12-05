@@ -1,5 +1,6 @@
 import type { CombatTechnique, RangeBand } from '../../contract';
-import { attackBands, canAttackFrom, homeBand, namesReach } from '../../rules/kit';
+import { attackBands, homeBand } from '../../rules/kit';
+import { reachesFrom } from './attacking';
 import { RANGE_BANDS } from '../../rules/range';
 import { isWounding } from '../../rules/verbs';
 import { affords } from './effort';
@@ -118,13 +119,15 @@ function equalOf(self: PlanFighter): PlanFighter {
   return { ...rest, id: `${self.id}~equal`, side, perks: [], traits: [] };
 }
 
-/** Whether a card attacks from this distance in this kit, and is theirs to pay for. */
+/**
+ * Whether a card attacks from this distance in this kit (`reachesFrom`: an entry is weighed where
+ * it lands), wounds, and is theirs to pay for.
+ */
 function attacksHere(f: PlanFighter, card: Card, band: RangeBand): boolean {
   if (!fitsBand(card, band, f) || meansMissing(f, card) !== null) return false;
-  if (card.kind === 'strike') return canAttackFrom(f, band);
-  if (card.kind !== 'jutsu' || !isWounding(card.technique)) return false;
-  const reaches = canAttackFrom(f, band) || namesReach(card.technique, band);
-  return reaches && affords(f, card.technique);
+  if (!reachesFrom(f, card, band)) return false;
+  if (card.kind === 'strike') return true;
+  return card.kind === 'jutsu' && isWounding(card.technique) && affords(f, card.technique);
 }
 
 /** Every attack of the body (`bodyOf`) at every distance, weighed against an equal. */

@@ -24,10 +24,17 @@ export function isEntry(fighter: PlanFighter, card: Card, band: RangeBand): bool
 }
 
 /**
- * Whether a card attacks from here: the kit reaches from this distance, the technique names a
- * reach that does (whatever the kit), or it is an entry.
+ * Whether a card reaches a foe from where its user stands: the kit reaches from this distance,
+ * or the technique names a reach that does (whatever the kit). Where a fighter fights
+ * (`fighterModel.ts`) is read from this alone: an entry is worth what it does where it lands,
+ * never where it set off from.
  */
-export function attacksFrom(fighter: PlanFighter, card: Card, band: RangeBand): boolean {
-  if (canAttackFrom(fighter, band) || isEntry(fighter, card, band)) return true;
+export function reachesFrom(fighter: PlanFighter, card: Card, band: RangeBand): boolean {
+  if (canAttackFrom(fighter, band)) return true;
   return card.kind === 'jutsu' && namesReach(card.technique, band);
+}
+
+/** Whether a card can be played as an attack from here: it reaches from here, or is an entry. */
+export function attacksFrom(fighter: PlanFighter, card: Card, band: RangeBand): boolean {
+  return reachesFrom(fighter, card, band) || isEntry(fighter, card, band);
 }
