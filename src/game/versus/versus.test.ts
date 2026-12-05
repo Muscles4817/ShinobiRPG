@@ -187,7 +187,7 @@ describe('versus bouts', () => {
     // The whole story (the fight record): Crow unfolds out of its scroll and fights.
     const story = textOf(done.fightRecord?.story ?? []).join(' ');
     expect(story).toMatch(/Crow unfolds out of it/);
-    expect(story).toMatch(/Crow looses Hidden Blades/);
+    expect(story).toMatch(/Crow looses Poison Needle Volley/);
   });
 
   /** A watched bout's whole story, start to finish. */

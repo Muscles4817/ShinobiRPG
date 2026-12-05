@@ -6,7 +6,7 @@ import { BODY_ARTS, isBodyArt, isBodyMove, type BodyArt } from './breath';
 import type { CombatGear } from '../gearContract';
 import { inReach } from './range';
 import { reachIn } from './reach';
-import { effectsOf, hasVerb, techniquePower } from './verbs';
+import { effectsOf, harmPower, hasVerb } from './verbs';
 
 /**
  * Chains: two or three body moves thrown back to back in one turn, each only if the one before
@@ -118,7 +118,7 @@ function builtFrom(
   while (chain.length < length && setsUp(last)) {
     const next = moves
       .filter((m) => !chain.includes(m) && reachesAfter(m, band, by))
-      .sort((a, b) => techniquePower(b) - techniquePower(a))[0];
+      .sort((a, b) => harmPower(b) - harmPower(a))[0];
     if (!next) break;
     chain.push(next);
     [last, band] = [next, bandAfter(next, band)];
@@ -137,7 +137,7 @@ export function defaultChains(
   by: Wielder,
 ): string[][] {
   const power = (chain: readonly CombatTechnique[]) =>
-    chain.reduce((sum, t) => sum + techniquePower(t), 0);
+    chain.reduce((sum, t) => sum + harmPower(t), 0);
   return BODY_ARTS.flatMap((art) => {
     const length = chainLength(skills[art]);
     const moves = techniques.filter((t) => fitsChain(t) && t.discipline === art);

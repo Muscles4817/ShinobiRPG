@@ -176,6 +176,8 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     name: 'Jellyfish Senbon',
     description: 'Clear needles, thin as a jellyfish’s threads, tipped with its sting.',
     discipline: 'taijutsu',
+    // Needles thrown, however thin.
+    tags: { delivery: ['thrown'] },
     reach: ['close', 'mid'],
     accuracy: 'sure',
     effects: [

@@ -13,6 +13,8 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     description:
       'Two short punches thrown on one breath, the second already on its way before the first lands.',
     discipline: 'taijutsu',
+    // Two punches thrown on one breath: blows, never a breath.
+    tags: { delivery: ['strike'] },
     effects: [{ verb: 'damage', power: 11, hits: 2 }],
     chakraCost: 3,
     rank: 'E',

@@ -38,6 +38,8 @@ export const CANON_ANIME_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     name: 'Gentle Fist: Tenketsu Needle',
     description: 'Two fingers driven into one chakra point, and the flow through it stops.',
     discipline: 'taijutsu',
+    // Two fingers driven into a chakra point: a touch, not a needle thrown.
+    tags: { delivery: ['touch'] },
     clan: 'hyuga',
     accuracy: 'sure',
     effects: [{ verb: 'seal', power: 12 }],
@@ -52,6 +54,8 @@ export const CANON_ANIME_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     clan: 'inuzuka',
     reach: ['mid', 'far'],
+    // A body spinning in, never something thrown.
+    tags: { delivery: ['charge'] },
     effects: [{ verb: 'damage', power: 26, hits: 3 }],
     chakraCost: 20,
     rank: 'A',

@@ -8,7 +8,7 @@ import { withinGround } from '../../rules/ground';
 import { isPinned } from '../../rules/verbs';
 import type { Card } from './cards';
 import type { Turn } from './senses';
-import { isEntry } from './stepping';
+import { isEntry } from './attacking';
 import { alive } from '../../rules/body';
 import { fighterIn, patch, say, type PlanFighter, type Round } from './state';
 import { holdOff } from './zoning';

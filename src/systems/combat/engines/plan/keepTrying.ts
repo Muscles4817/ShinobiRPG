@@ -1,9 +1,10 @@
 import type { RangeBand } from '../../contract';
-import { RANGE_BANDS } from '../../rules/range';
-import { attacksFrom, bestAttack } from './stepping';
-import { findCard, isOffence } from './cards';
+import { RANGE_BANDS, stepIn, stepTowards } from '../../rules/range';
+import { attacksFrom, isEntry } from './attacking';
+import { attackWorthAt, cardWorthAt } from './fighterModel';
+import { findCard, isOffence, type Card } from './cards';
 import { isOpen } from './finishers';
-import type { KeepTrying } from './keepTryingShape';
+import type { KeepTrying, LostSteps } from './keepTryingShape';
 import type { PlanFighter } from './state';
 
 /**
@@ -12,6 +13,9 @@ import type { PlanFighter } from './state';
  * foe facing them dazed or held). The bench (`keepTryingBench.test.ts`) keeps each the best in
  * some matchup: a brawler with nothing else to do keeps trying, a caster a fast blade punishes
  * for stepping does better standing, an illusionist who dazes first goes when the way is clear.
+ * Keeping on by the suggestion is never forever: a fighter who has lost step after step where
+ * they stand (a kiter faster than them, the far gap) gives up and fights from there until the
+ * fight moves them (`givenUp`). Their own choice of "every exchange" is kept to.
  */
 
 type Planned = PlanFighter;
@@ -19,22 +23,25 @@ type Planned = PlanFighter;
 /** A fallback is worth fighting from when its best attack is at least this share of home's. */
 const FALLBACK_SHARE = 0.6;
 
+/**
+ * Whether their plan fights from this distance nearly as well as from where they make for: an
+ * attack slotted there that attacks from it (`attacksFrom`) is worth `FALLBACK_SHARE` of their
+ * best at home (`fighterModel.ts`). A kunai thrown for want of better is worth nothing there.
+ */
+function fightsFrom(fighter: Planned, band: RangeBand): boolean {
+  const home = fighter.keepAt;
+  if (home === undefined || band === home) return false;
+  const needed = attackWorthAt(fighter, home) * FALLBACK_SHARE;
+  return fighter.loadout[band].some((slot) => {
+    const card = findCard(fighter, slot.card);
+    if (card === null || !isOffence(card) || !attacksFrom(fighter, card, band)) return false;
+    return cardWorthAt(fighter, slot.card, band) >= needed;
+  });
+}
+
 /** A distance other than where they fight from which some slot of theirs attacks nearly as well. */
 function fallbackBand(fighter: Planned): RangeBand | null {
-  const home = fighter.keepAt;
-  if (home === undefined) return null;
-  const others = RANGE_BANDS.filter((b) => b !== home);
-  const worth = bestAttack(fighter, home) * FALLBACK_SHARE;
-  return (
-    others.find(
-      (band) =>
-        bestAttack(fighter, band) >= worth &&
-        fighter.loadout[band].some((slot) => {
-          const card = findCard(fighter, slot.card);
-          return card !== null && isOffence(card) && attacksFrom(fighter, card, band);
-        }),
-    ) ?? null
-  );
+  return RANGE_BANDS.find((band) => fightsFrom(fighter, band)) ?? null;
 }
 
 /** The suggested way to keep trying, and why. */
@@ -63,14 +70,84 @@ export interface Attempt {
   readonly foes: readonly PlanFighter[];
   /** The chance the step towards where they fight would be made now, when known. */
   readonly odds?: number;
+  /** Where they stand, when known. */
+  readonly band?: RangeBand;
 }
 
 /** A step at least this likely is worth taking. */
 const FAIR_ODDS = 0.5;
 
+/**
+ * Steps lost running before a fighter keeping on by the suggestion gives up on getting there.
+ * An even-chance step fails three times running one time in eight, so three lost say the odds
+ * are against them, whatever the read of them said.
+ */
+export const GIVE_UP_AFTER = 3;
+
+/**
+ * Whether a turn was a try for where they fight: a step that way, or an entry (a technique that
+ * carries them in, `isEntry`) towards a home closer in. Left where they stood, it was lost, a
+ * charge stopped by a hold-off as much as a step.
+ */
+function towardsHome(fighter: PlanFighter, card: Card, band: RangeBand): boolean {
+  const goal = fighter.keepAt;
+  if (goal === undefined || goal === band) return false;
+  const inward = stepTowards(band, goal) === stepIn(band);
+  if (card.kind === 'step') return card.direction === (inward ? 'in' : 'back');
+  return inward && isEntry(fighter, card, band);
+}
+
+/** Tries lost somewhere else, or towards somewhere they no longer make for (a re-plan, a draft). */
+function staleFor(lost: LostSteps, fighter: PlanFighter, band: RangeBand): boolean {
+  return lost.at !== band || lost.goal !== fighter.keepAt;
+}
+
+/**
+ * The tries lost after a turn: one more when a try for where they fight left them where they
+ * stood, none once the fight has moved them (the situation is a new one), else as they were.
+ */
+function lostStepsAfter(
+  fighter: PlanFighter,
+  card: Card,
+  turn: { readonly band: RangeBand; readonly moved: boolean },
+): LostSteps | null {
+  const goal = fighter.keepAt;
+  if (turn.moved || goal === undefined) return null;
+  const was = fighter.lostSteps;
+  const lost = was && !staleFor(was, fighter, turn.band) ? was : null;
+  if (!towardsHome(fighter, card, turn.band)) return lost;
+  return { count: (lost?.count ?? 0) + 1, at: turn.band, goal };
+}
+
+/** The fighter after a turn, with the steps they have lost running (`lostStepsAfter`). */
+export function noteLostSteps(
+  fighter: PlanFighter,
+  card: Card,
+  turn: { readonly band: RangeBand; readonly moved: boolean },
+): PlanFighter {
+  const lost = lostStepsAfter(fighter, card, turn);
+  const { lostSteps: _was, ...rest } = fighter;
+  return lost === null ? rest : { ...rest, lostSteps: lost };
+}
+
+/**
+ * Given up on getting where they fight, here: they kept on by the suggestion (never by their own
+ * choice), have lost `GIVE_UP_AFTER` tries running where they still stand, towards where they
+ * still make for, and their plan fights from here nearly as well (`fightsFrom`). They fight from
+ * here until the fight moves them. A closer whose plan only throws kunai from here has nothing to
+ * give up for: it keeps on.
+ */
+export function givenUp(fighter: PlanFighter, band: RangeBand): boolean {
+  const lost = fighter.lostSteps;
+  if (fighter.keepTrying !== undefined || lost === undefined) return false;
+  if (staleFor(lost, fighter, band) || lost.count < GIVE_UP_AFTER) return false;
+  return fightsFrom(fighter, band);
+}
+
 /** Whether to try for where they fight this exchange, by how hard they keep trying. */
 export function triesNow(fighter: PlanFighter, at: Attempt | undefined): boolean {
   if (!at) return true;
+  if (at.band !== undefined && givenUp(fighter, at.band)) return false;
   switch (keepTryingOf(fighter)) {
     case 'always':
       return true;

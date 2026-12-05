@@ -1,7 +1,8 @@
 import { chakraCost } from '../../rules/body';
 import type { CombatantSetup, CombatTechnique } from '../../contract';
-import { spendsReserve } from './pacing';
+import { keptFor, spendsReserve } from './pacing';
 import { plannedPlay } from './priority';
+import { traceTurn } from './slotTrace';
 import { initialFighters, plainSlots, type PlanFighter, type Round } from './state';
 import { bestTarget, targetWorth } from './targeting';
 
@@ -106,14 +107,59 @@ describe('chakra pacing', () => {
   const both = { close: slots, mid: slots, far: slots };
   const planned = (f: PlanFighter): PlanFighter => ({ ...f, loadout: both });
 
+  const deep = { techniques: [big, small], chakra: 200, maxChakra: 200 };
+
   it('keeps enough chakra for the finisher', () => {
-    const fighter = planned(find(against([], { techniques: [big, small], chakra: 200 }), 'bandit'));
+    const fighter = planned(find(against([], deep), 'bandit'));
     const both = chakraCost(fighter, small) + chakraCost(fighter, big);
     const bandit = { ...fighter, chakra: both - 1 };
     expect(spendsReserve(bandit, card(small))).toBe(true);
     expect(spendsReserve(bandit, card(big))).toBe(false);
     expect(spendsReserve({ ...bandit, chakra: both }, card(small))).toBe(false);
     expect(spendsReserve(bandit, card(jab))).toBe(false);
+  });
+
+  it('says what it keeps back, and for which finisher (the decision log reads it)', () => {
+    const fighter = planned(find(against([], deep), 'bandit'));
+    const bandit = {
+      ...fighter,
+      chakra: chakraCost(fighter, small) + chakraCost(fighter, big) - 1,
+    };
+    expect(keptFor(bandit, card(small))).toEqual({
+      finisher: 'finisher',
+      reserve: chakraCost(fighter, big),
+    });
+    expect(keptFor(bandit, card(big))).toBeNull();
+    // The plan's trace of a turn carries it with the pass, for the decision log.
+    const round: Round = {
+      number: 1,
+      fighters: [bandit],
+      range: 'mid',
+      story: [],
+      seen: {},
+      intents: {},
+    };
+    const [jab] = traceTurn(bandit, round, 'jutsu:finisher');
+    expect(jab).toEqual({
+      card: 'jutsu:jab',
+      verdict: 'saving',
+      kept: keptFor(bandit, card(small)),
+    });
+  });
+
+  // The invariant: pacing never asks for more than can be reached. A reserve is at most what a
+  // full tank holds beside the card, and it is kept only for a finisher castable from what is held.
+  it('never keeps back more than a full tank holds beside the card', () => {
+    const fighter = planned(find(against([], deep), 'bandit'));
+    const both = chakraCost(fighter, small) + chakraCost(fighter, big);
+    const tank = { ...fighter, chakra: both - 1, maxChakra: both - 1 };
+    expect(spendsReserve(tank, card(small))).toBe(false);
+  });
+
+  it('keeps for the next finisher once the best is out of reach of what is held', () => {
+    const fighter = planned(find(against([], deep), 'bandit'));
+    const short = { ...fighter, chakra: chakraCost(fighter, big) - 1 };
+    expect(spendsReserve(short, card(small))).toBe(false);
   });
 
   it('keeps nothing back for a finisher its plan never plays', () => {

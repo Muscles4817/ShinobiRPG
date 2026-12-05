@@ -33,7 +33,7 @@ import type { Dusty } from './dustBody';
 import type { Hive } from './hive';
 import type { ShroudMemory } from '../../rules/shrouds';
 import { withOneMind } from './oneMind';
-import { sizedBody } from './sizing';
+import { asSetUp, type SetUpMemory } from './setUpBody';
 import type { GateBreach, SlotTrace } from './traceShape';
 import type { CallTrigger, Calls } from './roundCallShape';
 import type { Decision } from './whyShape';
@@ -41,6 +41,7 @@ import type { Reads } from './readShape';
 import type { Minded, Witness } from './mind/shape';
 import type { OnTrial } from './trialShape';
 import type { CrowdMemory } from './crowdShape';
+import type { LostSteps } from './keepTryingShape';
 import type { PlayerPlanning } from './planningShape';
 import type { ExchangeMarks } from './exchangeShape';
 import type { UnderIllusion } from './illusionShape';
@@ -129,7 +130,8 @@ export interface PlanFighter
     PlayerPlanning,
     UnderIllusion,
     Dusty,
-    CrowdMemory {
+    CrowdMemory,
+    SetUpMemory {
   /** Turns a daze will still cost: a dazed fighter loses its next turn. */
   readonly stunned: number;
   readonly sealed: number;
@@ -153,6 +155,8 @@ export interface PlanFighter
   readonly reactions?: Reactions;
   /** The distance they make for; absent: wherever they stand. */
   readonly keepAt?: RangeBand;
+  /** Steps towards `keepAt` lost running where they stand (`keepTrying.ts`). */
+  readonly lostSteps?: LostSteps;
   /** Front or back row of their side (see `rules/rows.ts`); fixed for the fight. */
   readonly row: CombatRow;
   /** How hard they are to find while hidden, once a conceal set it (`concealmentOf`). */
@@ -319,7 +323,7 @@ function fighterFrom(
   side: 'player' | 'enemy',
   isPlayer = false,
 ): PlanFighter {
-  const body = sizedBody(bodyFrom(setup, side, isPlayer));
+  const body = asSetUp(bodyFrom(setup, side, isPlayer));
   const steady = openingSteadiness(body);
   return {
     ...body,

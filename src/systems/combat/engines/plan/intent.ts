@@ -24,7 +24,7 @@ import { planAdherence, readsInTheMoment } from './judgement';
 import { needed } from './needed';
 import { plannedPlay } from './priority';
 import { inSight, opponentsOf } from './senses';
-import { attacksFrom } from './stepping';
+import { attacksFrom } from './attacking';
 import { cardLabel } from './wording';
 import { playerOf, type CardId, type PlanFighter, type PlanState, type Round } from './state';
 import { bandOf } from './distance';

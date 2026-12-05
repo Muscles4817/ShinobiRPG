@@ -1,7 +1,8 @@
 import { shellOf } from './puppets';
 import type { RangeBand } from '../../contract';
 import { alive } from '../../rules/body';
-import { canAttackFrom, hasTrait, homeBand } from '../../rules/kit';
+import { canAttackFrom, hasTrait } from '../../rules/kit';
+import { homeOfFighter } from './fighterModel';
 import { inReach, RANGE_BANDS } from '../../rules/range';
 import { reachIn } from '../../rules/reach';
 import { coverChance } from '../../rules/team';
@@ -102,10 +103,10 @@ function shaperFor(stance: CombatStance): Shaper {
  */
 function homeFor(f: PlanFighter, stance: CombatStance): RangeBand {
   if (stance.kind === 'fall-back') return 'far';
-  if (stance.kind !== 'press' || !canAttackFrom(f, 'close')) return homeBand(f);
+  if (stance.kind !== 'press' || !canAttackFrom(f, 'close')) return homeOfFighter(f);
   const wounding = f.techniques.filter(isWounding);
   const reachClose = wounding.some((t) => inReach(reachIn(f, t), 'close'));
-  return wounding.length === 0 || reachClose ? 'close' : homeBand(f);
+  return wounding.length === 0 || reachClose ? 'close' : homeOfFighter(f);
 }
 
 /** A teammate's cards for their stance. */

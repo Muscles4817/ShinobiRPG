@@ -8,7 +8,7 @@ import { distanceBetween, type FieldSpacing } from './distance';
 import { fitsTarget } from './fitting';
 import { canHit } from './rows';
 import { opponentsOf } from './senses';
-import { attacksFrom } from './stepping';
+import { attacksFrom } from './attacking';
 import { fighterIn, say, type PlanFighter, type Round } from './state';
 import type { Barred } from './traceShape';
 

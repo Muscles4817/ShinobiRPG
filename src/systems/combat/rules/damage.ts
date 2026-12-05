@@ -1,12 +1,13 @@
 import { clamp } from '@/core';
 import { STAT_GRADES, type StatGrade } from '@/systems/stats';
-import { type EffectOf, type TechniqueEffect } from '@/systems/techniques';
 
 import type { BodySize, CombatAttributes, CombatantSetup, CombatTechnique } from '../contract';
+import type { CombatGear } from '../gearContract';
 import { elementMultiplier } from './elements';
-import { driveOf, toughnessKept, type EffectUse } from './verbs';
+import { driveOf, isWoundingEffect, toughnessKept, type EffectUse } from './verbs';
 import { sizeOf, sizeToughness } from './size';
 import { catchScale, tagsOf } from './tags';
+import { isThrownSteel, techniqueThrowPower } from './throws';
 
 /**
  * How hard hits land and how much heals restore, shared by the engines built on `rules/`.
@@ -80,6 +81,8 @@ interface Rated {
   readonly attributes: CombatAttributes;
   readonly size?: BodySize;
   readonly empowered?: { readonly grows?: number };
+  /** What they carry: a throw goes at the mastery of the steel thrown (`throws.ts`). */
+  readonly gear?: CombatGear;
 }
 
 interface Natured extends Rated {
@@ -157,21 +160,15 @@ const BODY_POWER: Readonly<Record<CombatTechnique['discipline'], ((f: Rated) => 
   fuuinjutsu: null,
 };
 
-/** Power behind an effect: the stats driving it, with body stats for the physical arts. */
+/**
+ * Power behind an effect: the stats driving it, with body stats for the physical arts. Steel
+ * thrown by hand goes with the throw alone, as the kunai card does (`throws.ts`).
+ */
 function effectPower(attacker: Rated, use: EffectUse): number {
+  if (isThrownSteel(use.technique)) return techniqueThrowPower(attacker);
   const drive = driveOf(attacker, use);
   const body = BODY_POWER[use.technique.discipline];
   return body ? drive * (1 - BODY_SHARE) + body(attacker) * BODY_SHARE : drive;
-}
-
-/**
- * How hard a fighter drives a technique, read from its art alone (with the body for the physical
- * arts): for weighing one attack against another before the verb's own profile is applied.
- */
-export function artPower(attacker: Rated, technique: CombatTechnique): number {
-  const art = attacker.attributes[technique.discipline];
-  const body = BODY_POWER[technique.discipline];
-  return body ? art * (1 - BODY_SHARE) + body(attacker) * BODY_SHARE : art;
 }
 
 /**
@@ -219,10 +216,6 @@ export function healAmount(user: Rated, use: EffectUse<'heal'>): number {
 
 /** Health every human has (`MAX_HEALTH`), for reads against an equal. */
 const EQUAL_HEALTH = 100;
-
-function isWoundingEffect(e: TechniqueEffect): e is EffectOf<'damage' | 'area' | 'break'> {
-  return e.verb === 'damage' || e.verb === 'area' || e.verb === 'break';
-}
 
 /**
  * The share of an equal's health one use of a technique takes (a copy of the fighter, the

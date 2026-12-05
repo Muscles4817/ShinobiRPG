@@ -61,11 +61,16 @@ export interface CrowdReason {
   readonly room: number;
 }
 
-/** A slot passed over to keep chakra for a finisher (`pacing.ts`), with the chakra in hand. */
+/**
+ * A slot passed over to keep chakra for a finisher (`pacing.ts`): the chakra in hand, the
+ * finisher it is kept for and the reserve held back for it.
+ */
 export interface SavingReason {
   readonly k: 'saving';
   readonly card: string;
   readonly chakra: number;
+  readonly finisher: string;
+  readonly reserve: number;
 }
 
 /** Between rounds, the defence kept at a distance changed (`rethink.ts`), every candidate scored. */

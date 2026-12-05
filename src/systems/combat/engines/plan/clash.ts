@@ -5,7 +5,7 @@ import type { CombatTechnique } from '../../contract';
 import { alive } from '../../rules/body';
 import { elementMultiplier, matchup } from '../../rules/elements';
 import { tell } from '../../rules/telling';
-import { driveOf, effectsOf, isWounding, primaryEffect, techniquePower } from '../../rules/verbs';
+import { driveOf, effectsOf, harmPower, isWounding, primaryEffect } from '../../rules/verbs';
 import { playable, type Card } from './cards';
 import { intendedCard } from './intent';
 import { plannedPlay } from './priority';
@@ -114,7 +114,7 @@ export interface Clash {
 /** How strongly a fighter's technique meets another: its power, their skill, their affinity. */
 function weight(user: PlanFighter, t: CombatTechnique): number {
   const drive = driveOf(user, { technique: t, effect: primaryEffect(t) });
-  return techniquePower(t) * (drive + 1) * elementMultiplier(t, user.nature);
+  return harmPower(t) * (drive + 1) * elementMultiplier(t, user.nature);
 }
 
 /** Who answered, with what. */

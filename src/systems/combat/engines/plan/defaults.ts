@@ -6,17 +6,10 @@ import type { CombatItemEffect, CombatTechnique, RangeBand } from '../../contrac
 import { seesTheHidden } from '../../rules/eyes';
 import { isSource } from '../../rules/minds';
 import { dispelChance, searchChance } from '../../rules/conditions';
-import { canAttackFrom, hasTrait, homeBand } from '../../rules/kit';
+import { canAttackFrom, hasTrait } from '../../rules/kit';
 import { RANGE_BANDS } from '../../rules/range';
 import { isTrump, outmatched } from '../../rules/trumps';
-import {
-  hasVerb,
-  isHarmful,
-  isHindering,
-  isWounding,
-  opensOf,
-  techniquePower,
-} from '../../rules/verbs';
+import { hasVerb, isHarmful, isHindering, isWounding, opensOf } from '../../rules/verbs';
 import {
   meansMissing,
   cardId,
@@ -31,13 +24,15 @@ import { fightsBySummons } from './calling';
 import { callsOf } from './calls';
 import { climbOrder, isStill } from './climbing';
 import { kitSlots } from './kitSlots';
+import { strongest } from './strongest';
 import { withEnablers } from './enablers';
 import { styleMoves } from './repertoire';
 import { opponentsOf } from './senses';
 import { cardWorth } from './worth';
 import { defaultHoldOff } from './zoning';
 import { defaultReactions } from './readiness';
-import { attacksFrom, fightsFromHome, strongestBand } from './stepping';
+import { attacksFrom } from './attacking';
+import { fighterModel } from './fighterModel';
 import { plainSlots, type Loadout, type PlanFighter, type Slot } from './state';
 
 /**
@@ -46,12 +41,6 @@ import { plainSlots, type Loadout, type PlanFighter, type Slot } from './state';
  * whom they face (no seal against a foe with no jutsu; a trump at once against a far stronger
  * foe).
  */
-
-function strongest(pool: readonly Card[], test: (t: CombatTechnique) => boolean): Card[] {
-  return pool
-    .flatMap((c) => (c.kind === 'jutsu' && test(c.technique) ? [c] : []))
-    .sort((a, b) => techniquePower(b.technique) - techniquePower(a.technique));
-}
 
 /**
  * Wounding jutsu, the one worth most first: what each is worth from this fighter's own stats
@@ -320,16 +309,17 @@ export function defaultLoadout(
 
 /**
  * What the default plan keeps ready: its defences, and a distance to make for when a stance
- * sets one (a teammate pressing in) or the kit fights from one distance only (a brawler closes
- * in first, `fightsFromHome`). Anyone else fights wherever they stand and steps home only when
- * nothing they slotted does anything there (`stepping.ts`).
+ * sets one other than their own (a teammate pressing in) or their model says they make for home
+ * (a brawler closes in first: `fighterModel.ts`). Anyone else fights wherever they stand and
+ * steps home only when nothing they slotted does anything there (`stepping.ts`).
  */
 export function defaultReadiness(
   fighter: PlanFighter,
   shape: PlanShape = {},
 ): Pick<PlanFighter, 'reactions' | 'keepAt' | 'holdOff'> {
-  const home = shape.home ?? strongestBand(fighter);
-  const makesFor = home !== homeBand(fighter) || fightsFromHome(fighter, home);
+  const model = fighterModel(fighter);
+  const home = shape.home ?? model.home;
+  const makesFor = home !== model.home || model.makesForHome;
   return {
     reactions: defaultReactions(fighter),
     holdOff: defaultHoldOff(fighter),

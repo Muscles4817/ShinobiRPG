@@ -2,6 +2,7 @@ import { numberWord } from '@/core';
 
 import type { CombatOption, RangeBand } from '../../contract';
 import { bandOf } from './distance';
+import type { Kept } from './pacing';
 import { slotVerdict } from './slots';
 import type { SlotTally, SlotTrace, TraceReason } from './traceShape';
 import type { CardId, PlanFighter, Round } from './state';
@@ -17,15 +18,18 @@ import type { CardId, PlanFighter, Round } from './state';
 export type TurnTrace = readonly {
   readonly card: CardId;
   readonly verdict: 'played' | TraceReason;
+  /** Chakra kept back for a finisher (`pacing.ts`): which, and how much. */
+  readonly kept?: Kept;
 }[];
 
 /** One turn of the player's, traced against the round it was taken in. */
 export function traceTurn(self: PlanFighter, round: Round, played: CardId): TurnTrace {
-  const trace: { card: CardId; verdict: 'played' | TraceReason }[] = [];
+  const trace: TurnTrace[number][] = [];
   for (const slot of self.loadout[bandOf(round, self)]) {
     const verdict = slotVerdict(self, round, slot);
     if (!('plays' in verdict)) {
-      trace.push({ card: slot.card, verdict: verdict.passed });
+      const kept = verdict.kept ? { kept: verdict.kept } : {};
+      trace.push({ card: slot.card, verdict: verdict.passed, ...kept });
       continue;
     }
     trace.push({ card: slot.card, verdict: slot.card === played ? 'played' : 'preempted' });

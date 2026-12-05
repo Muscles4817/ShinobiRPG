@@ -2,7 +2,7 @@ import type { CombatTechnique } from '../../contract';
 import { alive } from '../../rules/body';
 import { maxBreath } from '../../rules/breath';
 import { chainLength, chainProblem, defaultChains } from '../../rules/chains';
-import { hasVerb, techniquePower } from '../../rules/verbs';
+import { harmPower, hasVerb } from '../../rules/verbs';
 import { playable, type Card } from './cards';
 import { canTarget } from './gate';
 import { breakLine, type ChainBreak } from './chainVoice';
@@ -72,7 +72,7 @@ export function opened(round: Round, turn: Turn, planned: Card, single: Card): O
   });
   const worth = (c: ReadyChain) =>
     strikeScore(round, actor, foe, jutsu(c.opener)) +
-    FOLLOW_SHARE * c.rest.reduce((sum, t) => sum + techniquePower(t), 0);
+    FOLLOW_SHARE * c.rest.reduce((sum, t) => sum + harmPower(t), 0);
   const best = ready.sort((a, b) => worth(b) - worth(a))[0];
   if (!best || worth(best) <= strikeScore(round, actor, foe, single)) return alone;
   return { card: jutsu(best.opener), follow: best.rest };

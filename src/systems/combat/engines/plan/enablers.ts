@@ -1,5 +1,6 @@
 import type { CombatTechnique } from '../../contract';
-import { hasVerb, techniquePower } from '../../rules/verbs';
+import { hasVerb } from '../../rules/verbs';
+import { chakraWorth } from '../../rules/worth';
 import { cardId, findCard, type Card } from './cards';
 import { plainSlots, type PlanFighter, type Slot } from './state';
 
@@ -53,7 +54,7 @@ export function makesOf(card: Card | null): Need[] {
 function bestMaker(pool: readonly Card[], need: Need): Card | undefined {
   const power = (c: Card) => {
     const t = techniqueOf(c);
-    return t ? techniquePower(t) : 0;
+    return t ? chakraWorth(t) : 0;
   };
   return pool.filter((c) => makesOf(c).includes(need)).sort((a, b) => power(b) - power(a))[0];
 }

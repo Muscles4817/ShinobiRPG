@@ -45,12 +45,18 @@ function setup(id: string, over: Partial<CombatantSetup> = {}): CombatantSetup {
   };
 }
 
-/** A hero against an illusionist, who starts hidden. */
+/** A hero against an illusionist (their art their best: they fight from range), who starts hidden. */
 function fighters(): PlanFighter[] {
   return initialFighters({
     player: setup('hero'),
     allies: [],
-    enemies: [setup('foe', { traits: ['illusionist'], techniques: [bolt] })],
+    enemies: [
+      setup('foe', {
+        attributes: { ...attributes, genjutsu: 10 },
+        traits: ['illusionist'],
+        techniques: [bolt],
+      }),
+    ],
     canFlee: true,
   });
 }

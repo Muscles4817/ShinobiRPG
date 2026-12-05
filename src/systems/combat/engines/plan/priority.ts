@@ -174,7 +174,8 @@ function fromThePlan(self: PlanFighter, round: Round, first: Play): Chosen {
  * first slot at this distance that qualifies; else an improvised blow or step (at the mark).
  */
 export function plannedPlay(self: PlanFighter, round: Round): Chosen {
-  const slots = self.loadout[bandOf(round, self)];
+  const band = bandOf(round, self);
+  const slots = self.loadout[band];
   const emergency = firstPlay(self, round, slots.filter(urgent));
   if (emergency) return { ...emergency, why: 'emergency' };
   const kit = kitPlay(self, round);
@@ -182,14 +183,14 @@ export function plannedPlay(self: PlanFighter, round: Round): Chosen {
   // How hard they keep trying to get there decides whether they try now (`keepTrying.ts`).
   const facing = opponentsOf(round.fighters, self).filter((f) => inSight(self, f));
   const odds = stepOdds(round, self);
-  const at = { exchange: round.number, foes: facing, ...(odds === null ? {} : { odds }) };
+  const at = { exchange: round.number, foes: facing, band, ...(odds === null ? {} : { odds }) };
   const trying = !isPinned(self) && triesNow(self, at);
-  const footwork = trying ? makingFor(self, bandOf(round, self)) : null;
+  const footwork = trying ? makingFor(self, band) : null;
   if (footwork) {
     // Ready the charge first: power up or make clones, or go in with an entry.
     const charging = slots.filter((s) => {
       const card = findCard(self, s.card);
-      return card !== null && readiesTheCharge(self, card, bandOf(round, self));
+      return card !== null && readiesTheCharge(self, card, band);
     });
     const charge = firstPlay(self, round, charging);
     return charge
@@ -204,7 +205,7 @@ export function plannedPlay(self: PlanFighter, round: Round): Chosen {
   if (seen.length === 0 && foes.some((f) => f.hidden)) {
     return { card: { kind: 'search' }, target: undefined, offPlan: 'looking', why: 'looking' };
   }
-  const card = improvise(self, bandOf(round, self));
+  const card = improvise(self, band);
   const target = aimAt(targetsFor(round, self, card, seen), 'marked', self, round);
   return { card, target, offPlan: 'improvised', why: 'improvised' };
 }

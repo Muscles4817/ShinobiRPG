@@ -1,6 +1,7 @@
 import type { Delivery, Verb } from '@/systems/techniques';
 
 import type { CombatTechnique } from '../../contract';
+import { isBodyArt } from '../bodyArts';
 import { reachOf } from '../range';
 
 /**
@@ -20,6 +21,12 @@ type Tech = Pick<CombatTechnique, 'discipline' | 'effects' | 'reach' | 'element'
   readonly description?: string;
 };
 
+/**
+ * "Throw" says something is sent through the air only for a cast: in a body art a punch, a kick
+ * or a body is thrown, so there the thing thrown has to be named (a shuriken, a needle).
+ */
+const THROW_WORD = /\bthrow(s|n)?\b/i;
+
 /** Words in a description that say how a technique reaches, checked in this order. */
 const WORDS: readonly (readonly [Delivery, RegExp])[] = [
   ['gas', /\b(gas|smoke|poison(ed)? (mist|cloud)|fumes|spores)\b/i],
@@ -30,10 +37,15 @@ const WORDS: readonly (readonly [Delivery, RegExp])[] = [
     'touch',
     /\b(palm on|slap|lays? a hand|touch|struck into|driven into the (belly|body|chest)|fingertips?|press(es)? (a )?seal)\b/i,
   ],
-  ['grapple', /\b(caught and lifted|lifts? (him|her|them|the foe)|grab|grapple|suplex|seize)/i],
+  // A throw of a body: loaded on a hip or a back, turned over, hauled up, then let go.
+  [
+    'grapple',
+    /\b(caught and lifted|lifts? (him|her|them|the foe)|grab|grapple|suplex|seize|loads? them|over (your|the|their) (hip|shoulder)|turns? the hip|takes? the arm|hauls? them up)/i,
+  ],
   ['charge', /\b(charge|rush(es)? (in|forward)|drives? forward|lunge)\b/i],
   ['along-ground', /\bshadow\b/i],
-  ['thrown', /\b(throw(s|n)?|hurl|fling|volley|shuriken|kunai|senbon|needles?|arrows?)\b/i],
+  ['thrown', /\b(hurl|fling|volley|shuriken|kunai|senbon|needles?|arrows?|harpoon)\b/i],
+  ['thrown', THROW_WORD],
   ['from-above', /\b(from above|overhead|sky|falls? (on|from)|meteor|rain(s)? down|dropped)\b/i],
   [
     'from-ground',
@@ -77,10 +89,14 @@ function byVerbs(t: Tech): Delivery | null {
   return null;
 }
 
+/** The words read for a body art: all but a bare "throw" (`THROW_WORD`). */
+const BODY_ART_WORDS = WORDS.filter(([, words]) => words !== THROW_WORD);
+
 /** What the description's words say that makes sense for the art, if anything. */
 function byWords(t: Tech): Delivery | null {
   const text = `${t.name ?? ''}. ${t.description ?? ''}`;
-  return WORDS.find(([delivery, words]) => words.test(text) && fits(t, delivery))?.[0] ?? null;
+  const read = isBodyArt(t.discipline) ? BODY_ART_WORDS : WORDS;
+  return read.find(([delivery, words]) => words.test(text) && fits(t, delivery))?.[0] ?? null;
 }
 
 /** What the art and reach suggest when nothing else does: a guess. */

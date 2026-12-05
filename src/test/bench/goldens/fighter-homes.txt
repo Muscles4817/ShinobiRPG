@@ -1,0 +1,178 @@
+== naruto
+hashirama: leans close, fights from close
+itachi: leans mid, fights from mid
+madara: leans mid, fights from mid
+pain: leans close, fights from close
+a-fourth-raikage: leans close, fights from close, makes for close
+tobi: leans close, fights from close
+minato: leans close, fights from close, makes for close
+mifune: leans close, fights from close
+tobirama: leans mid, fights from mid
+onoki: leans close, fights from mid, makes for mid
+hiruzen: leans mid, fights from mid
+orochimaru: leans close, fights from close
+tsunade: leans close, fights from close, makes for close
+third-kazekage: leans close, fights from close
+hanzo: leans mid, fights from mid
+jiraiya: leans close, fights from close, makes for close
+kisame: leans mid, fights from mid
+yagura: leans mid, fights from mid
+danzo: leans mid, fights from mid
+rasa: leans mid, fights from mid
+sasori: leans close, fights from close
+killer-b: leans close, fights from close
+konan: leans mid, fights from mid
+kakuzu: leans mid, fights from mid
+deidara: leans mid, fights from mid
+sakumo: leans close, fights from close, makes for close
+guy: leans close, fights from close, makes for close
+shisui: leans close, fights from close
+hidan: leans close, fights from close
+kimimaro: leans close, fights from close, makes for close
+kushina: leans close, fights from close
+han: leans close, fights from close, makes for close
+darui: leans mid, fights from mid
+kakashi: leans close, fights from close
+roshi: leans close, fights from close
+mei: leans mid, fights from mid
+tengen: leans close, fights from close
+mangetsu: leans close, fights from close, makes for close
+kabuto: leans close, fights from close
+yamato: leans close, fights from close
+hiashi: leans close, fights from close, makes for close
+sakyu-isago: leans mid, fights from mid
+zetsu: leans close, fights from close, makes for close
+chiyo: leans close, fights from close
+baki: leans close, fights from close
+kushimaru: leans close, fights from close
+bunpuku: leans mid, fights from mid
+yugito-nii: leans close, fights from close
+kamaitachi-oroshi: leans mid, fights from mid
+pakura: leans close, fights from close
+kaguya-sekka: leans close, fights from close, makes for close
+shikaku: leans mid, fights from mid
+kurenai: leans close, fights from close
+asuma: leans close, fights from close
+kasumi-oboro: leans close, fights from close
+yuki-kozue: leans mid, fights from mid
+jinin: leans close, fights from close
+inoichi: leans close, fights from close
+kaname: leans close, fights from close, makes for close
+kurotsuchi: leans mid, fights from mid
+jinpachi: leans close, fights from close, makes for close
+choza: leans close, fights from close, makes for close
+shibi: leans mid, fights from mid
+kurage-shizuku: leans close, fights from close, makes for close
+utakata: leans mid, fights from mid
+tsume: leans close, fights from close, makes for close
+root-tsuru: leans close, fights from close
+root-ibara: leans close, fights from close, makes for close
+chiriku: leans close, fights from close, makes for close
+isana-gotetsu: leans close, fights from close, makes for close
+c-sensor: leans mid, fights from mid
+masaru: leans close, fights from close, makes for close
+hoshigaki-ukibe: leans mid, fights from mid
+shion: leans mid, fights from mid
+hayate: leans mid, fights from mid
+samui: leans close, fights from close
+amibari-tsuzuri: leans close, fights from close
+jugo: leans close, fights from close, makes for close
+shizune: leans close, fights from close
+shiogama-tetsuo: leans close, fights from close, makes for close
+hotaru: leans mid, fights from mid
+yashamaru: leans close, fights from close
+karatachi-sango: leans mid, fights from mid
+anko: leans close, fights from close
+akatsuchi: leans close, fights from close
+ao: leans mid, fights from mid
+ibiki: leans close, fights from close
+yugao: leans mid, fights from mid
+aoba: leans close, fights from close
+raido: leans close, fights from close
+ebisu: leans close, fights from close
+genma: leans close, fights from close, makes for close
+tayuya: leans close, fights from close
+kidomaru: leans close, fights from far, makes for far
+sakon: leans close, fights from close, makes for close
+sai: leans close, fights from close
+jirobo: leans close, fights from close, makes for close
+fu: leans close, fights from close, makes for close
+suigetsu: leans close, fights from close, makes for close
+akasuna-tsumugi: leans close, fights from close, makes for close
+sakyu-koro: leans close, fights from close
+shiogama-kanae: leans close, fights from close
+sabaku-hisui: leans close, fights from mid, makes for mid
+kamaitachi-hayase: leans mid, fights from mid
+suikazan-hari: leans close, fights from close
+karin: leans close, fights from close, makes for close
+suna-gozan: leans close, fights from close, makes for close
+sakyu-sunao: leans close, fights from close
+suna-kiyose: leans mid, fights from mid
+sosuke: leans mid, fights from mid
+isana-tora: leans close, fights from close, makes for close
+sakyu-nagi: leans close, fights from close
+kasumi-yuge: leans close, fights from close, makes for close
+uminari-isobe: leans close, fights from close, makes for close
+amibari-shiori: leans close, fights from close
+maki: leans close, fights from close
+kurage-nami: leans close, fights from close
+hana: leans close, fights from close, makes for close
+izumo: leans mid, fights from mid
+kotetsu: leans close, fights from close, makes for close
+iruka: leans mid, fights from close, makes for close
+mirei: leans mid, fights from mid
+gaara: leans mid, fights from mid
+konohamaru: leans close, fights from close
+kankuro: leans close, fights from close, makes for close
+temari: leans mid, fights from mid
+omoi: leans close, fights from close, makes for close
+lee: leans close, fights from close, makes for close
+karui: leans close, fights from close
+neji: leans close, fights from close, makes for close
+sasuke: leans mid, fights from mid
+zaku: leans close, fights from close
+tenten: leans mid, fights from mid
+kiba: leans close, fights from close, makes for close
+shikamaru: leans mid, fights from mid
+shino: leans mid, fights from mid
+naruto: leans mid, fights from close, makes for close
+choji: leans close, fights from close, makes for close
+sakura: leans mid, fights from mid
+ino: leans mid, fights from mid
+hinata: leans close, fights from close, makes for close
+
+== original
+torokage: leans close, fights from mid, makes for mid
+koun: leans close, fights from close, makes for close
+daigo: leans close, fights from close
+enji: leans mid, fights from mid
+sayo: leans close, fights from close
+kazane: leans close, fights from close
+tetsu: leans close, fights from close, makes for close
+yomi: leans close, fights from close
+goran: leans close, fights from close, makes for close
+mayu: leans close, fights from close
+akari: leans mid, fights from mid
+rokuro: leans mid, fights from mid
+ito: leans close, fights from close
+kagero: leans close, fights from close
+bunta: leans close, fights from close
+suzu: leans close, fights from close, makes for close
+minase: leans close, fights from close
+gonzo: leans close, fights from close
+tamaki: leans close, fights from close
+oboro: leans close, fights from close
+masaru: leans close, fights from close, makes for close
+gen: leans close, fights from close
+nagi: leans close, fights from close, makes for close
+kazuo-lanternmaker: leans mid, fights from mid
+nanami: leans close, fights from close
+hotaru: leans close, fights from close
+tomoshi: leans close, fights from close
+rin: leans mid, fights from mid
+jin: leans close, fights from close, makes for close
+nao: leans close, fights from close
+shiori: leans close, fights from close
+kaen: leans mid, fights from mid
+mio: leans close, fights from close, makes for close
+kenji: leans close, fights from close, makes for close

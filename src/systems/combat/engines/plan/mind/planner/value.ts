@@ -1,5 +1,6 @@
 import { maxBreath } from '../../../../rules/breath';
 import { bandOf } from '../../distance';
+import { homeOfFighter } from '../../fighterModel';
 import type { PlanFighter, PlanState } from '../../state';
 import type { Objective } from '../shape';
 
@@ -47,7 +48,8 @@ function aimed(objective: Objective | undefined, start: PlanState, end: PlanStat
     case 'recover':
       return (pools(after) - pools(before)) * POOL_WORTH;
     case 'control-distance':
-      return after.keepAt === undefined || bandOf(end, after) === after.keepAt ? HOME_WORTH : 0;
+      // Home is where they make for, else where their model says they fight (`fighterModel.ts`).
+      return bandOf(end, after) === (after.keepAt ?? homeOfFighter(after)) ? HOME_WORTH : 0;
     case 'find':
       return end.fighters.some((f) => isEnemy(f) !== isEnemy(after) && f.hidden && f.health > 0)
         ? 0

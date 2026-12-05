@@ -1,3 +1,4 @@
+import { driveWith } from '../../rules/throws';
 import type { Rng } from '@/core';
 import type { AfflictionKind, Delivery } from '@/systems/techniques';
 
@@ -14,7 +15,6 @@ import {
   afflictionFrom,
   afflictionsTick,
   drainAmount,
-  driveOf,
   isPinned,
   profileOf,
   poisonSap,
@@ -82,7 +82,7 @@ export function pin(round: Round, { actor, target }: Aim, use: EffectUse<'pin'>)
   const pinned = Math.max(target.pinned ?? 0, holdTurns(use.effect) + 1);
   // What it takes to break it, struggling or pulled out (`struggle.ts`).
   const grip = {
-    drive: driveOf(actor, use) * dustGrip(actor, use.technique),
+    drive: driveWith(actor, use) * dustGrip(actor, use.technique),
     discipline: use.technique.discipline,
     resist: profileOf(use.effect).resist,
   };
@@ -96,7 +96,7 @@ export function pin(round: Round, { actor, target }: Aim, use: EffectUse<'pin'>)
 
 export function drain(round: Round, { actor, target }: Aim, use: EffectUse<'drain'>): Round {
   if (use.effect.will) return drainWill(round, { actor, target }, use);
-  const taken = Math.min(target.chakra, drainAmount(actor, target, use));
+  const taken = Math.min(target.chakra, drainAmount(target, use, driveWith(actor, use)));
   if (taken <= 0) return say(round, tell('{t} {t.has} no chakra left to draw.', { t: target }));
   const drained = patch(round.fighters, target.id, { chakra: target.chakra - taken });
   if (!use.effect.absorb) {
@@ -132,7 +132,7 @@ function withAntidoteOn(target: PlanFighter, list: readonly Affliction[]): Affli
 }
 
 export function afflict(round: Round, { actor, target }: Aim, use: EffectUse<'afflict'>): Round {
-  const fresh = afflictionFrom(actor, target, use);
+  const fresh = afflictionFrom(target, use, driveWith(actor, use));
   const afflictions = withAntidoteOn(target, afflicted(target.afflictions ?? [], fresh));
   const sapping = fresh.harm === 'poison' && !target.sapped;
   const sapped = sapping ? poisonSap(target.attributes) : undefined;

@@ -110,11 +110,14 @@ export function hasVerb(technique: CombatTechnique, verb: Verb): boolean {
   return technique.effects.some((e) => e.verb === verb);
 }
 
+/** An effect that takes health: damage to one foe, to every foe, or through their guard. */
+export function isWoundingEffect(e: TechniqueEffect): e is EffectOf<'damage' | 'area' | 'break'> {
+  return e.verb === 'damage' || e.verb === 'area' || e.verb === 'break';
+}
+
 /** Deals damage: to one foe, to every foe, or through their guard. */
 export function isWounding(technique: CombatTechnique): boolean {
-  return technique.effects.some(
-    (e) => e.verb === 'damage' || e.verb === 'area' || e.verb === 'break',
-  );
+  return technique.effects.some(isWoundingEffect);
 }
 
 /** Holds a foe back without wounding them: dazes, seals, confuses or pins them. */
@@ -140,9 +143,23 @@ export function primaryEffect(technique: CombatTechnique): TechniqueEffect {
   return first;
 }
 
-/** How strong a technique is, for choosing between them: its leading effect's power. */
+/**
+ * A technique's leading effect's power: what the shelved engines read a technique by
+ * (`primaryEffect`). The plan engine weighs a technique by all it does (`chakraWorth`) or how
+ * hard it hits (`harmPower`).
+ */
 export function techniquePower(technique: CombatTechnique): number {
   return primaryEffect(technique).power;
+}
+
+/** How hard a technique hits: the power of every effect that wounds, together. */
+export function harmPower(technique: CombatTechnique): number {
+  return technique.effects.filter(isWoundingEffect).reduce((sum, e) => sum + e.power, 0);
+}
+
+/** A technique's strongest effect, whatever it does. */
+export function peakPower(technique: CombatTechnique): number {
+  return Math.max(0, ...technique.effects.map((e) => e.power));
 }
 
 /** The first effect aimed at a foe: whether the technique lands is decided against it. */

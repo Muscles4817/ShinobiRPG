@@ -1,6 +1,6 @@
-import type { CombatantSetup } from '../../contract';
+import type { CombatantSetup, CombatTechnique } from '../../contract';
 import { keepTryingOptions } from './keepTryingTable';
-import { suggestedKeepTrying, triesNow } from './keepTrying';
+import { GIVE_UP_AFTER, givenUp, noteLostSteps, suggestedKeepTrying, triesNow } from './keepTrying';
 import { initialFighters, plainSlots, type PlanFighter } from './state';
 
 /** How hard to keep trying to get where you fight: the three ways, and the one suggested. */
@@ -73,5 +73,103 @@ describe('keeping trying', () => {
     ]);
     expect(options.find((o) => o.selected)?.detail).toMatch(/Suggested/);
     expect(options.at(-1)?.detail).toMatch(/might never go/);
+  });
+});
+
+describe('giving up on getting there', () => {
+  // Wanting to be up close from far off, with shuriken to throw from where they stand.
+  const shuriken: CombatTechnique = {
+    id: 'shuriken',
+    name: 'Shuriken Jutsu',
+    discipline: 'taijutsu',
+    reach: ['mid', 'far'],
+    effects: [{ verb: 'damage', power: 8 }],
+    chakraCost: 3,
+  };
+  const closer = (over: Partial<PlanFighter> = {}): PlanFighter =>
+    wanting({
+      keepAt: 'close',
+      techniques: [shuriken],
+      loadout: { close: [], mid: [], far: plainSlots(['jutsu:shuriken']) },
+      ...over,
+    });
+  const stepIn = { kind: 'step', direction: 'in' } as const;
+  const lose = (f: PlanFighter) => noteLostSteps(f, stepIn, { band: 'far', moved: false });
+
+  it('counts steps towards where they fight lost running, and starts over once moved', () => {
+    const twice = lose(lose(closer()));
+    expect(twice.lostSteps).toEqual({ count: 2, at: 'far', goal: 'close' });
+    expect(noteLostSteps(twice, stepIn, { band: 'far', moved: true }).lostSteps).toBeUndefined();
+    // A throw in between doesn't start them over: they still stand where they lost them.
+    const thrown = noteLostSteps(twice, { kind: 'throw' }, { band: 'far', moved: false });
+    expect(thrown.lostSteps).toEqual({ count: 2, at: 'far', goal: 'close' });
+  });
+
+  it('gives up after losing three running, and fights from where they stand', () => {
+    const at = { exchange: 1, foes: [foe!], band: 'far' as const };
+    const lost = lose(lose(lose(closer())));
+    expect(GIVE_UP_AFTER).toBe(3);
+    expect(givenUp(lose(lose(closer())), 'far')).toBe(false);
+    expect(givenUp(lost, 'far')).toBe(true);
+    expect(triesNow(lost, at)).toBe(false);
+    // Moved elsewhere by the fight, it is a new situation: they try again.
+    expect(triesNow(lost, { ...at, band: 'mid' })).toBe(true);
+    // Their own choice to keep trying every exchange is kept to.
+    expect(triesNow({ ...lost, keepTrying: 'always' }, at)).toBe(true);
+    // With nothing worth doing from here (fists alone), there is nothing to give up for.
+    const fists = lose(lose(lose(closer({ techniques: [], loadout: wanting({}).loadout }))));
+    expect(givenUp(fists, 'far')).toBe(false);
+  });
+
+  it('never gives up for a distance their plan doesn’t fight from, or barely does', () => {
+    // A heavy blow up close, and shuriken in the kit: worth little beside it.
+    const smash: CombatTechnique = {
+      id: 'smash',
+      name: 'Smash',
+      discipline: 'taijutsu',
+      effects: [{ verb: 'damage', power: 40 }],
+      chakraCost: 6,
+    };
+    const brawler = closer({
+      techniques: [smash, shuriken],
+      loadout: { close: plainSlots(['jutsu:smash']), mid: [], far: plainSlots(['throw']) },
+    });
+    expect(givenUp(lose(lose(lose(brawler))), 'far')).toBe(false);
+    // The shuriken in the kit but not slotted at far: their plan has nothing to fight from there.
+    const unslotted = closer({ loadout: { close: [], mid: [], far: plainSlots(['throw']) } });
+    expect(givenUp(lose(lose(lose(unslotted))), 'far')).toBe(false);
+  });
+
+  it('starts over once they make for somewhere else (a re-plan, a draft)', () => {
+    const lost = lose(lose(lose(closer())));
+    expect(givenUp(lost, 'far')).toBe(true);
+    const replanned = { ...lost, keepAt: 'mid' as const };
+    expect(givenUp(replanned, 'far')).toBe(false);
+    // The next try is counted afresh, towards where they now make for.
+    expect(lose(replanned).lostSteps).toEqual({ count: 1, at: 'far', goal: 'mid' });
+  });
+
+  it('counts an entry stopped by a hold-off as a try lost', () => {
+    const kick: CombatTechnique = {
+      id: 'kick',
+      name: 'Flying Kick',
+      discipline: 'taijutsu',
+      reach: ['close', 'mid'],
+      effects: [
+        { verb: 'move', to: 'close', power: 6 },
+        { verb: 'damage', power: 14 },
+      ],
+      chakraCost: 6,
+    };
+    const charger = closer({ techniques: [kick, shuriken] });
+    const charged = noteLostSteps(
+      charger,
+      { kind: 'jutsu', technique: kick },
+      {
+        band: 'mid',
+        moved: false,
+      },
+    );
+    expect(charged.lostSteps).toEqual({ count: 1, at: 'mid', goal: 'close' });
   });
 });
