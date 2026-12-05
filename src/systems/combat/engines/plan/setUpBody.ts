@@ -15,9 +15,13 @@ export interface SetUpMemory {
   readonly setUp: SetUpBody;
 }
 
+/** What of a body is kept as it was set up. */
+export function setUpOf({ attributes, perks }: SetUpBody): SetUpBody {
+  return { attributes, perks };
+}
+
 /** A body as it comes into the fight: sized (`sizing.ts`), and kept as it was set up. */
 export function asSetUp<B extends Body>(body: B): B & SetUpMemory {
   const sized = sizedBody(body);
-  const { attributes, perks } = sized;
-  return { ...sized, setUp: { attributes, perks } };
+  return { ...sized, setUp: setUpOf(sized) };
 }

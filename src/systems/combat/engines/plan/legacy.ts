@@ -3,6 +3,7 @@ import { withKit } from '../../rules/body';
 import { formed, preferredRow } from '../../rules/rows';
 import { upgradeTechnique } from '../../rules/verbs';
 import { defaultLoadout, defaultReadiness } from './defaults';
+import { setUpOf } from './setUpBody';
 import type { RangeBand } from '../../contract';
 import { EMPTY_LOADOUT, type CardId, type PlanFighter, type PlanState, type Slot } from './state';
 
@@ -119,7 +120,7 @@ export function withSetUps(state: PlanState): PlanState {
   if (raw.every((f) => f.setUp !== undefined)) return state;
   const fighters = raw.map((f) => ({
     ...f,
-    setUp: f.setUp ?? { attributes: f.attributes, perks: f.perks },
+    setUp: f.setUp ?? setUpOf(f),
   }));
   return { ...state, fighters };
 }

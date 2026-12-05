@@ -38,8 +38,8 @@ export interface FighterModel {
   /**
    * Where the kit leans: the distance most of its attacks reach (`homeBand`: a trait, else a vote
    * of the attacks). Not where they fight, but what they have to throw from range: a kit that
-   * leans close holds no one off (`zoning.ts`), and a move with nowhere named lands here
-   * (`footwork.ts`, which reads `homeBand` itself: it sits below this model).
+   * leans close holds no one off (`zoning.ts`). A move with nowhere named lands where they make
+   * for (`landsAt` in `goal.ts`), not here.
    */
   readonly lean: RangeBand;
   /** The distance they fight from: the lean, unless their worth is clearly elsewhere. */
