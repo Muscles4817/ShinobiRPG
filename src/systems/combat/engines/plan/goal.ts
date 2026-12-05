@@ -33,8 +33,9 @@ export function goalFrom(fighter: PlanFighter, band: RangeBand): Goal | null {
 
 /**
  * Where a move technique takes this fighter, or null when it isn't one: where it names, else
- * where they fight from (the model's home), so a flicker lands where the fighter makes for.
+ * where they make for (`goalOf`: the distance their plan keeps, else the model's home), so a
+ * flicker lands where the fighter makes for.
  */
 export function landsAt(fighter: PlanFighter, t: CombatTechnique): RangeBand | null {
-  return moveDestination(t, homeOfFighter(fighter));
+  return moveDestination(t, goalOf(fighter).band);
 }

@@ -42,8 +42,8 @@ type JutsuCard = Extract<Card, { kind: 'jutsu' }>;
 
 /**
  * Where a move technique would take its user, or null when it isn't one: where it names, else
- * where they fight from (`home`, the fighter model's, passed in by `landsAt` in `goal.ts`: the
- * model sits above footwork).
+ * where they make for (`home`, their goal, passed in by `landsAt` in `goal.ts`: the model sits
+ * above footwork).
  */
 export function moveDestination(t: CombatTechnique, home: RangeBand): RangeBand | null {
   return moveGoal(t, home);

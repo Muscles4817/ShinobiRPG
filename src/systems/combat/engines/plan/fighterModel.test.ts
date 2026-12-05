@@ -149,6 +149,8 @@ describe('the fighter model', () => {
     expect(model.lean).toBe('far');
     expect(model.home).toBe('close');
     expect(landsAt(hero!, flicker)).toBe('close');
+    // A distance their plan keeps is where they make for, and where a flicker takes them.
+    expect(landsAt({ ...hero!, keepAt: 'far' }, flicker)).toBe('far');
   });
 
   it('weighs every effect of a card, not its first: the flurry that seals and drains leads', () => {
