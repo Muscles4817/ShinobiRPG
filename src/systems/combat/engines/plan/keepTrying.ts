@@ -149,8 +149,10 @@ export function givenUp(fighter: PlanFighter, band: RangeBand): boolean {
  * Whether a card is still played from here: anything but a charge (an entry towards where they
  * make for, `towardsHome`) once they have given up on getting there from here. A charge stopped is
  * a try lost as a step is, so giving up on the steps and charging on would keep them losing tries.
+ * The player's own plan stays theirs (`ownPlan`): a charge they slotted is played as they slotted it.
  */
 export function stillPlayed(fighter: PlanFighter, card: Card, band: RangeBand): boolean {
+  if (fighter.ownPlan) return true;
   return !towardsHome(fighter, card, band) || !givenUp(fighter, band);
 }
 

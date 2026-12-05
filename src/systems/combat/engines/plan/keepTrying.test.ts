@@ -209,7 +209,11 @@ describe('giving up on getting there', () => {
     const midShuriken = { close: [], mid: plainSlots(['jutsu:shuriken']), far: [] };
     const gaveUp = lostAtMid(lostAtMid(lostAtMid(closer({ ...charger, loadout: midShuriken }))));
     expect(givenUp(gaveUp, 'mid')).toBe(true);
-    expect(stillPlayed(gaveUp, { kind: 'jutsu', technique: kick }, 'mid')).toBe(false);
-    expect(stillPlayed(gaveUp, { kind: 'jutsu', technique: shuriken }, 'mid')).toBe(true);
+    // A foe or a teammate charges no more; the player's own plan stays theirs (`ownPlan`).
+    const { ownPlan: _theirPlan, ...minded } = gaveUp;
+    expect(stillPlayed(minded, { kind: 'jutsu', technique: kick }, 'mid')).toBe(false);
+    expect(stillPlayed(minded, { kind: 'jutsu', technique: shuriken }, 'mid')).toBe(true);
+    expect(gaveUp.ownPlan).toBe(true);
+    expect(stillPlayed(gaveUp, { kind: 'jutsu', technique: kick }, 'mid')).toBe(true);
   });
 });

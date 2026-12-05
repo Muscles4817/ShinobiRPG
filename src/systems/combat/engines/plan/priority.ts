@@ -175,7 +175,8 @@ function fromThePlan(self: PlanFighter, round: Round, first: Play): Chosen {
  */
 export function plannedPlay(self: PlanFighter, round: Round): Chosen {
   const band = bandOf(round, self);
-  // Given up on getting in from here, they charge no more than they step (`stillPlayed`).
+  // Given up on getting in from here, a foe or teammate charges no more than they step; the
+  // player's own plan stays theirs (`stillPlayed`).
   const slots = self.loadout[band].filter((s) => {
     const card = findCard(self, s.card);
     return card === null || stillPlayed(self, card, band);
