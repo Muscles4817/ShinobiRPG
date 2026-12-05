@@ -92,6 +92,14 @@ describe('thrown steel', () => {
     expect(driveOf(marksman, use)).toBe(techniqueThrowPower(marksman));
   });
 
+  it('is never sharpened by a focus for the art it is filed under', () => {
+    const marksman = even(10, { kenjutsu: 30, perception: 30 });
+    const charm = { name: 'Charm', rank: 'C', boosts: { discipline: 'taijutsu' } } as const;
+    const focused = { ...marksman, gear: { focus: charm } };
+    expect(driveOf(focused, shot)).toBe(driveOf(marksman, shot));
+    expect(driveOf(focused, shot)).toBe(techniqueThrowPower(marksman));
+  });
+
   it('a throwing class never held lets half the weapon art through', () => {
     const art = even(10, { kenjutsu: 20, perception: 0 });
     const strange = { ...art, gear: { mastery: {} } };

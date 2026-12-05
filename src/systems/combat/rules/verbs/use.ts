@@ -92,9 +92,14 @@ function average(fighter: Fighter, stats: readonly ScalingStat[], t: CombatTechn
   return stats.reduce((sum, s) => sum + statValue(fighter, s, t), 0) / stats.length;
 }
 
-/** How strongly the user drives this effect, sharpened by a focus that covers it. */
+/**
+ * How strongly the user drives this effect, sharpened by a focus that covers it. Steel thrown by
+ * hand is the throw alone (`throws.ts`): a focus for the art it is filed under never sharpens it.
+ */
 export function driveOf(user: Fighter, use: EffectUse): number {
-  const focus = focusDrive(user, use.effect.verb, use.technique.discipline);
+  const focus = isThrownSteel(use.technique)
+    ? 1
+    : focusDrive(user, use.effect.verb, use.technique.discipline);
   return average(user, profileOf(use.effect).drive, use.technique) * focus;
 }
 
