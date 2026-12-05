@@ -329,7 +329,8 @@ describe('plan & watch engine', () => {
     expect(engine.view(legacy).prompt).toBe(PROMPT);
     const begun = engine.act(legacy, { optionId: 'begin' }, createRng(1));
     if (!begun.ok) throw new Error(begun.error);
-    expect(decode(begun.value).fighters.every((f) => f.setUp !== undefined)).toBe(true);
+    // Typed as always there; a save from before it is where that has to be made true.
+    expect(decode(begun.value).fighters.map((f) => f.setUp)).not.toContain(undefined);
   });
 
   it('a fight saved before gear was known keeps its blade arts', () => {
