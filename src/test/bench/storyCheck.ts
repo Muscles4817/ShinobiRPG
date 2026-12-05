@@ -5,6 +5,7 @@ import { poolsNow } from '@/systems/combat/engines/plan/toldPools';
 
 import { checkBehaviour } from './behaviourCheck';
 import { checkHonesty } from './honesty';
+import { invariantBroken } from './invariant';
 
 /**
  * The fight's story checked against the fight (`docs/design/event-stream-plan.md`), after every
@@ -33,7 +34,7 @@ import { checkHonesty } from './honesty';
 const STANDING_EVERY = 3;
 
 function fail(what: string, detail: unknown): never {
-  throw new Error(`Story invariant broken: ${what}\n${JSON.stringify(detail, null, 1)}`);
+  return invariantBroken('Story', what, detail);
 }
 
 /** The fight as the engine holds it, in the fold's terms. */
@@ -123,5 +124,5 @@ export function checkStory(state: CombatState, before?: CombatState): void {
   gateHeld(plan);
   checkHonesty(plan, freshFrom);
   // How the fighters behaved, held after the same acts (`behaviourCheck.ts`).
-  checkBehaviour(state, before);
+  checkBehaviour(plan, from);
 }

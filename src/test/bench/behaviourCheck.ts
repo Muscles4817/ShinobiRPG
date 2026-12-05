@@ -1,8 +1,10 @@
-import { decisionsOf, type CombatState, type Decision } from '@/systems/combat';
+import type { Decision } from '@/systems/combat';
 import { findCard } from '@/systems/combat/engines/plan/cards';
 import { fighterModel } from '@/systems/combat/engines/plan/fighterModel';
 import { GIVE_UP_AFTER, givenUp } from '@/systems/combat/engines/plan/keepTrying';
-import { decode, type PlanFighter, type PlanState } from '@/systems/combat/engines/plan/state';
+import type { PlanFighter, PlanState } from '@/systems/combat/engines/plan/state';
+
+import { invariantBroken } from './invariant';
 
 /**
  * How fighters behave, checked after every act the benches already play (`storyCheck.ts`), so it
@@ -22,7 +24,7 @@ import { decode, type PlanFighter, type PlanState } from '@/systems/combat/engin
  */
 
 function fail(what: string, detail: unknown): never {
-  throw new Error(`Behaviour invariant broken: ${what}\n${JSON.stringify(detail, null, 1)}`);
+  return invariantBroken('Behaviour', what, detail);
 }
 
 /** Whether they would have given up before the last try they lost. */
@@ -48,12 +50,14 @@ function finisherRanked(plan: PlanState, decision: Decision): void {
   if (!finishers.includes(card.technique.id)) fail('a finisher the model never ranked', decision);
 }
 
-/** Checks a planned fight's behaviour after an act; `before` is the state it was played from. */
-export function checkBehaviour(state: CombatState, before?: CombatState): void {
-  const plan = decode(state);
+/**
+ * Checks a planned fight's behaviour after an act; `from` is the fight it was played from, both
+ * as `storyCheck` has already decoded them.
+ */
+export function checkBehaviour(plan: PlanState, from: PlanState | null): void {
   notStuck(plan);
-  const decisions = decisionsOf(state);
-  const seen = before ? decisionsOf(before).length : 0;
+  const decisions = plan.decisions ?? [];
+  const seen = from?.decisions?.length ?? 0;
   // A new bout starts the log afresh (`carriedIn.ts`): then all of it is new.
   const fresh = decisions.length >= seen ? decisions.slice(seen) : decisions;
   for (const decision of fresh) finisherRanked(plan, decision);
