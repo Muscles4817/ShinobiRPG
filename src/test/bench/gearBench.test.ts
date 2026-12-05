@@ -1,7 +1,7 @@
 import type { ArmourLevel, CombatGear } from '@/systems/combat';
 
 import { foe, plainAtScale, plainFighter } from './archetypes';
-import { SCALE_VALUES, statLine, type BenchLoadout, type FighterSpec } from './fighters';
+import { SCALE_VALUES, statLine, type FighterSpec } from './fighters';
 import { bench, summarise, type BenchReport } from './runner';
 
 /**
@@ -34,20 +34,6 @@ function run(player: FighterSpec, opponent: FighterSpec): BenchReport {
 
 const me = plainAtScale('chunin');
 
-/**
- * Racing to close in on a kiter: a plain fighter who keeps closing by their own choice
- * (`keepTrying.ts`), so what the archer tests measure is the race armour's weight loses, never
- * a closer giving up and trading kunai (which plate turns).
- */
-const closing: BenchLoadout & { readonly keepAt: 'close'; readonly keepTrying: 'always' } = {
-  close: ['strike'],
-  mid: ['throw'],
-  far: ['throw'],
-  keepAt: 'close',
-  keepTrying: 'always',
-};
-const closer = (spec: FighterSpec): FighterSpec => ({ ...spec, plan: closing });
-
 describe('armour is a trade (step 4.3)', () => {
   it('head-on against blows, heavier armour wins more often', () => {
     const equal = plainAtScale('chunin');
@@ -63,16 +49,16 @@ describe('armour is a trade (step 4.3)', () => {
 
   it('against a fighter who keeps their distance, its weight loses', () => {
     const archer = foe('archer', 'chunin');
-    const none = run(closer(wearing(me, null)), archer).winRate;
-    const plate = run(closer(wearing(me, 'plate')), archer).winRate;
+    const none = run(wearing(me, null), archer).winRate;
+    const plate = run(wearing(me, 'plate'), archer).winRate;
     // An archer kites anyone who has to close in; plate only makes it worse.
     expect(none).toBeGreaterThan(plate);
   });
 
   it('strength carries it: a strong wearer barely feels the weight', () => {
     const archer = foe('archer', 'chunin');
-    const none = run(closer(wearing(me, null, STRONG)), archer);
-    const plate = run(closer(wearing(me, 'plate', STRONG)), archer);
+    const none = run(wearing(me, null, STRONG), archer);
+    const plate = run(wearing(me, 'plate', STRONG), archer);
     expect(Math.abs(none.winRate - plate.winRate)).toBeLessThanOrEqual(0.1);
     expect(plate.avgHealthLeft).toBeGreaterThanOrEqual(none.avgHealthLeft - 0.05);
   });

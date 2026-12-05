@@ -92,8 +92,11 @@ model says they fight (`keepAt`, else `homeOfFighter`), not the first effect's l
 benches thinking was stopped after more than an hour, so this is what it had shown by then:
 
 - **Who each fighter is** (`fighterHomes.test.ts`) reads the same thinking as by instinct: the
-  roster's lines match the kept file exactly. The model is read from kit and body alone, so
-  thinking can't move it. (In an agent's worktree the file snapshot can't be written or read and
+  roster's lines match the kept file exactly. That file reads each fighter as the fight sets
+  them up, before anything happens. In a fight the model is read from the body as set up
+  (`setUpBody.ts`), not the live stats an empower, a shroud, a sap or a Sense changes (until the
+  review it was the live ones, so what a thinking foe chose to cast could move a fighter's home
+  mid-fight). (In an agent's worktree the file snapshot can't be written or read and
   the test reports a snapshot-state error either way; it is not a thinking difference.)
 - **The bestiary**: 22 of 78 failed before the run was stopped. The one looked into (the samurai
   archer at its own scale) breaks the honesty check, "tells of player, already down": a thinking

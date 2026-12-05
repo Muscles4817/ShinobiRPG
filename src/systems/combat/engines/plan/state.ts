@@ -33,7 +33,7 @@ import type { Dusty } from './dustBody';
 import type { Hive } from './hive';
 import type { ShroudMemory } from '../../rules/shrouds';
 import { withOneMind } from './oneMind';
-import { sizedBody } from './sizing';
+import { asSetUp, type SetUpMemory } from './setUpBody';
 import type { GateBreach, SlotTrace } from './traceShape';
 import type { CallTrigger, Calls } from './roundCallShape';
 import type { Decision } from './whyShape';
@@ -130,7 +130,8 @@ export interface PlanFighter
     PlayerPlanning,
     UnderIllusion,
     Dusty,
-    CrowdMemory {
+    CrowdMemory,
+    SetUpMemory {
   /** Turns a daze will still cost: a dazed fighter loses its next turn. */
   readonly stunned: number;
   readonly sealed: number;
@@ -322,7 +323,7 @@ function fighterFrom(
   side: 'player' | 'enemy',
   isPlayer = false,
 ): PlanFighter {
-  const body = sizedBody(bodyFrom(setup, side, isPlayer));
+  const body = asSetUp(bodyFrom(setup, side, isPlayer));
   const steady = openingSteadiness(body);
   return {
     ...body,

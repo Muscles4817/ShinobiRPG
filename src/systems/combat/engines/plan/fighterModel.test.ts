@@ -1,5 +1,6 @@
 import type { CombatantSetup, CombatTechnique } from '../../contract';
 import { defaultLoadout, defaultReadiness } from './defaults';
+import { empowerSelf } from './empower';
 import { fighterModel } from './fighterModel';
 import { identityOf } from './mind';
 import { plannedPlay } from './priority';
@@ -160,6 +161,41 @@ describe('the fighter model', () => {
     const copied = JSON.parse(JSON.stringify(worn)) as PlanFighter; // a test's own round trip
     expect(fighterModel(copied)).toEqual(fresh);
     expect(fighterModel(worn)).toEqual(fresh);
+  });
+
+  it('is the same while an empower, a shroud, a sap or a Sense has changed their stats and gifts', () => {
+    const [hero] = fighters();
+    const fresh = fighterModel(hero!);
+    // What the fight writes on the live body (`empower.ts`, `shrouds.ts`, `lingering.ts`,
+    // `sight.ts`): ninjutsu and speed lifted far past taijutsu, insight from a Sense.
+    const changed: PlanFighter = {
+      ...hero!,
+      techniques: [...hero!.techniques], // a fresh array, so nothing is read from the cache
+      attributes: { ...attributes, ninjutsu: 40, speed: 30, taijutsu: 4 },
+      perks: [...hero!.perks, 'insight'],
+      maxHealth: 160,
+    };
+    expect(fighterModel(changed)).toEqual(fresh);
+    expect(fighterModel(JSON.parse(JSON.stringify(changed)) as PlanFighter)).toEqual(fresh);
+  });
+
+  it('is the same once a real empower holds', () => {
+    const [hero, foe] = fighters();
+    const fresh = fighterModel(hero!);
+    const effect = { verb: 'empower', power: 12, boosts: ['taijutsu', 'speed'] } as const;
+    const boost: CombatTechnique = {
+      id: 'boost',
+      name: 'Boost',
+      discipline: 'taijutsu',
+      effects: [effect],
+      chakraCost: 5,
+      rank: 'C',
+    };
+    const after = empowerSelf(roundAt([hero!, foe!], 'close'), hero!, { technique: boost, effect });
+    const lifted = after.fighters.find((f) => f.id === hero!.id)!;
+    expect(lifted.attributes).not.toEqual(hero!.attributes);
+    const reloaded = JSON.parse(JSON.stringify(lifted)) as PlanFighter; // a fresh kit array
+    expect(fighterModel(reloaded)).toEqual(fresh);
   });
 
   it('reads what a card does, never the risk of the equal crowding its seals', () => {

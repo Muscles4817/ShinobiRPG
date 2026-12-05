@@ -3,8 +3,8 @@ import { attackBands, canAttackFrom, homeBand, namesReach } from '../../rules/ki
 import { RANGE_BANDS } from '../../rules/range';
 import { isWounding } from '../../rules/verbs';
 import { affords } from './effort';
-import { fitsBand, meansMissing, strikeCard, type Card } from './cards';
-import type { PlanFighter } from './state';
+import { cardId, fitsBand, meansMissing, strikeCard, type Card } from './cards';
+import type { CardId, PlanFighter } from './state';
 import { cardWorth } from './worth';
 
 /**
@@ -47,6 +47,8 @@ export interface FighterModel {
   readonly makesForHome: boolean;
   /** What their best attack is worth at each distance, in an equal's health. */
   readonly atBand: Readonly<Record<RangeBand, number>>;
+  /** What each attack of theirs is worth at each distance it attacks from, by card id. */
+  readonly cardsAt: Readonly<Record<RangeBand, Readonly<Partial<Record<CardId, number>>>>>;
   /** The techniques they are known by: those worth most from home, best first. */
   readonly signature: readonly string[];
   /** Wounding techniques a full tank pays for, worth most first: the first is their finisher. */
@@ -65,25 +67,28 @@ function full<P extends { readonly count: number; readonly cap: number }>(pool: 
 }
 
 /**
- * The fighter's kit and body alone, every pool full: nothing the fight has done to them (uses,
- * holds, dazes, clones, a revealed eye, an empower's memory), so the model is the same whenever
+ * The fighter's kit and body alone, every pool full, their stats and gifts as set up
+ * (`setUpBody.ts`): nothing the fight has done to them (uses, holds, dazes, clones, a revealed
+ * eye, an empower or shroud holding, a sap, a Sense), so the model is the same whenever
  * and wherever it is read (a reload, the worker's copy). Built up from what is kit and body,
  * never by taking fight state away, so a new field of fight state can't leak in.
  */
 function bodyOf(f: PlanFighter): PlanFighter {
+  // As set up, never as the fight has changed them (an empower, a shroud, a sap, a Sense).
+  const { attributes, perks, maxHealth } = f.setUp ?? f;
   const kit: PlanFighter = {
     id: f.id,
     name: f.name,
     side: f.side,
     isPlayer: false,
-    attributes: f.attributes,
+    attributes,
     // A body for a reckoning, never put in the fight: no change of health to record.
-    health: f.maxHealth,
-    maxHealth: f.maxHealth,
+    health: maxHealth,
+    maxHealth,
     chakra: f.maxChakra,
     maxChakra: f.maxChakra,
     techniques: f.techniques,
-    perks: f.perks,
+    perks,
     traits: f.traits,
     hidden: false,
     confused: 0,
@@ -186,10 +191,21 @@ function ranked(weighed: readonly Weighed[], keep: (t: CombatTechnique) => boole
   return [...best.keys()].sort((a, b) => (best.get(b) ?? 0) - (best.get(a) ?? 0));
 }
 
+function cardsAt(weighed: readonly Weighed[], band: RangeBand): Partial<Record<CardId, number>> {
+  return Object.fromEntries(
+    weighed.filter((w) => w.band === band).map((w) => [cardId(w.card), w.worth]),
+  );
+}
+
 function modelFor(f: PlanFighter): FighterModel {
   const weighed = weighAll(f);
   const atBand = { close: 0, mid: 0, far: 0 };
   for (const band of RANGE_BANDS) atBand[band] = bestAt(weighed, band);
+  const cards = {
+    close: cardsAt(weighed, 'close'),
+    mid: cardsAt(weighed, 'mid'),
+    far: cardsAt(weighed, 'far'),
+  };
   const lean = homeBand(f);
   const home = homeOf(f, lean, atBand);
   return {
@@ -197,6 +213,7 @@ function modelFor(f: PlanFighter): FighterModel {
     home,
     makesForHome: makesFor(f, { lean, home, atBand }),
     atBand,
+    cardsAt: cards,
     signature: ranked(
       weighed.filter((w) => w.band === home),
       () => true,
@@ -240,4 +257,9 @@ export function homeOfFighter(f: PlanFighter): RangeBand {
 /** What the fighter's best attack is worth at a distance. */
 export function attackWorthAt(f: PlanFighter, band: RangeBand): number {
   return fighterModel(f).atBand[band];
+}
+
+/** What one card of theirs is worth as an attack at a distance: nothing if it is none there. */
+export function cardWorthAt(f: PlanFighter, card: CardId, band: RangeBand): number {
+  return fighterModel(f).cardsAt[band][card] ?? 0;
 }

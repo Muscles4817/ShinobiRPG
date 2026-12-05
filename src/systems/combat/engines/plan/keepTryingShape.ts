@@ -12,10 +12,12 @@ export type KeepTrying = (typeof KEEP_TRYING)[number];
 export const ROUND_EXCHANGES = 4;
 
 /**
- * Steps towards where they fight lost one after another without moving, and the distance they
- * stood at losing them (`keepTrying.ts`): kept until the fight moves them.
+ * Tries for where they fight lost one after another without moving, the distance they stood at
+ * losing them and where they were making for (`keepTrying.ts`): kept until the fight moves them,
+ * and read as none once they make for somewhere else.
  */
 export interface LostSteps {
   readonly count: number;
   readonly at: RangeBand;
+  readonly goal: RangeBand;
 }
