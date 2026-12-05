@@ -1266,7 +1266,9 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
   `docs/design/technique-tags.md`: delivery, shape, needs of the target, lands as, catches,
   answered by, execution) are read from what it has by `tagsOf` (`systems/combat/rules/tags/`);
   write `tags` on the `TechniqueDef` only where the reading is wrong, each axis given replacing
-  it. Ask `tagsOf`, never read `tags` directly. The engine reads them: a target that doesn't fit
+  it. Ask `tagsOf`, never read `tags` directly. Steel a body art throws by hand is always written
+  (`delivery: ['thrown']`): a body art is never read as thrown from words, and only a sure reading
+  makes thrown steel (`isThrownSteel`, `rules/throws.ts`). The engine reads them: a target that doesn't fit
   a move's needs is never aimed at and is told why (`rules/tags/fits.ts`, `plan/fitting.ts`), a
   point strike does less to a big body and a whole-body move more (`catchScale`), a `recovery`
   rests a technique (`plan/recovery.ts`), `follows` asks the target held by its user, and holds

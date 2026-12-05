@@ -8,7 +8,7 @@ import {
 } from '../gearContract';
 import { plainBodyArt } from './bodyArts';
 import { weaponArt } from './mastery';
-import { tagsOf } from './tags/tags';
+import { readingOf } from './tags/tags';
 
 /**
  * Throws, in every fight style: the kunai card, a volley, and a technique that is steel thrown
@@ -37,16 +37,18 @@ export function thrownWeapon(f: Armed): CombatWeapon | null {
 }
 
 /**
- * Steel thrown by hand: a technique whose tags say it is thrown (`tagsOf`: written by hand on
- * every such technique, `content/thrownSteel.test.ts`), of a body art with nothing moulded into
- * it (no element, no chakra worked in). A needle flicked up close is thrown steel too; a body
+ * Steel thrown by hand: a technique whose tags say, surely, it is thrown (`readingOf`: written by
+ * hand on every such technique, `content/thrownSteel.test.ts`, since a body art is never read as
+ * thrown from its words and a guess from its art never counts), of a body art with nothing moulded
+ * into it (no element, no chakra worked in). A needle flicked up close is thrown steel too; a body
  * thrown is a grapple, and a thrown jutsu of chakra is driven by its art like any other. Read on
  * every hit, so each technique is read once.
  */
 export function isThrownSteel(t: CombatTechnique): boolean {
   const known = THROWN.get(t);
   if (known !== undefined) return known;
-  const thrown = plainBodyArt(t) && tagsOf(t).delivery[0] === 'thrown';
+  const reading = plainBodyArt(t) ? readingOf(t) : null;
+  const thrown = reading !== null && reading.sure && reading.tags.delivery[0] === 'thrown';
   THROWN.set(t, thrown);
   return thrown;
 }

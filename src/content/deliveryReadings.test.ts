@@ -20,6 +20,7 @@ const NOT_A_BODY: ReadonlySet<Delivery> = new Set([
   'burst',
   'senses',
   'placed',
+  'thrown',
 ]);
 
 const PACKS = ['naruto', 'original'] as const;
@@ -33,7 +34,7 @@ describe('techniques reach as they do, not as their words seem to say', () => {
     const misread = techniques(pack).filter((t) => {
       if (t.discipline !== 'taijutsu' && t.discipline !== 'kenjutsu') return false;
       const reading = readingOf(t);
-      return t.tags?.delivery === undefined && NOT_A_BODY.has(reading.tags.delivery[0]!);
+      return !reading.written && NOT_A_BODY.has(reading.tags.delivery[0]!);
     });
     expect(misread.map((t) => `${t.id}: ${tagsOf(t).delivery.join(', ')}`)).toEqual([]);
   });

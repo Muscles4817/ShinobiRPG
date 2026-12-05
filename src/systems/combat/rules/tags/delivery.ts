@@ -1,6 +1,7 @@
 import type { Delivery, Verb } from '@/systems/techniques';
 
 import type { CombatTechnique } from '../../contract';
+import { isBodyArt } from '../bodyArts';
 import { reachOf } from '../range';
 
 /**
@@ -81,7 +82,11 @@ function byVerbs(t: Tech): Delivery | null {
   return null;
 }
 
-/** What the description's words say that makes sense for the art, if anything. */
+/**
+ * What the description's words say that makes sense for the art, if anything. A body art is never
+ * read as thrown from its words: a shoulder throw is a body thrown, a thrown kick a blow, and the
+ * steel a body art throws by hand says so in its written tags (`rules/throws.ts`).
+ */
 function byWords(t: Tech): Delivery | null {
   const text = `${t.name ?? ''}. ${t.description ?? ''}`;
   return WORDS.find(([delivery, words]) => words.test(text) && fits(t, delivery))?.[0] ?? null;
@@ -111,6 +116,7 @@ function fits(t: Tech, delivery: Delivery): boolean {
     return delivery === 'eye-contact' || delivery === 'sound' || delivery === 'senses';
   }
   if (delivery === 'eye-contact') return false;
+  if (delivery === 'thrown' && isBodyArt(t.discipline)) return false;
   if (delivery === 'grapple' || delivery === 'charge') {
     return t.discipline === 'taijutsu' || t.discipline === 'ninjutsu';
   }
