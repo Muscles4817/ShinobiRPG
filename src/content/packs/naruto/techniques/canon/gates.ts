@@ -30,6 +30,8 @@ export const CANON_GATES: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 115,
+    // A blow "thrown" is still a blow.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'little-toe-attack',

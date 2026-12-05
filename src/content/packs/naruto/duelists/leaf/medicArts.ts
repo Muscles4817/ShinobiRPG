@@ -106,6 +106,8 @@ export const MEDIC_ARTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'C',
     difficulty: 80,
+    // Steel thrown by hand: its damage and aim go by the throw (`rules/throws.ts`).
+    tags: { delivery: ['thrown'] },
   },
 ];
 

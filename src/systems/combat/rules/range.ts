@@ -1,7 +1,7 @@
 import type { Discipline } from '@/systems/techniques';
 
 import type { CombatTechnique, RangeBand } from '../contract';
-import { isHarmful } from './verbs';
+import { isHarmful } from './verbs/profiles';
 
 /**
  * Distance between the two sides of a fight. Each discipline has a reach: fists need you

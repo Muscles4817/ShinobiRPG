@@ -2,7 +2,8 @@ import { clamp } from '@/core';
 import type { AfflictionKind, Discipline, ScalingStat } from '@/systems/techniques';
 
 import type { CombatAttributes, CombatTechnique } from '../../contract';
-import { resistOf, type EffectUse } from './use';
+import type { CombatGear } from '../../gearContract';
+import { driveOf, resistOf, type EffectUse } from './use';
 
 /**
  * What a technique leaves on a fighter after it lands, beyond the hit itself: a pin (no
@@ -78,14 +79,12 @@ export interface LingeringMemory {
 
 interface Rated {
   readonly attributes: CombatAttributes;
+  readonly gear?: CombatGear;
 }
 
-/**
- * The user's drive against the target's resistance, kept within bounds. The caller reckons the
- * drive (`driveWith` in `throws.ts`: the effect's profile, or the throw for steel thrown).
- */
-function skillRatio(target: Rated, use: EffectUse, drive: number): number {
-  const ratio = (drive + 1) / (resistOf(target, use) + 1);
+/** The user's drive (`driveOf`) against the target's resistance, kept within bounds. */
+function skillRatio(user: Rated, target: Rated, use: EffectUse): number {
+  const ratio = (driveOf(user, use) + 1) / (resistOf(target, use) + 1);
   return clamp(ratio, SKILL_RATIO_MIN, SKILL_RATIO_MAX);
 }
 
@@ -94,12 +93,8 @@ export function isPinned(f: LingeringMemory): boolean {
 }
 
 /** A fresh lingering harm from an afflict effect that landed. */
-export function afflictionFrom(
-  target: Rated,
-  use: EffectUse<'afflict'>,
-  drive: number,
-): Affliction {
-  const scale = Math.sqrt(skillRatio(target, use, drive));
+export function afflictionFrom(user: Rated, target: Rated, use: EffectUse<'afflict'>): Affliction {
+  const scale = Math.sqrt(skillRatio(user, target, use));
   return {
     harm: use.effect.harm,
     perExchange: Math.max(1, Math.round(use.effect.power * HARM_PER_POWER * scale)),
@@ -153,8 +148,8 @@ export function withSap(attributes: CombatAttributes, sap: Sap, sign: 1 | -1): C
 }
 
 /** Chakra a drain draws out of the target (before what they have left limits it). */
-export function drainAmount(target: Rated, use: EffectUse<'drain'>, drive: number): number {
-  return Math.round(use.effect.power * DRAIN_PER_POWER * skillRatio(target, use, drive));
+export function drainAmount(user: Rated, target: Rated, use: EffectUse<'drain'>): number {
+  return Math.round(use.effect.power * DRAIN_PER_POWER * skillRatio(user, target, use));
 }
 
 export function riposteFrom(use: EffectUse<'counter'>, exchange: number): Riposte {

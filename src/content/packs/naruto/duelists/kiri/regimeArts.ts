@@ -202,6 +202,8 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'B',
     difficulty: 105,
+    // Steel thrown by hand: its damage and aim go by the throw (`rules/throws.ts`).
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'harpoon-throw',
@@ -217,6 +219,8 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'B',
     difficulty: 105,
+    // Steel thrown by hand: its damage and aim go by the throw (`rules/throws.ts`).
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'breaker-fist',

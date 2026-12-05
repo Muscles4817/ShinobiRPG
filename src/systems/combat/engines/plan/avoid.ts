@@ -18,11 +18,12 @@ import { familiarScale } from '../../rules/familiarity';
 import { handsFull, HANDS_FULL_ARRIVAL, HANDS_FULL_READ } from '../../rules/blades';
 import { footingOf } from '../../rules/ground';
 import { isBodyArt } from '../../rules/breath';
-import { driveWith, isThrownSteel } from '../../rules/throws';
+import { isThrownSteel } from '../../rules/throws';
 import { weaponSkill } from '../../rules/weapons';
 import { hasTrait, SWIFT_DODGE, type AttackKind } from '../../rules/kit';
 import {
   areaSize,
+  driveOf,
   dulled,
   effectsOf,
   isPinned,
@@ -245,7 +246,7 @@ export function techniqueIncoming(
     attacker,
     target,
     // Dust arrives at its own pace, however strong its master (`dust.ts`).
-    skill: dustArrival(attacker, t) ?? driveWith(attacker, use) * (full ? HANDS_FULL_ARRIVAL : 1),
+    skill: dustArrival(attacker, t) ?? driveOf(attacker, use) * (full ? HANDS_FULL_ARRIVAL : 1),
     discipline: t.discipline,
     familiar: familiar * (full ? HANDS_FULL_READ : 1),
     ...(t.accuracy ? { accuracy: t.accuracy } : {}),

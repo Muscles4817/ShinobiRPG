@@ -12,6 +12,8 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 3,
     rank: 'E',
     difficulty: 20,
+    // Steel thrown by hand: its damage and aim go by the throw (`rules/throws.ts`).
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'leaf-whirlwind',
@@ -40,6 +42,8 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'D',
     difficulty: 55,
+    // A blow "thrown" is still a blow.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'shadow-dancing-leaf',
