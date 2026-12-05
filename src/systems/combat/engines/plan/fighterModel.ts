@@ -83,6 +83,7 @@ function bodyOf(f: PlanFighter): PlanFighter {
     side: f.side,
     isPlayer: false,
     attributes,
+    setUp: f.setUp,
     // A body for a reckoning, never put in the fight: no change of health to record.
     health: f.maxHealth,
     maxHealth: f.maxHealth,
@@ -249,7 +250,7 @@ const BY_SET_UP = new WeakMap<SetUpBody, ByKit>();
 
 /** The rest of the body as a key: everything but the kit, and what `setUp` keys already. */
 function restOf(body: PlanFighter): string {
-  const { techniques: _kit, attributes: _a, perks: _p, ...others } = body;
+  const { techniques: _kit, attributes: _a, perks: _p, setUp: _s, ...others } = body;
   return JSON.stringify(others);
 }
 

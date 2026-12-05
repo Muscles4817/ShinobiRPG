@@ -140,7 +140,7 @@ describe('the fighter model', () => {
       id: 'flicker',
       name: 'Flicker',
       discipline: 'ninjutsu',
-      effects: [{ verb: 'move' }],
+      effects: [{ verb: 'move', power: 6 }],
       chakraCost: 4,
       rank: 'E',
     };
