@@ -38,6 +38,7 @@ import { opponentsOf, type Turn } from './senses';
 import { conceal, sense } from './sight';
 import { canDaze, dazeIn } from './daze';
 import { fighterIn, patch, say, type PlanFighter, type Round } from './state';
+import { turnGoesOn } from './turnGoesOn';
 import { setHealth } from './health';
 import { callSummon } from './summons';
 import { settleOn, swarmSpent } from './swarm';
@@ -255,6 +256,8 @@ function aimedAt(turn: Turn, foe: PlanFighter): Aimed {
 }
 
 function applyEffect(flight: Flight, turn: Turn, use: EffectUse): Flight {
+  // Felled by what met an effect before (a riposte), its maker's technique goes no further.
+  if (!turnGoesOn(flight.round, turn.actor.id)) return flight;
   if (profileOf(use.effect).aim === 'self') {
     return { ...flight, round: onSelf(flight.round, turn, use) };
   }
