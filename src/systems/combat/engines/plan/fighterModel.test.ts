@@ -2,6 +2,7 @@ import type { CombatantSetup, CombatTechnique } from '../../contract';
 import { defaultLoadout, defaultReadiness } from './defaults';
 import { empowerSelf } from './empower';
 import { fighterModel } from './fighterModel';
+import { landsAt } from './goal';
 import { identityOf } from './mind';
 import { plannedPlay } from './priority';
 import { initialFighters, type PlanFighter, type Round } from './state';
@@ -120,6 +121,33 @@ describe('the fighter model', () => {
       kind: 'step',
       direction: 'in',
     });
+  });
+
+  it('lands a move that names nowhere at the home it reads, not the lean', () => {
+    // An archer's kit leans far, but the one blow worth throwing is up close: home is close, and
+    // a body flicker with nowhere named took them far, away from it, before footwork read the home.
+    const smash: CombatTechnique = {
+      id: 'smash',
+      name: 'Smash',
+      discipline: 'taijutsu',
+      reach: ['close'],
+      effects: [{ verb: 'damage', power: 40 }],
+      chakraCost: 8,
+      rank: 'C',
+    };
+    const flicker: CombatTechnique = {
+      id: 'flicker',
+      name: 'Flicker',
+      discipline: 'ninjutsu',
+      effects: [{ verb: 'move' }],
+      chakraCost: 4,
+      rank: 'E',
+    };
+    const [hero] = fighters({ traits: ['archer'], techniques: [smash, shuriken, flicker] });
+    const model = fighterModel(hero!);
+    expect(model.lean).toBe('far');
+    expect(model.home).toBe('close');
+    expect(landsAt(hero!, flicker)).toBe('close');
   });
 
   it('weighs every effect of a card, not its first: the flurry that seals and drains leads', () => {

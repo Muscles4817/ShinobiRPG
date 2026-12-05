@@ -5,10 +5,10 @@ import { isDefenceCard, type Card } from './cards';
 import { partnered } from './combo';
 import { bandOf } from './distance';
 import { ownField } from './field';
-import { moveDestination } from './footwork';
 import { toolInstinct } from './pouch';
 import { prepNeeded } from './prep';
 import { inSight, opponentsOf } from './senses';
+import { landsAt } from './goal';
 import type { PlanFighter, Round } from './state';
 import { itemAttacks } from '../../rules/items';
 
@@ -41,7 +41,7 @@ function jutsuNeeded(self: PlanFighter, t: CombatTechnique, round: Round): boole
   if (hasVerb(t, 'heal') && !opensOf(t) && self.health >= self.maxHealth) return false;
   if (hasVerb(t, 'sense') && (!hiddenFoe || hasPerk(self, 'insight'))) return false;
   if (hasVerb(t, 'field') && ownField(round.field, self)) return false;
-  if (moveDestination(self, t) === bandOf(round, self)) return false;
+  if (landsAt(self, t) === bandOf(round, self)) return false;
   if (!partnered(round.fighters, self, t)) return false;
   const foes = opponentsOf(round.fighters, self);
   const foeInSight = foes.some((f) => inSight(self, f));

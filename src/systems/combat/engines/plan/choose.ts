@@ -10,7 +10,6 @@ import { partnered } from './combo';
 import { spendsReserve } from './pacing';
 import { readsInTheMoment } from './judgement';
 import { cardWorth } from './worth';
-import { moveDestination } from './footwork';
 import { toolInstinct } from './pouch';
 import { prepInstinct } from './prep';
 import { kitCall } from './calling';
@@ -25,6 +24,7 @@ import { attacksFrom, isEntry } from './attacking';
 import { improvise, makingFor, readiesTheCharge } from './stepping';
 import { canDaze, isDazed } from './daze';
 import type { Moment } from './moment';
+import { landsAt } from './goal';
 import type { PlanFighter } from './state';
 import { weighted } from './weighing';
 import type { InstinctWhy, Odds, Why } from './whyShape';
@@ -49,7 +49,7 @@ const DAZE_WORTH_SHARE = 0.5;
 /** A move technique that would take them somewhere else: footwork, like a step. */
 function flickers(self: PlanFighter, card: Card, band: RangeBand): boolean {
   if (card.kind !== 'jutsu') return false;
-  const to = moveDestination(self, card.technique);
+  const to = landsAt(self, card.technique);
   return to !== null && to !== band;
 }
 

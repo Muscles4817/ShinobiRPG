@@ -26,6 +26,7 @@ import { combination, comboPartner } from './combo';
 import { empowering } from './meditation';
 import { castField } from './field';
 import { move } from './footwork';
+import { homeOfFighter } from './fighterModel';
 import { turnedAway } from './holdsMet';
 import { afflict, drain, knock, pin, readyRiposte } from './lingering';
 import { holdIllusion } from './illusions';
@@ -204,7 +205,7 @@ function onSelf(round: Round, turn: Turn, { technique, effect }: EffectUse): Rou
     case 'field':
       return castField(round, actor, { technique, effect });
     case 'move':
-      return move(round, { actor, target: turn.target }, technique);
+      return move(round, { actor, target: turn.target, home: homeOfFighter(actor) }, technique);
     case 'counter':
       return readyRiposte(round, actor, { technique, effect });
     case 'summon':

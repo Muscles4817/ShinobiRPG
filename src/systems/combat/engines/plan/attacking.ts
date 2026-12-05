@@ -1,9 +1,8 @@
 import type { RangeBand } from '../../contract';
 import { canAttackFrom, namesReach } from '../../rules/kit';
 import { RANGE_BANDS } from '../../rules/range';
-import { isHarmful } from '../../rules/verbs';
+import { effectsOf, isHarmful } from '../../rules/verbs';
 import type { Card } from './cards';
-import { moveDestination } from './footwork';
 import type { PlanFighter } from './state';
 
 /**
@@ -14,11 +13,13 @@ import type { PlanFighter } from './state';
 
 /**
  * An entry: a technique that carries its user in to strike (a flying kick), so it attacks from
- * where it lands. Played from further off it is a charge, and meets a hold-off as a step does.
+ * where it lands. Played from further off it is a charge, and meets a hold-off as a step does. An
+ * entry names where it lands (validated): one that named nowhere would land at its user's home,
+ * which their model reads from what reaches (`reachesFrom`), and this sits below the model.
  */
 export function isEntry(fighter: PlanFighter, card: Card, band: RangeBand): boolean {
   if (card.kind !== 'jutsu' || !isHarmful(card.technique)) return false;
-  const to = moveDestination(fighter, card.technique);
+  const to = effectsOf(card.technique, 'move')[0]?.to ?? null;
   if (to === null || RANGE_BANDS.indexOf(to) >= RANGE_BANDS.indexOf(band)) return false;
   return canAttackFrom(fighter, to);
 }

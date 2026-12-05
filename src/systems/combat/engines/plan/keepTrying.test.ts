@@ -1,6 +1,8 @@
 import type { CombatantSetup, CombatTechnique } from '../../contract';
 import { keepTryingOptions } from './keepTryingTable';
 import { GIVE_UP_AFTER, givenUp, noteLostSteps, suggestedKeepTrying, triesNow } from './keepTrying';
+import { goalOf } from './goal';
+import { improvise } from './stepping';
 import { initialFighters, plainSlots, type PlanFighter } from './state';
 
 /** How hard to keep trying to get where you fight: the three ways, and the one suggested. */
@@ -53,7 +55,7 @@ describe('keeping trying', () => {
   });
 
   it('tries by the way chosen', () => {
-    const at = { exchange: 1, foes: [foe!] };
+    const at = { exchange: 1, foes: [foe!], band: 'close' as const };
     expect(triesNow(wanting({ keepTrying: 'always' }), { ...at, odds: 0.1 })).toBe(true);
     expect(triesNow(wanting({ keepTrying: 'odds' }), { ...at, odds: 0.3 })).toBe(false);
     expect(triesNow(wanting({ keepTrying: 'odds' }), { ...at, odds: 0.6 })).toBe(true);
@@ -147,6 +149,26 @@ describe('giving up on getting there', () => {
     expect(givenUp(replanned, 'far')).toBe(false);
     // The next try is counted afresh, towards where they now make for.
     expect(lose(replanned).lostSteps).toEqual({ count: 1, at: 'far', goal: 'mid' });
+  });
+
+  it('gives up on the home their model reads as on one their plan sets: one goal', () => {
+    // Bug: with no distance set, the step home improvised for want of anything slotted asked
+    // whether they had given up, but lost steps were counted only towards a set distance, so
+    // they never had: a fighter kited at far stepped in, and lost, every exchange.
+    const kick: CombatTechnique = {
+      id: 'kick',
+      name: 'Kick',
+      discipline: 'taijutsu',
+      effects: [{ verb: 'damage', power: 12 }],
+      chakraCost: 3,
+    };
+    const { keepAt: _set, ...unset } = closer({ techniques: [kick, shuriken] });
+    expect(goalOf(unset)).toEqual({ band: 'close', set: false });
+    const lost = lose(lose(lose(unset)));
+    expect(lost.lostSteps).toEqual({ count: 3, at: 'far', goal: 'close' });
+    expect(givenUp(lost, 'far')).toBe(true);
+    expect(improvise(lose(lose(unset)), 'far')).toEqual(stepIn);
+    expect(improvise(lost, 'far')).not.toEqual(stepIn);
   });
 
   it('counts an entry stopped by a hold-off as a try lost', () => {
