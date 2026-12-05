@@ -18,6 +18,8 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'E',
     difficulty: 30,
+    // "ear" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'barred-door-stance',
@@ -45,6 +47,8 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'D',
     difficulty: 55,
+    // "root" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'draught-kick',
@@ -116,6 +120,8 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    // "chain" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'circling-the-lamp',
@@ -228,6 +234,8 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     school: 'Iron Gate',
+    // "chain" in its words is not how it reaches.
+    tags: { delivery: ['grapple'] },
   },
   {
     id: 'ferry-pole-reversal',

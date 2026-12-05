@@ -28,6 +28,8 @@ const WOODS_AND_MOUNTAIN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 50,
+    // "look" in its words is not how it reaches.
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'shrike-cry',
@@ -70,6 +72,8 @@ const WOODS_AND_MOUNTAIN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'B',
     difficulty: 110,
+    // "ground" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'root-bind',
@@ -216,6 +220,8 @@ const DESERT_ARTS: readonly TechniqueDef[] = [
     chakraCost: 24,
     rank: 'A',
     difficulty: 130,
+    // "sand" in its words is not how it reaches.
+    tags: { delivery: ['breath'] },
   },
 ];
 

@@ -70,6 +70,8 @@ export const TAILED_ARTS: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 105,
+    // "ground" in its words is not how it reaches.
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'six-tails-acid-bubbles',

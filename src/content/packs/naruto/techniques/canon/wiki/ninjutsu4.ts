@@ -23,6 +23,8 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    // "every direction" in its words is not how it reaches.
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'leech-gap',
@@ -222,6 +224,8 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    // "string" in its words is not how it reaches.
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'prison-sand-burial',

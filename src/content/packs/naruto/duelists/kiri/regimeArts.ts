@@ -134,6 +134,8 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'C',
     difficulty: 75,
+    // "eye" in its words is not how it reaches.
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'sealing-net',

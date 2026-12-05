@@ -188,6 +188,8 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    // "falls on" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'piston-fist',
@@ -201,6 +203,8 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     moulded: true,
+    // "drives forward" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'piston-fist-style-one',

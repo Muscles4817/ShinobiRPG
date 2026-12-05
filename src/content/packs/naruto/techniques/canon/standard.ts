@@ -127,6 +127,8 @@ export const CANON_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 55,
+    // "ground" in its words is not how it reaches.
+    tags: { delivery: ['grapple'] },
   },
   {
     id: 'water-needle',
@@ -240,5 +242,7 @@ export const CANON_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'C',
     difficulty: 80,
+    // "ground" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
 ];

@@ -132,6 +132,8 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
+    // "mouth" in its words is not how it reaches.
+    tags: { delivery: ['thrown'] },
   },
 ];
 

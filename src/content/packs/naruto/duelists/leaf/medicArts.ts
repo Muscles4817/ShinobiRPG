@@ -29,6 +29,8 @@ export const MEDIC_ARTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { control: 'A' },
     difficulty: 140,
+    // "ground" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'strength-of-a-hundred',

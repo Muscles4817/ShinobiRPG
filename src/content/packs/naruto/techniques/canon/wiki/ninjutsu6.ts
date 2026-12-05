@@ -28,6 +28,8 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    // "ground" in its words is not how it reaches.
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'spider-web-unrolling',
@@ -65,6 +67,8 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     dustCost: 15,
     rank: 'C',
     difficulty: 80,
+    // "sand" in its words is not how it reaches.
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'super-god-drawing',
@@ -95,6 +99,8 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     rank: 'S',
     difficulty: 175,
     oncePerFight: true,
+    // "ground" in its words is not how it reaches.
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'supercooled-water',
@@ -189,6 +195,8 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    // "seize" in its words is not how it reaches.
+    tags: { delivery: ['along-ground'] },
   },
   {
     id: 'lightning-triple',

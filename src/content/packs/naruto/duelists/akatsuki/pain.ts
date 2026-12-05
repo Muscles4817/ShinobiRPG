@@ -92,6 +92,8 @@ export const PAIN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'A',
     difficulty: 140,
+    // "ground" in its words is not how it reaches.
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'planetary-devastation',

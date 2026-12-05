@@ -18,6 +18,8 @@ export const WIKI_NINJUTSU9: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    // "wood" in its words is not how it reaches.
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'wood-stocks',
@@ -65,6 +67,8 @@ export const WIKI_NINJUTSU9: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    // "ring" in its words is not how it reaches.
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'yin-healing-wound-destruction',
