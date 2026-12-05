@@ -209,6 +209,15 @@ describe('plan & watch verbs: move', () => {
     }
   });
 
+  it('takes its user to the distance their plan keeps, where the planner says it lands', () => {
+    const round = roundOf({}, 'close');
+    const keeper = { ...hero(round), keepAt: 'far' as const };
+    const kept = { ...round, fighters: round.fighters.map((f) => (f.id === 'hero' ? keeper : f)) };
+    const turn = { actor: keeper, target: foeOf(round), rng: createRng(1) };
+    expect(landsAt(keeper, flicker)).toBe('far');
+    expect(distanceBetween(useJutsu(kept, turn, flicker), 'hero', 'foe')).toBe('far');
+  });
+
   it('goes to the distance it names', () => {
     const away = technique('away', [{ verb: 'move', power: 8, to: 'far' }]);
     const round = roundOf();
