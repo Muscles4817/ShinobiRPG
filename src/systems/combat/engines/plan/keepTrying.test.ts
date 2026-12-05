@@ -1,8 +1,15 @@
 import type { CombatantSetup, CombatTechnique } from '../../contract';
 import { keepTryingOptions } from './keepTryingTable';
-import { GIVE_UP_AFTER, givenUp, noteLostSteps, suggestedKeepTrying, triesNow } from './keepTrying';
+import {
+  GIVE_UP_AFTER,
+  givenUp,
+  noteLostSteps,
+  stillPlayed,
+  suggestedKeepTrying,
+  triesNow,
+} from './keepTrying';
 import { goalOf } from './goal';
-import { improvise } from './stepping';
+import { improvise, makingFor } from './stepping';
 import { initialFighters, plainSlots, type PlanFighter } from './state';
 
 /** How hard to keep trying to get where you fight: the three ways, and the one suggested. */
@@ -114,6 +121,9 @@ describe('giving up on getting there', () => {
     expect(givenUp(lose(lose(closer())), 'far')).toBe(false);
     expect(givenUp(lost, 'far')).toBe(true);
     expect(triesNow(lost, at)).toBe(false);
+    // Instinct asks the same: it makes for there no more from here (`makingFor`).
+    expect(makingFor(lose(lose(closer())), 'far')).toEqual(stepIn);
+    expect(makingFor(lost, 'far')).toBeNull();
     // Moved elsewhere by the fight, it is a new situation: they try again.
     expect(triesNow(lost, { ...at, band: 'mid' })).toBe(true);
     // Their own choice to keep trying every exchange is kept to.
@@ -193,5 +203,13 @@ describe('giving up on getting there', () => {
       },
     );
     expect(charged.lostSteps).toEqual({ count: 1, at: 'mid', goal: 'close' });
+    // Given up on getting in from there, they charge no more than they step.
+    const lostAtMid = (f: PlanFighter) =>
+      noteLostSteps(f, { kind: 'jutsu', technique: kick }, { band: 'mid', moved: false });
+    const midShuriken = { close: [], mid: plainSlots(['jutsu:shuriken']), far: [] };
+    const gaveUp = lostAtMid(lostAtMid(lostAtMid(closer({ ...charger, loadout: midShuriken }))));
+    expect(givenUp(gaveUp, 'mid')).toBe(true);
+    expect(stillPlayed(gaveUp, { kind: 'jutsu', technique: kick }, 'mid')).toBe(false);
+    expect(stillPlayed(gaveUp, { kind: 'jutsu', technique: shuriken }, 'mid')).toBe(true);
   });
 });

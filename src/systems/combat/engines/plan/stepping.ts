@@ -43,10 +43,14 @@ export function readiesTheCharge(fighter: PlanFighter, card: Card, band: RangeBa
   return prepares || (isEntry(fighter, card, band) && lands);
 }
 
-/** The footwork a fighter plays before their slots: towards where they fight, if elsewhere. */
+/**
+ * The footwork a fighter plays before their slots: towards where they fight, if elsewhere, and
+ * not after giving up on getting there from here (`givenUp`), by their plan or their instinct.
+ */
 export function makingFor(fighter: PlanFighter, band: RangeBand): Card | null {
   const goal = goalFrom(fighter, band);
-  return goal?.set ? footworkTowards(fighter, band, goal.band) : null;
+  if (!goal?.set || givenUp(fighter, band)) return null;
+  return footworkTowards(fighter, band, goal.band);
 }
 
 /**

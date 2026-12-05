@@ -145,6 +145,15 @@ export function givenUp(fighter: PlanFighter, band: RangeBand): boolean {
   return fightsFrom(fighter, band);
 }
 
+/**
+ * Whether a card is still played from here: anything but a charge (an entry towards where they
+ * make for, `towardsHome`) once they have given up on getting there from here. A charge stopped is
+ * a try lost as a step is, so giving up on the steps and charging on would keep them losing tries.
+ */
+export function stillPlayed(fighter: PlanFighter, card: Card, band: RangeBand): boolean {
+  return !towardsHome(fighter, card, band) || !givenUp(fighter, band);
+}
+
 /** Whether to try for where they fight this exchange, by how hard they keep trying. */
 export function triesNow(fighter: PlanFighter, at: Attempt | undefined): boolean {
   if (!at) return true;

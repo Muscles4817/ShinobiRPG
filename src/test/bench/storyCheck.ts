@@ -3,6 +3,7 @@ import { decode, type PlanState } from '@/systems/combat/engines/plan/state';
 import { lastStanding, statusesOf } from '@/systems/combat/engines/plan/storyLevel';
 import { poolsNow } from '@/systems/combat/engines/plan/toldPools';
 
+import { checkBehaviour } from './behaviourCheck';
 import { checkHonesty } from './honesty';
 
 /**
@@ -18,7 +19,9 @@ import { checkHonesty } from './honesty';
  * - the fight ends on its closing line: nothing moves after it;
  * - nothing lands that the gate refused (`plan/gate.ts`): every attack played was one its
  *   fighter could use on its target at that moment, so resolution turned none back;
- * - every line's declared claims hold of the fight as it was told (`honesty.ts`).
+ * - every line's declared claims hold of the fight as it was told (`honesty.ts`);
+ * - the fighters behave as they should (`behaviourCheck.ts`): no one stuck losing steps, open
+ *   foes finished with the finisher.
  *
  * The levelling (`plan/storyLevel.ts`) says whatever the fold lacks, so the first check alone
  * mostly checks the levelling; the others hold the writers to account.
@@ -119,4 +122,6 @@ export function checkStory(state: CombatState, before?: CombatState): void {
   closedLast(plan);
   gateHeld(plan);
   checkHonesty(plan, freshFrom);
+  // How the fighters behaved, held after the same acts (`behaviourCheck.ts`).
+  checkBehaviour(state, before);
 }

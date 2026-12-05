@@ -24,6 +24,7 @@ import { attacksFrom, isEntry } from './attacking';
 import { improvise, makingFor, readiesTheCharge } from './stepping';
 import { canDaze, isDazed } from './daze';
 import type { Moment } from './moment';
+import { stillPlayed } from './keepTrying';
 import { landsAt } from './goal';
 import type { PlanFighter } from './state';
 import { weighted } from './weighing';
@@ -220,6 +221,7 @@ export function chooseWhy(self: PlanFighter, moment: Moment, rng: Rng): Choice {
   const ready = slotted(self, moment.band).filter(
     (c) =>
       playable(self, c) &&
+      stillPlayed(self, c, moment.band) &&
       !spendsReserve(self, c) &&
       (trumpNow || !trumpCard(c)) &&
       (!needsOpenTarget(c) || openFoes(self, fighters).length > 0) &&

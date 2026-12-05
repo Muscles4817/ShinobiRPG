@@ -9,7 +9,7 @@ import { nextOpening } from './climbing';
 import { setupPlay } from './setups';
 import { survivalPlay } from './survival';
 import { counterPlay } from './counterRead';
-import { triesNow } from './keepTrying';
+import { stillPlayed, triesNow } from './keepTrying';
 import { stepOdds } from './stepOdds';
 import { readsInTheMoment } from './judgement';
 import { styleOf } from './reads';
@@ -175,7 +175,11 @@ function fromThePlan(self: PlanFighter, round: Round, first: Play): Chosen {
  */
 export function plannedPlay(self: PlanFighter, round: Round): Chosen {
   const band = bandOf(round, self);
-  const slots = self.loadout[band];
+  // Given up on getting in from here, they charge no more than they step (`stillPlayed`).
+  const slots = self.loadout[band].filter((s) => {
+    const card = findCard(self, s.card);
+    return card === null || stillPlayed(self, card, band);
+  });
   const emergency = firstPlay(self, round, slots.filter(urgent));
   if (emergency) return { ...emergency, why: 'emergency' };
   const kit = kitPlay(self, round);
