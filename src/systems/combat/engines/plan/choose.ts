@@ -11,8 +11,8 @@ import {
   isWounding,
 } from '../../rules/verbs';
 import { isOffence, playable, slotted, type Card } from './cards';
+import { strongest } from './strongest';
 import { partnered } from './combo';
-import { chakraWorth } from '../../rules/worth';
 import { spendsReserve } from './pacing';
 import { readsInTheMoment } from './judgement';
 import { cardWorth } from './worth';
@@ -52,21 +52,6 @@ const LOW_HEALTH = 0.35;
 const DAZE_FIRST_CHANCE = 0.6;
 /** A mind that reckons reaches for a hold first only if it is worth this share of its best attack. */
 const DAZE_WORTH_SHARE = 0.5;
-/**
- * The best technique on offer that passes a test: by what it does (`chakraWorth`), or for a
- * finisher on a foe who can't get clear, by how hard it hits (`harmPower`): what a sure or wide
- * blow is worth over a plain one is getting it to land, and an open foe takes either.
- */
-function jutsu(
-  cards: readonly Card[],
-  test: (t: CombatTechnique) => boolean,
-  by: (t: CombatTechnique) => number = chakraWorth,
-): Card | undefined {
-  return cards
-    .flatMap((c) => (c.kind === 'jutsu' && test(c.technique) ? [c] : []))
-    .sort((a, b) => by(b.technique) - by(a.technique))[0];
-}
-
 /** A move technique that would take them somewhere else: footwork, like a step. */
 function flickers(self: PlanFighter, card: Card, band: RangeBand): boolean {
   if (card.kind !== 'jutsu') return false;
@@ -176,7 +161,7 @@ function onTheMove(self: PlanFighter, harmful: readonly Card[], moment: Moment, 
   const { foe } = moment;
   const trump = harmful.find(trumpCard);
   if (trump) return { card: trump, why: 'trump' };
-  const daze = jutsu(harmful, holdsBack(foe));
+  const [daze] = strongest(harmful, holdsBack(foe));
   const fresh =
     foe !== undefined &&
     canDaze(foe, moment.exchange ?? 0) &&
@@ -190,7 +175,9 @@ function onTheMove(self: PlanFighter, harmful: readonly Card[], moment: Moment, 
   ) {
     return { card: daze, why: 'daze-first' };
   }
-  const finisher = jutsu(harmful, isWounding, harmPower);
+  // How hard it hits, not what it does: what a sure or wide blow is worth over a plain one is
+  // getting it to land, and an open foe takes either.
+  const [finisher] = strongest(harmful, isWounding, harmPower);
   if (finisher && foe && isDazed(foe)) return { card: finisher, why: 'finisher' };
   const usual = harmful.filter((c) => c !== daze || fresh);
   const picked = weighted(self, usual, rng, moment);
@@ -247,7 +234,7 @@ export function chooseWhy(self: PlanFighter, moment: Moment, rng: Rng): Choice {
   );
   const instinct = instinctFor(self, ready, moment);
   if (instinct) return instinct;
-  const heal = jutsu(ready, (t) => hasVerb(t, 'heal'));
+  const [heal] = strongest(ready, (t) => hasVerb(t, 'heal'));
   if (heal && self.health < self.maxHealth * LOW_HEALTH) return { card: heal, why: 'heal' };
   // Far outclassed, a mind that reads the fight takes cover some turns (`shelter.ts`).
   const shelter = shelterInstinct(self, moment.foe, rng);

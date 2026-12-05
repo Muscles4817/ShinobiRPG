@@ -1,3 +1,4 @@
+import type { CombatTechnique } from '../../contract';
 import { chakraTaken } from './effort';
 import { lastDitch } from '../../rules/trumps';
 import { playable, slotted, type Card } from './cards';
@@ -20,18 +21,22 @@ import type { PlanFighter } from './state';
  * slotted, waits on a step not open or a partner not there, or is out of reach of what they
  * hold, is chakra wasted: the next best is kept for instead.
  */
-function finisherOf(self: PlanFighter) {
-  const slots = new Set(
-    RANGE_BANDS.flatMap((band) => slotted(self, band)).flatMap((c) =>
-      c.kind === 'jutsu' ? [c.technique.id] : [],
-    ),
+function finisherOf(self: PlanFighter): CombatTechnique | null {
+  const known = FINISHERS.get(self);
+  if (known !== undefined) return known;
+  const plan = RANGE_BANDS.flatMap((band) => slotted(self, band)).flatMap((c) =>
+    c.kind === 'jutsu' ? [c.technique] : [],
   );
-  const id = fighterModel(self).finishers.find((ranked) => {
-    const technique = self.techniques.find((t) => t.id === ranked);
-    return slots.has(ranked) && technique && playable(self, { kind: 'jutsu', technique });
-  });
-  return self.techniques.find((t) => t.id === id);
+  const finisher =
+    fighterModel(self)
+      .finishers.map((id) => plan.find((t) => t.id === id))
+      .find((t) => t !== undefined && playable(self, { kind: 'jutsu', technique: t })) ?? null;
+  FINISHERS.set(self, finisher);
+  return finisher;
 }
+
+/** A fighter as they stand never changes, and their finisher is read for every card they weigh. */
+const FINISHERS = new WeakMap<PlanFighter, CombatTechnique | null>();
 
 /** What a paced fighter keeps chakra back for: their finisher, and how much it takes. */
 export interface Kept {

@@ -1,5 +1,5 @@
 import type { RangeBand } from '../../contract';
-import { RANGE_BANDS } from '../../rules/range';
+import { RANGE_BANDS, stepIn, stepTowards } from '../../rules/range';
 import { attacksFrom, isEntry } from './attacking';
 import { attackWorthAt, cardWorthAt } from './fighterModel';
 import { findCard, isOffence, type Card } from './cards';
@@ -92,9 +92,9 @@ export const GIVE_UP_AFTER = 3;
 function towardsHome(fighter: PlanFighter, card: Card, band: RangeBand): boolean {
   const goal = fighter.keepAt;
   if (goal === undefined || goal === band) return false;
-  const closer = RANGE_BANDS.indexOf(goal) < RANGE_BANDS.indexOf(band);
-  if (card.kind === 'step') return card.direction === (closer ? 'in' : 'back');
-  return closer && isEntry(fighter, card, band);
+  const inward = stepTowards(band, goal) === stepIn(band);
+  if (card.kind === 'step') return card.direction === (inward ? 'in' : 'back');
+  return inward && isEntry(fighter, card, band);
 }
 
 /** Tries lost somewhere else, or towards somewhere they no longer make for (a re-plan, a draft). */
@@ -111,13 +111,12 @@ function lostStepsAfter(
   card: Card,
   turn: { readonly band: RangeBand; readonly moved: boolean },
 ): LostSteps | null {
-  const lost = fighter.lostSteps ?? null;
   const goal = fighter.keepAt;
-  const stale = lost !== null && staleFor(lost, fighter, turn.band);
-  const towards = towardsHome(fighter, card, turn.band);
-  if (turn.moved || goal === undefined || (stale && !towards)) return null;
-  if (!towards) return lost;
-  return { count: (stale || lost === null ? 0 : lost.count) + 1, at: turn.band, goal };
+  if (turn.moved || goal === undefined) return null;
+  const was = fighter.lostSteps;
+  const lost = was && !staleFor(was, fighter, turn.band) ? was : null;
+  if (!towardsHome(fighter, card, turn.band)) return lost;
+  return { count: (lost?.count ?? 0) + 1, at: turn.band, goal };
 }
 
 /** The fighter after a turn, with the steps they have lost running (`lostStepsAfter`). */

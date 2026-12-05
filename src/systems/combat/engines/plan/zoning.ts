@@ -5,7 +5,7 @@ import { alive } from '../../rules/body';
 import { fighterModel } from './fighterModel';
 import { RANGE_BANDS } from '../../rules/range';
 import { effectsOf, isWounding } from '../../rules/verbs';
-import { chakraWorth } from '../../rules/worth';
+import { strongest } from './strongest';
 import { holdOffReason } from '../../rules/zoning';
 import { strike, volley } from './arms';
 import { cardId, findCard, fitsBand, kitCards, playable, type Card } from './cards';
@@ -35,8 +35,6 @@ import { causeLine } from '../../rules/causes';
 
 export const NO_HOLD_OFF: HoldOff = { close: null, mid: null, far: null };
 
-type JutsuCard = Extract<Card, { kind: 'jutsu' }>;
-
 /** What can hold someone off at a distance: kunai, shuriken, or a wounding technique that reaches. */
 export function holdOffChoices(fighter: PlanFighter, band: RangeBand): Card[] {
   if (band === 'close') return [];
@@ -57,12 +55,6 @@ export function holdOffAt(fighter: PlanFighter, band: RangeBand): Card | null {
     : null;
 }
 
-function strongest(cards: readonly Card[]): JutsuCard | undefined {
-  return cards
-    .flatMap((c) => (c.kind === 'jutsu' ? [c] : []))
-    .sort((a, b) => chakraWorth(b.technique) - chakraWorth(a.technique))[0];
-}
-
 /**
  * A plan's default: someone who fights from range holds off with their strongest area, else
  * their strongest wounding technique there, else shuriken if they carry any, else kunai; a close
@@ -75,7 +67,8 @@ export function defaultHoldOff(fighter: PlanFighter): HoldOff {
     const areas = choices.filter(
       (c) => c.kind === 'jutsu' && effectsOf(c.technique, 'area').length > 0,
     );
-    const best = strongest(areas) ?? strongest(choices) ?? choices.find(isVolley) ?? choices[0];
+    const best =
+      strongest(areas)[0] ?? strongest(choices)[0] ?? choices.find(isVolley) ?? choices[0];
     return best ? cardId(best) : null;
   };
   const [close = null, mid = null, far = null] = RANGE_BANDS.map(pick);

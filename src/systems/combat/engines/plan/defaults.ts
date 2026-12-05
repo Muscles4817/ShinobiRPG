@@ -24,7 +24,7 @@ import { fightsBySummons } from './calling';
 import { callsOf } from './calls';
 import { climbOrder, isStill } from './climbing';
 import { kitSlots } from './kitSlots';
-import { chakraWorth } from '../../rules/worth';
+import { strongest } from './strongest';
 import { withEnablers } from './enablers';
 import { styleMoves } from './repertoire';
 import { opponentsOf } from './senses';
@@ -41,12 +41,6 @@ import { plainSlots, type Loadout, type PlanFighter, type Slot } from './state';
  * whom they face (no seal against a foe with no jutsu; a trump at once against a far stronger
  * foe).
  */
-
-function strongest(pool: readonly Card[], test: (t: CombatTechnique) => boolean): Card[] {
-  return pool
-    .flatMap((c) => (c.kind === 'jutsu' && test(c.technique) ? [c] : []))
-    .sort((a, b) => chakraWorth(b.technique) - chakraWorth(a.technique));
-}
 
 /**
  * Wounding jutsu, the one worth most first: what each is worth from this fighter's own stats
