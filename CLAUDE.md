@@ -356,7 +356,7 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
     stop** (`plan/holdOffShot.ts`): the closer takes a light one and keeps coming, and only a hit
     that took a sixth of a human body's health (more for a bigger one, `stopsCloser` in
     `rules/size.ts`), held, dazed or threw them back keeps them off. Thrown steel is aimed by the
-    weapon art (`throwPower`), and a technique that throws steel by hand (`rules/throws.ts`: delivery thrown, a body art, no element, not up close) hits and arrives by the throw, whatever art it is filed under: a single blade across the far gap almost never meets someone short
+    weapon art (`throwPower`), and a technique that throws steel by hand (`rules/throws.ts`: delivery thrown, a body art, no element) hits and arrives by the throw, whatever art it is filed under: a single blade across the far gap almost never meets someone short
     of a far better thrower (`FAR_BLADE_PENALTY`); shuriken (a `volley` tool, `plan/arms.ts`: light
     blows each slipped alone, and they run out) meet them far more often (`VOLLEY_AIM`), and a
     graduate starts with two handfuls. A fighter making for a distance readies the

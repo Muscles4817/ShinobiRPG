@@ -7,7 +7,7 @@ import {
   type WeaponClass,
 } from '../gearContract';
 import { weaponArt } from './mastery';
-import { readingOf } from './tags';
+import { readDelivery } from './tags';
 import { driveOf, type EffectUse } from './verbs';
 
 /**
@@ -37,16 +37,19 @@ export function thrownWeapon(f: Armed): CombatWeapon | null {
 }
 
 /**
- * Steel thrown by hand: a technique that is thrown, as its words say or its tags were written
- * (`readingOf`: never a guess from its art), of a body art with nothing moulded into it (no
- * element, no chakra worked in). A needle flicked up close is thrown steel too; a body thrown is
- * a grapple, and a thrown jutsu of chakra is driven by its art like any other.
+ * Steel thrown by hand: a technique that is thrown, as its tags were written or its words say
+ * (`readDelivery`, the delivery alone of `readingOf`: never a guess from its art), of a body art
+ * with nothing moulded into it (no element, no chakra worked in). A needle flicked up close is
+ * thrown steel too; a body thrown is a grapple, and a thrown jutsu of chakra is driven by its art
+ * like any other. Read on every hit, so it reads the delivery and nothing else.
  */
 export function isThrownSteel(t: CombatTechnique): boolean {
   const bodyArt = t.discipline === 'taijutsu' || t.discipline === 'kenjutsu';
   if (!bodyArt || t.moulded === true || t.element !== undefined) return false;
-  const { tags, sure } = readingOf(t);
-  return sure && tags.delivery[0] === 'thrown';
+  const written = t.tags?.delivery;
+  if (written !== undefined) return written[0] === 'thrown';
+  const read = readDelivery(t);
+  return read.sure && read.value === 'thrown';
 }
 
 /** The power a thrown technique goes with: a throw of whatever steel the thrower carries. */
