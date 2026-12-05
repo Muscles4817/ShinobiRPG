@@ -131,6 +131,35 @@ describe('the counter system', () => {
     });
     expect(hits.filter(Boolean).length).toBeGreaterThan(30);
   });
+
+  // A misread counter leaves its reader open: the Guard they keep ready must not come up for the
+  // blow that got in (the hit path once read the stale target, from before the counter).
+  it('leaves no ready defence for the blow a misread counter let in', () => {
+    const start = facing(dull, fast);
+    const guarding: PlanFighter = {
+      ...start.fighters[0]!,
+      reactions: { close: 'guard', mid: 'guard', far: 'guard' },
+    };
+    const round = { ...start, fighters: [guarding, start.fighters[1]!] };
+    const blow: Blow = {
+      raw: 20,
+      what: 'strike',
+      dodgeable: true,
+      physical: true,
+      kind: 'blow',
+      came: 'blow',
+    };
+    const stories = Array.from({ length: 80 }, (_, i) =>
+      react(round, { attacker: round.fighters[1]!, target: guarding, blow, rng: createRng(i + 1) }),
+    ).map((after) => after.story.flatMap((e) => (e.kind === 'told' ? (e.reactions ?? []) : [])));
+    const misread = stories.filter((rs) => rs.some((r) => r.reaction === 'counter-missed'));
+    expect(misread.length).toBeGreaterThan(10);
+    for (const reactions of misread) {
+      expect(reactions.filter((r) => r.by === 'me').map((r) => r.reaction)).toEqual([
+        'counter-missed',
+      ]);
+    }
+  });
 });
 
 describe('counter lines', () => {

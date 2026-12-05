@@ -307,20 +307,22 @@ export function react(start: Round, struck: Hit): Round {
   // A counter waiting for this kind of attack meets it first (`counter.ts`).
   const answered = waitedFor(riposted.round, struck);
   if (answered.stopped) return answered.round;
-  const { what, area, raw, breaks } = struck.blow;
+  // The target as the counter left them: one read wrong is open (`exposed`), its counter spent.
+  const met = { ...struck, target: fighterIn(answered.round, struck.target.id) ?? struck.target };
+  const { what, area, raw, breaks } = met.blow;
   const incoming = {
-    ...struck,
+    ...met,
     what,
     area: area === true,
     raw,
     breaks: breaks === true,
-    physical: struck.blow.physical,
+    physical: met.blow.physical,
   };
   const decoyed = throughClones(answered.round, incoming);
   if (decoyed.absorbed) return decoyed.round;
   // A hit that tore through a clone lands with what it has left.
   const kept = decoyed.carried ?? 1;
-  const hit = { ...struck, blow: { ...struck.blow, raw: raw * kept } };
+  const hit = { ...met, blow: { ...met.blow, raw: raw * kept } };
   const { attacker, target, blow } = hit;
   // An attack through the blind spot meets no ready defence (`blindSpot.ts`).
   const blind = throughBlindSpot(decoyed.round, hit);
@@ -340,10 +342,10 @@ export function react(start: Round, struck: Hit): Round {
   if (swap.escaped) return fared(swap.round, 'turned');
   const { guarded, smashed, lets } = guardOn(hit, has('guard'));
   const caught = fared(swap.round, 'landed');
-  const met = Math.max(1, Math.round(kitted(caught, attacker, target, blow) * lets));
+  const landing = Math.max(1, Math.round(kitted(caught, attacker, target, blow) * lets));
   // An automatic shield rises last, over whatever the ready defence did (`shield.ts`).
   const breaking = { what, hit: hitTypeOf(blow), breaks: blow.breaks === true };
-  const shield = shieldUp(caught, { attacker, target, rng: hit.rng, ...breaking }, met);
+  const shield = shieldUp(caught, { attacker, target, rng: hit.rng, ...breaking }, landing);
   if (shield.force <= 0) return shield.round;
   const { round: shielded, force } = shield;
   const damage = taken(target, force);
