@@ -147,11 +147,13 @@ function unseen(round: Round, turn: Turn): Round {
 /**
  * Attacking from smoke or a conceal gives you away, hit or miss. An illusionist stays hidden,
  * unless the one they struck at traces the illusion back (as a Search would find them); every
- * attack leaves a trail, so each one is easier to trace than the last (`EXPOSURE_STEP`).
+ * attack leaves a trail, so each one is easier to trace than the last (`EXPOSURE_STEP`). Only
+ * while the attacker still stands.
  */
 function revealed(round: Round, { actor: before, target, rng }: Turn): Round {
   const struck = fighterIn(round, before.id);
-  if (!struck?.hidden) return round;
+  // Felled by their own attack, the turn goes no further (`turnGoesOn.ts`): no trail to trace.
+  if (!struck?.hidden || !alive(struck)) return round;
   if (!revealOnAttack(struck).hidden) {
     return { ...round, fighters: patch(round.fighters, struck.id, { hidden: false }) };
   }
