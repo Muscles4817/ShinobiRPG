@@ -49,7 +49,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     rank: 'C',
     needs: { control: 'D' },
     difficulty: 85,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'mud-grip',
@@ -149,7 +149,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { nature: 'wind' },
     difficulty: 115,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['burst'] },
   },
   {
     id: 'static-touch',

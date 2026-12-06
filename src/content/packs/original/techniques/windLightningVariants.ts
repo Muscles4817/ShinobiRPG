@@ -65,7 +65,7 @@ export const WIND_LIGHTNING_VARIANTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'wind', control: 'B' },
     difficulty: 145,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'spark-snare',

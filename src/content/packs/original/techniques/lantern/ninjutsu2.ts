@@ -82,7 +82,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'burning-effigy',
@@ -123,7 +123,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 80,
     clan: 'toga',
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['gas'] },
   },
   {
     id: 'crackling-coat',

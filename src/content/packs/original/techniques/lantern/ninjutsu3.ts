@@ -106,7 +106,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'hibana-bonfire-street',
@@ -124,7 +124,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     clan: 'hibana',
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'haibara-cinder-coat',
@@ -155,7 +155,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'kingfisher-bolt',

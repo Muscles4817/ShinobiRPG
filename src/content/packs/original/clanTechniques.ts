@@ -26,7 +26,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 85,
     clan: 'hibana',
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'guiding-light',
@@ -119,7 +119,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     clan: 'hibana',
     oncePerFight: true,
     afterCost: { kind: 'exhaustion', days: 3 },
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['burst'] },
   },
   {
     id: 'last-lantern',

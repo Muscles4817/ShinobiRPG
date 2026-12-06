@@ -56,7 +56,7 @@ export const LANTERN_NINJUTSU5: readonly TechniqueDef[] = [
     difficulty: 140,
     clan: 'toga',
     oncePerFight: true,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['gas'] },
   },
   {
     id: 'shrine-guardians',

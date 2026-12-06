@@ -117,7 +117,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     rank: 'C',
     needs: { control: 'D' },
     difficulty: 90,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'ash-screen',
@@ -162,7 +162,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { nature: 'fire' },
     difficulty: 110,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'falls-hammer',
@@ -244,7 +244,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     difficulty: 180,
     oncePerFight: true,
     afterCost: { kind: 'exhaustion', days: 4 },
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['burst'] },
   },
   {
     id: 'chakra-dart',
