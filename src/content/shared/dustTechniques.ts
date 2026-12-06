@@ -28,7 +28,7 @@ export const DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 40,
     rank: 'A',
     difficulty: 130,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'dust-gold-press',
@@ -52,7 +52,7 @@ export const DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 55,
     rank: 'A',
     difficulty: 130,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'dust-glass-shards',

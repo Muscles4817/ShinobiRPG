@@ -113,6 +113,6 @@ export const WATER_ARTS: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 50,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['burst'] },
   },
 ];

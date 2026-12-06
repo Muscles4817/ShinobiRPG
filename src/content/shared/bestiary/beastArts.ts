@@ -247,7 +247,7 @@ const SWARM_ARTS: readonly TechniqueDef[] = [
     swarmCost: 12,
     rank: 'D',
     difficulty: 45,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['gas'] },
   },
   {
     id: 'moth-glow',
