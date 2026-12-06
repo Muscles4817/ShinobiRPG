@@ -1,12 +1,13 @@
 # Discovery and the books: the plan
 
 Status: **direction agreed in conversation, nothing built.** Each part still needs a design of
-its own before code. This page is the plan to pick up: what was decided, the rules, the content,
-an order of work. The notes it was drawn from are kept as written in the appendix.
+its own before code. The notes it was drawn from are kept verbatim in the appendix.
 
 Related: `docs/design/field-book-plan.md` (the foes page the books grow from),
-`docs/design/jonin-kage-plan.md` (renown: being listed yourself), `docs/design/sensei-plan.md`
-(the curriculum), `game/atlas.ts` (towns are already found).
+`docs/design/jonin-kage-plan.md` (Renown: the bingo book you are listed in, the same book read from
+the other side), `docs/design/sensei-plan.md` (the curriculum), `game/atlas.ts` (towns are already
+found), `docs/design/bodies-and-grades-plan.md` (which beasts exist, and their sizes, change there
+first).
 
 > **Check before relying on it.** Claims about the code were read at the time and may have moved.
 > Anything not marked **decided** is a proposal.
@@ -37,21 +38,27 @@ The direction the owner set in conversation.
 A place in a village is known when any of these holds: your upbringing, clan or standing knows it;
 someone shows or sends you there (a teammate, a sensei, a shopkeeper); a job or the curriculum
 sends you; or you come across it. Built like the atlas (`game/atlas.ts`): a slice of known places,
-a happening that adds them, and a validation that **every place has at least two ways in** (decided, decision 2).
+a happening that adds them, and a validation that **every place has at least two ways in**
+(decision 2).
+
+- **One mechanism for anything found** (proposal): the atlas's towns, the village's places and the
+  books' entries each a known set with its ways in declared in the data, the same two-ways check
+  and the same fold-away for what is unknown, rather than a second copy of the atlas for places.
 
 - **Never a dead end**: a fallback inside the world for anything (ask around at the gate, someone
   who points you anywhere for a few ryo).
-- **Fits the curriculum**: today the sensei's curriculum tells things once and locks nothing.
-  Either it becomes one of the ways a place is revealed, or there are two tutorials pulling
-  against each other. Decide this first.
-- **Don't punish players who know the game**: the fallback, or a setting.
+- **Fits the curriculum** (`sensei-plan.md`'s curriculum; open question).
+- **Don't punish players who know the game**: the fallback, or a setting (open question).
 - An unknown place shows nothing, or a hint once heard of (the "locked content folds away" rule).
 - Existing saves start knowing every place (a migration).
 
 ### B2. Books fill by what you've done, read from what the fight already knows
 
 Both books show stages, never numbers, read from the same sources as scouting (`game/scouting.ts`)
-and the fight's reads (`plan/reads.ts`), so what a book says is what the fight does:
+and the fight's reads (`plan/reads.ts`), so what a book says is what the fight does. The later
+stages are the field book's own foe entries (beaten, and known at `FOE_KNOWN_AT`,
+`systems/collections/fieldBook.ts`), not a second count; the early words are Renown's
+(`jonin-kage-plan.md`):
 
 | Stage      | How                       | Shows                                          |
 | ---------- | ------------------------- | ---------------------------------------------- |
@@ -72,8 +79,8 @@ what you've met.
 - **The bingo book holds people**: famous names listed with blank faces; foreign shinobi, rogues,
   and also your rival, classmates and generated genin, so sparring counts. Later it ties to renown
   (bounties, a page about **you**) and, on the rogue path, the same book read from the other side.
-- Today's field book foes page counts both: either it splits into the two books, or the bestiary
-  becomes a field book page once given. Decide in the bestiary's design.
+- Today's field book foes page counts both; whether it splits into the two books is an open
+  question.
 
 **Ways in** (decision 2):
 
@@ -106,7 +113,9 @@ what you've met.
 1. **Decide how discovery fits the curriculum.**
 2. **B1: finding the village's places** (the structural part: the buyer and the bounty board are
    places found by it).
-3. **The bestiary** with the first-cut harvest and the parts buyer (B2, B3, B4's first cut).
+3. **The bestiary** with the first-cut harvest and the parts buyer (B2, B3, B4's first cut). The
+   system can go ahead alongside the bodies plan; write each beast's part and price after that
+   plan's step 4, which merges, splits and resizes beasts.
 4. **The bingo book** (B2, B3).
 5. **Full harvesting** (B4).
 6. Later, with renown (`jonin-kage-plan.md`): bounties and your own page.

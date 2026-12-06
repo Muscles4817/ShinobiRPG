@@ -1,12 +1,18 @@
 # Bodies, grades and size: the plan
 
-Status: **direction agreed in conversation, nothing built.** This is the plan to pick up: what was
-decided, the few rules everything else follows from, the content to fix, and an order of work.
-The reviews it was drawn from are kept as written in the appendix, for the detail and the numbers.
+Status: **direction agreed in conversation, nothing built.** The reviews it was drawn from are
+kept verbatim in the appendix.
 
-Related: `docs/design/clones-and-elements-plan.md` (clones by substance, and the
-"defending should be easier" question), `docs/design/chakra-beasts-plan.md`,
-`docs/design/stat-model-plan.md` (the scale today).
+Related: `docs/design/clones-and-elements-plan.md` (owns everything about clones: this plan only
+points to it), `docs/design/chakra-beasts-plan.md`, `docs/design/discovery-and-books-plan.md`
+(the bestiary's per-beast content waits for this plan's creatures).
+
+**What this plan replaces once built.** In `docs/design/stat-model-plan.md`: the body grade words
+and "beyond human (S) comes from techniques; base bodies stay human-scale" (decision 4 and R2
+change both). In `docs/design/defence-plan.md`: outpacing past a gap (3.4, replaced by R1's
+outpacing only from S) and Part 5's bench targets for grade gaps ("one grade up wins most
+fights", to be re-set from R1's measurements). The body growth model (speed about one grade
+trainable, stamina about two, strength the most) stays as `stat-model-plan.md` states it.
 
 > **Check before relying on it.** Numbers in the appendix are hand calculations (every stat
 > assumed mid-grade), not bench results; claims about the code were read at the time and may have
@@ -51,13 +57,14 @@ enough ahead outpace a defender entirely, at any grade.
 
 - Count gaps in **grades**, or soften the ratio at low values (a larger offset), so a grade's gap
   reads about the same at every level.
-- **Outpacing only from S** (decisions 2 and 3): below S, speed is a steady edge: a modest lean on
-  slipping, plus who acts first, who controls distance and what a chase costs in breath.
+- **Outpacing only from S.** Below S, speed gives a modest lean on slipping, plus who acts first,
+  who controls distance and what a chase costs in breath.
 - Damage may stay steep; surviving a better fighter is about defence (committed Evade and Brace)
   with breath as the clock.
 
 **Touches.** `rules/damage.ts`, `rules/avoidance.ts`, `rules/pace.ts`, `rules/breath.ts`; every
-bench. [The model we want; What the game does today; Proposed changes]
+bench; `defence-plan.md` 3.4 and Part 5 (above). [The model we want; What the game does today;
+Proposed changes]
 
 ### R2. The scale's words, and the chakra line
 
@@ -92,7 +99,10 @@ flat 10 / 10 / 10 or 23 / 23 / 23.
   by art (around a C median for jōnin). Foreign shinobi: rank lifts only trained stats and the
   art; speed and perception by archetype, varied by village and by person.
 - Trained professional fighters who use chakra (samurai, martial artists, mercenary blades) get
-  shinobi floors for their grade.
+  shinobi floors for their grade (read from R2's chakra flag).
+- **Floors are a check, not a list of fixes.** Validation compares every authored person to the
+  floors for their rank; anyone below declares why (Hayate's illness, Nao's frailty, age under R9).
+  So raising people to the floor needs no per-person content lines.
 
 **Touches.** `born.ts`, the pool frame, `shared/foreignShinobi/archetypes.ts`; the pacing,
 content, bestiary and foreign shinobi benches; danger bands move with the floor. [The rolled body;
@@ -144,15 +154,21 @@ bear no sturdier than the human-sized cave bear).
   migration that checks no fight changes by accident.
 - **A `tiny` step** below small (foxes, birds, snakes, scorpions), and perhaps one above huge for
   boss summons and elders (Gamabunta, the moss-backed bear, later tailed beasts).
+- **One species, one body.** A species definition (size, body, strength band) that bestiary foes,
+  companion kinds and summons refer to and adjust from, so the bestiary's grey wolf and the
+  companion forest wolf can't drift apart again.
 - **Strength bands by size** for creatures (tiny near nothing, small E–D, large B–A, huge S),
   with chakra on top; chakra beasts above their plain kin by tier (touched a little, changed a
   grade in what its element favours, an elder past anything of its kind).
 - **Validated**: perch summons small, mounts large or bigger, a chakra beast above its named kin.
 - **Swarms are hives**, not one body (hornets, wasps, moths, gulls): blades and fists do little,
   areas and fire a lot.
-- **What a body is made of**: puppets don't bleed or sicken, and hit types meet wood and steel.
-- **Clones** have their maker's size and unchanged body; anything that isn't a copy of the maker
-  (golems, guardians, kites, a mirror of the foe) is a construct with its own size and body.
+- **What a body is made of** (proposal): one declared substance on every body (flesh, wood,
+  steel, earth, water, fire, lightning, wind, illusion, swarm) deciding bleeding and sickness,
+  tiring, the force a light hit must pass, what happens when it breaks, what it re-forms from, and
+  the element that destroys it (through the existing cycle, `overpoweredBy` in `rules/elements.ts`,
+  as walls already use it). Puppets are wood and steel; the clones plan's kinds become substances.
+- **Clones and constructs**: see the clones plan (C1, C3).
 
 **Touches.** `rules/size.ts`, `plan/sizing.ts`, `SummonDef`, `CompanionKindDef`, `EnemyDef`,
 `PuppetDef`, `PuppetFrameDef`, the swarm rules, validation; the bestiary bench; danger re-set.
@@ -168,14 +184,13 @@ bond alone; summons' and puppets' lists are never checked; any mechanism fits an
 
 - `needs.body` (a stat and a grade), used only where the body truly can't (the Gates and ladders
   that tax it, heavy weapon forms, speed forms); elsewhere the body drives the effect instead.
-- `needs.technique` (a prerequisite): clone combos ask for Shadow Clone, sphere variants for
-  Rasengan.
+- `needs.technique` (a prerequisite): sphere variants ask for Rasengan; clone combos for Shadow
+  Clone (clones plan C4).
 - **One check for every performer**: a person, a companion, a summon, a puppet or a clone meets a
   technique's needs or doesn't play it. A companion's bond opens the order; its grown body and
   skill make the move possible.
 - Captures and other holds ask for a body big enough (a size need); puppet mechanisms declare the
   frame they fit.
-- Shadow clones only from techniques that say so (`kind: 'shadow'` written), not read from shape.
 
 **Touches.** `systems/techniques/techniques.ts`, `canPerform`, `game/companions/arts.ts`,
 contracts and puppets, `rules/verbs/cloneKinds.ts`, technique cards and the finder (show the
@@ -184,15 +199,10 @@ techniques; shadow clones' techniques]
 
 ### R7. Power-ups and copies pay their own price
 
-**Problem.** A shadow clone copies its maker as they stand (`copyOf`): very likely an open Gate or
-Expansion's growth without the toll, and the pouch (free shuriken). Clone techniques that use
-clones without making any cost a flat amount and scale on ninjutsu.
-
-**Change.** A clone has the maker's unchanged body and doesn't duplicate the pouch's count; a
-power-up on a clone is paid for or absent; a contract's price is the maker's. Clone combos scale on
-the maker's body and the bodies made, paid in their chakra. Check an ordinary empower (up to +60%)
-can't lift a B body to S too easily: the Gates stay the main road there. [Content reviews: clones'
-bodies; shadow clones' techniques; techniques' body needs]
+**Change.** Whatever lifts a body (an empower, a Gate, Expansion) is paid for by whoever carries
+it. For clones, see the clones plan (C4: a clone built from its maker's base body, not copied
+from their live state). Check an ordinary empower (up to +60%) can't lift a B body to S too easily:
+the Gates stay the main road there. [Content reviews: clones' bodies; techniques' body needs]
 
 ### R8. Gear meets the body
 
@@ -217,13 +227,10 @@ creature; the appendix has the current values.
 - Genin: Sakura, Ino, Shikamaru to low D body; Hinata speed D–C; Shino D across; Naruto stamina B;
   Sasuke speed high C, ninjutsu and taijutsu C; Lee speed B (A weights off), stamina B; Neji speed
   C towards B; Tenten taijutsu D to low C; Gai's team stamina C at least.
-- Jōnin: Kakashi speed A; Gai speed high A, stamina S or high A; stamina and taijutsu floors C
-  (Kurenai, Shion, Aoba, Ebisu; Hayate's illness stays).
-- Chūnin: E strengths and taijutsu to the floor; Kanae's taijutsu C; flat bodies (Kiyose, Hisui,
-  Tsumugi, Kōro, Hayase) made into people.
+- Jōnin: Kakashi speed A; Gai speed high A, stamina S or high A.
+- Chūnin: Kanae's taijutsu C; flat bodies (Kiyose, Hisui, Tsumugi, Kōro, Hayase) made into people.
 - Duelists: real bodies for Baki, Sasori, Temari, Rasa, the Third Kazekage, Darui; Jiraiya,
-  Tsunade and Mei speed B at least; Tsuru, Tsuzuri, Oboro to the jōnin floor; Chiyo, Ōnoki, Danzō
-  by the age rule.
+  Tsunade and Mei speed B at least; Chiyo, Ōnoki, Danzō by the age decision.
 - Clans: Kiri and Suna clans' templated +3 / +2 replaced by who they are; size for the big-bodied
   (Hoshigaki, Isana); the Kaguya's bones as a perk or armour.
 
@@ -233,19 +240,19 @@ creature; the appendix has the current values.
   speed and stamina C, taijutsu D; Kenji speed high C, stamina low D, taijutsu C; Mio taijutsu and
   stamina C; one standout body in the year (Jin strength B, or Kenji speed B). Perhaps an older
   genin team.
-- Jōnin and chūnin: taijutsu floor C for jōnin; Ito's perception C; Nanami's and Tomoshi's
-  taijutsu and the E strengths to D.
+- Jōnin: Ito's perception C; Sayo, Kazane and Mayu by the age decision.
 - Clans: a born physical clan or two (a speed line, a big-bodied line); body penalties to
   training tilts.
 - A civilian upbringing's small body focus from work; perhaps a sheltered upbringing.
-- More contracts, authored puppets beyond the lantern doll, techniques that build on Lantern
-  Shades.
+- More contracts, and authored puppets beyond the lantern doll.
+
+Everyone below a floor (R3) is caught by the floor check rather than listed here.
 
 **Creatures.**
 
 - Bestiary animals at their real bodies (wolves, dogs and hyenas run you down; cats burst and tire;
-  bears far stronger), one body per animal across bestiary, companions and packs (the bestiary
-  wolf to the companion wolf's level; the ash-fell bear and ash-wood boar no longer one body).
+  bears far stronger), each from its species (R5); the ash-fell bear and ash-wood boar no longer
+  one body.
 - Companions: speed and stamina by the animal (sighthound and kite quickest, wolf tireless),
   perception as the sense they're kept for (a hound's nose A), health by mass, a move of its own per
   kind.
@@ -257,10 +264,9 @@ creature; the appendix has the current values.
 
 **Puppets and techniques.**
 
-- Puppets: drop their own perception; don't tire; the workshop doll's blades within its art;
-  Hiruko's shell a guard, not a blade substitution; Kuroari large; ram fists' force from the frame.
-- Techniques: Wood Clone asks for wood release and reserves; Snake Clone and Beast Human Clone a
-  kind of their own; Five Release Great Combo asks its natures; clone thrown steel spends the pouch.
+- Puppets: drop their own perception; the workshop doll's blades within its art; Hiruko's shell a
+  guard, not a blade substitution; Kuroari large; ram fists' force from the frame.
+- Clone techniques: see the clones plan's content.
 
 ## 4. Order of work
 
@@ -268,14 +274,18 @@ creature; the appendix has the current values.
    defence against one and two grades up, and a speed-only gap, at genin, chūnin, jōnin and S.
    Record exchanges survived, slip rates and breath spent.
 2. **R1 and R2 together with R3's floor**: the gap maths, the scale's words and the graduate
-   median change the same fights; re-run every bench and re-tune danger bands once.
+   median change the same fights.
 3. **R4**: limits and talents (checked by the pacing bench).
-4. **R5**: size for every body, one health rule, the tiny step; then creature bodies (decision 5)
-   and chakra beasts above their kin; the bestiary bench.
-5. **R6 and R7**: body and prerequisite needs, one check for every performer, clones paying.
+4. **R5**: size for every body, one health rule, the tiny step, species; then creature bodies
+   (decision 5) and chakra beasts above their kin. The clones plan's elemental clones start after
+   this step; the bestiary's per-beast parts and prices (discovery plan) after it too.
+5. **R6 and R7**, with the clones plan's C3 and C4: body and prerequisite needs, one check for
+   every performer, clones and power-ups paying.
 6. **R8**: gear and breath.
-7. **Content** (section 3), pack by pack, in both packs.
-8. **R9** whenever age is decided.
+7. **Re-tune danger bands once**, here. Steps 2 to 6 each run the benches only to check nothing
+   broke; the bands are set after the last rule that moves fights.
+8. **Decide age (R9)** on paper, so content isn't fixed twice; building an age model can wait.
+9. **Content** (section 3), pack by pack, in both packs.
 
 ## 5. Open questions
 
@@ -284,15 +294,16 @@ creature; the appendix has the current values.
   speed?
 - Where S outpacing starts: at S itself, or at a gap from S; and whether the Gates lift you into S
   for pace, as now.
-- Whether clones and puppets tire (the clones plan keeps "they don't" with a question mark).
+- Whether puppets tire (for clones, the clones plan's open question); the substance proposal in R5
+  would decide both.
 - A step above huge, or huge's advantages scaling with health.
 - Whether body bonuses (clans, upbringings) become a share of the body rather than flat points once
   the scale rises.
-- Age.
 
 ## Appendix: the reviews as written
 
-The conversation's reviews, in the order they were written, unedited apart from heading levels.
+The conversation's reviews, in the order they were written, unedited apart from heading levels
+and one corrected value (the kite's speed).
 They hold the current values, the hand calculations and the reasoning behind section 3. They
 predate this page's structure and some of them predate the decisions: read them for detail, and
 let the page above decide.
@@ -795,7 +806,7 @@ speed / stamina / perception, health against a person's.
 | thunder-kite chick                     | 6 / 18 / 9 / 18                       | ×0.6   |
 
 - **These already read as real animals**: quicker than people and sharp-nosed (speed C, a
-  bird B), with a dog's strength. Close to right on the decided scale, perhaps a dog's nose
+  bird high C), with a dog's strength. Close to right on the decided scale, perhaps a dog's nose
   higher (B to A, as Pakkun's 30) and a wolf's strength C.
 - **They disagree with the bestiary.** The companion forest wolf is 10 / 15 / 15; the bestiary's
   grey wolf is 6 / 10 / 10. The same animal should have one body. The bestiary is the outlier:

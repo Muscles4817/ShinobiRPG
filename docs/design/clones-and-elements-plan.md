@@ -1,14 +1,13 @@
 # Clones and elements: the plan
 
 Status: **direction agreed in conversation, nothing built.** Part 1 (clones) is fairly settled;
-Part 2 (elements as characters across techniques) is a direction only. This page is the plan to
-pick up: what was decided, the rules, the content, an order of work. The notes it was drawn from
-are kept as written in the appendix.
+Part 2 (elements as characters) is a direction only. The notes it was drawn from are kept
+verbatim in the appendix.
 
-Related: `docs/design/bodies-and-grades-plan.md` (R5: a clone has its maker's size and body; R6:
-techniques that need other techniques; R7: copies pay their own price; and the defence question
-below), `rules/verbs/cloneKinds.ts`, `rules/shadowClones.ts`, `engines/plan/clones.ts`,
-`engines/plan/shadows.ts`.
+This plan owns everything about clones; `docs/design/bodies-and-grades-plan.md` owns the rules
+they sit on (R1 gap maths, R5 size, species and substance, R6 `needs.technique`, R7 power-ups
+paying) and points here for clones. Code: `rules/verbs/cloneKinds.ts`, `rules/shadowClones.ts`,
+`engines/plan/clones.ts`, `engines/plan/shadows.ts`.
 
 > **Check before relying on it.** Claims about the code were read at the time and may have moved.
 > Anything not marked **decided** is a proposal; **(?)** marks a leaning the owner may change.
@@ -29,18 +28,21 @@ Made by the owner in conversation.
    - fire bursts into flame and burns those up close: a **suicide clone**, rarely worth making at
      range, which is why fire clones are seldom seen;
    - lightning discharges and **dazes** whoever broke it;
-   - water splashes its striker and leaves them **drenched**, so lightning hurts them more;
-   - wind throws the striker back a distance.
+   - water splashes its striker and leaves them **drenched**, so lightning hurts them more.
+
+   Wind is cheap everywhere, but its role was left open; a gust that throws the striker back is
+   proposed (C2).
+
 6. **Shadow clones give chakra back**: dismissed, what they still hold returns; destroyed, half.
    Tied to the planned rework of gathering chakra in fights.
 7. **Both packs** get every clone kind, each named in the pack's own voice.
 
-Not decided: whether clones change speed or strength (the owner was unsure; the leaning below is
-that they never exceed the maker).
-
 ## 2. The rules
 
 ### C1. A clone is a copy of its maker's body (?)
+
+The owner was unsure whether clones change speed or strength; the leaning is that they never
+exceed the maker.
 
 Elemental clones become **bodies with the maker's stats**, never stronger or faster, acting by
 taijutsu with a turn of their own, not today's crowd that adds 20–35% of the maker's blow
@@ -58,22 +60,24 @@ weaker body:
   backstop, not the main lever.
 - Their blows are **physical** (today a crowd clone's blow is `physical: false`, so armour and a
   guard's physical defence don't meet it).
-- **They take the maker's size** and unchanged body (bodies plan R5).
+- **They take the maker's size** and unchanged body. Each kind is a substance (bodies plan R5's
+  proposal), so toughness, re-forming and what destroys it are read from the substance.
 
 ### C2. The kinds
 
 | Kind      | Cost                                                     | Holds up                              | Grabs | When it breaks                     | Rank (proposed)              |
 | --------- | -------------------------------------------------------- | ------------------------------------- | ----- | ---------------------------------- | ---------------------------- |
 | Illusion  | free                                                     | nothing to hit                        | no    | gone; a shot passes through        | E                            |
-| Wind      | cheap everywhere                                         | one hit                               | no    | a gust throws the striker back     | D                            |
+| Wind      | cheap everywhere                                         | one hit                               | no    | a gust throws the striker back (?) | D                            |
 | Earth     | cheap on solid ground; dear on water                     | stops light hits; rebuilds for chakra | yes   | crumbles                           | C                            |
 | Water     | very cheap on a lake, river or in rain; dear in a desert | takes a little; re-forms near water   | yes   | **drenches** the striker           | C                            |
 | Fire      | always dear                                              | one hit                               | no    | **burns** those up close (several) | C                            |
 | Lightning | always dear                                              | one hit                               | no    | **dazes** whoever broke it         | B                            |
 | Shadow    | a share of the tank (C4)                                 | one hit                               | yes   | chakra back (C4)                   | B; the many-bodies version A |
 
-- An attack of the element that overpowers a clone's own destroys it whatever its toughness
-  (the cycle: fire › wind › lightning › earth › water › fire).
+- An attack of the element that overpowers a clone's own destroys it whatever its toughness,
+  read through the existing cycle (`overpoweredBy`, `rules/elements.ts`), as walls already do.
+- Decided apart from the Rank column and wind's break.
 - Fire's burst harms (several, over time); lightning's takes a turn (one target): they must not
   overlap.
 - Rank follows how hard the substance is to shape into a person and how much of you is in it.
@@ -83,7 +87,7 @@ weaker body:
 A clone is a copy of its maker. Things made in other shapes are **constructs** with their own
 size and body (summon-like): Earth Golem and the original pack's Shrine Guardians (large, strong,
 slow), Kite Day's kites, Water Mirror's copy of the **foe**. Snake Clone and Beast Human Clone get
-a kind of their own rather than counting as shadow clones by shape (bodies plan R6).
+a kind of their own rather than counting as shadow clones by shape (C4).
 
 ### C4. Shadow clones
 
@@ -93,9 +97,11 @@ a kind of their own rather than counting as shadow clones by shape (bodies plan 
 - **Chakra back** (decision 6): dismissing is free as a turn begins (like uncovering a veiled eye,
   `plan/veil.ts`); what returns is capped at what the clone was given, so making and dismissing
   never out-gathers Gather.
-- **Copies pay their own price** (bodies plan R7): a shadow clone has the maker's unchanged body;
-  it doesn't copy an open Gate or Expansion's growth for free, and doesn't duplicate the pouch's
-  count. A contract's price is the maker's.
+- **Built from the maker's base body and kit, not copied from their live state.** Today `copyOf`
+  copies the maker's whole fight state and drops a hand-kept list of fields, so every new piece of
+  state is copied unless someone remembers to list it (an open Gate, Expansion's growth and the
+  pouch's count already slipped through). Building the clone the way the maker's combatant is
+  built makes all three need no rule of their own. A contract's price stays the maker's.
 - **Techniques that use clones** (the Uzumaki combos, All Directions Shuriken, the sphere
   variants) need Shadow Clone known (`needs.technique`), scale on the maker's body and the bodies
   made, and cost those bodies' chakra; thrown steel spends the pouch.
@@ -124,7 +130,7 @@ Each element is a character that shows across many kinds of technique, not only 
 
 - Both packs: an E illusion, a D wind, C earth, water and fire, a B lightning, and B and A shadow
   clone techniques, in each pack's own voice (decision 7).
-- Fan pack fixes (from the bodies plan): Wood Clone asks for wood release and reserves; Snake Clone
+- Fan pack fixes: Wood Clone asks for wood release and reserves; Snake Clone
   and Beast Human Clone get their own kind; Earth Shadow Clone renamed or made a real shadow clone;
   Five Release Great Combo asks its natures; Sand, Ink and Clay Clones wait for kinds of their own.
 - Original pack: techniques that build on Lantern Shades (a combo, a thrown ring), as the fan pack
@@ -133,31 +139,33 @@ Each element is a character that shows across many kinds of technique, not only 
 
 ## 4. Order of work
 
-1. **Measure the defence question** first (below): it decides how strong clones may be.
-2. **C1 and C2**: elemental clones as bodies, the kinds, cost by ground, toughness by force,
+Clones sit on the bodies plan's rules, so they follow its order.
+
+1. **Settle on paper** whether cost by ground is a property of the element (C5) or of clones only;
+   and the element characters. Only the families grid needs to wait.
+2. **C1 and C2**, after the bodies plan's step 4 (its defence bench, gap maths, floors and size): elemental clones as bodies, the kinds, cost by ground, toughness by force,
    bursts, grabs, cycle kills, the cap; benches (clones must not turn an equal fight; the content
    and defence benches still pass).
-3. **C3**: constructs apart from clones.
-4. **C4**: shadow clones written, not read from shape; copies paying their price; prerequisites
-   for the techniques that use them.
-5. **Shadow clones' chakra back**, after the chakra and gather rework.
-6. **Shadow-clone training** (its own plan).
-7. **C5**: settle the element characters, then the families grid.
-8. **Advanced clones**: explosive (earth and lightning), mud, lava, wood, ice; sand from the dust
+3. **C3 and C4** with the bodies plan's step 5: constructs apart from clones; shadow clones written,
+   not read from shape; clones built from the base body; prerequisites for the techniques that use
+   them.
+4. **Shadow clones' chakra back**, after the chakra and gather rework.
+5. **Shadow-clone training** (its own plan).
+6. **C5**: the families grid, a family at a time.
+7. **Advanced clones**: explosive (earth and lightning), mud, lava, wood, ice; sand from the dust
    system; an advanced wind clone that can't be struck or is hard to see.
 
 ## 5. Open questions
 
-- **Defending should be easier than attacking (to check ?).** Someone who only defends should hold
-  out against a better attacker for a while, breath ending it. It may clash with "each grade is
-  decisive" and with pace. Measure with a bench of pure defence against a grade up (now part of
-  the bodies plan's "Measure first" and R1).
+- **Defending easier than attacking (to check ?)**: measured by the bodies plan's step 1.
 - Elemental clones as full fighters with the maker's stats: leaning yes, to be confirmed.
   Performance and the plan screen both matter with more bodies.
 - **Clones don't tire (?)**: kept on purpose (a maker can run a defender out of breath with clones
-  while gathering), or give them breath of their own.
+  while gathering), or give them breath of their own. The bodies plan's substance proposal would
+  decide it for clones and puppets together.
 - The cap: by chakra control alone, or also by the kind?
-- Does cost by ground apply to all elemental techniques (C5), or only to clones?
+- Does cost by ground apply to all elemental techniques (C5), or only to clones? Settle before
+  C1 and C2 (order step 1).
 - Weather in fights (rain, storms) as a source for water and lightning.
 - Shadow-clone training: how much more growth, at what cost.
 
