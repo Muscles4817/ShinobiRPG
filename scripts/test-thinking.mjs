@@ -3,7 +3,8 @@
 // fight; this is for a machine with the compute to spare. The benches are the point:
 //   npm run test:thinking                       every test
 //   npm run test:thinking -- src/test/bench     the benches only
-// The default time limit is lifted; a test with a limit of its own keeps it.
+// The default time limit is lifted, and so are the benches' own (`benchTimeout`,
+// src/test/bench/minds.ts); any other test with a limit of its own keeps it.
 import { spawn } from 'node:child_process';
 
 const NO_LIMIT_MS = '3600000';

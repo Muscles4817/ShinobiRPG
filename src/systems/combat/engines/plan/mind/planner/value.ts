@@ -15,8 +15,9 @@ import type { Objective } from '../shape';
  */
 
 /**
- * A body's whole health in the race, whatever its size: a huge beast's points (`rules/size.ts`)
- * counted as a human's would make its heals and hurts weigh nearly twice what they mean.
+ * A human body's whole health in the race. A bigger body's points (`rules/size.ts`) count as a
+ * share of its own, or a huge beast's heals and hurts would weigh nearly twice what they mean;
+ * a smaller one's count point for point, never as a whole person.
  */
 const BODY = 100;
 /** A win or a fall, against health (100 a body). */
@@ -35,7 +36,7 @@ const isEnemy = (f: PlanFighter) => f.side === 'enemy';
 function healthOf(state: PlanState, enemy: boolean): number {
   return state.fighters
     .filter((f) => isEnemy(f) === enemy && f.shadowOf === undefined)
-    .reduce((sum, f) => sum + (BODY * Math.max(0, f.health)) / Math.max(1, f.maxHealth), 0);
+    .reduce((sum, f) => sum + (BODY * Math.max(0, f.health)) / Math.max(BODY, f.maxHealth), 0);
 }
 
 function pools(f: PlanFighter): number {

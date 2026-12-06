@@ -68,6 +68,14 @@ describe('the race a planning mind weighs', () => {
     expect(healed).toBeCloseTo(struck);
   });
 
+  // A half-size companion is half a body: a hit on it must never weigh more than one on a person.
+  it('weighs a small body’s health point for point', () => {
+    const start = fight({ health: 50, max: 50 }, 100);
+    const onSmall = worthOf(start, fight({ health: 30, max: 50 }, 100), mind);
+    const onHuman = worthOf(start, fight({ health: 50, max: 50 }, 80), mind);
+    expect(onSmall).toBeCloseTo(-onHuman);
+  });
+
   it('weighs human bodies point for point', () => {
     const start = fight({ health: 100, max: 100 }, 100);
     expect(worthOf(start, fight({ health: 90, max: 100 }, 70), mind)).toBeCloseTo(20);
