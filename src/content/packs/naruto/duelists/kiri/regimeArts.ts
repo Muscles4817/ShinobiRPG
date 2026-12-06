@@ -178,7 +178,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'C',
     difficulty: 75,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'jellyfish-senbon',

@@ -75,7 +75,7 @@ export const WIKI_FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    tags: { delivery: ['from-ground'] },
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'tiger-vision-bullet',

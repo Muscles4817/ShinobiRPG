@@ -33,7 +33,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'D',
     difficulty: 55,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'snare-ward',
@@ -57,7 +57,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'C',
     difficulty: 90,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'kiln-mine',
@@ -112,7 +112,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 110,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'stitch-seal',
@@ -180,7 +180,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 5,
     rank: 'E',
     difficulty: 30,
-    tags: { delivery: ['placed'] },
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'leech-tag',

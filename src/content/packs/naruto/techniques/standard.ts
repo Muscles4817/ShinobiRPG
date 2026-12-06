@@ -158,7 +158,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 5,
     rank: 'E',
     difficulty: 30,
-    tags: { delivery: ['placed'] },
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'chakra-leech-tag',

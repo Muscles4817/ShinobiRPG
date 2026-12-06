@@ -101,7 +101,7 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 70,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'lightning-hound',

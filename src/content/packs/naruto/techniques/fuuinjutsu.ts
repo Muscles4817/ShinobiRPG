@@ -136,7 +136,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { control: 'C' },
     difficulty: 110,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'mass-tag-detonation',
@@ -199,6 +199,6 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     difficulty: 180,
     oncePerFight: true,
     afterCost: { kind: 'permanent', stat: 'chakraControl', amount: 2 },
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['touch'] },
   },
 ];

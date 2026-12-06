@@ -15,7 +15,7 @@ export const LANTERN_FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'E',
     difficulty: 30,
-    tags: { delivery: ['placed'] },
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'tripwire-tag',
@@ -26,7 +26,7 @@ export const LANTERN_FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'E',
     difficulty: 30,
-    tags: { delivery: ['threads'] },
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'doorpost-ward',
@@ -61,7 +61,7 @@ export const LANTERN_FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'D',
     difficulty: 55,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'shimenawa-grave-rope-knot',
@@ -74,7 +74,7 @@ export const LANTERN_FUUINJUTSU: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 80,
     clan: 'shimenawa',
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'lintel-tag',
@@ -148,7 +148,7 @@ export const LANTERN_FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'shimenawa-hundredfold-knot',
@@ -166,6 +166,6 @@ export const LANTERN_FUUINJUTSU: readonly TechniqueDef[] = [
     clan: 'shimenawa',
     oncePerFight: true,
     afterCost: { kind: 'injury', stat: 'chakraControl', amount: 3, days: 7 },
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
 ];

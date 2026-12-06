@@ -94,7 +94,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'E',
     difficulty: 35,
     clan: 'shimenawa',
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'sacred-rope-ward',
@@ -106,7 +106,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 90,
     clan: 'shimenawa',
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'hibana-kiln-heart',
