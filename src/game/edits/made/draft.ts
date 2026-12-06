@@ -11,7 +11,7 @@ import type {
   TechniqueNeeds,
 } from '@/systems/techniques';
 
-import { deliveryFrom, deliveryProblems, deliverySettled } from './delivery';
+import { deliveryChoices, deliveryFrom, deliveryProblems, deliverySettled } from './delivery';
 import { shelfForRank } from './shelving';
 import { BOOSTABLE, isMadeVerb, VERB_FIELDS, type MadeVerb, type VerbField } from './verbFields';
 
@@ -138,8 +138,7 @@ export function madeTechnique(draft: TechniqueDraft, id: string): TechniqueDef {
   const needs = needsOf(draft);
   const moulded = draft.moulded && BODY_ARTS.includes(draft.discipline);
   const effects = draft.effects.map(effectOf);
-  const settled = deliverySettled({ discipline: draft.discipline, effects });
-  const delivery = settled ? null : draft.delivery;
+  const delivery = reachSettled(draft) ? null : draft.delivery;
   return {
     id,
     name: draft.name.trim(),
@@ -267,14 +266,29 @@ export function draftProblems(draft: TechniqueDraft): string[] {
  * forge asked is still read back (`madeFrom`), fighting by its art's guess until it is said.
  */
 export function keepProblems(draft: TechniqueDraft): string[] {
-  const effects = draft.effects.filter(effectReady).map(effectOf);
-  return [
-    ...draftProblems(draft),
-    ...deliveryProblems({ discipline: draft.discipline, effects, delivery: draft.delivery }),
-  ];
+  const asked = asksDelivery(draft) ? deliveryProblems(draft.discipline, draft.delivery) : [];
+  return [...draftProblems(draft), ...asked];
+}
+
+/**
+ * Whether the draft's verbs or art settle how it reaches. Every effect counts, finished or not, so
+ * the form, its checker and the technique it makes decide from the same list.
+ */
+function reachSettled(draft: TechniqueDraft): boolean {
+  return deliverySettled({ discipline: draft.discipline, effects: draft.effects.map(effectOf) });
 }
 
 /** Whether the form asks how the draft reaches: nothing in its verbs or art settles it. */
 export function asksDelivery(draft: TechniqueDraft): boolean {
-  return !deliverySettled({ discipline: draft.discipline, effects: draft.effects.map(effectOf) });
+  return !reachSettled(draft);
+}
+
+/**
+ * The draft moved to another art. A way of reaching it chose is kept only while the new art still
+ * asks for one and offers it; otherwise it is let go, to be chosen again if asked.
+ */
+export function withDiscipline(draft: TechniqueDraft, discipline: Discipline): TechniqueDraft {
+  const moved = { ...draft, discipline };
+  const offered = draft.delivery !== null && deliveryChoices(discipline).includes(draft.delivery);
+  return { ...moved, delivery: offered && asksDelivery(moved) ? draft.delivery : null };
 }

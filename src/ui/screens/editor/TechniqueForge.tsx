@@ -1,4 +1,10 @@
-import { FORGE_CHOICES, asksDelivery, deliveryChoicesFor, type TechniqueDraft } from '@/game';
+import {
+  FORGE_CHOICES,
+  asksDelivery,
+  deliveryChoicesFor,
+  withDiscipline,
+  type TechniqueDraft,
+} from '@/game';
 
 import { CheckLine, ChipPicker, ChipToggles } from './ForgeFields';
 import { ForgeEffects } from './ForgeEffects';
@@ -61,10 +67,7 @@ function Shape({ draft, onChange }: ForgeProps) {
         value={draft.discipline}
         onPick={(id) => {
           const discipline = pick(FORGE_CHOICES.arts, id);
-          if (!discipline) return;
-          // A way of reaching the new art never has is let go, to be chosen again.
-          const kept = pick(deliveryChoicesFor(discipline), draft.delivery ?? '');
-          onChange({ ...draft, discipline, delivery: kept });
+          if (discipline) onChange(withDiscipline(draft, discipline));
         }}
       />
       <ChipPicker

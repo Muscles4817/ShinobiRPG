@@ -35,6 +35,7 @@ export {
   VERB_FIELDS,
   VERB_LABEL,
   asksDelivery,
+  withDiscipline,
   blankEffect,
   deliveryChoicesFor,
   draftOf,

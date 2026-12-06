@@ -7,6 +7,7 @@ export {
   MAX_EFFECTS,
   MAX_POWER,
   asksDelivery,
+  withDiscipline,
   blankEffect,
   draftOf,
   draftProblems,

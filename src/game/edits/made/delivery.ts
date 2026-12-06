@@ -1,8 +1,6 @@
 import { readingOf } from '@/systems/combat';
 import {
-  DELIVERIES,
   deliveriesFor,
-  deliverySuitsArt,
   type Delivery,
   type Discipline,
   type TechniqueEffect,
@@ -40,7 +38,7 @@ export const DELIVERY_LABEL: Readonly<Record<Delivery, string>> = {
 };
 
 /** Ways only a technique's verbs or a blade art give, never offered to choose. */
-const SETTLED_ONLY: ReadonlySet<Delivery> = new Set(['weapon', 'field', 'self']);
+const SETTLED_ONLY: ReadonlySet<Delivery> = new Set(['weapon', 'field', 'self', 'body']);
 
 interface Shaped {
   readonly discipline: Discipline;
@@ -57,17 +55,19 @@ export function deliveryChoices(art: Discipline): readonly Delivery[] {
   return deliveriesFor(art).filter((d) => !SETTLED_ONLY.has(d));
 }
 
-/** A delivery read from untrusted data: one of the list, suited to the art, else none. */
+/**
+ * A delivery read from untrusted data: one the forge would offer for the art, else none. What only
+ * verbs or a blade art settle (a weapon, a field, the user alone) is never taken from the data.
+ */
 export function deliveryFrom(raw: unknown, art: Discipline): Delivery | null {
-  const delivery = DELIVERIES.find((d) => Array.isArray(raw) && d === raw[0]);
-  return delivery && deliverySuitsArt(art, delivery) ? delivery : null;
+  const delivery = deliveryChoices(art).find((d) => Array.isArray(raw) && d === raw[0]);
+  return delivery ?? null;
 }
 
-/** Why a draft's way of reaching can't be kept, in words; none when it can. */
-export function deliveryProblems(t: Shaped & { readonly delivery: Delivery | null }): string[] {
-  if (deliverySettled(t)) return [];
-  if (t.delivery === null) return ['Say how it reaches its target.'];
-  return deliveryChoices(t.discipline).includes(t.delivery)
+/** Why a draft's way of reaching can't be kept, in words, where the form asks for one. */
+export function deliveryProblems(art: Discipline, delivery: Delivery | null): string[] {
+  if (delivery === null) return ['Say how it reaches its target.'];
+  return deliveryChoices(art).includes(delivery)
     ? []
     : ['Choose how it reaches from the ways that suit its art.'];
 }

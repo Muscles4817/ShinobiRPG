@@ -21,6 +21,7 @@ import {
   draftProblems,
   keepProblems,
   madeTechnique,
+  withDiscipline,
   type TechniqueDraft,
 } from './draft';
 import { dropTechnique, keepTechnique, resetFighters } from './edit';
@@ -87,12 +88,29 @@ describe('a made technique', () => {
       'eye-contact',
       'sound',
       'senses',
-      'body',
     ]);
     expect(deliveryChoicesFor('ninjutsu').map((c) => c.id)).not.toContain('eye-contact');
     expect(keepProblems({ ...COMET, delivery: 'eye-contact' })).toEqual([
       'Choose how it reaches from the ways that suit its art.',
     ]);
+  });
+
+  it('asks how it reaches by every effect, finished or not, as the checker and the maker do', () => {
+    const unready = { verb: 'empower' as const, power: 10, options: {} };
+    const rising = { ...COMET, delivery: null, effects: [unready] };
+    expect(asksDelivery(rising)).toBe(false);
+    expect(keepProblems(rising)).not.toContain('Say how it reaches its target.');
+    expect(madeTechnique(rising, 'made-x').tags).toBeUndefined();
+  });
+
+  it('keeps its way of reaching across a change of art only where the new art offers it', () => {
+    expect(withDiscipline(COMET, 'fuuinjutsu').delivery).toBe('thrown');
+    expect(withDiscipline(COMET, 'genjutsu').delivery).toBeNull();
+    expect(withDiscipline({ ...COMET, delivery: 'grapple' }, 'fuuinjutsu').delivery).toBeNull();
+    const blade = withDiscipline(COMET, 'kenjutsu');
+    expect(blade.delivery).toBeNull();
+    expect(asksDelivery(blade)).toBe(false);
+    expect(withDiscipline({ ...COMET, delivery: 'sound' }, 'genjutsu').delivery).toBe('sound');
   });
 
   it('comes back to its form as it was made', () => {
@@ -212,6 +230,15 @@ describe('made techniques on the device and in saves', () => {
     expect(madeFrom('made-comet', odd)?.tags).toBeUndefined();
     const eyes = { ...def, tags: { delivery: ['eye-contact'] } };
     expect(madeFrom('made-comet', eyes)?.tags).toBeUndefined();
+  });
+
+  it('never take from the data a way only verbs or a blade art settle', () => {
+    const def = madeTechnique(COMET, 'made-comet');
+    for (const settled of ['self', 'weapon', 'field', 'body']) {
+      const read = madeFrom('made-comet', { ...def, tags: { delivery: [settled] } });
+      expect(read?.tags).toBeUndefined();
+      expect(readingOf(read!).sure).toBe(false);
+    }
   });
 
   it('are copied into a new game and fought with after loading it', () => {
