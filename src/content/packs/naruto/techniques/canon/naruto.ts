@@ -28,7 +28,6 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 110,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -59,7 +58,6 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 135,
-    // "ring" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -76,7 +74,6 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 135,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -92,7 +89,6 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 135,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['senses'] },
   },
   {
@@ -106,7 +102,6 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 135,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {

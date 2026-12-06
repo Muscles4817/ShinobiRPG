@@ -58,7 +58,6 @@ export const JIROBO_ARTS: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'B',
     difficulty: 110,
-    // "string" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
 ];

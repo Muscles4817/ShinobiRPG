@@ -33,7 +33,6 @@ export const WIKI_NINJUTSU7: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
-    // "ring" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -53,7 +52,6 @@ export const WIKI_NINJUTSU7: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     clan: 'hozuki',
-    // "breathe" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -205,7 +203,6 @@ export const WIKI_NINJUTSU7: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
-    // "wood" in its words is not how it reaches.
     tags: { delivery: ['breath'] },
   },
   {

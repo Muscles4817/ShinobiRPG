@@ -211,7 +211,6 @@ export const LANTERN_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'D',
     difficulty: 55,
-    // "string" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
 ];

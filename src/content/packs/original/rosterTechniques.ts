@@ -11,7 +11,6 @@ export const ROSTER_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 70,
-    // "eyes" in its words is not how it reaches.
     tags: { delivery: ['senses'] },
   },
   {

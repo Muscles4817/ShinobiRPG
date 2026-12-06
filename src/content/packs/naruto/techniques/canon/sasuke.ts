@@ -102,7 +102,6 @@ export const CANON_SASUKE_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 110,
-    // "eyes" in its words is not how it reaches.
     tags: { delivery: ['senses'] },
   },
   {

@@ -15,7 +15,6 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'E',
     difficulty: 30,
-    // "eye" in its words is not how it reaches.
     tags: { delivery: ['senses'] },
   },
   {
@@ -196,7 +195,6 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     rank: 'A',
     difficulty: 140,
     clan: 'tokaku',
-    // "look" in its words is not how it reaches.
     tags: { delivery: ['senses'] },
   },
 ];

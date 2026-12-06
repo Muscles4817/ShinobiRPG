@@ -68,7 +68,6 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'fire', control: 'C' },
     difficulty: 140,
-    // "breath" in its words is not how it reaches.
     tags: { delivery: ['from-ground'] },
   },
   {
@@ -149,7 +148,6 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'D',
     difficulty: 60,
-    // "thrown" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {

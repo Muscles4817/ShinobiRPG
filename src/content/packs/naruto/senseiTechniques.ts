@@ -50,7 +50,6 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'C',
     difficulty: 75,
-    // "chain" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -64,7 +63,6 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 100,
-    // "ground" in its words is not how it reaches.
     tags: { delivery: ['grapple'] },
   },
   {
@@ -136,7 +134,6 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'lightning', minReserves: 14 },
     difficulty: 135,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['body'] },
   },
   {

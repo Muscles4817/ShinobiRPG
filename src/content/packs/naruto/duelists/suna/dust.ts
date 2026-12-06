@@ -149,7 +149,6 @@ export const SUNA_DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 50,
     rank: 'A',
     difficulty: 140,
-    // "sand" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
 ];

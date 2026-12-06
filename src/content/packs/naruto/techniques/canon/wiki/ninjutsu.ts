@@ -168,7 +168,6 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['placed'] },
   },
   {

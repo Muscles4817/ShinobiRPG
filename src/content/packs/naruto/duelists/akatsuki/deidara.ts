@@ -41,7 +41,6 @@ export const DEIDARA_ARTS: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 140,
-    // "ground" in its words is not how it reaches.
     tags: { delivery: ['from-above'] },
   },
   {

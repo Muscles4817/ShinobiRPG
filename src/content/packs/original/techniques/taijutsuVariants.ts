@@ -168,7 +168,6 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'A',
     difficulty: 135,
-    // "drum" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -186,7 +185,6 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'A',
     difficulty: 135,
-    // "charge" in its words is not how it reaches.
     tags: { delivery: ['grapple'] },
   },
 ];

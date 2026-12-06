@@ -148,7 +148,6 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     rank: 'D',
     needs: { nature: 'earth' },
     difficulty: 60,
-    // "grab" in its words is not how it reaches.
     tags: { delivery: ['from-ground'] },
   },
   {

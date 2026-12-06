@@ -35,7 +35,6 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 50,
-    // "eyes" in its words is not how it reaches.
     tags: { delivery: ['senses'] },
   },
   {
@@ -84,7 +83,6 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 80,
-    // "eyes" in its words is not how it reaches.
     tags: { delivery: ['senses'] },
   },
   {
@@ -142,7 +140,6 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 140,
-    // "eyes" in its words is not how it reaches.
     tags: { delivery: ['senses'] },
   },
   {

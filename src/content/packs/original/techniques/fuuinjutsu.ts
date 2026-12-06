@@ -45,7 +45,6 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 50,
-    // "ground" in its words is not how it reaches.
     tags: { delivery: ['placed'] },
   },
   {
@@ -150,7 +149,6 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 145,
-    // "breath" in its words is not how it reaches.
     tags: { delivery: ['placed'] },
   },
   {
@@ -220,7 +218,6 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
-    // "ring" in its words is not how it reaches.
     tags: { delivery: ['burst'] },
   },
 ];

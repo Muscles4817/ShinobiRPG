@@ -121,7 +121,6 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'B',
     difficulty: 105,
-    // "ring" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -189,7 +188,6 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     rank: 'C',
     needs: { control: 'D' },
     difficulty: 85,
-    // "ground" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {

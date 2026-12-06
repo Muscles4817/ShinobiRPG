@@ -148,7 +148,6 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 5,
     rank: 'E',
     difficulty: 30,
-    // "breath" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {

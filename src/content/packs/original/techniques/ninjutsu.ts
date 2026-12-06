@@ -58,7 +58,6 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'D',
     difficulty: 60,
-    // "ring" in its words is not how it reaches.
     tags: { delivery: ['burst'] },
   },
   {
@@ -210,7 +209,6 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { minReserves: 16 },
     difficulty: 140,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['body'] },
   },
   {

@@ -18,7 +18,6 @@ export const CANON_NARUTO_LATER: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'C',
     difficulty: 85,
-    // "kunai" in its words is not how it reaches.
     tags: { delivery: ['body'] },
   },
   {

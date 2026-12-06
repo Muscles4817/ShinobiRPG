@@ -92,7 +92,6 @@ export const SENJU_ARTS: readonly TechniqueDef[] = [
     chakraCost: 28,
     rank: 'S',
     difficulty: 180,
-    // "wood" in its words is not how it reaches.
     tags: { delivery: ['gas'] },
   },
   {

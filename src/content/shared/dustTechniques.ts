@@ -28,7 +28,6 @@ export const DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 40,
     rank: 'A',
     difficulty: 130,
-    // "sand" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -77,7 +76,6 @@ export const DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 45,
     rank: 'A',
     difficulty: 130,
-    // "sand" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
 ];

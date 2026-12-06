@@ -52,7 +52,6 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'B',
     difficulty: 115,
-    // "around them" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
 ];

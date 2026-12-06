@@ -93,7 +93,6 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'B',
     difficulty: 105,
-    // "breath" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {

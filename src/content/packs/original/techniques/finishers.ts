@@ -42,7 +42,6 @@ export const FINISHERS: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 115,
-    // "needle" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {

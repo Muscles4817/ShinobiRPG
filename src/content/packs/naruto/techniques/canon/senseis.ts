@@ -30,7 +30,6 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 75,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -57,7 +56,6 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 55,
-    // "around them" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -142,7 +140,6 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -154,7 +151,6 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 75,
-    // "string" in its words is not how it reaches.
     tags: { delivery: ['placed'] },
   },
 ];

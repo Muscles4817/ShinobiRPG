@@ -19,7 +19,6 @@ export const WIND_LIGHTNING_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 55,
-    // "sing" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -134,7 +133,6 @@ export const WIND_LIGHTNING_VARIANTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'lightning', control: 'B' },
     difficulty: 145,
-    // "charge" in its words is not how it reaches.
     tags: { delivery: ['from-above'] },
   },
 ];

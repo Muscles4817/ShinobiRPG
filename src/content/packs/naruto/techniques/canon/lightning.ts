@@ -83,7 +83,6 @@ export const CANON_LIGHTNING: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'C',
     difficulty: 80,
-    // "below" in its words is not how it reaches.
     tags: { delivery: ['from-above'] },
   },
   {

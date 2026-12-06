@@ -21,7 +21,6 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    // "ring" in its words is not how it reaches.
     tags: { delivery: ['from-ground'] },
   },
   {

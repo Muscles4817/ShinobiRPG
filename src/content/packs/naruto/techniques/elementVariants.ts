@@ -86,7 +86,6 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     rank: 'C',
     needs: { control: 'D' },
     difficulty: 85,
-    // "ground" in its words is not how it reaches.
     tags: { delivery: ['breath'] },
   },
   {
@@ -118,7 +117,6 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'D',
     difficulty: 60,
-    // "thrown" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -167,7 +165,6 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 55,
-    // "sing" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -248,7 +245,6 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'lightning', control: 'B' },
     difficulty: 145,
-    // "charge" in its words is not how it reaches.
     tags: { delivery: ['from-above'] },
   },
 ];

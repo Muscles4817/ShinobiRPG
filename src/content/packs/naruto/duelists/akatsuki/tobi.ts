@@ -54,7 +54,6 @@ export const TOBI_ARTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'A',
     difficulty: 140,
-    // "wood" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {

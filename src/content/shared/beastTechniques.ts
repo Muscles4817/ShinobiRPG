@@ -43,7 +43,6 @@ export const BEAST_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 4,
     rank: 'D',
     difficulty: 55,
-    // "breath" in its words is not how it reaches.
     tags: { delivery: ['sound'] },
   },
   {

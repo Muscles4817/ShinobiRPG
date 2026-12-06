@@ -45,7 +45,6 @@ export const OROCHIMARU_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 105,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {

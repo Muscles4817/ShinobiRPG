@@ -28,7 +28,6 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
-    // "ground" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -69,7 +68,6 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     dustCost: 15,
     rank: 'C',
     difficulty: 80,
-    // "sand" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -102,7 +100,6 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     rank: 'S',
     difficulty: 175,
     oncePerFight: true,
-    // "ground" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -203,7 +200,6 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    // "seize" in its words is not how it reaches.
     tags: { delivery: ['along-ground'] },
   },
   {

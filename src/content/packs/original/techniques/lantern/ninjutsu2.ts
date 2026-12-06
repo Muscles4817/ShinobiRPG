@@ -82,7 +82,6 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
-    // "bell" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -181,7 +180,6 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
-    // "string" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {

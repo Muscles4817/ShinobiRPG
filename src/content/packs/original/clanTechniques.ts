@@ -13,7 +13,6 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'E',
     difficulty: 30,
     clan: 'hibana',
-    // "spit" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -39,7 +38,6 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'E',
     difficulty: 30,
     clan: 'tokaku',
-    // "eyes" in its words is not how it reaches.
     tags: { delivery: ['senses'] },
   },
   {
@@ -52,7 +50,6 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 70,
     clan: 'tokaku',
-    // "look" in its words is not how it reaches.
     tags: { delivery: ['senses'] },
   },
   {
