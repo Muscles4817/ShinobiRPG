@@ -3,17 +3,20 @@
 Each technique below reaches as its written delivery says, while its words hint at another.
 The words are often wrong; this is only a list to look at again.
 
-## naruto (93 to look at)
+## naruto (101 to look at)
 
 | Technique                                                                 | Art        | Written      | Words hint   | Description                                                                                                               |
 | ------------------------------------------------------------------------- | ---------- | ------------ | ------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| Binding Tag (`binding-tag`)                                               | fuuinjutsu | touch        | placed       | A tag slapped on a sleeve that sticks it to whatever it touches next.                                                     |
 | Explosive Tags: Chain Detonation (`chain-detonation`)                     | fuuinjutsu | placed       | threads      | One tag goes off in their face; the rest are already scattered at your feet.                                              |
 | Evil Sealing Method (`evil-sealing-method`)                               | fuuinjutsu | touch        | sound        | A ring of script drawn in blood closes over the chakra, and the mind behind it.                                           |
 | Explosive Tag Trap (`explosive-tag-trap`)                                 | fuuinjutsu | placed       | from-ground  | Tags hidden underfoot where you stand, waiting for the next careless step.                                                |
 | Flash Seal (`flash-seal`)                                                 | fuuinjutsu | thrown       | breath       | A tag inked to burst into white light at arm’s length, which leaves whoever was looking at it blind for a breath.         |
+| Sealing Technique: Lion Closing Roar (`lion-closing-roar`)                | fuuinjutsu | placed       | from-ground  | A formula drawn on the ground flares shut around the foe standing in it, slamming every chakra point closed at once.      |
 | Explosive Tags: Mass Detonation (`mass-tag-detonation`)                   | fuuinjutsu | placed       | from-ground  | Hundreds of tags pasted on every tree in sight, and one word to set them off.                                             |
 | Paralysis Tag (`paralysis-tag`)                                           | fuuinjutsu | placed       | from-ground  | A binding seal laid on the ground. Step on it and the legs stop listening.                                                |
 | String Light Formation (`string-light-formation`)                         | fuuinjutsu | placed       | threads      | A barrier drawn on the ground; whoever steps inside can’t step out again.                                                 |
+| Weighted Net Cast (`weighted-net-cast`)                                   | fuuinjutsu | placed       | thrown       | A fisherman’s throw, a lead-weighted net, laid where the foe will step.                                                   |
 | Demonic Illusion: False Surroundings (`false-surroundings`)               | genjutsu   | senses       | eye-contact  | The ground tilts and the trees swap places; the target no longer trusts their eyes.                                       |
 | Fog Lure (`fog-lure`)                                                     | genjutsu   | senses       | eye-contact  | A lantern glimmers in the mist where nobody is standing, and the eye follows it.                                          |
 | Fox-Fire Lure (`fox-fire-lure`)                                           | genjutsu   | senses       | eye-contact  | Pale lights bob off through the trees. When you look back, the path has gone.                                             |
@@ -21,6 +24,7 @@ The words are often wrong; this is only a list to look at again.
 | All Directions Shuriken (`all-directions-shuriken`)                       | ninjutsu   | thrown       | sound        | A ring of shadow clones throws shuriken from every side at once.                                                          |
 | Almighty Push (`almighty-push`)                                           | ninjutsu   | burst        | thrown       | The Deva Path lifts a hand and everything in front of him is thrown away.                                                 |
 | Lava Style: Ash Stone Seal (`ash-stone-seal`)                             | ninjutsu   | breath       | burst        | A thick cloud of ash spews from the mouth, wraps the foe and sets hard around them.                                       |
+| Lightning Burial: Banquet of Lightning (`banquet-of-lightning`)           | ninjutsu   | thrown       | from-ground  | Thunderbolts that cut through the ground and the air towards the target.                                                  |
 | Big Ball Spiralling Serial Zone Spheres (`big-ball-serial-zone-spheres`)  | ninjutsu   | strike       | along-ground | A line of shadow clones charges in, each driving home a Big Ball Rasengan.                                                |
 | Soap Bubble: Bubble Cage (`bubble-cage`)                                  | ninjutsu   | thrown       | from-ground  | One great bubble swallows the foe and floats them off the ground, kicking.                                                |
 | Water Style: Bubbles Technique (`bubbles-technique`)                      | ninjutsu   | thrown       | sound        | Drifting bubbles close round the foe from all sides and burst in a ring of small blasts at a snap.                        |
@@ -44,9 +48,12 @@ The words are often wrong; this is only a list to look at again.
 | Harem Technique (`harem-technique`)                                       | ninjutsu   | senses       | along-ground | A crowd of shadow clones, every one of them a Sexy Technique, swarms the target.                                          |
 | Earth Style: Headhunter Jutsu (`headhunter`)                              | ninjutsu   | from-ground  | grapple      | A hand bursts out of the ground, grabs an ankle and drags them in up to the neck.                                         |
 | Heavenly Punishment (`heavenly-punishment`)                               | ninjutsu   | charge       | thrown       | Explosive tags wrapped round the chest go off as the user throws themselves at the enemy.                                 |
+| Water Style: Heavenly Weeping (`heavenly-weeping`)                        | ninjutsu   | breath       | thrown       | Water shaped into needles in the mouth is spat out at the vitals before the target sees it coming.                        |
 | Hidden Shadow Snake Hands (`hidden-shadow-snake-hands`)                   | ninjutsu   | thrown       | along-ground | Snakes shoot from the sleeve to bite the target and coil round them.                                                      |
 | Iron Sand Gathering Assault (`iron-sand-assault`)                         | ninjutsu   | thrown       | from-ground  | All of the iron sand, gathered into one weight and driven at a foe.                                                       |
+| Iron Sand Drizzle (`iron-sand-drizzle`)                                   | ninjutsu   | from-above   | thrown       | Black needles of iron sand rain over the whole field.                                                                     |
 | Iron Sand: World Method (`iron-sand-world-method`)                        | ninjutsu   | thrown       | from-ground  | Two black masses of iron sand slam together and burst into a forest of branching spikes.                                  |
+| Chain (`jugo-chain`)                                                      | ninjutsu   | grapple      | threads      | An arm stretches far across the field, seizes the foe and flings them back to the user.                                   |
 | Lightning Style: Shadow Clone (`lightning-clone`)                         | ninjutsu   | body         | along-ground | A clone made of lightning. Strike it and the shock runs up your arm.                                                      |
 | Many Hidden Shadow Snake Hands (`many-snake-hands`)                       | ninjutsu   | thrown       | along-ground | A mass of larger snakes from both sleeves, to bind, to distract or to bite.                                               |
 | Planetary Devastation (`planetary-devastation`)                           | ninjutsu   | from-above   | thrown       | A black sphere thrown into the sky pulls the ground up after it, and whoever stands on it.                                |
@@ -65,6 +72,7 @@ The words are often wrong; this is only a list to look at again.
 | Striking Shadow Snakes (`striking-shadow-snakes`)                         | ninjutsu   | thrown       | along-ground | A fistful of snakes lunges from his sleeve and bites from further off than it looks.                                      |
 | Successive Shots Sand Drizzle (`successive-sand-drizzle`)                 | ninjutsu   | thrown       | from-ground  | A hail of sand pellets fires from the user’s gourd in a quick, hammering stream.                                          |
 | Super-Ultra-Big Ball Rasengan (`super-ultra-big-ball-rasengan`)           | ninjutsu   | strike       | from-ground  | An enormous spinning sphere is driven into the foe, gouging a crater and tearing up the ground around it.                 |
+| Water Syrup Capture Field (`syrup-capture-field`)                         | ninjutsu   | placed       | from-ground  | Sticky water spat across the ground. The next foe to step in stays there.                                                 |
 | Thousand Flying Water Needles of Death (`thousand-water-needles`)         | ninjutsu   | thrown       | sound        | Water underfoot rises into a ring of needles that close on the target.                                                    |
 | Thunderclap (`thunderclap-strike`)                                        | ninjutsu   | from-above   | charge       | The whole charge of a storm brought down on one head in a single stroke, as sure as the bolt that finds the tallest tree. |
 | Toad Flatness: Shadow Manipulation (`toad-flatness-shadow`)               | ninjutsu   | along-ground | grapple      | The user flattens into the foe’s shadow and seizes their body, holding them still for as long as breath lasts.            |
@@ -101,15 +109,18 @@ The words are often wrong; this is only a list to look at again.
 | Super Open Hand Slap (`super-open-hand-slap`)                             | taijutsu   | strike       | touch        | A giant hand charged with chakra, swung flat.                                                                             |
 | Wind Blade Flurry (`wind-blade-flurry`)                                   | taijutsu   | strike       | burst        | Three cuts from the knives and three more from the wind around them.                                                      |
 
-## original (42 to look at)
+## original (45 to look at)
 
 | Technique                                               | Art        | Written     | Words hint   | Description                                                                                                                 |
 | ------------------------------------------------------- | ---------- | ----------- | ------------ | --------------------------------------------------------------------------------------------------------------------------- |
 | Blast Ring (`blast-ring`)                               | fuuinjutsu | burst       | sound        | A ring of tags around your feet, and everyone near you thrown clear of it.                                                  |
+| Damper Tag (`damper-tag`)                               | fuuinjutsu | touch       | placed       | A tag like the iron plate shut over a stove, slapped on the chest to choke the chakra down.                                 |
 | Flash Tag (`flash-tag`)                                 | fuuinjutsu | thrown      | breath       | A tag inked to burst into white light at arm’s length, which leaves whoever was looking at it blind for a breath.           |
 | Great Ash Mandala (`great-ash-mandala`)                 | fuuinjutsu | placed      | breath       | A circle of ash written in one breath, wide enough to hold a whole fight.                                                   |
 | Rope Across the Path (`shimenawa-rope-across-the-path`) | fuuinjutsu | placed      | from-ground  | A rope laid low across the ground as a boundary, and whoever crosses it stops dead.                                         |
 | Snare Ward (`snare-ward`)                               | fuuinjutsu | placed      | from-ground  | A ward pressed into the ground where you stand. The next foe to tread there regrets it.                                     |
+| Sticking Tag (`sticking-tag`)                           | fuuinjutsu | touch       | placed       | A tag slapped on a sleeve that glues it to whatever it touches next.                                                        |
+| Tripwire Tag (`tripwire-tag`)                           | fuuinjutsu | placed      | threads      | A tag on a thread across the path that bursts when a foot finds it.                                                         |
 | Flicker at the Wick (`flicker-at-the-wick`)             | genjutsu   | senses      | eye-contact  | A lantern flame jumps in the corner of their eye, and for a breath they forget what they were doing.                        |
 | Fox-Fire Lure (`fox-fire-lure`)                         | genjutsu   | senses      | eye-contact  | Pale lights bob off through the trees. When you look back, the path has gone.                                               |
 | Guiding Light (`guiding-light`)                         | genjutsu   | senses      | eye-contact  | A lantern-light that leads the enemy’s eyes wherever you want.                                                              |

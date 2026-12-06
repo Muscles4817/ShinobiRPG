@@ -5,7 +5,7 @@ madara: leans mid, fights from mid
 pain: leans close, fights from close
 a-fourth-raikage: leans close, fights from close, makes for close
 tobi: leans close, fights from close
-minato: leans close, fights from close, makes for close
+minato: leans close, fights from close
 mifune: leans close, fights from close
 tobirama: leans mid, fights from mid
 onoki: leans close, fights from mid, makes for mid
