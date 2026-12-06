@@ -17,6 +17,7 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'four-legs',
@@ -123,6 +124,7 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'insect-rope',
@@ -135,6 +137,7 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     swarmCost: 20,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'insect-wall',
@@ -163,6 +166,7 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'twin-lion-fists',
@@ -178,5 +182,6 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 115,
+    tags: { delivery: ['touch'] },
   },
 ];

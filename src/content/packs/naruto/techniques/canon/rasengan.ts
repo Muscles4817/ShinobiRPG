@@ -20,6 +20,7 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 145,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'big-ball-serial-zone-spheres',
@@ -35,7 +36,6 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     chakraCost: 26,
     rank: 'A',
     difficulty: 150,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -52,6 +52,7 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     chakraCost: 25,
     rank: 'A',
     difficulty: 150,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'ultra-many-serial-spheres',
@@ -64,7 +65,6 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     chakraCost: 26,
     rank: 'A',
     difficulty: 150,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -82,6 +82,7 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 145,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'mini-rasenshuriken',
@@ -98,6 +99,7 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     chakraCost: 24,
     rank: 'A',
     difficulty: 150,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'rasenshuriken',
@@ -117,6 +119,7 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     difficulty: 175,
     oncePerFight: true,
     afterCost: { kind: 'injury', stat: 'ninjutsu', amount: 3, days: 7 },
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'ultra-big-ball-rasengan',
@@ -134,6 +137,7 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     difficulty: 175,
     oncePerFight: true,
     afterCost: { kind: 'exhaustion', days: 2 },
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'ultra-big-ball-rasenshuriken',
@@ -152,6 +156,7 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     difficulty: 180,
     oncePerFight: true,
     afterCost: { kind: 'exhaustion', days: 3 },
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'runt-ball-rasengan',
@@ -164,5 +169,6 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['strike'] },
   },
 ];

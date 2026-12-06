@@ -41,7 +41,6 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 60,
-    // "lifts them" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -55,6 +54,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'lantern-wind-flurry',
@@ -71,7 +71,6 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'B',
     difficulty: 115,
-    // "rings" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -88,6 +87,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['grapple'] },
   },
   {
     id: 'iron-hold',
@@ -103,6 +103,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'moth-wing-strike',
@@ -119,6 +120,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'hundred-moths',
@@ -135,6 +137,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 115,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'still-water',

@@ -30,6 +30,7 @@ export const GENJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 50,
+    tags: { delivery: ['sound'] },
   },
   {
     id: 'crane-swarm',
@@ -44,6 +45,7 @@ export const GENJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'lantern-crowd',
@@ -58,6 +60,7 @@ export const GENJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'flooded-room',
@@ -72,6 +75,7 @@ export const GENJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'masked-procession',
@@ -87,5 +91,6 @@ export const GENJUTSU_VARIANTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { control: 'B' },
     difficulty: 140,
+    tags: { delivery: ['senses'] },
   },
 ];

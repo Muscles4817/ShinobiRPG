@@ -98,6 +98,7 @@ export const CANON_AKIMICHI: readonly TechniqueDef[] = [
     difficulty: 115,
     oncePerFight: true,
     afterCost: { kind: 'hospital', days: 2 },
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'ballistic-waterwheel',
@@ -114,5 +115,6 @@ export const CANON_AKIMICHI: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['charge'] },
   },
 ];

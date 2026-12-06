@@ -45,8 +45,7 @@ export const OROCHIMARU_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 105,
-    // "shadow" in its words is not how it reaches.
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'five-pronged-seal',
@@ -62,6 +61,7 @@ export const OROCHIMARU_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'wood-release-deep-forest',

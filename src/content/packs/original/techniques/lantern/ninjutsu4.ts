@@ -21,7 +21,6 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    // "ring" in its words is not how it reaches.
     tags: { delivery: ['from-ground'] },
   },
   {
@@ -39,6 +38,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     clan: 'toga',
+    tags: { delivery: ['gas'] },
   },
   {
     id: 'terrace-wall',
@@ -84,6 +84,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'beacon-fire',
@@ -117,6 +118,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'haibara-burying-ash',
@@ -134,6 +136,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     difficulty: 140,
     clan: 'haibara',
     oncePerFight: true,
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'cracked-seal-palm',
@@ -149,6 +152,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'deep-moss',
@@ -180,6 +184,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'festival-wires',
@@ -197,6 +202,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'gorge-wind',
@@ -212,6 +218,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'heat-lightning-pulse',
@@ -250,5 +257,6 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['from-ground'] },
   },
 ];

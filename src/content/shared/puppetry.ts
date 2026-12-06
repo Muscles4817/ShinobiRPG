@@ -65,6 +65,7 @@ export const PUPPET_PART_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 4,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'part-capture-belly',
@@ -77,6 +78,7 @@ export const PUPPET_PART_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'part-guard-plates',

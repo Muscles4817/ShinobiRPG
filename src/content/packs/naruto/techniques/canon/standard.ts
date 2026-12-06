@@ -55,6 +55,7 @@ export const CANON_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'surging-fire-wild-dance',
@@ -65,6 +66,7 @@ export const CANON_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'booby-trap',
@@ -75,6 +77,7 @@ export const CANON_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 50,
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'chakra-hair-trap',
@@ -85,6 +88,7 @@ export const CANON_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 50,
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'resonating-echo-drill',
@@ -99,6 +103,7 @@ export const CANON_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['sound'] },
   },
   {
     id: 'shadow-senbon',
@@ -127,7 +132,6 @@ export const CANON_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 55,
-    // "ground" in its words is not how it reaches.
     tags: { delivery: ['grapple'] },
   },
   {
@@ -140,6 +144,7 @@ export const CANON_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'binding-meteor',
@@ -153,6 +158,7 @@ export const CANON_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'manipulating-attack-blades',
@@ -164,6 +170,7 @@ export const CANON_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'roof-tile-shuriken',
@@ -175,6 +182,7 @@ export const CANON_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'bell-sound-clone',
@@ -189,6 +197,7 @@ export const CANON_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['sound'] },
   },
   {
     id: 'bare-handed-blade-block',
@@ -228,6 +237,7 @@ export const CANON_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'moonlight-kick',
@@ -242,7 +252,6 @@ export const CANON_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'C',
     difficulty: 80,
-    // "ground" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
 ];

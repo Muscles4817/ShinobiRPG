@@ -1,12 +1,14 @@
 import { writeFileSync } from 'node:fs';
 
 import { contextForPack } from '@/game';
-import { readingOf } from '@/systems/combat';
+import { tagsOf } from '@/systems/combat';
+
+import { suggestDelivery } from './words';
 
 /**
- * The techniques whose way of reaching their target was guessed from their art rather than read
- * from what they say, for a person to settle (`docs/design/technique-tags.md`). Writes
- * `REVIEW.md` beside this file:
+ * The techniques whose written delivery their words seem to disagree with, for a person to look at
+ * again (`docs/design/technique-tags.md`). The words are only a hint (`words.ts`): most of these
+ * are right as written. Writes `REVIEW.md` beside this file:
  * `npx vitest run --config prototypes/technique-tags/vitest.config.ts`.
  */
 
@@ -15,33 +17,34 @@ const OUT = new URL('./REVIEW.md', import.meta.url);
 function rows(packId: string): string[] {
   const ctx = contextForPack(packId);
   if (!ctx) return [];
+  // Only what was written: what a technique's verbs or art settle has nothing to look at again.
   return ctx.content.techniques.all
-    .map((t) => ({ t, reading: readingOf(t) }))
-    .filter(({ reading }) => !reading.sure)
+    .filter((t) => t.tags?.delivery !== undefined)
+    .map((t) => ({ t, written: tagsOf(t).delivery[0], hint: suggestDelivery(t) }))
+    .filter(({ written, hint }) => hint !== null && hint !== written)
     .sort((a, b) => a.t.discipline.localeCompare(b.t.discipline) || a.t.id.localeCompare(b.t.id))
-    .map(({ t, reading }) => {
-      const tags = reading.tags;
+    .map(({ t, written, hint }) => {
       const text = t.description.replace(/\|/g, '/');
-      return `| ${t.name} (\`${t.id}\`) | ${t.discipline} | ${tags.delivery.join(', ')} | ${tags.lands.join(', ') || 'nothing'} | ${text} |`;
+      return `| ${t.name} (\`${t.id}\`) | ${t.discipline} | ${written} | ${hint} | ${text} |`;
     });
 }
 
-it('lists the guesses', () => {
+it('lists where the words disagree', () => {
   const sections = ['naruto', 'original'].map((pack) => {
     const lines = rows(pack);
     return [
-      `## ${pack} (${lines.length} guessed)`,
+      `## ${pack} (${lines.length} to look at)`,
       '',
-      '| Technique | Art | Read as | Lands as | Description |',
+      '| Technique | Art | Written | Words hint | Description |',
       '| --- | --- | --- | --- | --- |',
       ...lines,
     ].join('\n');
   });
   const head = [
-    '# Technique tags: the guesses to settle',
+    '# Technique tags: where the words disagree',
     '',
-    'Each technique below had its delivery guessed from its art, not read from what it says.',
-    'Correct the "Read as" column (or say it is right) and the tags are written by hand.',
+    'Each technique below reaches as its written delivery says, while its words hint at another.',
+    'The words are often wrong; this is only a list to look at again.',
     '',
   ].join('\n');
   writeFileSync(OUT, `${head}\n${sections.join('\n\n')}\n`);

@@ -19,6 +19,7 @@ export const CANON_JONIN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 17,
     rank: 'B',
     difficulty: 115,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'black-spider-lily',
@@ -34,6 +35,7 @@ export const CANON_JONIN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['along-ground'] },
   },
   {
     id: 'iron-maiden',
@@ -49,6 +51,7 @@ export const CANON_JONIN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 17,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'torture-chamber',
@@ -63,6 +66,7 @@ export const CANON_JONIN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 17,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'secret-sword-moonlight',

@@ -36,6 +36,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['charge'] },
   },
   {
     id: 'liger-bomb',
@@ -66,6 +67,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'S',
     difficulty: 170,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'eight-tails-cloak',
@@ -100,7 +102,6 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     rank: 'S',
     difficulty: 180,
     afterCost: { kind: 'exhaustion', days: 3 },
-    // "ground" in its words is not how it reaches.
     tags: { delivery: ['breath'] },
   },
   {
@@ -159,7 +160,6 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 110,
-    // "fingertips" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -177,6 +177,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'black-panther',
@@ -194,6 +195,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'laser-circus',
@@ -208,6 +210,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     chakraCost: 24,
     rank: 'A',
     difficulty: 145,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'flash-pillar',
@@ -223,6 +226,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['burst'] },
   },
   {
     id: 'cloud-front-beheading',

@@ -29,7 +29,6 @@ export const MEDIC_ARTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { control: 'A' },
     difficulty: 140,
-    // "ground" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -76,6 +75,7 @@ export const MEDIC_ARTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'poison-mist',
@@ -90,6 +90,7 @@ export const MEDIC_ARTS: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['gas'] },
   },
   {
     id: 'hidden-needle-launcher',

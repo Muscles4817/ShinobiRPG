@@ -22,7 +22,6 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
-    // "ring" in its words is not how it reaches.
     tags: { delivery: ['from-ground'] },
   },
   {
@@ -40,6 +39,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'great-fire-destruction',
@@ -58,6 +58,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'hiding-in-ash',
@@ -92,6 +93,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'strange-mask-exploding-flame',
@@ -109,6 +111,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'ten-thousand-snakes',
@@ -124,6 +127,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'hair-needle-senbon',
@@ -136,6 +140,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'heavenly-punishment',
@@ -149,7 +154,6 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     oncePerFight: true,
-    // "throws" in its words is not how it reaches.
     tags: { delivery: ['charge'] },
   },
   {
@@ -165,6 +169,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'ink-clone',
@@ -204,7 +209,6 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     dustCost: 40,
     rank: 'S',
     difficulty: 175,
-    // "sand" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -235,6 +239,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'ash-stone-seal',
@@ -249,7 +254,6 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    // "around them" in its words is not how it reaches.
     tags: { delivery: ['breath'] },
   },
 ];

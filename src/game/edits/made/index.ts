@@ -6,14 +6,23 @@ export {
   BLANK_DRAFT,
   MAX_EFFECTS,
   MAX_POWER,
+  asksDelivery,
+  withDiscipline,
   blankEffect,
   draftOf,
   draftProblems,
+  keepProblems,
   type DraftEffect,
   type EffectOption,
   type TechniqueDraft,
 } from './draft';
-export { FORGE_CHOICES, choiceLabel, type ForgeChoice, type ForgeChoices } from './choices';
+export {
+  FORGE_CHOICES,
+  choiceLabel,
+  deliveryChoicesFor,
+  type ForgeChoice,
+  type ForgeChoices,
+} from './choices';
 export { shelfForRank, shelfWords, type TaughtShelf } from './shelving';
 export { dropTechnique, keepTechnique, madeDraft, resetFighters, type KeptTechnique } from './edit';
 export { madeFrom } from './read';

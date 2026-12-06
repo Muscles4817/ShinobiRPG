@@ -52,6 +52,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'canopy-method-formation',
@@ -75,6 +76,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['grapple'] },
   },
   {
     id: 'kagutsuchi',
@@ -92,6 +94,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'body-fluid-shedding',
@@ -120,6 +123,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'jugo-chain',
@@ -135,6 +139,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['grapple'] },
   },
   {
     id: 'claw-creation',
@@ -163,7 +168,6 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['placed'] },
   },
   {
@@ -206,6 +210,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     dustDraw: 40,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'desert-suspension',

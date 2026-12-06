@@ -41,6 +41,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'hiding-in-water',
@@ -68,6 +69,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'B',
     difficulty: 115,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'thousand-water-needles',
@@ -81,8 +83,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
-    // "ring" in its words is not how it reaches.
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'fire-dragon-bullet',
@@ -98,6 +99,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'earth-shadow-clone',
@@ -113,7 +115,6 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'B',
     difficulty: 115,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['body'] },
   },
   {
@@ -131,6 +132,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'great-dragon-fire',
@@ -147,6 +149,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 17,
     rank: 'B',
     difficulty: 115,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'lightning-flash',
@@ -165,6 +168,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'practice-brick',
@@ -190,7 +194,6 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'B',
     difficulty: 120,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['breath'] },
   },
   {
@@ -207,6 +210,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'multiple-earth-wall',

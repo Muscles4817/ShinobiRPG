@@ -18,6 +18,7 @@ export const WIKI_NINJUTSU5: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'spiralling-absorption-sphere',
@@ -31,6 +32,7 @@ export const WIKI_NINJUTSU5: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['grapple'] },
   },
   {
     id: 'spiralling-strife-spheres',
@@ -43,6 +45,7 @@ export const WIKI_NINJUTSU5: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'rock-clone',
@@ -68,7 +71,6 @@ export const WIKI_NINJUTSU5: readonly TechniqueDef[] = [
     dustDraw: 20,
     rank: 'B',
     difficulty: 105,
-    // "rushes in" in its words is not how it reaches.
     tags: { delivery: ['from-ground'] },
   },
   {
@@ -96,6 +98,7 @@ export const WIKI_NINJUTSU5: readonly TechniqueDef[] = [
     dustCost: 20,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'sand-hail',
@@ -111,6 +114,7 @@ export const WIKI_NINJUTSU5: readonly TechniqueDef[] = [
     dustDraw: 30,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'sand-restraint',
@@ -124,6 +128,7 @@ export const WIKI_NINJUTSU5: readonly TechniqueDef[] = [
     dustCost: 20,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'sand-imperial-funeral',
@@ -142,6 +147,7 @@ export const WIKI_NINJUTSU5: readonly TechniqueDef[] = [
     dustDraw: 40,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'scattering-crows',
@@ -154,6 +160,7 @@ export const WIKI_NINJUTSU5: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'octopus-hold',
@@ -166,6 +173,7 @@ export const WIKI_NINJUTSU5: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'shield-of-sand',
@@ -202,6 +210,7 @@ export const WIKI_NINJUTSU5: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['grapple'] },
   },
   {
     id: 'spider-bind',
@@ -217,6 +226,7 @@ export const WIKI_NINJUTSU5: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'spider-cocoon',
@@ -232,5 +242,6 @@ export const WIKI_NINJUTSU5: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['threads'] },
   },
 ];

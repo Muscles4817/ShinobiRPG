@@ -11,6 +11,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'E',
     difficulty: 40,
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'smoke-tag',
@@ -32,6 +33,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'snare-ward',
@@ -43,7 +45,6 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 50,
-    // "ground" in its words is not how it reaches.
     tags: { delivery: ['placed'] },
   },
   {
@@ -55,6 +56,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'C',
     difficulty: 90,
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'kiln-mine',
@@ -65,6 +67,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'ink-chain-seal',
@@ -79,6 +82,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'paper-lantern-cage',
@@ -93,6 +97,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 17,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'buried-lantern',
@@ -106,6 +111,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'stitch-seal',
@@ -129,6 +135,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'great-ash-mandala',
@@ -142,7 +149,6 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 145,
-    // "breath" in its words is not how it reaches.
     tags: { delivery: ['placed'] },
   },
   {
@@ -161,6 +167,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     difficulty: 180,
     oncePerFight: true,
     afterCost: { kind: 'injury', stat: 'chakraControl', amount: 3, days: 7 },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'sticking-tag',
@@ -171,6 +178,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 5,
     rank: 'E',
     difficulty: 30,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'leech-tag',
@@ -181,6 +189,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'long-rope-binding',
@@ -195,6 +204,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'blast-ring',
@@ -208,7 +218,6 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
-    // "ring" in its words is not how it reaches.
     tags: { delivery: ['burst'] },
   },
 ];

@@ -7,8 +7,10 @@ import { readAnswers, readCatches, readLandings, readNeeds, readShape } from './
 /**
  * A technique's tags (`systems/techniques/tags.ts`): read from what it already has, then laid
  * under what was written by hand on it (`TechniqueDef.tags`: each axis given replaces the
- * reading). Ask `tagsOf`, never read `tags` off a technique directly. `readingOf` also says
- * whether the reading was sure of how the technique reaches, for the list of guesses to settle.
+ * reading). How it reaches is written wherever its structure doesn't settle it (`delivery.ts`),
+ * and the rest is read from that. Ask `tagsOf`, never read `tags` off a technique directly.
+ * `readingOf` also says whether how it reaches is sure (settled or written) or a guess from its
+ * art, which validation refuses in content.
  */
 
 type Tech = Pick<
@@ -53,10 +55,8 @@ function executionOf(t: Tech, delivery: Delivery, lands: readonly Landing[]): Ex
 
 export interface TagReading {
   readonly tags: TechniqueTags;
-  /** Whether how it reaches was read from what it says, rather than guessed from its art. */
+  /** Whether how it reaches is settled by its structure or written, rather than guessed. */
   readonly sure: boolean;
-  /** Whether a person wrote any of its tags by hand. */
-  readonly written: boolean;
 }
 
 /** A technique's tags, and how sure the reading was. */
@@ -76,7 +76,7 @@ export function readingOf(t: Tech): TagReading {
     answeredBy: written.answeredBy ?? readAnswers(t, lead, lands),
     execution: { ...executionOf(t, lead, lands), ...written.execution },
   };
-  return { tags, sure: read.sure || written.delivery !== undefined, written: t.tags !== undefined };
+  return { tags, sure: read.sure || written.delivery !== undefined };
 }
 
 /** A technique's tags. */

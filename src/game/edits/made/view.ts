@@ -1,4 +1,5 @@
 import { gradeValue } from '@/content';
+import { readingOf } from '@/systems/combat';
 import { createStats, type StatGrade } from '@/systems/stats';
 import { maxChakra } from '@/systems/vitals';
 import type { Discipline, Element } from '@/systems/techniques';
@@ -9,7 +10,7 @@ import { fileReader } from '../../views/creationTechniques';
 import { sheetFor, type TechniqueSheet } from '../../views/techniqueSheet';
 import { madeTechniques } from '../state';
 import { versusRoster } from '../../versus/roster';
-import { draftProblems, effectReady, madeTechnique, type TechniqueDraft } from './draft';
+import { effectReady, keepProblems, madeTechnique, type TechniqueDraft } from './draft';
 import { MADE_PREFIX } from './ids';
 import { shelfForRank, shelfWords } from './shelving';
 
@@ -31,6 +32,8 @@ export interface MadeShelfItem {
   readonly givenTo: readonly string[];
   /** Where in the home village it is taught, in words; null when it isn't. */
   readonly taughtAt: string | null;
+  /** Made before the forge asked how it reaches: it fights by its art's guess until it says. */
+  readonly reachUnsaid: boolean;
 }
 
 export interface ForgeView {
@@ -70,6 +73,7 @@ export function madeShelf(ctx: GameContext): readonly MadeShelfItem[] {
     kinds: techniqueKinds(def),
     givenTo: givenTo(ctx, def.id),
     taughtAt: ctx.edits.taught?.includes(def.id) ? shelfWords(def.rank) : null,
+    reachUnsaid: !readingOf(def).sure,
   }));
 }
 
@@ -107,7 +111,7 @@ export function forgeView(ctx: GameContext, draft: TechniqueDraft): ForgeView {
     kinds: techniqueKinds(def),
     sheet,
     hands: `In the hands of a ${draft.rank}-grade fighter`,
-    problems: draftProblems(draft),
+    problems: keepProblems(draft),
     notes: notesOn(draft, sheet, maxChakra(stats)),
     taughtAt: draft.taught && shelfForRank(draft.rank) ? shelfWords(draft.rank) : null,
   };

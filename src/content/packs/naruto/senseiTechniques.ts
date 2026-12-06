@@ -16,6 +16,7 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 100,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'lightning-blade',
@@ -49,7 +50,6 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'C',
     difficulty: 75,
-    // "chain" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -63,7 +63,6 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 100,
-    // "ground" in its words is not how it reaches.
     tags: { delivery: ['grapple'] },
   },
   {
@@ -75,6 +74,7 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 70,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'flying-swallow',
@@ -88,6 +88,7 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'snake-binding-seal',
@@ -98,6 +99,7 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 70,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'lightning-hound',
@@ -116,6 +118,7 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'C',
     needs: { nature: 'lightning' },
     difficulty: 85,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'lightning-clone',
@@ -131,7 +134,6 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'lightning', minReserves: 14 },
     difficulty: 135,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['body'] },
   },
   {
@@ -146,6 +148,7 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'verdant-mountain-gale',
@@ -159,5 +162,6 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
 ];

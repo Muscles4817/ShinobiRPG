@@ -23,6 +23,7 @@ export const SAKON_ARTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'parasitic-demon-destruction',
@@ -37,6 +38,7 @@ export const SAKON_ARTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 115,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'summoning-rashomon',

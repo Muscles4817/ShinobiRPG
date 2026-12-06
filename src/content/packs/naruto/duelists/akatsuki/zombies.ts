@@ -34,6 +34,7 @@ export const ZOMBIE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'earth-grudge-masks',
@@ -64,6 +65,7 @@ export const ZOMBIE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'triple-scythe-reel',
@@ -94,6 +96,7 @@ export const ZOMBIE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'S',
     difficulty: 170,
+    tags: { delivery: ['touch'] },
   },
 ];
 

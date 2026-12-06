@@ -1,12 +1,19 @@
-import { FORGE_CHOICES, type TechniqueDraft } from '@/game';
+import {
+  FORGE_CHOICES,
+  asksDelivery,
+  deliveryChoicesFor,
+  withDiscipline,
+  type TechniqueDraft,
+} from '@/game';
 
 import { CheckLine, ChipPicker, ChipToggles } from './ForgeFields';
 import { ForgeEffects } from './ForgeEffects';
 
 /**
  * The forge's form: a technique's name and words, its art, element and rank, how surely it
- * lands, how far it reaches, what it does in order and what it asks of its user. Every change
- * goes straight into the draft; the preview beside it reads the draft as a fight would.
+ * lands, how it reaches its target (where its verbs and art leave it open), how far it reaches,
+ * what it does in order and what it asks of its user. Every change goes straight into the draft;
+ * the preview beside it reads the draft as a fight would.
  */
 
 const NAME_MAX = 40;
@@ -60,7 +67,7 @@ function Shape({ draft, onChange }: ForgeProps) {
         value={draft.discipline}
         onPick={(id) => {
           const discipline = pick(FORGE_CHOICES.arts, id);
-          if (discipline) onChange({ ...draft, discipline });
+          if (discipline) onChange(withDiscipline(draft, discipline));
         }}
       />
       <ChipPicker
@@ -91,6 +98,23 @@ function Shape({ draft, onChange }: ForgeProps) {
         }}
       />
     </>
+  );
+}
+
+/** How it reaches its target, asked only where its verbs and art don't settle it. */
+function HowItReaches({ draft, onChange }: ForgeProps) {
+  if (!asksDelivery(draft)) return null;
+  const choices = deliveryChoicesFor(draft.discipline);
+  return (
+    <ChipPicker
+      label="How it reaches them"
+      choices={choices}
+      value={draft.delivery ?? ''}
+      onPick={(id) => {
+        const delivery = pick(choices, id);
+        if (delivery) onChange({ ...draft, delivery });
+      }}
+    />
   );
 }
 
@@ -196,6 +220,7 @@ export function TechniqueForge({ draft, onChange }: ForgeProps) {
     >
       <Words draft={draft} onChange={onChange} />
       <Shape draft={draft} onChange={onChange} />
+      <HowItReaches draft={draft} onChange={onChange} />
       <Reach draft={draft} onChange={onChange} />
       <ForgeEffects
         effects={draft.effects}

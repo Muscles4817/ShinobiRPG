@@ -20,6 +20,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'E',
     difficulty: 35,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'water-gun',
@@ -45,6 +46,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'E',
     difficulty: 35,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'static-palm',
@@ -61,7 +63,6 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'E',
     difficulty: 40,
-    // "breath" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -77,6 +78,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'earth-flow-river',
@@ -91,6 +93,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'lightning-ball',
@@ -103,6 +106,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'vacuum-bullet',
@@ -116,6 +120,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'ash-pile-burning',
@@ -131,6 +136,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 17,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'vacuum-sphere',
@@ -143,6 +149,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 115,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'earth-dragon-bullet',
@@ -158,6 +165,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 17,
     rank: 'B',
     difficulty: 115,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'four-pillar-bind',
@@ -173,7 +181,6 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 17,
     rank: 'B',
     difficulty: 115,
-    // "around them" in its words is not how it reaches.
     tags: { delivery: ['from-ground'] },
   },
   {
@@ -202,5 +209,6 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'water' },
     difficulty: 135,
+    tags: { delivery: ['from-above'] },
   },
 ];

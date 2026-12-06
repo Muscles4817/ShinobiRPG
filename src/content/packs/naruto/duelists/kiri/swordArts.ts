@@ -82,6 +82,7 @@ export const SWORD_ARTS: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'root-silent-cut',

@@ -28,6 +28,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'paddy-mire',
@@ -44,6 +45,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'pot-lid-downdraught',
@@ -57,6 +59,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'threshing-dust',
@@ -103,6 +106,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'hibana-bonfire-street',
@@ -120,6 +124,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     clan: 'hibana',
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'haibara-cinder-coat',
@@ -150,6 +155,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'kingfisher-bolt',
@@ -165,6 +171,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'lacquer-coat',
@@ -194,6 +201,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'out-of-the-moss',
@@ -209,6 +217,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     school: 'Moss Step',
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'plough-wave',
@@ -226,5 +235,6 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['from-ground'] },
   },
 ];

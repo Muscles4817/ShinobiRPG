@@ -18,6 +18,7 @@ export const SAND_ARTS: readonly TechniqueDef[] = [
     dustCost: 15,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'sand-skiff',
@@ -35,6 +36,7 @@ export const SAND_ARTS: readonly TechniqueDef[] = [
     dustCost: 20,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'sandstorm-veil',
@@ -63,6 +65,7 @@ export const SAND_ARTS: readonly TechniqueDef[] = [
     dustCost: 30,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'dune-wave',
@@ -76,6 +79,7 @@ export const SAND_ARTS: readonly TechniqueDef[] = [
     dustCost: 70,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'shukaku-sutra',
@@ -92,6 +96,7 @@ export const SAND_ARTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'scorch-orbs',
@@ -124,6 +129,7 @@ export const SAND_ARTS: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'cloth-binding',
@@ -135,6 +141,7 @@ export const SAND_ARTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'cloth-wing-strike',
@@ -146,5 +153,6 @@ export const SAND_ARTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['strike'] },
   },
 ];

@@ -20,6 +20,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 50,
+    tags: { delivery: ['sound'] },
   },
   {
     id: 'mirage-crowd',
@@ -34,6 +35,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'swallowing-earth',
@@ -48,6 +50,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'nightmare-field',
@@ -63,6 +66,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { control: 'B' },
     difficulty: 140,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'two-step-cut',
@@ -144,8 +148,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 5,
     rank: 'E',
     difficulty: 30,
-    // "breath" in its words is not how it reaches.
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['burst'] },
   },
   {
     id: 'exploding-kunai',
@@ -160,6 +163,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'shield-barrier',
@@ -187,5 +191,6 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 30,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['placed'] },
   },
 ];

@@ -1120,7 +1120,10 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
     **Techniques made in it** (`game/edits/made/`) are new content beside the overrides
     (`ContentEdits.techniques`, ids `made-…`): a draft whose verbs' fields are declared once
     (`VERB_FIELDS`) for the form, the checker and the reader of untrusted data alike; never a
-    written chakra cost (a fight charges what it does); read in the forge as a fight will read
+    written chakra cost (a fight charges what it does); asked how it reaches where its verbs
+    don't settle it, from the ways its art may write (`made/delivery.ts`; keeping needs one, while
+    one made before the forge asked still loads, fights by its art's guess and is flagged to be
+    set); read in the forge as a fight will read
     it (`forgeView`), and given to fighters on the Fighters page, where any technique's card
     opens its page read in that fighter's hands (`editorTechniquePage`). One marked taught
     (`ContentEdits.taught`, `made/shelving.ts`) goes on the home village's shelf for its rank
@@ -1264,22 +1267,33 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
   compiler lists every switch you missed).
 - **Say how a technique works:** its **tags** (`systems/techniques/tags.ts`,
   `docs/design/technique-tags.md`: delivery, shape, needs of the target, lands as, catches,
-  answered by, execution) are read from what it has by `tagsOf` (`systems/combat/rules/tags/`);
-  write `tags` on the `TechniqueDef` only where the reading is wrong, each axis given replacing
-  it. Ask `tagsOf`, never read `tags` directly. Steel a body art throws by hand is always written
-  (`delivery: ['thrown']`): a body art is never read as thrown from words, and only a sure reading
-  makes thrown steel (`isThrownSteel`, `rules/throws.ts`). The engine reads them: a target that doesn't fit
+  answered by, execution) are read from what it has by `tagsOf` (`systems/combat/rules/tags/`).
+  **Delivery is declared, never read from words** (`docs/design/delivery-tags-plan.md`): only
+  structure settles it (`settledDelivery`: summons or clones only, body; a field; a spin, burst;
+  self verbs, self; a kenjutsu technique, weapon), so every other technique writes
+  `tags: { delivery: [...] }`, chosen by the definitions in `tags.ts` from how it reaches, and
+  validation fails one that doesn't say (`readingOf(t).sure`) or writes a way its art may not
+  (`offersDelivery`, `systems/techniques/deliveryArts.ts`, the forge's choices too: never a weapon,
+  a field or the user alone, which only structure gives; an illusion only through the eyes, the
+  ears or the senses, or as bodies; eye contact only for an illusion; grapple and charge only
+  taijutsu and ninjutsu). A
+  technique no one validates (a riposte built in the engine, an old made one) falls back to its
+  art's guess, unsure. Write the other axes only where the reading is wrong, each axis given
+  replacing it. Ask `tagsOf`, never read `tags` directly. Only a sure `thrown` on a body art makes
+  thrown steel (`isThrownSteel`, `rules/throws.ts`). The engine reads them: a target that doesn't fit
   a move's needs is never aimed at and is told why (`rules/tags/fits.ts`, `plan/fitting.ts`), a
   point strike does less to a big body and a whole-body move more (`catchScale`), a `recovery`
   rests a technique (`plan/recovery.ts`), `follows` asks the target held by its user, and holds
   are told in the words of how they reach (`plan/lingering.ts`, `plan/takingHold.ts`). A summon
-  that is `pooled` (Pain's Paths) spends its caller's chakra (`plan/pooled.ts`). Guesses are listed by
-  `prototypes/technique-tags/` for a person to settle; `validateTags.ts` checks every technique.
+  that is `pooled` (Pain's Paths) spends its caller's chakra (`plan/pooled.ts`). Where a written
+  delivery's words seem to say otherwise is listed by `prototypes/technique-tags/` (a hint for a
+  person to look at, never read by the game); `validateTags.ts` checks every technique.
 - **Add a technique:** give it a `rank` (E–S, the letters of ability grades): anyone may learn
   it, and rank sets the time: above the learner's grade in its discipline it is studied at half
   pace for each rank of the gap (`studyPace`) and arrives unstable until their grade catches up;
   only real prerequisites lock it (`learnBlocker`). Physical needs (nature, reserves, control grade) go in `needs`. Starters must be rank E.
-  Its shape in a fight: `reach` (bands, when not its art's usual reach, or for a blade art the
+  Write how it reaches (`tags.delivery`) unless its verbs or a blade art settle it (validated;
+  "Say how a technique works" above). Its shape in a fight: `reach` (bands, when not its art's usual reach, or for a blade art the
   weapon's; ask `reachIn` with the fighter),
   `accuracy` (sure, steady, wild: a multiplier on slipping it, and wild hits harder; `slipChance`
   in `rules/defence.ts`), `needsTarget: 'open'` for a finisher that waits for a dazed or held

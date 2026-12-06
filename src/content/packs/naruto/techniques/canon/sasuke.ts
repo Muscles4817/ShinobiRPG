@@ -18,6 +18,7 @@ export const CANON_SASUKE_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'chidori-current',
@@ -34,6 +35,7 @@ export const CANON_SASUKE_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['burst'] },
   },
   {
     id: 'chidori-senbon',
@@ -51,6 +53,7 @@ export const CANON_SASUKE_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'chidori-sharp-spear',
@@ -65,6 +68,7 @@ export const CANON_SASUKE_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'coercion-sharingan',
@@ -98,7 +102,6 @@ export const CANON_SASUKE_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 110,
-    // "eyes" in its words is not how it reaches.
     tags: { delivery: ['senses'] },
   },
   {
@@ -116,6 +119,7 @@ export const CANON_SASUKE_TECHNIQUES: readonly TechniqueDef[] = [
     difficulty: 175,
     oncePerFight: true,
     afterCost: { kind: 'exhaustion', days: 3 },
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'orochimaru-body-replacement',

@@ -12,6 +12,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'E',
     difficulty: 40,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'lantern-husk',
@@ -34,6 +35,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'D',
     difficulty: 70,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'mending-glow',
@@ -56,7 +58,6 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'D',
     difficulty: 60,
-    // "ring" in its words is not how it reaches.
     tags: { delivery: ['burst'] },
   },
   {
@@ -116,6 +117,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     rank: 'C',
     needs: { control: 'D' },
     difficulty: 90,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'ash-screen',
@@ -144,6 +146,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'ember-rain',
@@ -159,6 +162,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { nature: 'fire' },
     difficulty: 110,
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'falls-hammer',
@@ -174,6 +178,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { nature: 'water', control: 'C' },
     difficulty: 115,
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'night-ward-lamp',
@@ -204,7 +209,6 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { minReserves: 16 },
     difficulty: 140,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['body'] },
   },
   {
@@ -222,6 +226,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'fire' },
     difficulty: 145,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'old-lamp-dawn',
@@ -239,6 +244,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     difficulty: 180,
     oncePerFight: true,
     afterCost: { kind: 'exhaustion', days: 4 },
+    tags: { delivery: ['burst'] },
   },
   {
     id: 'chakra-dart',
@@ -250,6 +256,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 4,
     rank: 'E',
     difficulty: 30,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'paper-body',

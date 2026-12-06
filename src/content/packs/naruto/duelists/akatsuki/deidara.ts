@@ -28,6 +28,7 @@ export const DEIDARA_ARTS: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'c2-clay-dragon',
@@ -40,7 +41,6 @@ export const DEIDARA_ARTS: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 140,
-    // "ground" in its words is not how it reaches.
     tags: { delivery: ['from-above'] },
   },
   {
@@ -55,6 +55,7 @@ export const DEIDARA_ARTS: readonly TechniqueDef[] = [
     rank: 'S',
     difficulty: 175,
     oncePerFight: true,
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'c4-karura',
@@ -68,6 +69,7 @@ export const DEIDARA_ARTS: readonly TechniqueDef[] = [
     rank: 'S',
     difficulty: 180,
     oncePerFight: true,
+    tags: { delivery: ['gas'] },
   },
   {
     id: 'clay-clone',

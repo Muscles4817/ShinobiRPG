@@ -35,6 +35,7 @@ export const CANON_MEDICAL: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'creation-rebirth',

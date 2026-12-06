@@ -23,7 +23,6 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
-    // "every direction" in its words is not how it reaches.
     tags: { delivery: ['from-above'] },
   },
   {
@@ -40,6 +39,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'black-lightning',
@@ -57,6 +57,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'purple-electricity',
@@ -74,6 +75,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'wave-of-inspiration',
@@ -91,6 +93,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'mechanical-light-shield',
@@ -118,6 +121,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     dustDraw: 20,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['grapple'] },
   },
   {
     id: 'mouse-hairball',
@@ -136,6 +140,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'lotus-nonself-cannons',
@@ -149,6 +154,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'mutually-multiplying-tags',
@@ -163,6 +169,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     rank: 'A',
     difficulty: 140,
     oncePerFight: true,
+    tags: { delivery: ['burst'] },
   },
   {
     id: 'negative-emotions-sensing',
@@ -187,6 +194,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'paper-clone',
@@ -209,6 +217,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'prepared-needle-shot',
@@ -224,7 +233,6 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
-    // "string" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -243,5 +251,6 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     dustDraw: 30,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['from-ground'] },
   },
 ];

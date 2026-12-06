@@ -86,6 +86,8 @@ export {
   type Tell,
   type WrittenTags,
 } from './tags';
+export { DELIVERIES_OFFERED, offersDelivery } from './deliveryArts';
+export { settledDelivery } from './settledDelivery';
 export { renameInBook, type TechniqueRenames } from './renames';
 export {
   LADDERS,

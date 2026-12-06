@@ -35,6 +35,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { nature: 'fire' },
     difficulty: 115,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'flame-tornado',
@@ -51,6 +52,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'fire', control: 'C' },
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'water-whip',
@@ -67,6 +69,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'water-trumpet',
@@ -83,7 +86,6 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     rank: 'C',
     needs: { control: 'D' },
     difficulty: 85,
-    // "ground" in its words is not how it reaches.
     tags: { delivery: ['breath'] },
   },
   {
@@ -101,6 +103,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'water', control: 'C' },
     difficulty: 140,
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'rock-fist',
@@ -114,7 +117,6 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'D',
     difficulty: 60,
-    // "thrown" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -130,6 +132,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'earth-upheaval',
@@ -146,6 +149,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'earth' },
     difficulty: 140,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'wind-cutter',
@@ -161,7 +165,6 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 55,
-    // "sing" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -191,6 +194,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { nature: 'wind' },
     difficulty: 115,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'lightning-snare',
@@ -207,6 +211,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'thunder-spear',
@@ -222,6 +227,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     rank: 'C',
     needs: { control: 'D' },
     difficulty: 85,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'thunderclap-strike',
@@ -239,7 +245,6 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'lightning', control: 'B' },
     difficulty: 145,
-    // "charge" in its words is not how it reaches.
     tags: { delivery: ['from-above'] },
   },
 ];

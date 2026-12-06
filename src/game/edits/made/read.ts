@@ -24,6 +24,7 @@ import { isMadeVerb } from './verbFields';
  * Made techniques read back from untrusted data (the device's edit book, a save's copy): each
  * is read as a draft, held to the same checker as the form, and made again, so whatever was
  * kept becomes exactly what the editor would make of it, and whatever doesn't fit is dropped.
+ * One made before the forge asked how it reaches is kept without saying (`keepProblems`).
  */
 
 type Raw = Readonly<Record<string, unknown>>;
@@ -76,7 +77,7 @@ function draftFrom(raw: Raw): TechniqueDraft | null {
   const usable = read.every((e) => e !== null) && read.length > 0;
   if (!shape || reach === undefined || !usable || typeof raw.name !== 'string') return null;
   // Read the effects whole through `draftOf`: the shape of each verb's fields lives there.
-  const def = { ...raw, effects } as unknown as TechniqueDef;
+  const def = { ...raw, discipline: shape.discipline, effects } as unknown as TechniqueDef;
   const needs = isRecord(raw.needs) ? raw.needs : {};
   return {
     ...draftOf(def),

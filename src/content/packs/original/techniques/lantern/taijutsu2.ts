@@ -20,6 +20,7 @@ export const LANTERN_TAIJUTSU2: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     school: 'Tidewire',
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'updraft-return',
@@ -48,6 +49,7 @@ export const LANTERN_TAIJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['grapple'] },
   },
   {
     id: 'cocoon-of-silence',
@@ -66,6 +68,7 @@ export const LANTERN_TAIJUTSU2: readonly TechniqueDef[] = [
     rank: 'A',
     difficulty: 140,
     school: 'Moth Needle',
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'hail-on-the-tiles',
@@ -78,6 +81,7 @@ export const LANTERN_TAIJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'ridgepole-breaker',
@@ -93,6 +97,7 @@ export const LANTERN_TAIJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'snuffers-palm',
@@ -109,6 +114,7 @@ export const LANTERN_TAIJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'spring-tide',

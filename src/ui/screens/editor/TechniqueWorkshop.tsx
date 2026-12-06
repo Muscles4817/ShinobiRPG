@@ -34,7 +34,8 @@ const NEW: Open = { id: null, draft: BLANK_DRAFT };
 function givenLine(item: MadeShelfItem): string {
   const given =
     item.givenTo.length > 0 ? `Given to ${item.givenTo.join(', ')}` : 'Given to no one yet';
-  return item.taughtAt ? `${given}, and taught in the village` : given;
+  const line = item.taughtAt ? `${given}, and taught in the village` : given;
+  return item.reachUnsaid ? `${line}. Say how it reaches` : line;
 }
 
 function Shelf({

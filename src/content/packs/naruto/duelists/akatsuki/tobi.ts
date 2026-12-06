@@ -39,6 +39,7 @@ export const TOBI_ARTS: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'S',
     difficulty: 180,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'wood-cutting',
@@ -53,8 +54,7 @@ export const TOBI_ARTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'A',
     difficulty: 140,
-    // "wood" in its words is not how it reaches.
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'mayfly',
@@ -79,6 +79,7 @@ export const TOBI_ARTS: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['gas'] },
   },
 ];
 

@@ -22,6 +22,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'great-sickle-weasel',
@@ -39,7 +40,6 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    // "touch" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -79,6 +79,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     rank: 'S',
     difficulty: 175,
     oncePerFight: true,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'sickle-weasel',
@@ -95,6 +96,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'spiralling-barrier',
@@ -122,6 +124,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'vacuum-wave',
@@ -139,7 +142,6 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    // "ring" in its words is not how it reaches.
     tags: { delivery: ['breath'] },
   },
   {
@@ -158,6 +160,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'wisdom-wolf-decay',
@@ -172,6 +175,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['gas'] },
   },
   {
     id: 'foo-dog-heads',
@@ -186,6 +190,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'great-forest-technique',
@@ -203,8 +208,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
-    // "wood" in its words is not how it reaches.
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'hand-tool-manipulation',
@@ -230,6 +234,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'S',
     difficulty: 175,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'sea-of-trees',
@@ -247,5 +252,6 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['from-ground'] },
   },
 ];

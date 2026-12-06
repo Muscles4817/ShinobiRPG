@@ -22,6 +22,7 @@ export const TIDEWIRE_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'undertow',
@@ -38,6 +39,7 @@ export const TIDEWIRE_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'cast-net',
@@ -54,5 +56,6 @@ export const TIDEWIRE_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'C',
     difficulty: 95,
+    tags: { delivery: ['threads'] },
   },
 ];

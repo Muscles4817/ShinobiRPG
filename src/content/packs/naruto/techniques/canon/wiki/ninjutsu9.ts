@@ -18,8 +18,7 @@ export const WIKI_NINJUTSU9: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    // "wood" in its words is not how it reaches.
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'wood-stocks',
@@ -37,6 +36,7 @@ export const WIKI_NINJUTSU9: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'top-transformed-buddha',
@@ -53,6 +53,7 @@ export const WIKI_NINJUTSU9: readonly TechniqueDef[] = [
     rank: 'S',
     difficulty: 175,
     oncePerFight: true,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'wood-spikes-ring',
@@ -67,7 +68,6 @@ export const WIKI_NINJUTSU9: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    // "ring" in its words is not how it reaches.
     tags: { delivery: ['from-ground'] },
   },
   {

@@ -27,6 +27,7 @@ export const KIMIMARO_ARTS: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'dance-of-the-clematis-vine',
@@ -42,6 +43,7 @@ export const KIMIMARO_ARTS: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'dance-of-the-clematis-flower',
@@ -58,6 +60,7 @@ export const KIMIMARO_ARTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'dance-of-the-seedling-fern',
@@ -75,6 +78,7 @@ export const KIMIMARO_ARTS: readonly TechniqueDef[] = [
     rank: 'S',
     difficulty: 175,
     oncePerFight: true,
+    tags: { delivery: ['from-ground'] },
   },
 ];
 

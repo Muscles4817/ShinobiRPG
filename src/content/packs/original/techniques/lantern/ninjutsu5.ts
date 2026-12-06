@@ -19,6 +19,7 @@ export const LANTERN_NINJUTSU5: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'lamp-oil-river',
@@ -37,6 +38,7 @@ export const LANTERN_NINJUTSU5: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'toga-moth-eclipse',
@@ -54,6 +56,7 @@ export const LANTERN_NINJUTSU5: readonly TechniqueDef[] = [
     difficulty: 140,
     clan: 'toga',
     oncePerFight: true,
+    tags: { delivery: ['gas'] },
   },
   {
     id: 'shrine-guardians',
@@ -70,7 +73,6 @@ export const LANTERN_NINJUTSU5: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
-    // "ground" in its words is not how it reaches.
     tags: { delivery: ['body'] },
   },
   {

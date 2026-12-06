@@ -16,6 +16,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 3,
     rank: 'E',
     difficulty: 25,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'leg-sweep',
@@ -29,6 +30,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 3,
     rank: 'E',
     difficulty: 25,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'shoulder-throw',
@@ -44,6 +46,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['grapple'] },
   },
   {
     id: 'rising-knee',
@@ -57,6 +60,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'arm-bar',
@@ -70,6 +74,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'flying-kick',
@@ -84,6 +89,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'heel-drop',
@@ -95,6 +101,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'binding-illusion',
@@ -105,6 +112,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'sapping-illusion',
@@ -115,6 +123,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'illusory-body',
@@ -149,6 +158,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 5,
     rank: 'E',
     difficulty: 30,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'chakra-leech-tag',
@@ -159,6 +169,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'binding-wire',
@@ -173,5 +184,6 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['threads'] },
   },
 ];

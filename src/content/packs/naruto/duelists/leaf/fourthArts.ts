@@ -23,6 +23,7 @@ export const FOURTH_ARTS: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'S',
     difficulty: 175,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'adamantine-chain-barrier',
@@ -51,6 +52,7 @@ export const FOURTH_ARTS: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'S',
     difficulty: 170,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'white-light-cut',

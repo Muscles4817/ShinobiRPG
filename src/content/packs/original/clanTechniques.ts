@@ -13,7 +13,6 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'E',
     difficulty: 30,
     clan: 'hibana',
-    // "spit" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -27,6 +26,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 85,
     clan: 'hibana',
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'guiding-light',
@@ -38,7 +38,6 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'E',
     difficulty: 30,
     clan: 'tokaku',
-    // "eyes" in its words is not how it reaches.
     tags: { delivery: ['senses'] },
   },
   {
@@ -51,7 +50,6 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 70,
     clan: 'tokaku',
-    // "look" in its words is not how it reaches.
     tags: { delivery: ['senses'] },
   },
   {
@@ -93,6 +91,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'E',
     difficulty: 35,
     clan: 'shimenawa',
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'sacred-rope-ward',
@@ -104,6 +103,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 90,
     clan: 'shimenawa',
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'hibana-kiln-heart',
@@ -119,6 +119,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     clan: 'hibana',
     oncePerFight: true,
     afterCost: { kind: 'exhaustion', days: 3 },
+    tags: { delivery: ['burst'] },
   },
   {
     id: 'last-lantern',
@@ -136,5 +137,6 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     clan: 'tokaku',
     oncePerFight: true,
     afterCost: { kind: 'injury', stat: 'perception', amount: 3, days: 7 },
+    tags: { delivery: ['eye-contact'] },
   },
 ];

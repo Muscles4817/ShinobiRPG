@@ -11,7 +11,19 @@ import { packEdits, readEditBook, withPackEdits, writeEditBook, EMPTY_BOOK } fro
 import { editTechniques } from '../edit';
 import { NO_EDITS, type ContentEdits } from '../state';
 import { fighterEditor } from '../view';
-import { BLANK_DRAFT, draftOf, draftProblems, madeTechnique, type TechniqueDraft } from './draft';
+import { readingOf } from '@/systems/combat';
+
+import { deliveryChoicesFor } from './choices';
+import {
+  BLANK_DRAFT,
+  asksDelivery,
+  draftOf,
+  draftProblems,
+  keepProblems,
+  madeTechnique,
+  withDiscipline,
+  type TechniqueDraft,
+} from './draft';
 import { dropTechnique, keepTechnique, resetFighters } from './edit';
 import { madeFrom } from './read';
 import { forgeView, madeShelf } from './view';
@@ -25,6 +37,7 @@ const COMET: TechniqueDraft = {
   ...BLANK_DRAFT,
   name: 'Lantern Comet',
   description: 'A ball of fire flung high, falling like a lantern cut loose.',
+  delivery: 'thrown',
   element: 'fire',
   rank: 'C',
   effects: [
@@ -53,6 +66,50 @@ describe('a made technique', () => {
       { verb: 'damage', power: 18, hits: 2 },
       { verb: 'afflict', power: 4, harm: 'burn' },
     ]);
+    expect(def.tags).toEqual({ delivery: ['thrown'] });
+  });
+
+  it('isn’t kept until it says how it reaches, unless its verbs or art settle it', () => {
+    const unsaid = { ...COMET, delivery: null };
+    expect(asksDelivery(unsaid)).toBe(true);
+    expect(draftProblems(unsaid)).toEqual([]);
+    expect(keepProblems(unsaid)).toEqual(['Say how it reaches its target.']);
+    expect(keepTechnique(naruto, unsaid, null)).toBeNull();
+    const blade = { ...unsaid, discipline: 'kenjutsu' as const, element: null };
+    expect(asksDelivery(blade)).toBe(false);
+    expect(keepProblems(blade)).toEqual([]);
+    expect(madeTechnique(blade, 'made-x').tags).toBeUndefined();
+    const crowd = { ...unsaid, effects: [{ verb: 'clone' as const, power: 10, options: {} }] };
+    expect(keepProblems(crowd)).toEqual([]);
+  });
+
+  it('offers only the ways of reaching that may be written for its art', () => {
+    expect(deliveryChoicesFor('genjutsu').map((c) => c.id)).toEqual([
+      'eye-contact',
+      'sound',
+      'senses',
+      'body',
+    ]);
+    expect(deliveryChoicesFor('ninjutsu').map((c) => c.id)).not.toContain('eye-contact');
+    expect(deliveryChoicesFor('ninjutsu').map((c) => c.id)).not.toContain('self');
+  });
+
+  it('asks how it reaches by every effect, finished or not, as the checker and the maker do', () => {
+    const unready = { verb: 'empower' as const, power: 10, options: {} };
+    const rising = { ...COMET, delivery: null, effects: [unready] };
+    expect(asksDelivery(rising)).toBe(false);
+    expect(keepProblems(rising)).not.toContain('Say how it reaches its target.');
+    expect(madeTechnique(rising, 'made-x').tags).toBeUndefined();
+  });
+
+  it('keeps its way of reaching across a change of art only where the new art offers it', () => {
+    expect(withDiscipline(COMET, 'fuuinjutsu').delivery).toBe('thrown');
+    expect(withDiscipline(COMET, 'genjutsu').delivery).toBeNull();
+    expect(withDiscipline({ ...COMET, delivery: 'grapple' }, 'fuuinjutsu').delivery).toBeNull();
+    const blade = withDiscipline(COMET, 'kenjutsu');
+    expect(blade.delivery).toBeNull();
+    expect(asksDelivery(blade)).toBe(false);
+    expect(withDiscipline({ ...COMET, delivery: 'sound' }, 'genjutsu').delivery).toBe('sound');
   });
 
   it('comes back to its form as it was made', () => {
@@ -150,6 +207,37 @@ describe('made techniques on the device and in saves', () => {
     expect(madeFrom('made-comet', { ...def, effects: [{ verb: 'summon', power: 1 }] })).toBeNull();
     expect(madeFrom('made-comet', { ...def, effects: [{ verb: 'knock', power: 3 }] })).toBeNull();
     expect(madeFrom('made-comet', { ...def, chakraCost: 1, difficulty: 1 })).toEqual(def);
+  });
+
+  it('keep one made before the forge asked how it reaches: it fights by its art, flagged', () => {
+    const { tags: _said, ...old } = madeTechnique(COMET, 'made-comet');
+    const read = madeFrom('made-comet', JSON.parse(JSON.stringify(old)));
+    expect(read).toEqual(old);
+    expect(readingOf(read!)).toMatchObject({ sure: false, tags: { delivery: ['thrown'] } });
+    const edits = { fighters: {}, techniques: { 'made-comet': read! } };
+    expect(madeShelf(edited(edits))).toEqual([
+      expect.objectContaining({ id: 'made-comet', reachUnsaid: true }),
+    ]);
+    expect(forgeView(edited(edits), draftOf(read!)).problems).toEqual([
+      'Say how it reaches its target.',
+    ]);
+  });
+
+  it('read a way of reaching only when it is real and suits the art', () => {
+    const def = madeTechnique(COMET, 'made-comet');
+    const odd = { ...def, tags: { delivery: ['teleport'] } };
+    expect(madeFrom('made-comet', odd)?.tags).toBeUndefined();
+    const eyes = { ...def, tags: { delivery: ['eye-contact'] } };
+    expect(madeFrom('made-comet', eyes)?.tags).toBeUndefined();
+  });
+
+  it('never take from the data a way only structure gives', () => {
+    const def = madeTechnique(COMET, 'made-comet');
+    for (const settled of ['self', 'weapon', 'field']) {
+      const read = madeFrom('made-comet', { ...def, tags: { delivery: [settled] } });
+      expect(read?.tags).toBeUndefined();
+      expect(readingOf(read!).sure).toBe(false);
+    }
   });
 
   it('are copied into a new game and fought with after loading it', () => {

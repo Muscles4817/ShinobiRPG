@@ -19,6 +19,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'E',
     difficulty: 35,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'water-needle',
@@ -32,6 +33,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'E',
     difficulty: 35,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'river-grip',
@@ -47,6 +49,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     rank: 'C',
     needs: { control: 'D' },
     difficulty: 85,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'mud-grip',
@@ -61,6 +64,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'clay-wall',
@@ -87,6 +91,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { nature: 'earth' },
     difficulty: 115,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'gust-palm',
@@ -102,6 +107,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'E',
     difficulty: 35,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'cutting-breeze',
@@ -113,6 +119,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'vacuum-blade',
@@ -126,6 +133,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     rank: 'C',
     needs: { control: 'D' },
     difficulty: 85,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'great-gale',
@@ -141,6 +149,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { nature: 'wind' },
     difficulty: 115,
+    tags: { delivery: ['burst'] },
   },
   {
     id: 'static-touch',
@@ -157,6 +166,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'E',
     difficulty: 40,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'charged-kunai',
@@ -169,6 +179,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'thunder-lantern',
@@ -185,5 +196,6 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { nature: 'lightning' },
     difficulty: 115,
+    tags: { delivery: ['from-above'] },
   },
 ];

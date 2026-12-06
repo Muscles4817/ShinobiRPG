@@ -35,6 +35,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'wind-blade-flurry',
@@ -51,7 +52,6 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'B',
     difficulty: 115,
-    // "around them" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
 ];

@@ -22,6 +22,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     dustDraw: 30,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'earth-concealment',
@@ -40,6 +41,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'earth-flow-divide',
@@ -58,6 +60,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'earth-shore-return',
@@ -101,6 +104,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'opening-earth-rising-excavation',
@@ -119,6 +123,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'rock-shelter',
@@ -146,7 +151,6 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    // "earth" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -164,6 +168,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'ultra-added-weight-rock',
@@ -180,6 +185,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'ultralight-weight-rock',
@@ -210,6 +216,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'blazing-meteors',
@@ -222,6 +229,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'dragon-flame-release-song',
@@ -239,7 +247,6 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
-    // "song" in its words is not how it reaches.
     tags: { delivery: ['breath'] },
   },
 ];

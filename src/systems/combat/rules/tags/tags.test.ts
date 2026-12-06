@@ -1,7 +1,10 @@
 import type { CombatTechnique } from '../../contract';
 import { readingOf, tagsOf } from './tags';
 
-/** How a technique works, read from what it says and laid under what was written by hand. */
+/**
+ * How a technique works: how it reaches settled by its structure or written by hand, and the rest
+ * read from that and what it does.
+ */
 
 function technique(over: Partial<CombatTechnique> & { description?: string }): CombatTechnique {
   return {
@@ -15,10 +18,10 @@ function technique(over: Partial<CombatTechnique> & { description?: string }): C
 }
 
 describe('technique tags', () => {
-  it('reads a grapple from its words, and asks for a body the user can lift', () => {
+  it('reads a written grapple as asking for a body the user can lift', () => {
     const liger = technique({
       discipline: 'taijutsu',
-      description: 'The foe is caught and lifted overhead, then driven into the ground.',
+      tags: { delivery: ['grapple'] },
       effects: [
         { verb: 'damage', power: 28 },
         { verb: 'daze', power: 10 },
@@ -34,7 +37,7 @@ describe('technique tags', () => {
   it('reads an illusion through the eyes as needing a mind that meets them, with no signs', () => {
     const look = technique({
       discipline: 'genjutsu',
-      description: 'One look from the Sharingan.',
+      tags: { delivery: ['eye-contact'] },
       effects: [{ verb: 'daze', power: 14 }],
     });
     const tags = tagsOf(look);
@@ -48,6 +51,7 @@ describe('technique tags', () => {
   it('reads trees from the ground as crushing what they bind, and burnable', () => {
     const forest = technique({
       description: 'Trees burst up and wind round everything in reach.',
+      tags: { delivery: ['from-ground'] },
       effects: [
         { verb: 'area', power: 22, size: 'wide' },
         { verb: 'pin', power: 16 },
@@ -61,17 +65,40 @@ describe('technique tags', () => {
     expect(tags.execution.tell).toBe('loud');
   });
 
-  it('keeps a plain blow a point strike, and is sure of it', () => {
-    const jab = technique({ discipline: 'taijutsu', reach: ['close'] });
+  it('keeps a written blow a point strike, and is sure of it', () => {
+    const jab = technique({
+      discipline: 'taijutsu',
+      reach: ['close'],
+      tags: { delivery: ['strike'] },
+    });
     const reading = readingOf(jab);
     expect(reading.tags.delivery).toEqual(['strike']);
     expect(reading.tags.catches).toBe('point');
     expect(reading.sure).toBe(true);
   });
 
-  it('says when the delivery is only a guess from the art', () => {
+  it('falls back on a guess from the art where nothing is written, and says so', () => {
+    const jab = readingOf(technique({ discipline: 'taijutsu', reach: ['close'] }));
+    expect(jab.tags.delivery).toEqual(['strike']);
+    expect(jab.sure).toBe(false);
     const vague = technique({ description: 'Something happens.' });
     expect(readingOf(vague).sure).toBe(false);
+  });
+
+  it('never reads how a technique reaches from its words', () => {
+    const said = technique({
+      discipline: 'genjutsu',
+      description: 'One look from the Sharingan, and a song only they can hear.',
+    });
+    expect(readingOf(said).tags.delivery).toEqual(['senses']);
+    expect(readingOf(said).sure).toBe(false);
+  });
+
+  it('is sure of a blade art and of what verbs settle, unwritten', () => {
+    expect(readingOf(technique({ discipline: 'kenjutsu' }))).toMatchObject({ sure: true });
+    expect(readingOf(technique({ discipline: 'kenjutsu' })).tags.delivery).toEqual(['weapon']);
+    const mist = technique({ effects: [{ verb: 'field', power: 0, field: 'mist' }] });
+    expect(readingOf(mist).tags.delivery).toEqual(['field']);
   });
 
   it('lets what was written by hand replace an axis, and keeps the rest read', () => {
@@ -83,7 +110,6 @@ describe('technique tags', () => {
     expect(reading.tags.delivery).toEqual(['burst']);
     expect(reading.tags.execution.recovery).toBe(1);
     expect(reading.tags.execution.handSigns).toBe(true);
-    expect(reading.written).toBe(true);
     expect(reading.sure).toBe(true);
   });
 

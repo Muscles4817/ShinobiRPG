@@ -12,6 +12,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 4,
     rank: 'E',
     difficulty: 30,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'uzumaki-combo',
@@ -27,7 +28,6 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 110,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -44,6 +44,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'all-directions-shuriken',
@@ -57,7 +58,6 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 135,
-    // "ring" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -74,7 +74,6 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 135,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -90,7 +89,6 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 135,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['senses'] },
   },
   {
@@ -104,7 +102,6 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 135,
-    // "shadow" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -121,6 +118,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 24,
     rank: 'A',
     difficulty: 145,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'food-cart-destroyer',
@@ -135,6 +133,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 17,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'clone-spinning-heel-drop',
@@ -150,6 +149,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'toad-oil-flame-bullet',
@@ -164,118 +164,6 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'B',
     difficulty: 115,
-  },
-  {
-    id: 'uzumaki-formation',
-    name: 'Uzumaki Formation',
-    description: 'Twelve clones with kunai stand round you and throw at whoever comes in.',
-    discipline: 'ninjutsu',
-    reach: ['mid'],
-    needs: { minReserves: 10 },
-    effects: [
-      { verb: 'clone', power: 8 },
-      { verb: 'counter', power: 10 },
-    ],
-    chakraCost: 13,
-    rank: 'C',
-    difficulty: 85,
-    // "kunai" in its words is not how it reaches.
-    tags: { delivery: ['body'] },
-  },
-  {
-    id: 'parachute',
-    name: 'Parachute',
-    description: 'A punch sends them up; you come down knee first while clones hold them.',
-    discipline: 'ninjutsu',
-    reach: ['close'],
-    needs: { minReserves: 10 },
-    effects: [
-      { verb: 'clone', power: 6 },
-      { verb: 'break', power: 18 },
-    ],
-    chakraCost: 13,
-    rank: 'C',
-    difficulty: 85,
-  },
-  {
-    id: 'sexy-reverse-harem',
-    name: 'Sexy Reverse Harem Technique',
-    description: 'The Harem Technique again, every clone a handsome young man.',
-    discipline: 'ninjutsu',
-    needs: { minReserves: 10 },
-    effects: [
-      { verb: 'daze', power: 10 },
-      { verb: 'confuse', power: 8, scaling: { drive: ['ninjutsu'] } },
-    ],
-    chakraCost: 10,
-    rank: 'D',
-    difficulty: 60,
-  },
-  {
-    id: 'new-sexy-technique',
-    name: 'New Sexy Technique',
-    description: 'The Sexy Technique, revised and improved, to the target’s cost.',
-    discipline: 'ninjutsu',
-    effects: [{ verb: 'daze', power: 9 }],
-    chakraCost: 6,
-    rank: 'D',
-    difficulty: 50,
-  },
-  {
-    id: 'turning-into-a-frog',
-    name: 'Turning into a Frog Technique',
-    description: 'A touch to the forehead and the target is a frog, for a while.',
-    discipline: 'ninjutsu',
-    reach: ['close'],
-    effects: [{ verb: 'daze', power: 16 }],
-    chakraCost: 12,
-    rank: 'C',
-    difficulty: 85,
-  },
-  {
-    id: 'toad-gun',
-    name: 'Wind Style: Toad Gun',
-    description: 'Your wind blown through a summoned toad’s water gun.',
-    discipline: 'ninjutsu',
-    element: 'wind',
-    reach: ['mid', 'far'],
-    needs: { nature: 'wind' },
-    effects: [
-      { verb: 'damage', power: 20 },
-      { verb: 'knock', power: 6, to: 'far' },
-    ],
-    chakraCost: 16,
-    rank: 'B',
-    difficulty: 110,
-  },
-  {
-    id: 'toad-oil-bullet',
-    name: 'Wind Style: Toad Oil Bullet',
-    description: 'A summoned toad’s oil driven by your wind; it sticks to everything it hits.',
-    discipline: 'ninjutsu',
-    element: 'wind',
-    needs: { nature: 'wind' },
-    effects: [
-      { verb: 'area', power: 14, size: 'wide' },
-      { verb: 'pin', power: 10 },
-    ],
-    chakraCost: 16,
-    rank: 'B',
-    difficulty: 110,
-  },
-  {
-    id: 'toad-oil-wind-flame-bullet',
-    name: 'Wind Style: Toad Oil Flame Bullet',
-    description: 'Toad oil on your wind, lit by a summoned toad’s fire into a raging torrent.',
-    discipline: 'ninjutsu',
-    element: 'wind',
-    needs: { nature: 'wind' },
-    effects: [
-      { verb: 'area', power: 20, size: 'wide' },
-      { verb: 'afflict', power: 7, harm: 'burn' },
-    ],
-    chakraCost: 18,
-    rank: 'B',
-    difficulty: 115,
+    tags: { delivery: ['breath'] },
   },
 ];

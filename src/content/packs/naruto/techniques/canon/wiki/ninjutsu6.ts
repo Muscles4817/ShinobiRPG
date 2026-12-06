@@ -28,7 +28,6 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
-    // "ground" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -42,6 +41,7 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'flying-thunder-howl-three',
@@ -55,6 +55,7 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'successive-sand-drizzle',
@@ -67,7 +68,6 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     dustCost: 15,
     rank: 'C',
     difficulty: 80,
-    // "sand" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
   {
@@ -82,6 +82,7 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'super-ultra-big-ball-rasengan',
@@ -99,7 +100,6 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     rank: 'S',
     difficulty: 175,
     oncePerFight: true,
-    // "ground" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -114,6 +114,7 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'susanoo-crush',
@@ -130,6 +131,7 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     rank: 'A',
     difficulty: 140,
     clan: 'uchiha',
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'susanoo-fist',
@@ -147,6 +149,7 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     rank: 'A',
     difficulty: 140,
     clan: 'uchiha',
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'yasaka-magatama',
@@ -160,6 +163,7 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     rank: 'S',
     difficulty: 175,
     clan: 'uchiha',
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'temporary-paralysis',
@@ -171,6 +175,7 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'third-eye',
@@ -195,7 +200,6 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    // "seize" in its words is not how it reaches.
     tags: { delivery: ['along-ground'] },
   },
   {
@@ -210,6 +214,7 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'shield-of-shukaku',
@@ -237,5 +242,6 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     clan: 'hozuki',
+    tags: { delivery: ['thrown'] },
   },
 ];

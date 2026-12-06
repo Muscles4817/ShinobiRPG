@@ -36,6 +36,7 @@ export const CANON_LIGHTNING: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'lightning-dragon-tornado',
@@ -82,7 +83,6 @@ export const CANON_LIGHTNING: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'C',
     difficulty: 80,
-    // "below" in its words is not how it reaches.
     tags: { delivery: ['from-above'] },
   },
   {
@@ -101,5 +101,6 @@ export const CANON_LIGHTNING: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['threads'] },
   },
 ];

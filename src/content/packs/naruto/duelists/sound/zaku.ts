@@ -25,6 +25,7 @@ export const ZAKU_ARTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['sound'] },
   },
   {
     id: 'extreme-decapitating-airwaves',
@@ -40,7 +41,6 @@ export const ZAKU_ARTS: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'C',
     difficulty: 85,
-    // "ground" in its words is not how it reaches.
     tags: { delivery: ['thrown'] },
   },
 ];

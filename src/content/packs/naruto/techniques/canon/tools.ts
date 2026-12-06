@@ -15,6 +15,7 @@ export const CANON_TOOL_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'heavenly-chain-disaster',
@@ -50,5 +51,6 @@ export const CANON_TOOL_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'D',
     difficulty: 50,
+    tags: { delivery: ['thrown'] },
   },
 ];

@@ -15,6 +15,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'D',
     difficulty: 50,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'hidden-shadow-snake-hands',
@@ -29,8 +30,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 75,
-    // "shadow" in its words is not how it reaches.
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'twin-snakes-mutual-death',
@@ -44,6 +44,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     difficulty: 140,
     oncePerFight: true,
     afterCost: { kind: 'hospital', days: 5 },
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'leaf-drop',
@@ -55,7 +56,6 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 55,
-    // "around them" in its words is not how it reaches.
     tags: { delivery: ['strike'] },
   },
   {
@@ -94,6 +94,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'sealed-binding-formation',
@@ -107,6 +108,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'dust-cloud',
@@ -123,6 +125,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'many-snake-hands',
@@ -137,8 +140,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
-    // "shadow" in its words is not how it reaches.
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'string-light-formation',
@@ -149,7 +151,6 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 75,
-    // "string" in its words is not how it reaches.
     tags: { delivery: ['placed'] },
   },
 ];

@@ -11,6 +11,7 @@ export const ROSTER_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 70,
+    tags: { delivery: ['eye-contact'] },
   },
   {
     id: 'senbon-needles',
@@ -62,5 +63,6 @@ export const ROSTER_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'C',
     needs: { control: 'D' },
     difficulty: 75,
+    tags: { delivery: ['placed'] },
   },
 ];
