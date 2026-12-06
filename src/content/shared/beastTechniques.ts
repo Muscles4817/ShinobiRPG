@@ -18,7 +18,7 @@ export const BEAST_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 2,
     rank: 'E',
     difficulty: 30,
-    tags: { delivery: ['strike'] },
+    tags: { delivery: ['charge'] },
   },
   {
     id: 'hamstring',

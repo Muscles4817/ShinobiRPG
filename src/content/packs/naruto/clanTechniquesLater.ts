@@ -41,7 +41,7 @@ export const CLAN_TECHNIQUES_LATER: readonly TechniqueDef[] = [
     rank: 'E',
     difficulty: 40,
     clan: 'inuzuka',
-    tags: { delivery: ['strike'] },
+    tags: { delivery: ['charge'] },
   },
   {
     id: 'passing-fang',
@@ -53,7 +53,7 @@ export const CLAN_TECHNIQUES_LATER: readonly TechniqueDef[] = [
     rank: 'D',
     difficulty: 60,
     clan: 'inuzuka',
-    tags: { delivery: ['strike'] },
+    tags: { delivery: ['charge'] },
   },
   {
     id: 'uzumaki-chains',

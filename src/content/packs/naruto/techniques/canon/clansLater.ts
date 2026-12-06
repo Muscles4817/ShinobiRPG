@@ -15,7 +15,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 85,
-    tags: { delivery: ['strike'] },
+    tags: { delivery: ['charge'] },
   },
   {
     id: 'three-headed-wolf',
@@ -50,7 +50,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'B',
     difficulty: 115,
-    tags: { delivery: ['strike'] },
+    tags: { delivery: ['charge'] },
   },
   {
     id: 'insect-jamming',

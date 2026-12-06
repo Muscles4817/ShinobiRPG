@@ -115,7 +115,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'D',
     difficulty: 60,
     clan: 'akimichi',
-    tags: { delivery: ['strike'] },
+    tags: { delivery: ['charge'] },
   },
   {
     id: 'mind-body-switch',

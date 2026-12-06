@@ -115,6 +115,6 @@ export const CANON_AKIMICHI: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 80,
-    tags: { delivery: ['strike'] },
+    tags: { delivery: ['charge'] },
   },
 ];

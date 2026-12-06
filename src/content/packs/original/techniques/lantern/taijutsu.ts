@@ -193,7 +193,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
-    tags: { delivery: ['strike'] },
+    tags: { delivery: ['charge'] },
   },
   {
     id: 'slack-line',
