@@ -5,7 +5,8 @@ import { DELIVERIES, type Delivery } from './tags';
  * Which ways of reaching a target make sense for an art (`tags.ts`): any art may make bodies, fill
  * the field or work on its user alone (what its verbs settle); otherwise an illusion reaches
  * through the eyes, the ears or the senses and nothing else, only an illusion is cast by meeting
- * the eyes, and a body is caught and lifted, or run at, only by taijutsu and ninjutsu. Validation
+ * the eyes, a body is caught and lifted, or run at, only by taijutsu and ninjutsu, and only a
+ * blade art reaches with a weapon in hand (a body art's weapon is a fist or a thrown one). Validation
  * holds every technique to it, and the forge offers only what it allows.
  */
 
@@ -19,6 +20,7 @@ export function deliverySuitsArt(art: Discipline, delivery: Delivery): boolean {
   if (ANY_ART.has(delivery)) return true;
   if (art === 'genjutsu') return ILLUSION.has(delivery);
   if (delivery === 'eye-contact') return false;
+  if (delivery === 'weapon') return art === 'kenjutsu';
   if (BODY_ON_BODY.has(delivery)) return GRAPPLING_ARTS.has(art);
   return true;
 }

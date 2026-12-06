@@ -25,6 +25,12 @@ describe('which ways of reaching suit an art', () => {
     expect(deliverySuitsArt('kenjutsu', 'charge')).toBe(false);
   });
 
+  it('reaches with a weapon in hand only in a blade art', () => {
+    expect(deliverySuitsArt('kenjutsu', 'weapon')).toBe(true);
+    expect(deliverySuitsArt('taijutsu', 'weapon')).toBe(false);
+    expect(deliverySuitsArt('ninjutsu', 'weapon')).toBe(false);
+  });
+
   it('lets a body art throw steel, as it is written', () => {
     expect(deliverySuitsArt('taijutsu', 'thrown')).toBe(true);
   });
