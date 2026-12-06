@@ -30,7 +30,7 @@ export const GENJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 50,
-    tags: { delivery: ['senses'] },
+    tags: { delivery: ['sound'] },
   },
   {
     id: 'crane-swarm',

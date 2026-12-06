@@ -157,7 +157,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 145,
-    tags: { delivery: ['senses'] },
+    tags: { delivery: ['sound'] },
   },
   {
     id: 'night-without-lanterns',

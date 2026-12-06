@@ -40,7 +40,7 @@ const WOODS_AND_MOUNTAIN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 3,
     rank: 'E',
     difficulty: 30,
-    tags: { delivery: ['senses'] },
+    tags: { delivery: ['sound'] },
   },
   {
     id: 'burning-charge',
@@ -152,7 +152,7 @@ const WOODS_AND_MOUNTAIN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 100,
-    tags: { delivery: ['senses'] },
+    tags: { delivery: ['sound'] },
   },
   {
     id: 'silent-wing',

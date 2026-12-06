@@ -202,6 +202,6 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     difficulty: 170,
     oncePerFight: true,
     afterCost: { kind: 'exhaustion', days: 3 },
-    tags: { delivery: ['senses'] },
+    tags: { delivery: ['sound'] },
   },
 ];
