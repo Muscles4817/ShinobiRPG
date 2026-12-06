@@ -5,6 +5,11 @@ the reading the game was built on, where each grade belonged to a rank (E–D ge
 B–A jōnin, S kage) and validation held each person's best stat inside their rank's band. A
 grade is never a cap: anyone may hold any grade in any stat.
 
+> **Partly superseded (planned, not built).** `docs/design/bodies-and-grades-plan.md` replaces two things here once it
+> is built: the body grade words, and "beyond human (S) comes from techniques; base bodies stay
+> human-scale" (chakra users are superhuman from about C/B, and S is the jump among them). The
+> growth model below (speed about one grade trainable, strength and stamina about two) stands.
+
 ## The scale
 
 Values run 0–60. The grade bands stay where they are; S widens to cover everything from
@@ -70,7 +75,8 @@ more than any other body stat.
 - **Reserves** grow slowly with use (as now), much faster for clans built on them.
 - A **late bloomer** (late puberty) gets one more lift to body limits early in their genin
   years, rolled at creation, like a breakthrough.
-- **Beyond human (S) comes from techniques**, not from the body itself: a whole class of jutsu
+- **Beyond human (S) comes from techniques** (to be replaced: see the note at the top), not from
+  the body itself: a whole class of jutsu
   boosts the body in a fight (`empower`: the Gates, Chakra Enhanced Strength, Lightning Armour,
   the Akimichi's expansion). Tsunade's strength is a technique she learnt, not her frame. So
   base bodies stay human-scale (world class at most, about 30), and what a fighter does past it
@@ -104,7 +110,8 @@ reserves where an ordinary student is at D), and limits raised to match.
 
 1. **Grades** (`systems/stats/tiers.ts`): S runs to 60 and values are kept within 0–60. Only
    skills are read against rank; body and mind get their own words ("an athlete", "world-class",
-   "beyond human"; "sharp", "brilliant").
+   "beyond human"; "sharp", "brilliant"). The body words are to be reworded by R2 of
+   `docs/design/bodies-and-grades-plan.md`.
 2. **Validation** (`content/validateRanks.ts`): the rank bands go. Role and rank still pair, and
    every value stays within 0–60. The editor's band note goes with them.
 3. **Chūnin readiness** (`exam/entry.ts`, `readinessGap`): counts skills only, so a sharp mind
