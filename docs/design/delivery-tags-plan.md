@@ -22,13 +22,13 @@ A person may write `tags.delivery` on a `TechniqueDef`, and that overrides the r
 
 Measured on `main` (6836f92e) across both packs, after kit additions:
 
-| | naruto | original | total |
-| --- | --- | --- | --- |
-| techniques | 801 | 411 | 1212 |
-| delivery written by hand | 120 | 48 | 168 |
-| of those, where the reader without the tag says something else | 102 | 44 | 146 |
-| unwritten, decided by the word pass | 168 | 67 | 235 |
-| unwritten, guessed from the art (`sure: false`) | 199 | 103 | 302 |
+|                                                                | naruto | original | total |
+| -------------------------------------------------------------- | ------ | -------- | ----- |
+| techniques                                                     | 801    | 411      | 1212  |
+| delivery written by hand                                       | 120    | 48       | 168   |
+| of those, where the reader without the tag says something else | 102    | 44       | 146   |
+| unwritten, decided by the word pass                            | 168    | 67       | 235   |
+| unwritten, guessed from the art (`sure: false`)                | 199    | 103      | 302   |
 
 Stage 5 (#368) wrote 122 of the 168 tags, and only to fix body arts the words misread. The
 comments on them show the reader's habits: "ground" 18, "shadow" 14, "ring" 11, "eyes"/"look" 12,
@@ -53,78 +53,89 @@ The structural causes:
 ## The plan
 
 Make delivery declared data wherever structure can't settle it, and take words out of the
-fight.
+fight. Reviewed before work began; the review's findings are folded in below.
 
-### 1. One structural reading
+### Structural, written, or a runtime fallback
 
-`readDelivery` keeps only what a technique's structure says for certain:
+`readDelivery` keeps only what structure settles for certain:
 
-- the verbs as today: summon or clone → body, field, spin → burst, self verbs → self;
-- kenjutsu → weapon;
-- a plain taijutsu blow → strike (not moulded, no element, reaching close);
-- genjutsu → senses. This is the art default every genjutsu already gets unless words said eye
-  contact or sound. Writing `eye-contact` or `sound` is the declared exception.
+- the verbs: summon or clone only → body, field, a spin → burst, self verbs → self;
+- kenjutsu → weapon.
 
-Everything else has **no reading**: it must be written.
+Those readings are `sure`. Genjutsu → senses and a plain taijutsu blow → strike are **not**
+structural: they are defaults, and calling them structure would hide a sound genjutsu (Hollow
+Hoot) or a taijutsu grapple again. So every genjutsu and taijutsu technique gets a written
+delivery too.
 
-### 2. Validation requires it
+Anything else unwritten still gets the art guess (`byArt`) at runtime, with `sure: false`. The
+engine reads tags of techniques that are never validated: a riposte, a hold in `escape.ts`, the
+forge's preview, an old made technique. Validation is then one line, `readingOf(t).sure`, for
+every technique in both packs, the shared lists and the kit additions.
 
-`validateTags.ts` fails any technique whose delivery is neither structural nor written. This
-covers both packs, the shared lists (bestiary arts, beast techniques, dust techniques, puppetry
-parts) and the kit additions (canon kits, lantern techniques). Generated techniques set their
-delivery in their generator: the sensei pool, built puppets' unsealing cards, fitted seals,
-foreign-shinobi `NatureKit`s and the bestiary `FoeKit` roles.
+Techniques the game makes itself are already structural. A built puppet's unsealing card is a
+summon. Foe kits, nature kits, kit additions, fitted seals and the sensei pool only map roles to
+existing pack techniques. The one source of new techniques outside content is the forge.
 
-### 3. Write the missing deliveries, in two steps that review apart
+### The order of work (each step a commit or a few)
 
-- **3a. Pin.** A script writes today's reading onto every technique that needs one, so nothing
-  moves. The 235 word reads and 302 guesses become written values exactly as they read now. All
-  benches, goldens and matrix numbers must be unchanged; this proves the move from words to
-  data changed no behaviour.
-- **3b. Settle.** Go through the pinned values by art. Correct the ones that are wrong against
-  the description, and the 146 existing hand tags whose comments are now pointless. Small
-  commits, by art and pack, each listing what changed. Then regenerate the goldens and matrix,
-  reading every diff and explaining each move.
+1. **Split the content files that would pass 300 code lines** once each technique gains a line:
+   - `original/techniques/elementVariants.ts`;
+   - `naruto/techniques/canon/naruto.ts`;
+   - `naruto/clanTechniques.ts`;
+   - `original/techniques/ninjutsu.ts`;
+   - `original/techniques/taijutsu.ts`;
+   - any others the pin would push over.
 
-### 4. Words leave the fight
+   No behaviour change.
 
-The `WORDS` table and `fits` move out of `systems/combat` into the review prototype
-(`prototypes/technique-tags/`). There they only *suggest* a delivery for a person writing a new
-technique. Its REVIEW.md lists any technique whose written delivery disagrees with what the
-words suggest, for a human to glance at. It is never a test, and never runtime.
-`readingOf(...).sure` becomes "structural or written", which is now always true for valid
-content. The thrown-steel rule stays as it is: written `thrown`, a body art, no element.
-
-### 5. Techniques made in the editor
-
-The forge's draft gets a delivery field among the verbs' declared fields (`VERB_FIELDS`, or
-beside them). It is required when structure doesn't settle it, and is offered as a choice with
-a plain-words label for each delivery. A made technique saved before this has no delivery: read
-it as the art default (ninjutsu or fūinjutsu thrown when it doesn't reach close, else strike or
-touch) and flag it in the forge for the person to set. The editor store is read defensively, so
-this needs no migration. Saves keep `GameState.edits`, so the same reading must apply on load.
-
-### 6. Documentation
-
-Update CLAUDE.md's "Say how a technique works" and "Add a technique" recipes, and
-`docs/design/technique-tags.md`: delivery is written unless structural, and the words only
-suggest.
+2. **Settle the body arts guessed as thrown.** An unwritten plain taijutsu with no close reach is
+   guessed `thrown` with `sure: false`, so it is not thrown steel today. Pinning it would make it
+   thrown steel, so these are settled first, by hand (a body, not steel), on their own, with the
+   golden and bench diffs explained.
+3. **Pin.** With the old reader still in place, a script writes today's reading onto every
+   unwritten technique that isn't structural, merging into any partial `tags` object already
+   there. A test for that commit checks, over every technique, that the written delivery and
+   `isThrownSteel` both match the old reading. Goldens, benches and matrix must be byte-identical.
+4. **The structural reader.** Words leave `systems/combat`. `readDelivery` is structure, else
+   the art fallback marked unsure. Validation checks `readingOf(t).sure`. The art-plausibility
+   check from the old `fits` stays as validation (eye contact only for genjutsu; grapple and
+   charge only for taijutsu and ninjutsu) and as the filter for the forge's choices. Only the
+   `WORDS` table moves to `prototypes/technique-tags/`, as a suggester. `deliveryReadings.test.ts`
+   is replaced by these checks. Still byte-identical, because everything is written.
+5. **The forge.**
+   - `TechniqueDraft` gets `delivery: Delivery | null`, beside `discipline`, not in `VERB_FIELDS`.
+   - `draftFrom` reads `raw.tags?.delivery`, checked against the list. `madeTechnique` writes
+     `tags.delivery`.
+   - Only the form's save check requires one where structure doesn't settle it. The loader
+     (`madeFrom`, the edit book, saves) accepts null, so a technique made before this is never
+     dropped. It fights by the art fallback and the forge flags it to be set.
+   - The forge offers the deliveries that suit the art, each with a label in plain words.
+   - Old made techniques move from the word reading to the art fallback. That is accepted and
+     said so.
+6. **Settle.**
+   - Go through the pinned values by art and pack against their descriptions, and correct the
+     wrong ones (the 146 hand tags' comments become pointless and go).
+   - Small commits, each listing what changed.
+   - Then regenerate the goldens and matrix, reading every diff and explaining each move.
+   - Expect `burn` answers to move with any change to or from `from-ground`.
+7. **Docs.** CLAUDE.md's "Say how a technique works" and "Add a technique" recipes, decision
+   34's forge, and `docs/design/technique-tags.md`.
 
 ## What doesn't change
 
 - The other tag axes: shape, needs, lands, catches, answeredBy, execution. They are read from
-  verbs and the delivery, which is now always declared or structural, so they get sounder for
-  free. Their own word use, if any (for example `landing.ts`), is out of scope; it is listed
-  here for a later pass if it exists.
+  verbs and the lead delivery, so they get sounder for free. `landing.ts` still reads words in
+  three places: the `spread` shape (`landing.ts:34`), the `blast` landing (`:23`, `:82`, which
+  feeds the loud tell and `catches: 'whole'`) and the `burn` answer (`:139-142`). Those are a
+  follow-up with the same treatment, not part of this change.
 - The thrown-steel rule, counters, hand signs and the rest of the engine.
 
 ## Checks
 
-- Validation: every technique has a structural or written delivery. A unit test checks that the
-  structural reader never answers for a technique that isn't structural.
-- Step 3a: an equality test over every technique (written delivery == old reading) for that
-  commit only, plus unchanged goldens, benches and matrix.
-- Step 3b: goldens and matrix regenerated and each move explained in the PR.
-- Forge: a made technique without a delivery is refused when its structure doesn't settle it,
-  and an old one loads with the art default and a flag.
-- `npm run check`, and `check:release` because the original pack's content changes.
+- Validation: every technique's delivery is `sure`, meaning structural or written, and fits its art.
+- Pin commit: written delivery and `isThrownSteel` equal the old reading for every technique;
+  goldens, benches and matrix unchanged.
+- Settle commits: goldens and matrix regenerated, each move explained in the PR.
+- Forge: a new made technique without a delivery is refused where structure doesn't settle it;
+  an old one without one loads, fights by the art fallback and is flagged.
+- `npm run check`, and `check:release`, since the original pack's content changes.
