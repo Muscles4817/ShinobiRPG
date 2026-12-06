@@ -94,7 +94,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'B',
     difficulty: 100,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'sage-art-frog-kumite',
@@ -157,7 +157,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 30,
     rank: 'S',
     difficulty: 175,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'sage-art-gamarinsho',

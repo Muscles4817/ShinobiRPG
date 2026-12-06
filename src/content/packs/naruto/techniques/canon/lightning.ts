@@ -101,6 +101,6 @@ export const CANON_LIGHTNING: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 140,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
 ];

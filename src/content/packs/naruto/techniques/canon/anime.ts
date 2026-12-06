@@ -76,7 +76,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 24,
     rank: 'A',
     difficulty: 140,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'snake-clone',

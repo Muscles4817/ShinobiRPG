@@ -19,7 +19,7 @@ export const WIKI_NINJUTSU7: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'bubbles-technique',
@@ -33,7 +33,7 @@ export const WIKI_NINJUTSU7: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'drowning-water-blob',
@@ -52,7 +52,7 @@ export const WIKI_NINJUTSU7: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     clan: 'hozuki',
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'exploding-water-colliding-wave',

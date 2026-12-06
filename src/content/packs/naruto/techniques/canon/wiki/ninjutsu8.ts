@@ -22,7 +22,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'great-sickle-weasel',
@@ -208,7 +208,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'hand-tool-manipulation',

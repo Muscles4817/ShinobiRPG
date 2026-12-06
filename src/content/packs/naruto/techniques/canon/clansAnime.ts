@@ -104,7 +104,7 @@ export const CANON_ANIME_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     swarmCost: 40,
     rank: 'B',
     difficulty: 115,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['gas'] },
   },
   {
     id: 'spindle-formation',
@@ -119,6 +119,6 @@ export const CANON_ANIME_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 80,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['gas'] },
   },
 ];

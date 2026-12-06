@@ -137,7 +137,7 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     swarmCost: 20,
     rank: 'D',
     difficulty: 55,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'insect-wall',

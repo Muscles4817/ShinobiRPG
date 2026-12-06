@@ -69,7 +69,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 55,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'water-trumpet',
@@ -103,7 +103,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'water', control: 'C' },
     difficulty: 140,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'rock-fist',

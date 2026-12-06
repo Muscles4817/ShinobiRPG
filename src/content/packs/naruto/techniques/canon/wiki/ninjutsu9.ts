@@ -18,7 +18,7 @@ export const WIKI_NINJUTSU9: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'wood-stocks',

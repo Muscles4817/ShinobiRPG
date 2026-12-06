@@ -83,7 +83,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'fire-dragon-bullet',

@@ -111,7 +111,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'A',
     difficulty: 120,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'toad-twin-blades',

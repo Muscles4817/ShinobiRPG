@@ -94,7 +94,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     swarmCost: 30,
     rank: 'B',
     difficulty: 115,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['gas'] },
   },
   {
     id: 'shadow-clutch',

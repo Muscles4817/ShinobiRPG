@@ -92,7 +92,7 @@ export const PAIN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'A',
     difficulty: 140,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['grapple'] },
   },
   {
     id: 'planetary-devastation',
@@ -150,7 +150,7 @@ export const PAIN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'B',
     difficulty: 110,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'asura-attack',

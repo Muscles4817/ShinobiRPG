@@ -70,7 +70,7 @@ export const SHADOW_ARTS: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'B',
     difficulty: 105,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'super-beast-bird',
@@ -124,6 +124,6 @@ export const SHADOW_ARTS: readonly TechniqueDef[] = [
     chakraCost: 30,
     rank: 'S',
     difficulty: 195,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['strike'] },
   },
 ];

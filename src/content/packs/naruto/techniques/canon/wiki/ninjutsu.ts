@@ -76,7 +76,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['grapple'] },
   },
   {
     id: 'kagutsuchi',

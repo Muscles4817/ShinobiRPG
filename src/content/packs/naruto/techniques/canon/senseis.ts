@@ -30,7 +30,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 75,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'twin-snakes-mutual-death',
@@ -140,7 +140,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'string-light-formation',

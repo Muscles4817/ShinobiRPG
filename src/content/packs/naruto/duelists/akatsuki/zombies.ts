@@ -96,7 +96,7 @@ export const ZOMBIE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'S',
     difficulty: 170,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['touch'] },
   },
 ];
 

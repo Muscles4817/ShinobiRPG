@@ -89,7 +89,7 @@ export const SUNA_DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 60,
     rank: 'A',
     difficulty: 140,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'gold-dust-grip',
@@ -113,7 +113,7 @@ export const SUNA_DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 30,
     rank: 'B',
     difficulty: 110,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'iron-sand-drizzle',

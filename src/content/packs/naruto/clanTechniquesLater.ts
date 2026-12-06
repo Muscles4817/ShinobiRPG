@@ -16,7 +16,7 @@ export const CLAN_TECHNIQUES_LATER: readonly TechniqueDef[] = [
     rank: 'E',
     difficulty: 30,
     clan: 'aburame',
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['gas'] },
   },
   {
     id: 'insect-jar',
@@ -29,7 +29,7 @@ export const CLAN_TECHNIQUES_LATER: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 70,
     clan: 'aburame',
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['gas'] },
   },
   {
     id: 'fang-over-fang',
@@ -98,7 +98,7 @@ export const CLAN_TECHNIQUES_LATER: readonly TechniqueDef[] = [
     clan: 'uchiha',
     oncePerFight: true,
     afterCost: { kind: 'injury', stat: 'perception', amount: 3, days: 7 },
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'air-palm',

@@ -79,7 +79,7 @@ export const SAND_ARTS: readonly TechniqueDef[] = [
     dustCost: 70,
     rank: 'A',
     difficulty: 140,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'shukaku-sutra',
@@ -141,7 +141,7 @@ export const SAND_ARTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'C',
     difficulty: 80,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'cloth-wing-strike',
@@ -153,6 +153,6 @@ export const SAND_ARTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'C',
     difficulty: 80,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['strike'] },
   },
 ];

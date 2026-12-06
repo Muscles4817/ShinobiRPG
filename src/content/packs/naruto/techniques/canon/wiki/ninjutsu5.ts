@@ -160,7 +160,7 @@ export const WIKI_NINJUTSU5: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'octopus-hold',
@@ -173,7 +173,7 @@ export const WIKI_NINJUTSU5: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'shield-of-sand',
@@ -210,7 +210,7 @@ export const WIKI_NINJUTSU5: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['grapple'] },
   },
   {
     id: 'spider-bind',

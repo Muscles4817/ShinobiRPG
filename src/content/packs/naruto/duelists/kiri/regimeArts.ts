@@ -21,7 +21,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 135,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'coral-palm',

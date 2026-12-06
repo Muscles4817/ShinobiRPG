@@ -165,7 +165,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { nature: 'lightning' },
     difficulty: 105,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'water-prison',
@@ -181,7 +181,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     rank: 'C',
     needs: { nature: 'water', control: 'D' },
     difficulty: 85,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'multiple-shadow-clone',
@@ -248,6 +248,6 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     difficulty: 120,
     oncePerFight: true,
     afterCost: { kind: 'exhaustion', days: 2 },
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['breath'] },
   },
 ];

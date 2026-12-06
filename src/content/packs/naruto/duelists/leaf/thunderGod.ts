@@ -36,7 +36,7 @@ export const THUNDER_GOD_ARTS: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'A',
     difficulty: 150,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['strike'] },
   },
 ];
 

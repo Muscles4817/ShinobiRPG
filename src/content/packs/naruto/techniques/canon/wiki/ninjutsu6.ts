@@ -55,7 +55,7 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'successive-sand-drizzle',
@@ -175,7 +175,7 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'D',
     difficulty: 55,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'third-eye',
