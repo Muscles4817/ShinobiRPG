@@ -1,3 +1,4 @@
+import { benchTimeout } from '../bench/minds';
 import { createNewGame, type GameState } from '@/game';
 import type { ClassStanding } from '@/systems/profile';
 import type { StatGrade } from '@/systems/stats';
@@ -67,9 +68,9 @@ const FIGHTS_EACH = 50;
  * Fights against the year for two starts: about half a minute alone on a dev machine, and twice
  * that or more on a runner busy with every other suite.
  */
-const YEAR_TIMEOUT_MS = 120_000;
+const YEAR_TIMEOUT_MS = benchTimeout(120_000);
 /** Four months of play and hundreds of fights: about forty seconds alone, far more on a busy runner. */
-const CLIMB_TIMEOUT_MS = 120_000;
+const CLIMB_TIMEOUT_MS = benchTimeout(120_000);
 
 function againstTheirYear(state: GameState): number {
   const rested = {

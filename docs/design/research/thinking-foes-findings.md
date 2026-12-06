@@ -105,3 +105,36 @@ benches thinking was stopped after more than an hour, so this is what it had sho
   bug of its own, for the event stream, not this change. The rest weren't looked into one by one.
 - **Cost**: the bestiary alone ran 29 minutes thinking (about 10 by instinct for the whole
   suite); the matrix, foreign shinobi and team benches hadn't finished.
+
+## With the bench limits lifted (December 2026)
+
+With `benchTimeout` lifting the per-test limits, the bestiary ran thinking to the end: 76 of 78
+passed, and only two failed. Both were looked into.
+
+- **The old owl of the pass, a scale below** broke the honesty check ("tells of player, already
+  down"): a hidden illusionist struck the owl, the owl's counter answered and felled them, and the
+  owl was then told tracing the illusion back to them. Every step of a turn stops once its maker
+  falls (`turnGoesOn.ts`) except the trail an attack from hiding leaves (`revealed` in
+  `round.ts`), which still rolled and told the trace. It now stops for a fallen attacker too
+  (`exposure.test.ts`). The samurai archer's break in the run before was the same: "catches the
+  thread of the illusion" is that trace's bank, which has no other caller. It is an engine bug,
+  not the planner's: thinking foes go still to counter more often, so they found it. By instinct
+  no bench or golden fight reaches it (a probe on the whole instinct bench and the goldens never
+  hit it), so nothing moved there.
+- **The moss-backed bear at its own scale** was beaten 6.7% of the time thinking (8 of 120;
+  27.5% by instinct, against a target of 20%). The illusionist, who beats it 18 times in 20 by
+  instinct, beat it none thinking. Two causes:
+  - A planner flaw: the race (`planner/value.ts`) counted health point for point, as if every
+    body had a human's 100, so the huge bear's 170 made its heals weigh nearly twice what they
+    mean. Health now counts as a share of each body's own (`value.test.ts`). The bear is beaten
+    12.5% (15 of 120). Human bodies are weighed as before, and instinct never plans.
+  - Tuning: Moss Mend is the bear's whole strength. A thinking bear mends whenever it is hurt,
+    breaks illusions and gathers to mend again, and outlasts fighters whose plans hold no Gather.
+    Without Moss Mend fighters beat it 68% by instinct and 79% thinking; with it at power 12 (18
+    now), 35% by instinct and 27% thinking, and still never a scale below. A cost of 24 (16 now)
+    barely helped (13% thinking), since a Gather brings back more than that.
+    Adopted: Moss Mend heals at 12, and the bear passes its bench both ways.
+- **The others near the line**, run the same way (20 seeds an archetype): the retainer captain is
+  beaten 20.8% by instinct and 20.0% thinking (target 18%) and the wandering sword saint 24.2%
+  and 20.8% (target 20%). Neither mends, so the bear's cause isn't theirs: they sit near the line
+  by instinct too.

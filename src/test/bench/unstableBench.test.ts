@@ -1,3 +1,4 @@
+import { benchTimeout } from './minds';
 import { plainAtGrade } from './archetypes';
 import { techniques, type FighterSpec } from './fighters';
 import { bench, summarise, type BenchReport } from './runner';
@@ -29,7 +30,7 @@ function knowing(fighter: FighterSpec, id: string, unstable: boolean): FighterSp
 }
 
 /** Two benches of a hundred-odd fights each: more than the default five seconds on a busy runner. */
-const TIMEOUT_MS = 30_000;
+const TIMEOUT_MS = benchTimeout(30_000);
 
 describe('unstable techniques (step 4.1)', () => {
   it.each(['ember-breath', 'kindled-pulse'])(

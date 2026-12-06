@@ -12,7 +12,7 @@ import { hasVerb, isHindering } from '@/systems/combat/rules/verbs';
 import { toSetup } from './fighters';
 import { castMember, CAST_IDS, type CastId } from './matrixCast';
 import { tracedSkirmish } from './runner';
-import { benchMinds } from './minds';
+import { benchMinds, benchTimeout } from './minds';
 
 /**
  * Beliefs (`engines/plan/mind/`) are shown only: a fight comes out the same, decision by decision,
@@ -143,16 +143,27 @@ function rateOf(lines: readonly Said[]): Rate {
 
 const share = ({ right, said }: Rate) => (said === 0 ? 1 : right / said);
 
+/** Calibrating six archetypes over two seeds; the whole cast's report takes far longer. */
+const CALIBRATE_MS = benchTimeout(120_000);
+const CAST_REPORT_MS = benchTimeout(900_000);
+
 describe('what a mind is sure of is true', () => {
-  it('is right when sure, and mostly right when fairly sure', () => {
-    const lines = calibrate(['rusher', 'counterer', 'stalker', 'medic', 'areaCaster', 'gates'], 2);
-    const sure = rateOf(lines.filter((l) => l.sureness === 'sure'));
-    expect(sure.said).toBeGreaterThan(0);
-    expect(share(sure)).toBeGreaterThanOrEqual(0.95);
-    expect(share(rateOf(lines.filter((l) => l.sureness === 'fairly sure')))).toBeGreaterThanOrEqual(
-      0.9,
-    );
-  }, 120_000);
+  it(
+    'is right when sure, and mostly right when fairly sure',
+    () => {
+      const lines = calibrate(
+        ['rusher', 'counterer', 'stalker', 'medic', 'areaCaster', 'gates'],
+        2,
+      );
+      const sure = rateOf(lines.filter((l) => l.sureness === 'sure'));
+      expect(sure.said).toBeGreaterThan(0);
+      expect(share(sure)).toBeGreaterThanOrEqual(0.95);
+      expect(
+        share(rateOf(lines.filter((l) => l.sureness === 'fairly sure'))),
+      ).toBeGreaterThanOrEqual(0.9);
+    },
+    CALIBRATE_MS,
+  );
 
   it.runIf(import.meta.env.VITE_BENCH_REPORT === 'true')(
     'prints calibration over the whole cast',
@@ -164,6 +175,6 @@ describe('what a mind is sure of is true', () => {
         console.warn(`${group}: ${r.right}/${r.said} right (${(100 * share(r)).toFixed(1)}%)`);
       }
     },
-    900_000,
+    CAST_REPORT_MS,
   );
 });

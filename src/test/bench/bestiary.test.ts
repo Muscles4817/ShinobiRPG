@@ -1,3 +1,4 @@
+import { benchTimeout } from './minds';
 import { ORIGINAL_FOE_KIT } from '@/content/packs/original/bestiaryKit';
 import { bestiary } from '@/content/shared/bestiary';
 import { ctx } from '@/test/gameFixtures';
@@ -19,7 +20,7 @@ const SEEDS = 20;
 
 const FOES = bestiary(ORIGINAL_FOE_KIT).map((e) => ctx.content.enemies.require(e.id));
 /** A few thousand fights take a while on a slow runner. */
-const TIMEOUT_MS = 30_000;
+const TIMEOUT_MS = benchTimeout(30_000);
 
 describe('the bestiary, each foe at the grade its danger means', () => {
   it.each(FOES.map((f) => [f.id, f] as const))(

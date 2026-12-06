@@ -4,6 +4,8 @@ import { personStats } from '@/game/people/progress';
 import { evenAptitude, fightingPower, STAT_IDS } from '@/systems/stats';
 import { ctx, newGame } from '@/test/gameFixtures';
 
+import { benchTimeout } from '../bench/minds';
+
 import {
   dayReached,
   gradeIndex,
@@ -83,7 +85,7 @@ function ordinaryTalent() {
  * Playing out three months of days takes a few seconds alone and more on a busy CI runner, past
  * the default limit of five.
  */
-const LONG_RUN_MS = 30_000;
+const LONG_RUN_MS = benchTimeout(30_000);
 
 describe('pacing: a focused player', () => {
   const run = playFocused(ordinaryTalent(), TAIJUTSU_FOCUS, DAYS);

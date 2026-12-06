@@ -4,7 +4,7 @@ import type { CombatantSetup, CombatTechnique } from '../../contract';
 import { REHIDE_EVERY } from '../../rules/conditions';
 import { resolveExchange } from './round';
 import { dispel, search, startOfTurn } from './senses';
-import { initialFighters, type PlanFighter, type PlanState, type Round } from './state';
+import { initialFighters, plainSlots, type PlanFighter, type PlanState, type Round } from './state';
 
 /** Hiding holds best at first: every glimpse since a hider last hid brings the seekers nearer. */
 
@@ -65,6 +65,11 @@ function roundOf(all: PlanFighter[], number = 1): Round {
   return { number, fighters: all, range: 'mid', story: [], seen: {}, intents: {} };
 }
 
+function fightOf(all: PlanFighter[], range: PlanState['range']): PlanState {
+  const fight = { phase: 'fight', round: 1, bout: 1, exchange: 0, range } as const;
+  return { ...fight, fighters: all, seen: {}, intents: {}, story: [], result: null, canFlee: true };
+}
+
 /** Nothing comes up: no search finds, no trace, no dodge. */
 const never: Rng = { ...createRng(1), chance: () => false };
 const who = (r: { readonly fighters: readonly PlanFighter[] }, id: string) =>
@@ -86,19 +91,7 @@ describe('closing in on a hider', () => {
   });
 
   it('an attack from hiding leaves a trail', () => {
-    const state: PlanState = {
-      phase: 'fight',
-      round: 1,
-      bout: 1,
-      exchange: 0,
-      fighters: fighters(),
-      range: 'mid',
-      seen: {},
-      intents: {},
-      story: [],
-      result: null,
-      canFlee: true,
-    };
+    const state = fightOf(fighters(), 'mid');
     const after = resolveExchange(state, never);
     // Two glimpses: the hero, seeing no one, searched and missed; the foe struck from hiding.
     expect(who(after, 'foe').hidden).toBe(true);
@@ -113,5 +106,38 @@ describe('closing in on a hider', () => {
     const after = startOfTurn(round, who(round, 'foe'), never);
     expect(who(after, 'foe').hidden).toBe(true);
     expect(who(after, 'foe').exposure).toBe(0);
+  });
+});
+
+describe('a hider felled by their own attack', () => {
+  // A hidden striker who walked into a counter and went down with its answer is down, not
+  // hiding: the one they struck traces nothing back to them, and nothing more of their turn is
+  // told (`turnGoesOn.ts`). Thinking foes found this: a still bird answered a hidden illusionist's
+  // blow and was then told tracing the illusion back to them (the bestiary bench's honesty check).
+  it('is traced by no one', () => {
+    const [hero, foe] = initialFighters({
+      player: setup('hero', { attributes: { ...attributes, speed: 40 }, traits: ['illusionist'] }),
+      allies: [],
+      enemies: [setup('foe', { attributes: { ...attributes, perception: 40, intellect: 40 } })],
+      canFlee: true,
+    });
+    const striker: PlanFighter = {
+      ...hero!,
+      hidden: true,
+      health: 1,
+      loadout: { close: plainSlots(['strike']), mid: [], far: [] },
+    };
+    const waiting: PlanFighter = { ...foe!, committed: 'counter' };
+    const state = fightOf([striker, waiting], 'close');
+    // Every read comes clean and every trace finds its mark.
+    const sure: Rng = { ...createRng(1), next: () => 0, chance: () => true };
+    const after = resolveExchange(state, sure);
+    expect(who(after, 'hero').health).toBeLessThanOrEqual(0);
+    const fell = after.story.findIndex((e) => e.kind === 'fall' && e.who === 'hero');
+    expect(fell).toBeGreaterThanOrEqual(0);
+    const traced = after.story.filter(
+      (e) => e.kind === 'told' && (e.voices ?? []).some((v) => v.startsWith('traced')),
+    );
+    expect(traced).toEqual([]);
   });
 });

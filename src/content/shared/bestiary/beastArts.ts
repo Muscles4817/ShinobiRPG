@@ -95,7 +95,7 @@ const WOODS_AND_MOUNTAIN_ARTS: readonly TechniqueDef[] = [
     name: 'Moss Mend',
     description: 'Moss creeps over the wound and closes it, green where the blood was.',
     discipline: 'ninjutsu',
-    effects: [{ verb: 'heal', power: 18 }],
+    effects: [{ verb: 'heal', power: 12 }],
     chakraCost: 16,
     rank: 'B',
     difficulty: 100,

@@ -4,6 +4,7 @@ import type * as Aims from '@/systems/combat/engines/plan/mind/aims';
 import { OBJECTIVES } from '@/systems/combat/engines/plan/mind';
 
 import { castMember, CAST_IDS, type CastId } from './matrixCast';
+import { benchTimeout } from './minds';
 import { emptyTally, shadowFight, tallyShadow, type ShadowTally } from './objectives';
 import { tracedSkirmish } from './runner';
 
@@ -84,6 +85,6 @@ describe('objectives in shadow', () => {
         console.warn(`| ${o} | ${share}% | ${rate} | ${tally.elsewhere[o]} |`);
       }
     },
-    900_000,
+    benchTimeout(900_000),
   );
 });

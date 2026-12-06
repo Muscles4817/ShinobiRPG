@@ -5,7 +5,7 @@ import { toSetup } from './fighters';
 import { castMember, CAST_IDS, type CastId } from './matrixCast';
 import { castTally, EMPTY_TALLY, EVERY_WHY, tallied, tallyTable } from './decisions';
 import { skirmishOnce, tracedSkirmish, type Skirmish } from './runner';
-import { benchMinds, THINKING } from './minds';
+import { benchMinds, benchTimeout, THINKING } from './minds';
 import { unreasoned } from './reasonsCheck';
 
 /**
@@ -144,6 +144,6 @@ describe('the decision log', () => {
       console.warn(`${tally.fights} fights; announcements played as told: ${kept}`);
       console.warn(tallyTable(tally));
     },
-    600_000,
+    benchTimeout(600_000),
   );
 });

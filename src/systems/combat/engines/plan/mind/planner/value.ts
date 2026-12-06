@@ -1,3 +1,5 @@
+import { MAX_HEALTH } from '@/systems/vitals';
+
 import { maxBreath } from '../../../../rules/breath';
 import { bandOf } from '../../distance';
 import { goalOf } from '../../goal';
@@ -14,7 +16,12 @@ import type { Objective } from '../shape';
  * finding values no foe left hidden.
  */
 
-/** A win or a fall, against health (100 a body). */
+/**
+ * A body's health in the race is on a human's scale (`MAX_HEALTH`). A bigger body's points
+ * (`rules/size.ts`) count as a share of its own, or a huge beast's heals and hurts would weigh
+ * nearly twice what they mean; a smaller one's count point for point, never as a whole person.
+ */
+/** A win or a fall, against health (`MAX_HEALTH` a body). */
 const ENDED = 150;
 /** How much more a surviving mind minds its own hurt. */
 const SURVIVING_HURT = 2;
@@ -30,7 +37,10 @@ const isEnemy = (f: PlanFighter) => f.side === 'enemy';
 function healthOf(state: PlanState, enemy: boolean): number {
   return state.fighters
     .filter((f) => isEnemy(f) === enemy && f.shadowOf === undefined)
-    .reduce((sum, f) => sum + Math.max(0, f.health), 0);
+    .reduce(
+      (sum, f) => sum + (MAX_HEALTH * Math.max(0, f.health)) / Math.max(MAX_HEALTH, f.maxHealth),
+      0,
+    );
 }
 
 function pools(f: PlanFighter): number {
