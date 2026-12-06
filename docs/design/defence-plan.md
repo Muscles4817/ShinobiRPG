@@ -5,6 +5,11 @@ forced a cap on every hit. Part 2 is the principle we are moving to. Part 3 is t
 the Eight Gates as their test, Part 5 what the benches will hold, Part 6 the build order.
 Nothing here is binding until each slice lands.
 
+> **Partly superseded (planned, not built).** `docs/design/bodies-and-grades-plan.md` replaces outpacing past a gap
+> (3.4, "Pace": outpacing comes only from S, and below S speed is an edge, never a blitz) and the
+> bench targets for grade gaps (Part 5, "One grade up wins most fights"), which are to be re-set
+> from that plan's measurements. The rest of this document stands.
+
 ---
 
 ## Part 1: Today
@@ -106,8 +111,8 @@ What the attacker brings against committed defence, most of it already in the en
 - **Guard-breaks** (`break`) against a Brace.
 - **Traps** set where they must step.
 - **Changing up**, so the read fails.
-- **Pace.** An attacker far faster than the defender's avoid rating **outpaces** them: past a
-  gap (to be set, about twice), only a swap, a teleport or an S-rank defence escapes. Evasion
+- **Pace** (to be replaced by R1 of `docs/design/bodies-and-grades-plan.md`: outpacing only from S). An attacker far
+  faster than the defender's avoid rating **outpaces** them: past a gap (to be set, about twice), only a swap, a teleport or an S-rank defence escapes. Evasion
   alone cannot. This is what the deep Gates are.
 
 ### 3.5 Chakra's rhythm
@@ -237,7 +242,8 @@ The lethality targets change shape, not intent:
   loses most fights, in more rounds than trading would take.
 - **A glass cannon dies to one clean hit** from a heavy hitter of their rank, and avoids most of
   them when it commits to evading.
-- **One grade up wins most fights; two grades up wins nearly all**, and quickly.
+- **One grade up wins most fights; two grades up wins nearly all**, and quickly. (To be re-set
+  from the measurements in `docs/design/bodies-and-grades-plan.md`, step 1 of its order of work.)
 - **The Gates**: Guy with the seventh gate open beats an equal jōnin who trades with him nearly
   always; one who turtles and stalls survives to see him collapse a real share of the time. Night
   Guy kills its target in every fight short of an S-rank defence.
