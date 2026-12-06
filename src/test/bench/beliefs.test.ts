@@ -143,6 +143,10 @@ function rateOf(lines: readonly Said[]): Rate {
 
 const share = ({ right, said }: Rate) => (said === 0 ? 1 : right / said);
 
+/** Calibrating six archetypes over two seeds; the whole cast's report takes far longer. */
+const CALIBRATE_MS = benchTimeout(120_000);
+const CAST_REPORT_MS = benchTimeout(900_000);
+
 describe('what a mind is sure of is true', () => {
   it(
     'is right when sure, and mostly right when fairly sure',
@@ -158,7 +162,7 @@ describe('what a mind is sure of is true', () => {
         share(rateOf(lines.filter((l) => l.sureness === 'fairly sure'))),
       ).toBeGreaterThanOrEqual(0.9);
     },
-    benchTimeout(120_000),
+    CALIBRATE_MS,
   );
 
   it.runIf(import.meta.env.VITE_BENCH_REPORT === 'true')(
@@ -171,6 +175,6 @@ describe('what a mind is sure of is true', () => {
         console.warn(`${group}: ${r.right}/${r.said} right (${(100 * share(r)).toFixed(1)}%)`);
       }
     },
-    benchTimeout(900_000),
+    CAST_REPORT_MS,
   );
 });

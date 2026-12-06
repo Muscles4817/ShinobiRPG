@@ -65,6 +65,11 @@ function roundOf(all: PlanFighter[], number = 1): Round {
   return { number, fighters: all, range: 'mid', story: [], seen: {}, intents: {} };
 }
 
+function fightOf(all: PlanFighter[], range: PlanState['range']): PlanState {
+  const fight = { phase: 'fight', round: 1, bout: 1, exchange: 0, range } as const;
+  return { ...fight, fighters: all, seen: {}, intents: {}, story: [], result: null, canFlee: true };
+}
+
 /** Nothing comes up: no search finds, no trace, no dodge. */
 const never: Rng = { ...createRng(1), chance: () => false };
 const who = (r: { readonly fighters: readonly PlanFighter[] }, id: string) =>
@@ -86,19 +91,7 @@ describe('closing in on a hider', () => {
   });
 
   it('an attack from hiding leaves a trail', () => {
-    const state: PlanState = {
-      phase: 'fight',
-      round: 1,
-      bout: 1,
-      exchange: 0,
-      fighters: fighters(),
-      range: 'mid',
-      seen: {},
-      intents: {},
-      story: [],
-      result: null,
-      canFlee: true,
-    };
+    const state = fightOf(fighters(), 'mid');
     const after = resolveExchange(state, never);
     // Two glimpses: the hero, seeing no one, searched and missed; the foe struck from hiding.
     expect(who(after, 'foe').hidden).toBe(true);
@@ -135,19 +128,7 @@ describe('a hider felled by their own attack', () => {
       loadout: { close: plainSlots(['strike']), mid: [], far: [] },
     };
     const waiting: PlanFighter = { ...foe!, committed: 'counter' };
-    const state: PlanState = {
-      phase: 'fight',
-      round: 1,
-      bout: 1,
-      exchange: 0,
-      fighters: [striker, waiting],
-      range: 'close',
-      seen: {},
-      intents: {},
-      story: [],
-      result: null,
-      canFlee: true,
-    };
+    const state = fightOf([striker, waiting], 'close');
     // Every read comes clean and every trace finds its mark.
     const sure: Rng = { ...createRng(1), next: () => 0, chance: () => true };
     const after = resolveExchange(state, sure);

@@ -1,4 +1,5 @@
 import { CAST_IDS, type CastId } from './matrixCast';
+import { benchTimeout } from './minds';
 import { bout } from './planner';
 
 /**
@@ -70,6 +71,6 @@ describe('foes who think ahead', () => {
         ].join('\n'),
       );
     },
-    3_600_000,
+    benchTimeout(3_600_000),
   );
 });

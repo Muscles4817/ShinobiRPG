@@ -1,3 +1,5 @@
+import { MAX_HEALTH } from '@/systems/vitals';
+
 import { maxBreath } from '../../../../rules/breath';
 import { bandOf } from '../../distance';
 import { goalOf } from '../../goal';
@@ -7,7 +9,7 @@ import type { Objective } from '../shape';
 /**
  * What an outcome is worth to the mind planning (`docs/design/combat-ai-plan.md` Parts 6–7): the
  * race (health dealt to the other side against health taken, a win or a fall weighed heavily),
- * each body's health read as a share of its own, as the objective it holds weighs it. The objective never names a move; it only says what an
+ * as the objective it holds weighs it. The objective never names a move; it only says what an
  * outcome is worth, and the search finds the moves. Surviving minds their own hurt more;
  * recovering values chakra and breath come back (the experiment that found a dry caster does
  * better to gather, `prototypes/objectives/RESULTS.md`); keeping distance values ending at home;
@@ -15,12 +17,11 @@ import type { Objective } from '../shape';
  */
 
 /**
- * A human body's whole health in the race. A bigger body's points (`rules/size.ts`) count as a
- * share of its own, or a huge beast's heals and hurts would weigh nearly twice what they mean;
- * a smaller one's count point for point, never as a whole person.
+ * A body's health in the race is on a human's scale (`MAX_HEALTH`). A bigger body's points
+ * (`rules/size.ts`) count as a share of its own, or a huge beast's heals and hurts would weigh
+ * nearly twice what they mean; a smaller one's count point for point, never as a whole person.
  */
-const BODY = 100;
-/** A win or a fall, against health (100 a body). */
+/** A win or a fall, against health (`MAX_HEALTH` a body). */
 const ENDED = 150;
 /** How much more a surviving mind minds its own hurt. */
 const SURVIVING_HURT = 2;
@@ -36,7 +37,10 @@ const isEnemy = (f: PlanFighter) => f.side === 'enemy';
 function healthOf(state: PlanState, enemy: boolean): number {
   return state.fighters
     .filter((f) => isEnemy(f) === enemy && f.shadowOf === undefined)
-    .reduce((sum, f) => sum + (BODY * Math.max(0, f.health)) / Math.max(BODY, f.maxHealth), 0);
+    .reduce(
+      (sum, f) => sum + (MAX_HEALTH * Math.max(0, f.health)) / Math.max(MAX_HEALTH, f.maxHealth),
+      0,
+    );
 }
 
 function pools(f: PlanFighter): number {
