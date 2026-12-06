@@ -104,7 +104,7 @@ export const LANTERN_FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'shimenawa-rope-across-the-path',
@@ -132,7 +132,7 @@ export const LANTERN_FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'gatehouse-seal',

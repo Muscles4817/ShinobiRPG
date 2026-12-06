@@ -19,7 +19,7 @@ export const COMBO_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'D',
     difficulty: 55,
     combo: { partnerTechniqueId: 'anvil-fall' },
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'anvil-fall',

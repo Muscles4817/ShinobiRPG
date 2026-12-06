@@ -76,6 +76,6 @@ export const SEALED_ARCHIVE: readonly TechniqueDef[] = [
     chakraCost: 19,
     rank: 'A',
     difficulty: 135,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['threads'] },
   },
 ];

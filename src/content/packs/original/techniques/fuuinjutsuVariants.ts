@@ -15,7 +15,7 @@ export const FUUINJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 5,
     rank: 'E',
     difficulty: 30,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['burst'] },
   },
   {
     id: 'tag-volley',
