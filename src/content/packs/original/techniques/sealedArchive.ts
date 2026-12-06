@@ -18,6 +18,7 @@ export const SEALED_ARCHIVE: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'lamp-black-hammer',
@@ -31,6 +32,7 @@ export const SEALED_ARCHIVE: readonly TechniqueDef[] = [
     chakraCost: 19,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'street-of-shut-doors',
@@ -45,6 +47,7 @@ export const SEALED_ARCHIVE: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'tile-splitting-cut',
@@ -73,5 +76,6 @@ export const SEALED_ARCHIVE: readonly TechniqueDef[] = [
     chakraCost: 19,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['thrown'] },
   },
 ];

@@ -25,6 +25,7 @@ export const WIND_ARTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'fan-wall',
@@ -50,6 +51,7 @@ export const WIND_ARTS: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'cutting-whirlwind',
@@ -63,6 +65,7 @@ export const WIND_ARTS: readonly TechniqueDef[] = [
     chakraCost: 26,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'desert-gale',
@@ -92,6 +95,7 @@ export const WIND_ARTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
 ];
 

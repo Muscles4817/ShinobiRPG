@@ -12,6 +12,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 4,
     rank: 'E',
     difficulty: 30,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'uzumaki-combo',
@@ -44,6 +45,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'all-directions-shuriken',
@@ -121,6 +123,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 24,
     rank: 'A',
     difficulty: 145,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'food-cart-destroyer',
@@ -135,6 +138,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 17,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'clone-spinning-heel-drop',
@@ -150,6 +154,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'toad-oil-flame-bullet',
@@ -164,5 +169,6 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'B',
     difficulty: 115,
+    tags: { delivery: ['thrown'] },
   },
 ];

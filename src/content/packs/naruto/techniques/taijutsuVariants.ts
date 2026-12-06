@@ -18,6 +18,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 2,
     rank: 'E',
     difficulty: 25,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'spinning-backfist',
@@ -30,6 +31,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 5,
     rank: 'D',
     difficulty: 50,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'knee-hook-pull',
@@ -45,6 +47,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'hip-throw',
@@ -60,6 +63,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['grapple'] },
   },
   {
     id: 'whirlwind-kick',
@@ -72,6 +76,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'pressure-point-strike',
@@ -104,6 +109,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'hundred-fist-barrage',
@@ -121,6 +127,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'ground-breaker-throw',
@@ -137,5 +144,6 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['grapple'] },
   },
 ];

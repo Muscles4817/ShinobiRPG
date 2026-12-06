@@ -25,6 +25,7 @@ export const SUNA_DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 25,
     rank: 'B',
     difficulty: 100,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'sand-coffin',
@@ -76,6 +77,7 @@ export const SUNA_DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 90,
     rank: 'S',
     difficulty: 180,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'gold-dust-wave',
@@ -87,6 +89,7 @@ export const SUNA_DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 60,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'gold-dust-grip',
@@ -98,6 +101,7 @@ export const SUNA_DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 40,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'gold-dust-hammer',
@@ -109,6 +113,7 @@ export const SUNA_DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 30,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'iron-sand-drizzle',
@@ -120,6 +125,7 @@ export const SUNA_DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 80,
     rank: 'S',
     difficulty: 180,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'iron-sand-spikes',
@@ -131,6 +137,7 @@ export const SUNA_DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 35,
     rank: 'A',
     difficulty: 130,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'iron-sand-assault',

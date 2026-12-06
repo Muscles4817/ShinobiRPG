@@ -18,6 +18,7 @@ export const TAILED_ARTS: readonly TechniqueDef[] = [
     chakraCost: 24,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'lava-globs',
@@ -33,6 +34,7 @@ export const TAILED_ARTS: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'boil-skilled-mist',
@@ -59,6 +61,7 @@ export const TAILED_ARTS: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'bubble-cage',
@@ -87,5 +90,6 @@ export const TAILED_ARTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['thrown'] },
   },
 ];

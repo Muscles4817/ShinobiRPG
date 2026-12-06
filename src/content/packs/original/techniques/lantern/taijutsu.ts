@@ -62,6 +62,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     rank: 'D',
     difficulty: 55,
     school: 'Lantern Wind',
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'hot-poker-jab',
@@ -79,6 +80,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     rank: 'D',
     difficulty: 55,
     moulded: true,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'wing-dust-tap',
@@ -93,6 +95,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     rank: 'D',
     difficulty: 55,
     school: 'Moth Needle',
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'bolt-shot-shoulder',
@@ -109,6 +112,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 80,
     school: 'Iron Gate',
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'bucket-line-flurry',
@@ -139,6 +143,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 80,
     school: 'Moth Needle',
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'gutter-sweep',
@@ -154,6 +159,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 80,
     school: 'Lantern Wind',
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'kite-tail-kick',
@@ -171,6 +177,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 80,
     moulded: true,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'ox-cart-shoulder',
@@ -186,6 +193,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'slack-line',

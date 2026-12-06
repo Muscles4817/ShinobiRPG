@@ -21,6 +21,7 @@ export const KONAN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'dance-of-the-shikigami',
@@ -45,6 +46,7 @@ export const KONAN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'paper-person-of-god',
@@ -58,6 +60,7 @@ export const KONAN_ARTS: readonly TechniqueDef[] = [
     difficulty: 190,
     oncePerFight: true,
     afterCost: { kind: 'exhaustion', days: 3 },
+    tags: { delivery: ['thrown'] },
   },
 ];
 

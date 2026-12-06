@@ -53,6 +53,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'toad-mouth-bind',
@@ -68,6 +69,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 24,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'needle-jizo',
@@ -92,6 +94,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'B',
     difficulty: 100,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'sage-art-frog-kumite',
@@ -107,6 +110,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'sage-art-hair-needle-senbon',
@@ -119,6 +123,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'sage-art-big-ball-rasengan',
@@ -134,6 +139,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 26,
     rank: 'S',
     difficulty: 170,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'sage-art-goemon',
@@ -151,6 +157,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 30,
     rank: 'S',
     difficulty: 175,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'sage-art-gamarinsho',
@@ -169,6 +176,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'S',
     difficulty: 175,
     oncePerFight: true,
+    tags: { delivery: ['sound'] },
   },
 ];
 

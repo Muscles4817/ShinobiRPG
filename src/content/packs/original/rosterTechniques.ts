@@ -38,5 +38,6 @@ export const ROSTER_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['thrown'] },
   },
 ];

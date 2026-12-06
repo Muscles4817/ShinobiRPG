@@ -27,6 +27,7 @@ export const JIROBO_ARTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'B',
     difficulty: 115,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'earth-mausoleum-dumpling',
@@ -42,6 +43,7 @@ export const JIROBO_ARTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'arhat-fist',

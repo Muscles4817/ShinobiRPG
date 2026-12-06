@@ -62,6 +62,7 @@ export const OROCHIMARU_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'wood-release-deep-forest',

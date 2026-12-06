@@ -24,6 +24,7 @@ export const FINISHERS: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'last-moth',
@@ -70,5 +71,6 @@ export const FINISHERS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'B',
     difficulty: 115,
+    tags: { delivery: ['strike'] },
   },
 ];

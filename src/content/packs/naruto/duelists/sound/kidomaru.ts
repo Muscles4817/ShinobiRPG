@@ -22,6 +22,7 @@ export const KIDOMARU_ARTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'spider-sticking-gold',
@@ -33,6 +34,7 @@ export const KIDOMARU_ARTS: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'spider-bow-fierce-rip',
@@ -46,6 +48,7 @@ export const KIDOMARU_ARTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'B',
     difficulty: 120,
+    tags: { delivery: ['thrown'] },
   },
 ];
 

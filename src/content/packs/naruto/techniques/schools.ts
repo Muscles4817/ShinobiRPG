@@ -35,6 +35,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'wind-blade-flurry',

@@ -19,6 +19,7 @@ export const LANTERN_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'E',
     difficulty: 30,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'doorway-double',
@@ -44,6 +45,7 @@ export const LANTERN_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'E',
     difficulty: 30,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'keyhole-draught',
@@ -58,6 +60,7 @@ export const LANTERN_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'E',
     difficulty: 30,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'sling-stone',
@@ -72,6 +75,7 @@ export const LANTERN_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'E',
     difficulty: 30,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'taper-flame',
@@ -84,6 +88,7 @@ export const LANTERN_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'E',
     difficulty: 30,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'cellar-hide',
@@ -120,6 +125,7 @@ export const LANTERN_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'haibara-grey-weather',

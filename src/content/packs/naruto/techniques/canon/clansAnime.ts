@@ -17,6 +17,7 @@ export const CANON_ANIME_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'mountain-crusher',
@@ -32,6 +33,7 @@ export const CANON_ANIME_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'tenketsu-needle',
@@ -102,6 +104,7 @@ export const CANON_ANIME_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     swarmCost: 40,
     rank: 'B',
     difficulty: 115,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'spindle-formation',
@@ -116,5 +119,6 @@ export const CANON_ANIME_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
 ];

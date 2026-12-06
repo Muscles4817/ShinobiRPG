@@ -69,6 +69,7 @@ export const ITACHI_ARTS: readonly TechniqueDef[] = [
     rank: 'S',
     difficulty: 185,
     oncePerFight: true,
+    tags: { delivery: ['thrown'] },
   },
 ];
 

@@ -11,6 +11,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'E',
     difficulty: 40,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'weapon-unsealing',
@@ -21,6 +22,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 5,
     rank: 'E',
     difficulty: 30,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'chakra-suppression-seal',
@@ -31,6 +33,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'explosive-tag-trap',
@@ -63,6 +66,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'paralysis-tag',
@@ -132,6 +136,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { control: 'C' },
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'mass-tag-detonation',
@@ -161,6 +166,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { control: 'C' },
     difficulty: 135,
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'four-symbols-seal',
@@ -176,6 +182,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { control: 'B' },
     difficulty: 140,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'reaper-death-seal',
@@ -192,5 +199,6 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     difficulty: 180,
     oncePerFight: true,
     afterCost: { kind: 'permanent', stat: 'chakraControl', amount: 2 },
+    tags: { delivery: ['thrown'] },
   },
 ];

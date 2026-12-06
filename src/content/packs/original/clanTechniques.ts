@@ -27,6 +27,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 85,
     clan: 'hibana',
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'guiding-light',
@@ -93,6 +94,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'E',
     difficulty: 35,
     clan: 'shimenawa',
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'sacred-rope-ward',
@@ -104,6 +106,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 90,
     clan: 'shimenawa',
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'hibana-kiln-heart',
@@ -119,6 +122,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     clan: 'hibana',
     oncePerFight: true,
     afterCost: { kind: 'exhaustion', days: 3 },
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'last-lantern',
@@ -136,5 +140,6 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     clan: 'tokaku',
     oncePerFight: true,
     afterCost: { kind: 'injury', stat: 'perception', amount: 3, days: 7 },
+    tags: { delivery: ['eye-contact'] },
   },
 ];

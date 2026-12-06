@@ -16,6 +16,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'leaf-coiling-wind',
@@ -27,6 +28,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'leaf-great-flash',
@@ -43,6 +45,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'leaf-gust',
@@ -57,6 +60,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'thousand-armed-murder',
@@ -72,6 +76,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 24,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'snake-clone',
@@ -85,6 +90,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'stone-needles',
@@ -99,6 +105,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'sensing-water-sphere',
@@ -124,6 +131,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'seasickness-fist',
@@ -138,6 +146,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'youth-full-power',
@@ -149,5 +158,6 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['strike'] },
   },
 ];

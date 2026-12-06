@@ -17,6 +17,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'frost-shackle',
@@ -32,6 +33,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'demonic-ice-mirrors',
@@ -47,6 +49,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'hydrification',
@@ -74,6 +77,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'five-feeding-sharks',
@@ -86,6 +90,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'shark-skin',
@@ -119,6 +124,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 24,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'needle-hair-barrage',
@@ -134,6 +140,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'needle-hair-guard',
@@ -160,6 +167,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'dance-of-the-larch',
@@ -223,5 +231,6 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['strike'] },
   },
 ];

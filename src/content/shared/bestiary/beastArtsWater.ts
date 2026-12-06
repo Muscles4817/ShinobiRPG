@@ -16,6 +16,7 @@ export const WATER_ARTS: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'C',
     difficulty: 70,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'toad-fog',
@@ -41,6 +42,7 @@ export const WATER_ARTS: readonly TechniqueDef[] = [
     chakraCost: 3,
     rank: 'E',
     difficulty: 30,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'coiling-crush',
@@ -54,6 +56,7 @@ export const WATER_ARTS: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'C',
     difficulty: 70,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'water-spit',
@@ -66,6 +69,7 @@ export const WATER_ARTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 50,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'tide-shell',
@@ -97,6 +101,7 @@ export const WATER_ARTS: readonly TechniqueDef[] = [
     chakraCost: 3,
     rank: 'E',
     difficulty: 30,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'gale-wings',
@@ -108,5 +113,6 @@ export const WATER_ARTS: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 50,
+    tags: { delivery: ['thrown'] },
   },
 ];

@@ -27,6 +27,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'D',
     difficulty: 50,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'dynamic-entry',
@@ -72,6 +73,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 3,
     rank: 'E',
     difficulty: 30,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'leaf-rising-wind',
@@ -87,6 +89,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'C',
     difficulty: 70,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'gate-of-opening',
@@ -134,6 +137,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'lion-combo',
@@ -147,6 +151,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'gate-of-life',
@@ -204,6 +209,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     difficulty: 135,
     oncePerFight: true,
     afterCost: { kind: 'hospital', days: 2 },
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'morning-peacock',
@@ -221,6 +227,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { minReserves: 14 },
     difficulty: 140,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'daytime-tiger',
@@ -240,5 +247,6 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     difficulty: 145,
     oncePerFight: true,
     afterCost: { kind: 'hospital', days: 4 },
+    tags: { delivery: ['strike'] },
   },
 ];

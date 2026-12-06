@@ -12,6 +12,7 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'great-lantern-flame',
@@ -23,6 +24,7 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'ghost-lantern-veil',
@@ -33,6 +35,7 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 70,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'forge-flash-cut',
@@ -55,5 +58,6 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 70,
+    tags: { delivery: ['thrown'] },
   },
 ];

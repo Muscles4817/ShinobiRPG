@@ -19,6 +19,7 @@ export const SHADOW_ARTS: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'pressure-damage',
@@ -31,6 +32,7 @@ export const SHADOW_ARTS: readonly TechniqueDef[] = [
     chakraCost: 26,
     rank: 'A',
     difficulty: 145,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'izanagi',
@@ -56,6 +58,7 @@ export const SHADOW_ARTS: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'super-beast-snakes',
@@ -67,6 +70,7 @@ export const SHADOW_ARTS: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'super-beast-bird',
@@ -95,6 +99,7 @@ export const SHADOW_ARTS: readonly TechniqueDef[] = [
     difficulty: 200,
     oncePerFight: true,
     afterCost: { kind: 'injury', stat: 'perception', amount: 3, days: 14 },
+    tags: { delivery: ['eye-contact'] },
   },
   {
     id: 'madara-susanoo',
@@ -119,5 +124,6 @@ export const SHADOW_ARTS: readonly TechniqueDef[] = [
     chakraCost: 30,
     rank: 'S',
     difficulty: 195,
+    tags: { delivery: ['thrown'] },
   },
 ];

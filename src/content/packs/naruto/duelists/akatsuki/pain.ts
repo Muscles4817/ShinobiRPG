@@ -151,6 +151,7 @@ export const PAIN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'asura-attack',
@@ -162,6 +163,7 @@ export const PAIN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'soul-removal',
@@ -175,6 +177,7 @@ export const PAIN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'S',
     difficulty: 170,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'absorption-seal',
@@ -186,6 +189,7 @@ export const PAIN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['strike'] },
   },
 ];
 

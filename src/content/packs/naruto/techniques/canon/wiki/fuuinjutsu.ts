@@ -28,6 +28,7 @@ export const WIKI_FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'chakra-draining-seal',
@@ -39,6 +40,7 @@ export const WIKI_FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'fire-sealing-method',
@@ -73,6 +75,7 @@ export const WIKI_FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'tiger-vision-bullet',
@@ -88,6 +91,7 @@ export const WIKI_FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'self-cursing-seal',
@@ -100,6 +104,7 @@ export const WIKI_FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'hobi',

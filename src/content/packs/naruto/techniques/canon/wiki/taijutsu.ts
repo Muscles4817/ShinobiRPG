@@ -23,6 +23,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     moulded: true,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'erupting-strong-foot',
@@ -40,6 +41,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     moulded: true,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'broadaxe',
@@ -52,6 +54,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'bug-bite-kick',
@@ -63,6 +66,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'cat-claw',
@@ -78,6 +82,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'disturbance-taijutsu',
@@ -92,6 +97,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'early-sacrifice',
@@ -121,6 +127,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     clan: 'hyuga',
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'flying-claw',
@@ -132,6 +139,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'frog-strike',
@@ -144,6 +152,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'horn-breaking',
@@ -160,6 +169,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['charge'] },
   },
   {
     id: 'leaping-bullet-shell-tower',
@@ -176,6 +186,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'naruto-region-combo',
@@ -221,6 +232,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     moulded: true,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'strong-fist',
@@ -236,5 +248,6 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['strike'] },
   },
 ];

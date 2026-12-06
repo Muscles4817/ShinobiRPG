@@ -27,6 +27,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'E',
     difficulty: 30,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'ebbing-will',
@@ -38,6 +39,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'moth-in-the-ear',
@@ -51,6 +53,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['sound'] },
   },
   {
     id: 'tokaku-mourners-murmur',
@@ -63,6 +66,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     rank: 'D',
     difficulty: 55,
     clan: 'tokaku',
+    tags: { delivery: ['sound'] },
   },
   {
     id: 'empty-doorway',
@@ -102,6 +106,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'lantern-that-follows',
@@ -115,6 +120,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'cold-hearth-dream',
@@ -129,6 +135,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'ferry-fog',
@@ -158,6 +165,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     clan: 'tokaku',
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'bell-that-never-stops',
@@ -172,6 +180,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['sound'] },
   },
   {
     id: 'tokaku-returning-night',

@@ -52,6 +52,7 @@ export const PUPPET_ARTS: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'hidden-blades',

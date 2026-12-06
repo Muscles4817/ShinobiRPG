@@ -11,6 +11,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'E',
     difficulty: 40,
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'smoke-tag',
@@ -32,6 +33,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'snare-ward',
@@ -55,6 +57,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'C',
     difficulty: 90,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'kiln-mine',
@@ -65,6 +68,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'ink-chain-seal',
@@ -79,6 +83,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'paper-lantern-cage',
@@ -93,6 +98,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 17,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'buried-lantern',
@@ -106,6 +112,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'stitch-seal',
@@ -129,6 +136,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'great-ash-mandala',
@@ -161,6 +169,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     difficulty: 180,
     oncePerFight: true,
     afterCost: { kind: 'injury', stat: 'chakraControl', amount: 3, days: 7 },
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'sticking-tag',
@@ -171,6 +180,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 5,
     rank: 'E',
     difficulty: 30,
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'leech-tag',
@@ -181,6 +191,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'long-rope-binding',
@@ -195,6 +206,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'blast-ring',

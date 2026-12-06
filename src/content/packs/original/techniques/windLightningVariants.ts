@@ -34,6 +34,7 @@ export const WIND_LIGHTNING_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'sickle-gale',
@@ -50,6 +51,7 @@ export const WIND_LIGHTNING_VARIANTS: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { nature: 'wind' },
     difficulty: 115,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'twin-cyclone',
@@ -64,6 +66,7 @@ export const WIND_LIGHTNING_VARIANTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'wind', control: 'B' },
     difficulty: 145,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'spark-snare',
@@ -80,6 +83,7 @@ export const WIND_LIGHTNING_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'storm-lance',
@@ -95,6 +99,7 @@ export const WIND_LIGHTNING_VARIANTS: readonly TechniqueDef[] = [
     rank: 'C',
     needs: { control: 'D' },
     difficulty: 85,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'forked-lightning',
@@ -111,6 +116,7 @@ export const WIND_LIGHTNING_VARIANTS: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { nature: 'lightning' },
     difficulty: 115,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'sky-splitter',

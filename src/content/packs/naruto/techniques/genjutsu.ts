@@ -21,6 +21,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'E',
     difficulty: 45,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'false-surroundings',
@@ -57,6 +58,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'tree-binding',
@@ -70,6 +72,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'phantom-sound-chains',
@@ -83,6 +86,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['sound'] },
   },
   {
     id: 'mist-servant',
@@ -96,6 +100,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'flower-petal-escape',
@@ -135,6 +140,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 19,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'tree-binding-death',
@@ -148,6 +154,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 115,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'mirror-heaven-earth',
@@ -162,6 +169,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { control: 'B' },
     difficulty: 135,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'shackling-stakes',
@@ -175,6 +183,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'toad-confrontation-chant',
@@ -193,5 +202,6 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     difficulty: 170,
     oncePerFight: true,
     afterCost: { kind: 'exhaustion', days: 3 },
+    tags: { delivery: ['senses'] },
   },
 ];

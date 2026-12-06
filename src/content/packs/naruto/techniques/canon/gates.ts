@@ -16,6 +16,7 @@ export const CANON_GATES: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'adamantine-strength-whirlwind',
@@ -46,6 +47,7 @@ export const CANON_GATES: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 115,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'gate-of-limit',
@@ -126,6 +128,7 @@ export const CANON_GATES: readonly TechniqueDef[] = [
     difficulty: 145,
     oncePerFight: true,
     afterCost: { kind: 'injury', stat: 'strength', amount: 2, days: 4 },
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'eight-gates-released',
@@ -165,5 +168,6 @@ export const CANON_GATES: readonly TechniqueDef[] = [
     difficulty: 180,
     oncePerFight: true,
     afterCost: { kind: 'hospital', days: 14 },
+    tags: { delivery: ['strike'] },
   },
 ];

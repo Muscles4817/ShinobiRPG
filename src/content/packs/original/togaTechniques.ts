@@ -16,6 +16,7 @@ export const TOGA_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'E',
     difficulty: 30,
     clan: 'toga',
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'toga-scale-blind',
@@ -28,6 +29,7 @@ export const TOGA_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'D',
     difficulty: 45,
     clan: 'toga',
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'toga-moth-veil',
@@ -55,5 +57,6 @@ export const TOGA_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 70,
     clan: 'toga',
+    tags: { delivery: ['thrown'] },
   },
 ];

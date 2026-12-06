@@ -48,6 +48,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'catch-and-turn',
@@ -88,6 +89,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['grapple'] },
   },
   {
     id: 'gatepost-guard',
@@ -115,6 +117,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'nerve-point-tap',
@@ -131,6 +134,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'waterwheel-kick',
@@ -146,6 +150,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'festival-drum',

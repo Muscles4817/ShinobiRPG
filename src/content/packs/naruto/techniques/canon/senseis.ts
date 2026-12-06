@@ -15,6 +15,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'D',
     difficulty: 50,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'hidden-shadow-snake-hands',
@@ -44,6 +45,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     difficulty: 140,
     oncePerFight: true,
     afterCost: { kind: 'hospital', days: 5 },
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'leaf-drop',
@@ -94,6 +96,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'sealed-binding-formation',
@@ -107,6 +110,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'dust-cloud',
@@ -123,6 +127,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'many-snake-hands',

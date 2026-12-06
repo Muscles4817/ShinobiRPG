@@ -12,6 +12,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'E',
     difficulty: 40,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'substitution-jutsu',
@@ -47,6 +48,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'hidden-mist',
@@ -116,6 +118,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     rank: 'C',
     needs: { control: 'D' },
     difficulty: 90,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'earth-flow-wall',
@@ -163,6 +166,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { nature: 'lightning' },
     difficulty: 105,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'water-prison',
@@ -178,6 +182,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     rank: 'C',
     needs: { nature: 'water', control: 'D' },
     difficulty: 85,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'multiple-shadow-clone',
@@ -228,6 +233,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { nature: 'water' },
     difficulty: 115,
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'great-fire-annihilation',
@@ -243,5 +249,6 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     difficulty: 120,
     oncePerFight: true,
     afterCost: { kind: 'exhaustion', days: 2 },
+    tags: { delivery: ['thrown'] },
   },
 ];

@@ -16,6 +16,7 @@ export const DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 25,
     rank: 'B',
     difficulty: 100,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'dust-iron-maul',
@@ -40,6 +41,7 @@ export const DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 35,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'dust-gold-tide',
@@ -51,6 +53,7 @@ export const DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 55,
     rank: 'A',
     difficulty: 130,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'dust-glass-shards',
@@ -62,6 +65,7 @@ export const DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 20,
     rank: 'B',
     difficulty: 100,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'dust-glass-squall',

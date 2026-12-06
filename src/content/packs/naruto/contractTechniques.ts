@@ -88,6 +88,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 3,
     rank: 'E',
     difficulty: 20,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'toad-jitte-strike',
@@ -98,6 +99,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 4,
     rank: 'C',
     difficulty: 60,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'toad-water-gun',
@@ -109,6 +111,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'A',
     difficulty: 120,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'toad-twin-blades',
@@ -119,6 +122,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 4,
     rank: 'B',
     difficulty: 90,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'ninken-hold',
@@ -132,6 +136,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 4,
     rank: 'D',
     difficulty: 45,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'summoning-great-snake',
@@ -154,6 +159,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 3,
     rank: 'D',
     difficulty: 40,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'snake-coil',
@@ -167,5 +173,6 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 4,
     rank: 'D',
     difficulty: 45,
+    tags: { delivery: ['strike'] },
   },
 ];

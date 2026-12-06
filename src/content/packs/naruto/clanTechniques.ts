@@ -29,6 +29,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'E',
     difficulty: 30,
     clan: 'hyuga',
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'sixty-four-palms',
@@ -81,6 +82,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 70,
     clan: 'nara',
+    tags: { delivery: ['along-ground'] },
   },
   {
     id: 'partial-expansion',
@@ -93,6 +95,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'E',
     difficulty: 40,
     clan: 'akimichi',
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'human-bullet-tank',
@@ -112,6 +115,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'D',
     difficulty: 60,
     clan: 'akimichi',
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'mind-body-switch',
@@ -123,6 +127,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'E',
     difficulty: 40,
     clan: 'yamanaka',
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'mind-destruction',
@@ -134,5 +139,6 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     clan: 'yamanaka',
+    tags: { delivery: ['senses'] },
   },
 ];

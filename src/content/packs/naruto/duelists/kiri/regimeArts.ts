@@ -21,6 +21,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'coral-palm',
@@ -37,6 +38,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'three-tails-mirage',
@@ -77,6 +79,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'three-tails-cloak',
@@ -124,6 +127,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'fog-lure',
@@ -150,6 +154,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'register-brand',
@@ -162,6 +167,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'weighted-net-cast',
@@ -172,6 +178,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'jellyfish-senbon',
@@ -236,6 +243,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'salt-kiln-edge',

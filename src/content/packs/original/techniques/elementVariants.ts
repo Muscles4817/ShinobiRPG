@@ -21,6 +21,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'hearth-wall',
@@ -50,6 +51,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { nature: 'fire' },
     difficulty: 115,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'festival-pyre',
@@ -84,6 +86,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'rain-needles',
@@ -98,6 +101,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     rank: 'C',
     needs: { control: 'D' },
     difficulty: 85,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'millrace-prison',
@@ -114,6 +118,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { nature: 'water', control: 'C' },
     difficulty: 115,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'floodgate-surge',
@@ -130,6 +135,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'water' },
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'stone-knuckle',
@@ -159,6 +165,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'kiln-quake',
@@ -175,5 +182,6 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'earth' },
     difficulty: 140,
+    tags: { delivery: ['from-ground'] },
   },
 ];

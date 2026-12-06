@@ -44,6 +44,7 @@ export const SENJU_ARTS: readonly TechniqueDef[] = [
     rank: 'S',
     difficulty: 200,
     oncePerFight: true,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'wood-dragon',
@@ -59,6 +60,7 @@ export const SENJU_ARTS: readonly TechniqueDef[] = [
     chakraCost: 30,
     rank: 'S',
     difficulty: 185,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'wood-golem',
@@ -74,6 +76,7 @@ export const SENJU_ARTS: readonly TechniqueDef[] = [
     chakraCost: 30,
     rank: 'S',
     difficulty: 180,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'flowering-tree-world',
@@ -124,6 +127,7 @@ export const SENJU_ARTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'wood-spikes',
@@ -135,6 +139,7 @@ export const SENJU_ARTS: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'A',
     difficulty: 125,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'water-shockwave',
@@ -148,5 +153,6 @@ export const SENJU_ARTS: readonly TechniqueDef[] = [
     chakraCost: 26,
     rank: 'S',
     difficulty: 175,
+    tags: { delivery: ['breath'] },
   },
 ];

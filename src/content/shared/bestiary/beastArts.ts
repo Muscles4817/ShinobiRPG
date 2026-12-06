@@ -40,6 +40,7 @@ const WOODS_AND_MOUNTAIN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 3,
     rank: 'E',
     difficulty: 30,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'burning-charge',
@@ -56,6 +57,7 @@ const WOODS_AND_MOUNTAIN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 70,
+    tags: { delivery: ['charge'] },
   },
   {
     id: 'mountains-weight',
@@ -88,6 +90,7 @@ const WOODS_AND_MOUNTAIN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 100,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'moss-mend',
@@ -111,6 +114,7 @@ const WOODS_AND_MOUNTAIN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 70,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'stone-horn',
@@ -126,6 +130,7 @@ const WOODS_AND_MOUNTAIN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'C',
     difficulty: 70,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'owl-stare',
@@ -136,6 +141,7 @@ const WOODS_AND_MOUNTAIN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 100,
+    tags: { delivery: ['eye-contact'] },
   },
   {
     id: 'hollow-hoot',
@@ -146,6 +152,7 @@ const WOODS_AND_MOUNTAIN_ARTS: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 100,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'silent-wing',
@@ -174,6 +181,7 @@ const DESERT_ARTS: readonly TechniqueDef[] = [
     chakraCost: 4,
     rank: 'C',
     difficulty: 70,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'sand-dive',
@@ -197,6 +205,7 @@ const DESERT_ARTS: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 70,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'shell-slam',
@@ -208,6 +217,7 @@ const DESERT_ARTS: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'B',
     difficulty: 90,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'sand-breath',
@@ -240,6 +250,7 @@ const SWARM_ARTS: readonly TechniqueDef[] = [
     swarmCost: 12,
     rank: 'D',
     difficulty: 45,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'moth-glow',
@@ -253,6 +264,7 @@ const SWARM_ARTS: readonly TechniqueDef[] = [
     chakraCost: 5,
     rank: 'D',
     difficulty: 45,
+    tags: { delivery: ['senses'] },
   },
 ];
 

@@ -36,6 +36,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     rank: 'D',
     difficulty: 55,
     clan: 'hibana',
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'winnowing-cuts',
@@ -49,6 +50,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'bathhouse-steam',
@@ -108,6 +110,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 80,
     clan: 'haibara',
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'toga-cocoon-wrap',
@@ -121,6 +124,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 80,
     clan: 'toga',
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'crackling-coat',
@@ -206,6 +210,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['charge'] },
   },
   {
     id: 'kiln-draught',
@@ -222,6 +227,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'lamp-gap-flicker',
@@ -236,5 +242,6 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
 ];

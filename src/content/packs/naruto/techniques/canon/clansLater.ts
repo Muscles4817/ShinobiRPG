@@ -15,6 +15,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'three-headed-wolf',
@@ -49,6 +50,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'B',
     difficulty: 115,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'insect-jamming',
@@ -76,6 +78,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'insect-sphere',
@@ -91,6 +94,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     swarmCost: 30,
     rank: 'B',
     difficulty: 115,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'shadow-clutch',
@@ -106,6 +110,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['along-ground'] },
   },
   {
     id: 'shadow-gathering',
@@ -132,6 +137,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['along-ground'] },
   },
   {
     id: 'shadow-sewing',
@@ -147,6 +153,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['along-ground'] },
   },
   {
     id: 'super-open-hand-slap',
@@ -178,5 +185,6 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['senses'] },
   },
 ];

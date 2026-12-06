@@ -16,6 +16,7 @@ export const CLAN_TECHNIQUES_LATER: readonly TechniqueDef[] = [
     rank: 'E',
     difficulty: 30,
     clan: 'aburame',
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'insect-jar',
@@ -28,6 +29,7 @@ export const CLAN_TECHNIQUES_LATER: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 70,
     clan: 'aburame',
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'fang-over-fang',
@@ -39,6 +41,7 @@ export const CLAN_TECHNIQUES_LATER: readonly TechniqueDef[] = [
     rank: 'E',
     difficulty: 40,
     clan: 'inuzuka',
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'passing-fang',
@@ -50,6 +53,7 @@ export const CLAN_TECHNIQUES_LATER: readonly TechniqueDef[] = [
     rank: 'D',
     difficulty: 60,
     clan: 'inuzuka',
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'uzumaki-chains',
@@ -62,6 +66,7 @@ export const CLAN_TECHNIQUES_LATER: readonly TechniqueDef[] = [
     rank: 'E',
     difficulty: 40,
     clan: 'uzumaki',
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'adamantine-chains',
@@ -77,6 +82,7 @@ export const CLAN_TECHNIQUES_LATER: readonly TechniqueDef[] = [
     rank: 'A',
     difficulty: 135,
     clan: 'uzumaki',
+    tags: { delivery: ['threads'] },
   },
   {
     id: 'amaterasu',
@@ -92,6 +98,7 @@ export const CLAN_TECHNIQUES_LATER: readonly TechniqueDef[] = [
     clan: 'uchiha',
     oncePerFight: true,
     afterCost: { kind: 'injury', stat: 'perception', amount: 3, days: 7 },
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'air-palm',
@@ -109,6 +116,7 @@ export const CLAN_TECHNIQUES_LATER: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'eight-trigrams-rotation',
@@ -139,5 +147,6 @@ export const CLAN_TECHNIQUES_LATER: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 120,
+    tags: { delivery: ['strike'] },
   },
 ];

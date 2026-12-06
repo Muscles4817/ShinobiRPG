@@ -19,6 +19,7 @@ export const STONE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 45,
     rank: 'S',
     difficulty: 190,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'lightened-boulder',
@@ -54,6 +55,7 @@ export const STONE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'quicklime-congealing',
@@ -69,6 +71,7 @@ export const STONE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'earth-golem',
@@ -118,6 +121,7 @@ export const STONE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'A',
     difficulty: 130,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'scorching-stream-rock',
@@ -133,6 +137,7 @@ export const STONE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'steam-armour',

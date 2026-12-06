@@ -16,6 +16,7 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 100,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'lightning-blade',
@@ -75,6 +76,7 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 70,
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'flying-swallow',
@@ -88,6 +90,7 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'snake-binding-seal',
@@ -98,6 +101,7 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 70,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'lightning-hound',
@@ -116,6 +120,7 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'C',
     needs: { nature: 'lightning' },
     difficulty: 85,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'lightning-clone',
@@ -146,6 +151,7 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'verdant-mountain-gale',
@@ -159,5 +165,6 @@ export const SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 15,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
 ];

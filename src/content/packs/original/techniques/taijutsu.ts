@@ -11,6 +11,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 3,
     rank: 'E',
     difficulty: 20,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'gale-heel',
@@ -23,6 +24,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 5,
     rank: 'E',
     difficulty: 40,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'temple-bell-palm',
@@ -46,6 +48,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'C',
     difficulty: 70,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'kindled-pulse',
@@ -80,6 +83,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'bellows-fist',
@@ -93,6 +97,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'ash-whirlwind',
@@ -104,6 +109,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'kiln-door-kick',
@@ -115,6 +121,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'night-watch-flurry',
@@ -129,6 +136,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'banked-coals',
@@ -164,6 +172,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'every-lantern-lit',
@@ -186,6 +195,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     difficulty: 175,
     oncePerFight: true,
     afterCost: { kind: 'hospital', days: 3 },
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'post-sweep',
@@ -199,6 +209,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 3,
     rank: 'E',
     difficulty: 25,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'ferrymans-shove',
@@ -212,6 +223,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 3,
     rank: 'E',
     difficulty: 25,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'shoulder-throw',
@@ -227,6 +239,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['grapple'] },
   },
   {
     id: 'watchmans-rush',
@@ -241,6 +254,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['charge'] },
   },
   {
     id: 'arm-lock',
@@ -254,5 +268,6 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'C',
     difficulty: 75,
+    tags: { delivery: ['strike'] },
   },
 ];

@@ -61,6 +61,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 2,
     rank: 'E',
     difficulty: 20,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'ember-spit',
@@ -73,6 +74,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 3,
     rank: 'E',
     difficulty: 20,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'coal-crush',
@@ -83,6 +85,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 4,
     rank: 'D',
     difficulty: 40,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'kiln-breath',
@@ -94,6 +97,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'B',
     difficulty: 100,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'kiln-calm',

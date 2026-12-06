@@ -46,6 +46,7 @@ export const TAYUYA_ARTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'A',
     difficulty: 135,
+    tags: { delivery: ['sound'] },
   },
   {
     id: 'doki-spirit-eating',
@@ -58,6 +59,7 @@ export const TAYUYA_ARTS: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'doki-crushing-blow',

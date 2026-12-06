@@ -17,5 +17,6 @@ export const WIKI_GENJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['senses'] },
   },
 ];

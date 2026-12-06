@@ -19,6 +19,7 @@ export const WIKI_NINJUTSU7: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'bubbles-technique',
@@ -72,6 +73,7 @@ export const WIKI_NINJUTSU7: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'great-exploding-water-colliding-wave',
@@ -88,6 +90,7 @@ export const WIKI_NINJUTSU7: readonly TechniqueDef[] = [
     rank: 'S',
     difficulty: 175,
     oncePerFight: true,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'great-shark-bullet',
@@ -105,6 +108,7 @@ export const WIKI_NINJUTSU7: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'heavenly-weeping',
@@ -119,6 +123,7 @@ export const WIKI_NINJUTSU7: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'tate-eboshi',
@@ -138,6 +143,7 @@ export const WIKI_NINJUTSU7: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     clan: 'hozuki',
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'tearing-torrent',
@@ -152,6 +158,7 @@ export const WIKI_NINJUTSU7: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'water-fang-bullet',
@@ -166,6 +173,7 @@ export const WIKI_NINJUTSU7: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'water-formation-pillar',
@@ -215,6 +223,7 @@ export const WIKI_NINJUTSU7: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'big-ball-rasenshuriken',
@@ -229,6 +238,7 @@ export const WIKI_NINJUTSU7: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'S',
     difficulty: 175,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'wind-cast-net',
@@ -242,5 +252,6 @@ export const WIKI_NINJUTSU7: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
 ];

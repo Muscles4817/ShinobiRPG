@@ -29,6 +29,7 @@ export const FUUINJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'shoji-barrier',
@@ -54,6 +55,7 @@ export const FUUINJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 11,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'lamp-oil-circle',
@@ -65,6 +67,7 @@ export const FUUINJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'torii-barrier',
@@ -91,5 +94,6 @@ export const FUUINJUTSU_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 30,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['placed'] },
   },
 ];

@@ -35,6 +35,7 @@ export const CANON_NARUTO_LATER: readonly TechniqueDef[] = [
     chakraCost: 13,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'sexy-reverse-harem',
@@ -49,6 +50,7 @@ export const CANON_NARUTO_LATER: readonly TechniqueDef[] = [
     chakraCost: 10,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'new-sexy-technique',
@@ -59,6 +61,7 @@ export const CANON_NARUTO_LATER: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'D',
     difficulty: 50,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'turning-into-a-frog',
@@ -70,6 +73,7 @@ export const CANON_NARUTO_LATER: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 85,
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'toad-gun',
@@ -86,6 +90,7 @@ export const CANON_NARUTO_LATER: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'toad-oil-bullet',
@@ -101,6 +106,7 @@ export const CANON_NARUTO_LATER: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 110,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'toad-oil-wind-flame-bullet',
@@ -116,5 +122,6 @@ export const CANON_NARUTO_LATER: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'B',
     difficulty: 115,
+    tags: { delivery: ['thrown'] },
   },
 ];

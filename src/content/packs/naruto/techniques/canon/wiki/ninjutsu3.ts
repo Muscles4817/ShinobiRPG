@@ -40,6 +40,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'great-fire-destruction',
@@ -58,6 +59,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'hiding-in-ash',
@@ -92,6 +94,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'strange-mask-exploding-flame',
@@ -109,6 +112,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'ten-thousand-snakes',
@@ -124,6 +128,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'hair-needle-senbon',
@@ -136,6 +141,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'heavenly-punishment',
@@ -165,6 +171,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'ink-clone',
@@ -235,6 +242,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'ash-stone-seal',

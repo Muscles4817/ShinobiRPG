@@ -17,6 +17,7 @@ export const HAIBARA_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'E',
     difficulty: 30,
     clan: 'haibara',
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'haibara-ash-pall',
@@ -42,6 +43,7 @@ export const HAIBARA_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'D',
     difficulty: 45,
     clan: 'haibara',
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'haibara-kiln-storm',
@@ -54,5 +56,6 @@ export const HAIBARA_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'C',
     difficulty: 70,
     clan: 'haibara',
+    tags: { delivery: ['thrown'] },
   },
 ];

@@ -18,6 +18,7 @@ export const BEAST_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 2,
     rank: 'E',
     difficulty: 30,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'hamstring',
@@ -31,6 +32,7 @@ export const BEAST_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 3,
     rank: 'D',
     difficulty: 45,
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'baying-howl',
@@ -54,6 +56,7 @@ export const BEAST_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'D',
     difficulty: 50,
     combo: { partnerTechniqueId: 'pincer-strike' },
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'pincer-strike',
@@ -66,6 +69,7 @@ export const BEAST_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'D',
     difficulty: 50,
     combo: { partnerTechniqueId: 'flanking-bite' },
+    tags: { delivery: ['strike'] },
   },
 ];
 
