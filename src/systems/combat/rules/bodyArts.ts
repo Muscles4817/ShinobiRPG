@@ -3,7 +3,7 @@ import type { CombatTechnique } from '../contract';
 /**
  * The arts worked by the body (and the weapon in its hand), not moulded: their moves cost breath
  * (`breath.ts`), and steel is thrown by hand only in them (`throws.ts`). Kept apart from the
- * rules that read them, so the readings of a technique (`tags/`) can ask too.
+ * rules that read them, so either can ask.
  */
 export const BODY_ARTS = ['taijutsu', 'kenjutsu'] as const;
 export type BodyArt = (typeof BODY_ARTS)[number];

@@ -40,8 +40,8 @@ export function thrownWeapon(f: Armed): CombatWeapon | null {
 
 /**
  * Steel thrown by hand: a technique whose tags say, surely, it is thrown (`readingOf`: written by
- * hand on every such technique, `content/thrownSteel.test.ts`, since a body art is never read as
- * thrown from its words and a guess from its art never counts), of a body art with nothing moulded
+ * hand on every such technique, `content/thrownSteel.test.ts`, since a guess from its art never
+ * counts), of a body art with nothing moulded
  * into it (no element, no chakra worked in). A needle flicked up close is thrown steel too; a body
  * thrown is a grapple, and a thrown jutsu of chakra is driven by its art like any other. Read on
  * every hit, so each technique is read once.
