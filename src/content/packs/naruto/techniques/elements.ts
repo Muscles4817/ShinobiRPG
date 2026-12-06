@@ -46,7 +46,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 6,
     rank: 'E',
     difficulty: 35,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'static-palm',
@@ -137,7 +137,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     chakraCost: 17,
     rank: 'B',
     difficulty: 110,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'vacuum-sphere',
@@ -211,6 +211,6 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'water' },
     difficulty: 135,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-above'] },
   },
 ];

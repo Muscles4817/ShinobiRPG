@@ -63,6 +63,6 @@ export const ROSTER_TECHNIQUES: readonly TechniqueDef[] = [
     rank: 'C',
     needs: { control: 'D' },
     difficulty: 75,
-    tags: { delivery: ['from-ground'] },
+    tags: { delivery: ['placed'] },
   },
 ];

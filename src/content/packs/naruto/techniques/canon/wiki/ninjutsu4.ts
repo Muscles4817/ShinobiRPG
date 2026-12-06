@@ -170,7 +170,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     rank: 'A',
     difficulty: 140,
     oncePerFight: true,
-    tags: { delivery: ['strike'] },
+    tags: { delivery: ['burst'] },
   },
   {
     id: 'negative-emotions-sensing',

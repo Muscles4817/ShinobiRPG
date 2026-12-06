@@ -90,7 +90,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'A',
     difficulty: 140,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'shark-skin',

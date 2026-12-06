@@ -101,7 +101,7 @@ export const SUNA_DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 40,
     rank: 'A',
     difficulty: 140,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'gold-dust-hammer',
@@ -125,7 +125,7 @@ export const SUNA_DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 80,
     rank: 'S',
     difficulty: 180,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'iron-sand-spikes',

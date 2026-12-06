@@ -90,7 +90,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 12,
     rank: 'C',
     difficulty: 80,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['body'] },
   },
   {
     id: 'stone-needles',

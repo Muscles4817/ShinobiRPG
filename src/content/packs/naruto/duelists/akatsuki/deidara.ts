@@ -70,7 +70,7 @@ export const DEIDARA_ARTS: readonly TechniqueDef[] = [
     rank: 'S',
     difficulty: 180,
     oncePerFight: true,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['gas'] },
   },
   {
     id: 'clay-clone',

@@ -242,6 +242,6 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['strike'] },
   },
 ];

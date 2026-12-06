@@ -217,7 +217,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'blazing-meteors',

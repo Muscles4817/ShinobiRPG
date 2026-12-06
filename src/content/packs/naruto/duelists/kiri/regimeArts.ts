@@ -38,7 +38,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'A',
     difficulty: 135,
-    tags: { delivery: ['strike'] },
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'three-tails-mirage',

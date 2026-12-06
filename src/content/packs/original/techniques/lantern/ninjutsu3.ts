@@ -59,7 +59,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'threshing-dust',
@@ -217,7 +217,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     school: 'Moss Step',
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'plough-wave',

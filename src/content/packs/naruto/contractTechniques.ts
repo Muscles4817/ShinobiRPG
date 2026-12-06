@@ -88,7 +88,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 3,
     rank: 'E',
     difficulty: 20,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'toad-jitte-strike',

@@ -90,7 +90,7 @@ export const WIKI_NINJUTSU7: readonly TechniqueDef[] = [
     rank: 'S',
     difficulty: 175,
     oncePerFight: true,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'great-shark-bullet',
@@ -123,7 +123,7 @@ export const WIKI_NINJUTSU7: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'tate-eboshi',

@@ -137,7 +137,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     difficulty: 140,
     clan: 'haibara',
     oncePerFight: true,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'cracked-seal-palm',
@@ -258,6 +258,6 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-ground'] },
   },
 ];

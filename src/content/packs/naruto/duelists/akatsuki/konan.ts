@@ -60,7 +60,7 @@ export const KONAN_ARTS: readonly TechniqueDef[] = [
     difficulty: 190,
     oncePerFight: true,
     afterCost: { kind: 'exhaustion', days: 3 },
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['placed'] },
   },
 ];
 

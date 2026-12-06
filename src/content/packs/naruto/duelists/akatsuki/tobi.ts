@@ -39,7 +39,7 @@ export const TOBI_ARTS: readonly TechniqueDef[] = [
     chakraCost: 22,
     rank: 'S',
     difficulty: 180,
-    tags: { delivery: ['strike'] },
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'wood-cutting',

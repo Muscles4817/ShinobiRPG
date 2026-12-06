@@ -38,7 +38,7 @@ export const SAKON_ARTS: readonly TechniqueDef[] = [
     chakraCost: 16,
     rank: 'B',
     difficulty: 115,
-    tags: { delivery: ['strike'] },
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'summoning-rashomon',

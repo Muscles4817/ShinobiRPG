@@ -171,7 +171,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'A',
     difficulty: 140,
-    tags: { delivery: ['strike'] },
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'ink-clone',

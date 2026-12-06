@@ -137,7 +137,7 @@ export const STONE_ARTS: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 135,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'steam-armour',

@@ -45,7 +45,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     difficulty: 140,
     oncePerFight: true,
     afterCost: { kind: 'hospital', days: 5 },
-    tags: { delivery: ['strike'] },
+    tags: { delivery: ['touch'] },
   },
   {
     id: 'leaf-drop',

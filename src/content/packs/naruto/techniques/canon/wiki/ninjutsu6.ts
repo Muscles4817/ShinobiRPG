@@ -84,7 +84,7 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'super-ultra-big-ball-rasengan',
@@ -246,6 +246,6 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
     rank: 'B',
     difficulty: 105,
     clan: 'hozuki',
-    tags: { delivery: ['strike'] },
+    tags: { delivery: ['thrown'] },
   },
 ];

@@ -35,7 +35,7 @@ export const CANON_SASUKE_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 140,
-    tags: { delivery: ['strike'] },
+    tags: { delivery: ['burst'] },
   },
   {
     id: 'chidori-senbon',
@@ -68,7 +68,7 @@ export const CANON_SASUKE_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 140,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['strike'] },
   },
   {
     id: 'coercion-sharingan',

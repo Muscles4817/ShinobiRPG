@@ -32,7 +32,7 @@ export const SHADOW_ARTS: readonly TechniqueDef[] = [
     chakraCost: 26,
     rank: 'A',
     difficulty: 145,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'izanagi',

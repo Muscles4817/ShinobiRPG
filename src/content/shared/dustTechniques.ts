@@ -41,7 +41,7 @@ export const DUST_TECHNIQUES: readonly TechniqueDef[] = [
     dustCost: 35,
     rank: 'B',
     difficulty: 110,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'dust-gold-tide',

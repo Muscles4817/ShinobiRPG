@@ -52,7 +52,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'B',
     difficulty: 105,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'canopy-method-formation',
@@ -139,7 +139,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 0,
     rank: 'C',
     difficulty: 80,
-    tags: { delivery: ['threads'] },
+    tags: { delivery: ['grapple'] },
   },
   {
     id: 'claw-creation',

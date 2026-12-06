@@ -196,6 +196,6 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { nature: 'lightning' },
     difficulty: 115,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-above'] },
   },
 ];

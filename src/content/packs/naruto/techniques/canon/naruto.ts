@@ -12,7 +12,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 4,
     rank: 'E',
     difficulty: 30,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['senses'] },
   },
   {
     id: 'uzumaki-combo',
@@ -138,7 +138,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 17,
     rank: 'B',
     difficulty: 110,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'clone-spinning-heel-drop',
@@ -169,6 +169,6 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 18,
     rank: 'B',
     difficulty: 115,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['breath'] },
   },
 ];

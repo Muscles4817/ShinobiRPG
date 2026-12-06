@@ -70,7 +70,7 @@ export const SMALL_LAND_ARTS: readonly TechniqueDef[] = [
     chakraCost: 20,
     rank: 'A',
     difficulty: 140,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['gas'] },
   },
   {
     id: 'kusarigama-sweep',

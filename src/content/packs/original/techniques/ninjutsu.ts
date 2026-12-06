@@ -179,7 +179,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     rank: 'B',
     needs: { nature: 'water', control: 'C' },
     difficulty: 115,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-above'] },
   },
   {
     id: 'night-ward-lamp',
@@ -228,7 +228,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     rank: 'A',
     needs: { nature: 'fire' },
     difficulty: 145,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['from-ground'] },
   },
   {
     id: 'old-lamp-dawn',

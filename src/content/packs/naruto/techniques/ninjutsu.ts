@@ -48,7 +48,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     chakraCost: 14,
     rank: 'C',
     difficulty: 75,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['breath'] },
   },
   {
     id: 'hidden-mist',
