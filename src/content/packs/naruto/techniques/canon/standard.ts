@@ -145,6 +145,7 @@ export const CANON_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 8,
     rank: 'D',
     difficulty: 55,
+    tags: { delivery: ['thrown'] },
   },
   {
     id: 'binding-meteor',

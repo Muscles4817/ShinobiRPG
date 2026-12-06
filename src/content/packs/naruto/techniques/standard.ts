@@ -46,6 +46,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     chakraCost: 7,
     rank: 'D',
     difficulty: 60,
+    tags: { delivery: ['grapple'] },
   },
   {
     id: 'rising-knee',
