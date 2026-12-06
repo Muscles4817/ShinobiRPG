@@ -108,7 +108,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     chakraCost: 9,
     rank: 'D',
     difficulty: 60,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['placed'] },
   },
   {
     id: 'dust-cloud',

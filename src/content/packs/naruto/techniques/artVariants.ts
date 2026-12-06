@@ -148,7 +148,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 5,
     rank: 'E',
     difficulty: 30,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['burst'] },
   },
   {
     id: 'exploding-kunai',
@@ -191,6 +191,6 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     chakraCost: 30,
     rank: 'A',
     difficulty: 140,
-    tags: { delivery: ['thrown'] },
+    tags: { delivery: ['placed'] },
   },
 ];
