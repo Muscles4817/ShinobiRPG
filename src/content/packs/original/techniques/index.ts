@@ -9,6 +9,7 @@ import { GENJUTSU_VARIANTS } from './genjutsuVariants';
 import { KENJUTSU } from './kenjutsu';
 import { KENJUTSU_VARIANTS } from './kenjutsuVariants';
 import { ELEMENTAL_NINJUTSU } from './elements';
+import { WIND_LIGHTNING_VARIANTS } from './windLightningVariants';
 import { ELEMENT_VARIANTS } from './elementVariants';
 import { NINJUTSU } from './ninjutsu';
 import { SCHOOL_TECHNIQUES } from './schools';
@@ -28,6 +29,7 @@ export const TECHNIQUES: readonly TechniqueDef[] = [
   ...NINJUTSU,
   ...ELEMENTAL_NINJUTSU,
   ...ELEMENT_VARIANTS,
+  ...WIND_LIGHTNING_VARIANTS,
   ...GENJUTSU,
   ...GENJUTSU_VARIANTS,
   ...KENJUTSU,

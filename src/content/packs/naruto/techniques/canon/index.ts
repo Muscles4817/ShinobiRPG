@@ -11,6 +11,7 @@ import { CANON_LIGHTNING } from './lightning';
 import { CANON_LATER_CLAN_TECHNIQUES } from './clansLater';
 import { CANON_MEDICAL } from './medical';
 import { CANON_NARUTO_TECHNIQUES } from './naruto';
+import { CANON_NARUTO_LATER } from './narutoLater';
 import { CANON_RASENGAN } from './rasengan';
 import { CANON_SASUKE_TECHNIQUES } from './sasuke';
 import { CANON_SENSEI_TECHNIQUES } from './senseis';
@@ -27,6 +28,7 @@ export const CANON_TECHNIQUES: readonly TechniqueDef[] = /*#__PURE__*/ (() => [
   ...CANON_ELEMENTS,
   ...CANON_SENSEI_TECHNIQUES,
   ...CANON_NARUTO_TECHNIQUES,
+  ...CANON_NARUTO_LATER,
   ...CANON_RASENGAN,
   ...CANON_SASUKE_TECHNIQUES,
   ...CANON_MEDICAL,

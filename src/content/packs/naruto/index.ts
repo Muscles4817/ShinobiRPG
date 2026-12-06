@@ -24,6 +24,7 @@ import { TALENTS } from '../../shared/talents';
 import { TRAITS } from '../../shared/traits';
 import { UPBRINGINGS } from '../../shared/upbringings';
 import { CLAN_TECHNIQUES } from './clanTechniques';
+import { CLAN_TECHNIQUES_LATER } from './clanTechniquesLater';
 import { CLANS } from './clans';
 import { COMBO_TECHNIQUES } from './comboTechniques';
 import { ELITE_MISSIONS } from './eliteMissions';
@@ -154,6 +155,7 @@ export const NARUTO_PACK: ContentPack = /*#__PURE__*/ (() => ({
   techniques: [
     ...TECHNIQUES,
     ...CLAN_TECHNIQUES,
+    ...CLAN_TECHNIQUES_LATER,
     ...DUST_TECHNIQUES,
     ...SENSEI_TECHNIQUES,
     ...ROSTER_TECHNIQUES,
