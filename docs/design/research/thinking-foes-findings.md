@@ -133,6 +133,7 @@ passed, and only two failed. Both were looked into.
     Without Moss Mend fighters beat it 68% by instinct and 79% thinking; with it at power 12 (18
     now), 35% by instinct and 27% thinking, and still never a scale below. A cost of 24 (16 now)
     barely helped (13% thinking), since a Gather brings back more than that.
+    Adopted: Moss Mend heals at 12, and the bear passes its bench both ways.
 - **The others near the line**, run the same way (20 seeds an archetype): the retainer captain is
   beaten 20.8% by instinct and 20.0% thinking (target 18%) and the wandering sword saint 24.2%
   and 20.8% (target 20%). Neither mends, so the bear's cause isn't theirs: they sit near the line
