@@ -40,4 +40,9 @@ describe('technique tags in a pack', () => {
     }));
     expect(eyes).toEqual(['technique "palm-strike" reaches as eye-contact, unsuited to its art']);
   });
+
+  it('refuses a written way that only structure gives', () => {
+    const own = problemsWith('palm-strike', (t) => ({ ...t, tags: { delivery: ['self'] } }));
+    expect(own).toEqual(['technique "palm-strike" reaches as self, unsuited to its art']);
+  });
 });

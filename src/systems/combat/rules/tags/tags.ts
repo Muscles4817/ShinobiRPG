@@ -57,8 +57,6 @@ export interface TagReading {
   readonly tags: TechniqueTags;
   /** Whether how it reaches is settled by its structure or written, rather than guessed. */
   readonly sure: boolean;
-  /** Whether a person wrote any of its tags by hand. */
-  readonly written: boolean;
 }
 
 /** A technique's tags, and how sure the reading was. */
@@ -78,7 +76,7 @@ export function readingOf(t: Tech): TagReading {
     answeredBy: written.answeredBy ?? readAnswers(t, lead, lands),
     execution: { ...executionOf(t, lead, lands), ...written.execution },
   };
-  return { tags, sure: read.sure || written.delivery !== undefined, written: t.tags !== undefined };
+  return { tags, sure: read.sure || written.delivery !== undefined };
 }
 
 /** A technique's tags. */

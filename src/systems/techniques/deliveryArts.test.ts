@@ -1,37 +1,33 @@
-import { deliveriesFor, deliverySuitsArt } from './deliveryArts';
+import { DELIVERIES_OFFERED, offersDelivery } from './deliveryArts';
 
-describe('which ways of reaching suit an art', () => {
-  it('keeps an illusion to the eyes, the ears and the senses, beside what verbs settle', () => {
-    expect(deliveriesFor('genjutsu')).toEqual([
-      'eye-contact',
-      'sound',
-      'senses',
-      'field',
-      'body',
-      'self',
-    ]);
+describe('which ways of reaching may be written for an art', () => {
+  it('keeps an illusion to the eyes, the ears and the senses, or bodies', () => {
+    expect(DELIVERIES_OFFERED.genjutsu).toEqual(['eye-contact', 'sound', 'senses', 'body']);
   });
 
   it('lets only an illusion meet the eyes', () => {
-    expect(deliverySuitsArt('ninjutsu', 'eye-contact')).toBe(false);
-    expect(deliverySuitsArt('taijutsu', 'eye-contact')).toBe(false);
-    expect(deliverySuitsArt('genjutsu', 'eye-contact')).toBe(true);
+    expect(offersDelivery('ninjutsu', 'eye-contact')).toBe(false);
+    expect(offersDelivery('taijutsu', 'eye-contact')).toBe(false);
+    expect(offersDelivery('genjutsu', 'eye-contact')).toBe(true);
   });
 
   it('catches or runs at a body only in taijutsu and ninjutsu', () => {
-    expect(deliverySuitsArt('taijutsu', 'grapple')).toBe(true);
-    expect(deliverySuitsArt('ninjutsu', 'charge')).toBe(true);
-    expect(deliverySuitsArt('fuuinjutsu', 'grapple')).toBe(false);
-    expect(deliverySuitsArt('kenjutsu', 'charge')).toBe(false);
+    expect(offersDelivery('taijutsu', 'grapple')).toBe(true);
+    expect(offersDelivery('ninjutsu', 'charge')).toBe(true);
+    expect(offersDelivery('fuuinjutsu', 'grapple')).toBe(false);
+    expect(offersDelivery('kenjutsu', 'charge')).toBe(false);
   });
 
-  it('reaches with a weapon in hand only in a blade art', () => {
-    expect(deliverySuitsArt('kenjutsu', 'weapon')).toBe(true);
-    expect(deliverySuitsArt('taijutsu', 'weapon')).toBe(false);
-    expect(deliverySuitsArt('ninjutsu', 'weapon')).toBe(false);
+  it('never writes what only structure gives: a weapon, a field, the user alone', () => {
+    for (const art of ['taijutsu', 'ninjutsu', 'genjutsu', 'kenjutsu', 'fuuinjutsu'] as const) {
+      expect(offersDelivery(art, 'weapon')).toBe(false);
+      expect(offersDelivery(art, 'field')).toBe(false);
+      expect(offersDelivery(art, 'self')).toBe(false);
+    }
   });
 
-  it('lets a body art throw steel, as it is written', () => {
-    expect(deliverySuitsArt('taijutsu', 'thrown')).toBe(true);
+  it('lets a body art throw steel, and anyone bring bodies, as it is written', () => {
+    expect(offersDelivery('taijutsu', 'thrown')).toBe(true);
+    expect(offersDelivery('ninjutsu', 'body')).toBe(true);
   });
 });

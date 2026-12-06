@@ -17,7 +17,6 @@ import {
   type DraftEffect,
   type TechniqueDraft,
 } from './draft';
-import { deliveryFrom } from './delivery';
 import { MADE_PREFIX } from './ids';
 import { isMadeVerb } from './verbFields';
 
@@ -78,14 +77,13 @@ function draftFrom(raw: Raw): TechniqueDraft | null {
   const usable = read.every((e) => e !== null) && read.length > 0;
   if (!shape || reach === undefined || !usable || typeof raw.name !== 'string') return null;
   // Read the effects whole through `draftOf`: the shape of each verb's fields lives there.
-  const def = { ...raw, effects } as unknown as TechniqueDef;
+  const def = { ...raw, discipline: shape.discipline, effects } as unknown as TechniqueDef;
   const needs = isRecord(raw.needs) ? raw.needs : {};
   return {
     ...draftOf(def),
     name: raw.name,
     description: typeof raw.description === 'string' ? raw.description : '',
     discipline: shape.discipline,
-    delivery: deliveryFrom(isRecord(raw.tags) ? raw.tags.delivery : undefined, shape.discipline),
     element: shape.element ?? null,
     rank: shape.rank,
     accuracy: shape.accuracy ?? 'steady',

@@ -110,7 +110,6 @@ describe('technique tags', () => {
     expect(reading.tags.delivery).toEqual(['burst']);
     expect(reading.tags.execution.recovery).toBe(1);
     expect(reading.tags.execution.handSigns).toBe(true);
-    expect(reading.written).toBe(true);
     expect(reading.sure).toBe(true);
   });
 

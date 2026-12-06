@@ -1,11 +1,18 @@
 import { readingOf } from '@/systems/combat';
-import { deliverySuitsArt, type TechniqueDef, type Verb } from '@/systems/techniques';
+import {
+  offersDelivery,
+  settledDelivery,
+  type Delivery,
+  type TechniqueDef,
+  type Verb,
+} from '@/systems/techniques';
 
 import type { ContentPack } from './types';
 
 /**
  * Every technique says how it works (`systems/techniques/tags.ts`): how it reaches its target is
- * settled by its structure or written by hand, never guessed from its art, and suits its art; one
+ * settled by its structure or written by hand, never guessed from its art, and written only as its
+ * art may be written (the same ways the forge offers, `systems/techniques/deliveryArts.ts`); one
  * that hurts or hinders reads to what it does when it lands, and a technique that only follows
  * another names one the pack has.
  */
@@ -28,6 +35,14 @@ function atAFoe(t: TechniqueDef): boolean {
   return t.effects.some((e) => AT_A_FOE.has(e.verb));
 }
 
+/**
+ * Whether a delivery written on a technique may be: one its art may have written
+ * (`offersDelivery`), or the one its structure settles anyway.
+ */
+function writable(t: TechniqueDef, delivery: Delivery): boolean {
+  return offersDelivery(t.discipline, delivery) || settledDelivery(t) === delivery;
+}
+
 export function validateTags(pack: ContentPack): string[] {
   const ids = new Set(pack.techniques.map((t) => t.id));
   return pack.techniques.flatMap((t) => {
@@ -38,7 +53,7 @@ export function validateTags(pack: ContentPack): string[] {
     if (!reading.sure) {
       problems.push(`technique "${t.id}" doesn't say how it reaches (write its tags.delivery)`);
     }
-    const unsuited = tags.delivery.filter((d) => !deliverySuitsArt(t.discipline, d));
+    const unsuited = (t.tags?.delivery ?? []).filter((d) => !writable(t, d));
     if (unsuited.length > 0) {
       problems.push(`technique "${t.id}" reaches as ${unsuited.join(', ')}, unsuited to its art`);
     }

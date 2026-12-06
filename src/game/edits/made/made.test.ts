@@ -83,16 +83,15 @@ describe('a made technique', () => {
     expect(keepProblems(crowd)).toEqual([]);
   });
 
-  it('offers only the ways of reaching that suit its art, and refuses one that doesn’t', () => {
+  it('offers only the ways of reaching that may be written for its art', () => {
     expect(deliveryChoicesFor('genjutsu').map((c) => c.id)).toEqual([
       'eye-contact',
       'sound',
       'senses',
+      'body',
     ]);
     expect(deliveryChoicesFor('ninjutsu').map((c) => c.id)).not.toContain('eye-contact');
-    expect(keepProblems({ ...COMET, delivery: 'eye-contact' })).toEqual([
-      'Choose how it reaches from the ways that suit its art.',
-    ]);
+    expect(deliveryChoicesFor('ninjutsu').map((c) => c.id)).not.toContain('self');
   });
 
   it('asks how it reaches by every effect, finished or not, as the checker and the maker do', () => {
@@ -232,9 +231,9 @@ describe('made techniques on the device and in saves', () => {
     expect(madeFrom('made-comet', eyes)?.tags).toBeUndefined();
   });
 
-  it('never take from the data a way only verbs or a blade art settle', () => {
+  it('never take from the data a way only structure gives', () => {
     const def = madeTechnique(COMET, 'made-comet');
-    for (const settled of ['self', 'weapon', 'field', 'body']) {
+    for (const settled of ['self', 'weapon', 'field']) {
       const read = madeFrom('made-comet', { ...def, tags: { delivery: [settled] } });
       expect(read?.tags).toBeUndefined();
       expect(readingOf(read!).sure).toBe(false);

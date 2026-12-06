@@ -1,17 +1,19 @@
 import { landingProblem } from '@/systems/combat';
 import type { StatGrade } from '@/systems/stats';
-import type {
-  Accuracy,
-  Delivery,
-  Discipline,
-  Element,
-  MoveDistance,
-  TechniqueDef,
-  TechniqueEffect,
-  TechniqueNeeds,
+import {
+  offersDelivery,
+  settledDelivery,
+  type Accuracy,
+  type Delivery,
+  type Discipline,
+  type Element,
+  type MoveDistance,
+  type TechniqueDef,
+  type TechniqueEffect,
+  type TechniqueNeeds,
 } from '@/systems/techniques';
 
-import { deliveryChoices, deliveryFrom, deliveryProblems, deliverySettled } from './delivery';
+import { deliveryFrom } from './delivery';
 import { shelfForRank } from './shelving';
 import { BOOSTABLE, isMadeVerb, VERB_FIELDS, type MadeVerb, type VerbField } from './verbFields';
 
@@ -138,7 +140,7 @@ export function madeTechnique(draft: TechniqueDraft, id: string): TechniqueDef {
   const needs = needsOf(draft);
   const moulded = draft.moulded && BODY_ARTS.includes(draft.discipline);
   const effects = draft.effects.map(effectOf);
-  const delivery = reachSettled(draft) ? null : draft.delivery;
+  const delivery = asksDelivery(draft, effects) ? draft.delivery : null;
   return {
     id,
     name: draft.name.trim(),
@@ -266,21 +268,19 @@ export function draftProblems(draft: TechniqueDraft): string[] {
  * forge asked is still read back (`madeFrom`), fighting by its art's guess until it is said.
  */
 export function keepProblems(draft: TechniqueDraft): string[] {
-  const asked = asksDelivery(draft) ? deliveryProblems(draft.discipline, draft.delivery) : [];
-  return [...draftProblems(draft), ...asked];
+  const unsaid = asksDelivery(draft) && draft.delivery === null;
+  return [...draftProblems(draft), ...(unsaid ? ['Say how it reaches its target.'] : [])];
 }
 
 /**
- * Whether the draft's verbs or art settle how it reaches. Every effect counts, finished or not, so
- * the form, its checker and the technique it makes decide from the same list.
+ * Whether the form asks how the draft reaches: nothing in its verbs or art settles it. Every
+ * effect counts, finished or not, so the form, its checker and the technique made decide alike.
  */
-function reachSettled(draft: TechniqueDraft): boolean {
-  return deliverySettled({ discipline: draft.discipline, effects: draft.effects.map(effectOf) });
-}
-
-/** Whether the form asks how the draft reaches: nothing in its verbs or art settles it. */
-export function asksDelivery(draft: TechniqueDraft): boolean {
-  return !reachSettled(draft);
+export function asksDelivery(
+  draft: TechniqueDraft,
+  effects: readonly TechniqueEffect[] = draft.effects.map(effectOf),
+): boolean {
+  return settledDelivery({ discipline: draft.discipline, effects }) === null;
 }
 
 /**
@@ -289,6 +289,6 @@ export function asksDelivery(draft: TechniqueDraft): boolean {
  */
 export function withDiscipline(draft: TechniqueDraft, discipline: Discipline): TechniqueDraft {
   const moved = { ...draft, discipline };
-  const offered = draft.delivery !== null && deliveryChoices(discipline).includes(draft.delivery);
+  const offered = draft.delivery !== null && offersDelivery(discipline, draft.delivery);
   return { ...moved, delivery: offered && asksDelivery(moved) ? draft.delivery : null };
 }

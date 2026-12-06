@@ -1,16 +1,11 @@
-import { readingOf } from '@/systems/combat';
-import {
-  deliveriesFor,
-  type Delivery,
-  type Discipline,
-  type TechniqueEffect,
-} from '@/systems/techniques';
+import { DELIVERIES, offersDelivery, type Delivery, type Discipline } from '@/systems/techniques';
 
 /**
  * How a made technique reaches its target. Where its verbs or its art settle it (clones, a
  * field, a power-up, a blade art) the forge doesn't ask; otherwise the maker says, from the ways
- * that suit its art, each in plain words. Only keeping a draft asks for one: a technique made
- * before the forge asked still loads, fights by its art's guess and is flagged to be set.
+ * that may be written for its art (`DELIVERIES_OFFERED`), each in plain words. Only keeping a
+ * draft asks for one: a technique made before the forge asked still loads, fights by its art's
+ * guess and is flagged to be set.
  */
 
 /** What the forge calls each way of reaching. */
@@ -37,37 +32,9 @@ export const DELIVERY_LABEL: Readonly<Record<Delivery, string>> = {
   self: 'On you alone',
 };
 
-/** Ways only a technique's verbs or a blade art give, never offered to choose. */
-const SETTLED_ONLY: ReadonlySet<Delivery> = new Set(['weapon', 'field', 'self', 'body']);
-
-interface Shaped {
-  readonly discipline: Discipline;
-  readonly effects: readonly TechniqueEffect[];
-}
-
-/** Whether the technique's verbs or art settle how it reaches, so the maker needn't say. */
-export function deliverySettled(t: Shaped): boolean {
-  return readingOf({ discipline: t.discipline, effects: t.effects }).sure;
-}
-
-/** The ways the forge offers a technique of this art to reach its target. */
-export function deliveryChoices(art: Discipline): readonly Delivery[] {
-  return deliveriesFor(art).filter((d) => !SETTLED_ONLY.has(d));
-}
-
-/**
- * A delivery read from untrusted data: one the forge would offer for the art, else none. What only
- * verbs or a blade art settle (a weapon, a field, the user alone) is never taken from the data.
- */
+/** A delivery read from untrusted data: one that may be written for the art, else none. */
 export function deliveryFrom(raw: unknown, art: Discipline): Delivery | null {
-  const delivery = deliveryChoices(art).find((d) => Array.isArray(raw) && d === raw[0]);
-  return delivery ?? null;
-}
-
-/** Why a draft's way of reaching can't be kept, in words, where the form asks for one. */
-export function deliveryProblems(art: Discipline, delivery: Delivery | null): string[] {
-  if (delivery === null) return ['Say how it reaches its target.'];
-  return deliveryChoices(art).includes(delivery)
-    ? []
-    : ['Choose how it reaches from the ways that suit its art.'];
+  const first: unknown = Array.isArray(raw) ? raw[0] : undefined;
+  const delivery = DELIVERIES.find((d) => d === first);
+  return delivery && offersDelivery(art, delivery) ? delivery : null;
 }

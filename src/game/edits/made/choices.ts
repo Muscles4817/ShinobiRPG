@@ -1,6 +1,7 @@
 import { STAT_GRADES, STAT_INFO, type StatGrade } from '@/systems/stats';
 import {
   ACCURACIES,
+  DELIVERIES_OFFERED,
   DISCIPLINES,
   ELEMENTS,
   type Accuracy,
@@ -11,7 +12,7 @@ import {
   type MoveDistance,
 } from '@/systems/techniques';
 
-import { DELIVERY_LABEL, deliveryChoices } from './delivery';
+import { DELIVERY_LABEL } from './delivery';
 import { BOOSTABLE } from './verbFields';
 
 /**
@@ -69,5 +70,5 @@ export const FORGE_CHOICES: ForgeChoices = {
 
 /** The ways a technique of this art may reach its target, as the forge offers them. */
 export function deliveryChoicesFor(art: Discipline): readonly ForgeChoice<Delivery>[] {
-  return deliveryChoices(art).map((id) => ({ id, label: DELIVERY_LABEL[id] }));
+  return DELIVERIES_OFFERED[art].map((id) => ({ id, label: DELIVERY_LABEL[id] }));
 }

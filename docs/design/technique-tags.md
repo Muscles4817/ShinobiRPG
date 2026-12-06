@@ -23,16 +23,17 @@ to decide whether a move can be used on a target, how it lands and what answers 
 (`TechniqueDef.tags`, each axis given replacing the reading) over it.
 
 **Delivery is declared** (`docs/design/delivery-tags-plan.md`). It is read only where structure
-settles it for certain: summons or clones only (body), a field (field), a spin (burst), self
+settles it for certain (`settledDelivery`): summons or clones only (body), a field (field), a spin (burst), self
 verbs only (self) and a kenjutsu technique (weapon). Every other technique writes its delivery,
 genjutsu and taijutsu included, and nothing is read from its words. A technique no one validates
 (a riposte the engine builds, a made technique kept before the forge asked) falls back to its
 art's guess, marked unsure. The forge asks for one, from the ways that suit the art.
 
 Validation (`content/validateTags.ts`) checks every technique's delivery is sure (settled or
-written), that it suits the art (`deliverySuitsArt`: an illusion reaches only through the eyes,
-the ears or the senses; eye contact is only an illusion's; grapple and charge are only taijutsu
-and ninjutsu), that everything that hurts or hinders lands as something, and that `follows`
+written), that a written one is one its art may write (`offersDelivery`, the same list the forge
+offers: never a weapon, a field or the user alone, which only structure gives; an illusion
+reaches only through the eyes, the ears or the senses, or as bodies; eye contact is only an
+illusion's; grapple and charge are only taijutsu and ninjutsu), that everything that hurts or hinders lands as something, and that `follows`
 names a real technique. The old word table is now only a hint (`prototypes/technique-tags/`,
 `REVIEW.md`: written deliveries the words seem to disagree with, for a person to look at again).
 The shape, landing and burn answer still read a few words (`landing.ts`), a follow-up.

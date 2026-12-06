@@ -1,5 +1,5 @@
-import type { Delivery, Discipline } from '@/systems/techniques';
-import { deliverySuitsArt } from '@/systems/techniques';
+import { isBodyArt } from '@/systems/combat';
+import { offersDelivery, type Delivery, type Discipline } from '@/systems/techniques';
 
 /**
  * A suggester, never a rule: the words in a technique's name and description that hint at how it
@@ -7,7 +7,7 @@ import { deliverySuitsArt } from '@/systems/techniques';
  * (`docs/design/delivery-tags-plan.md`). They are kept here only to point a person at a written
  * delivery worth a second look, and they mislead often ("a palm that rings like a bell").
  */
-export const WORDS: readonly (readonly [Delivery, RegExp])[] = [
+const WORDS: readonly (readonly [Delivery, RegExp])[] = [
   ['gas', /\b(gas|smoke|poison(ed)? (mist|cloud)|fumes|spores)\b/i],
   ['sound', /\b(sound|flute|bell|song|sing|chime|drum|ring(ing|s)?|hear|ears?)\b/i],
   ['eye-contact', /\b(eyes?|gaze|look|stare|glance|sharingan|mangeky)/i],
@@ -51,6 +51,7 @@ export function suggestDelivery(t: Said): Delivery | null {
 
 function suits(t: Said, delivery: Delivery): boolean {
   // A body art's thrown steel is always written; its words ("a shoulder throw") never say so.
-  const bodyArt = t.discipline === 'taijutsu' || t.discipline === 'kenjutsu';
-  return deliverySuitsArt(t.discipline, delivery) && !(delivery === 'thrown' && bodyArt);
+  return (
+    offersDelivery(t.discipline, delivery) && !(delivery === 'thrown' && isBodyArt(t.discipline))
+  );
 }

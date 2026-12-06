@@ -1121,7 +1121,7 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
     (`ContentEdits.techniques`, ids `made-…`): a draft whose verbs' fields are declared once
     (`VERB_FIELDS`) for the form, the checker and the reader of untrusted data alike; never a
     written chakra cost (a fight charges what it does); asked how it reaches where its verbs
-    don't settle it, from the ways that suit its art (`made/delivery.ts`; keeping needs one, while
+    don't settle it, from the ways its art may write (`made/delivery.ts`; keeping needs one, while
     one made before the forge asked still loads, fights by its art's guess and is flagged to be
     set); read in the forge as a fight will read
     it (`forgeView`), and given to fighters on the Fighters page, where any technique's card
@@ -1269,12 +1269,14 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
   `docs/design/technique-tags.md`: delivery, shape, needs of the target, lands as, catches,
   answered by, execution) are read from what it has by `tagsOf` (`systems/combat/rules/tags/`).
   **Delivery is declared, never read from words** (`docs/design/delivery-tags-plan.md`): only
-  structure settles it (summons or clones only: body; a field; a spin: burst; self verbs: self; a
-  kenjutsu technique: weapon), so every other technique writes `tags: { delivery: [...] }`, chosen
-  by the definitions in `tags.ts` from how it reaches, and validation fails one that doesn't say
-  (`readingOf(t).sure`) or names a way its art can't reach (`deliverySuitsArt`,
-  `systems/techniques/deliveryArts.ts`: an illusion only through the eyes, the ears or the
-  senses, eye contact only for an illusion, grapple and charge only taijutsu and ninjutsu). A
+  structure settles it (`settledDelivery`: summons or clones only, body; a field; a spin, burst;
+  self verbs, self; a kenjutsu technique, weapon), so every other technique writes
+  `tags: { delivery: [...] }`, chosen by the definitions in `tags.ts` from how it reaches, and
+  validation fails one that doesn't say (`readingOf(t).sure`) or writes a way its art may not
+  (`offersDelivery`, `systems/techniques/deliveryArts.ts`, the forge's choices too: never a weapon,
+  a field or the user alone, which only structure gives; an illusion only through the eyes, the
+  ears or the senses, or as bodies; eye contact only for an illusion; grapple and charge only
+  taijutsu and ninjutsu). A
   technique no one validates (a riposte built in the engine, an old made one) falls back to its
   art's guess, unsure. Write the other axes only where the reading is wrong, each axis given
   replacing it. Ask `tagsOf`, never read `tags` directly. Only a sure `thrown` on a body art makes
