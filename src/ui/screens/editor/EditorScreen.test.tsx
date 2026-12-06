@@ -121,6 +121,11 @@ describe('the editor', () => {
     await user.selectOptions(within(form).getByLabelText('Effect 2'), 'knock');
     expect(keep()).toBeDisabled();
     await user.selectOptions(within(form).getByLabelText('Effect 2: Leaves them'), 'mid');
+    expect(
+      screen.getByText('Say how it reaches its target.', { selector: 'li' }),
+    ).toBeInTheDocument();
+    expect(keep()).toBeDisabled();
+    await user.click(within(form).getByRole('radio', { name: 'Thrown across the gap' }));
     const preview = screen.getByRole('region', { name: 'How the game reads it' });
     expect(within(preview).getByText('Lantern Comet')).toBeInTheDocument();
     expect(within(preview).getByText(/^Nowhere/)).toBeInTheDocument();

@@ -17,6 +17,7 @@ import {
   type DraftEffect,
   type TechniqueDraft,
 } from './draft';
+import { deliveryFrom } from './delivery';
 import { MADE_PREFIX } from './ids';
 import { isMadeVerb } from './verbFields';
 
@@ -24,6 +25,7 @@ import { isMadeVerb } from './verbFields';
  * Made techniques read back from untrusted data (the device's edit book, a save's copy): each
  * is read as a draft, held to the same checker as the form, and made again, so whatever was
  * kept becomes exactly what the editor would make of it, and whatever doesn't fit is dropped.
+ * One made before the forge asked how it reaches is kept without saying (`keepProblems`).
  */
 
 type Raw = Readonly<Record<string, unknown>>;
@@ -83,6 +85,7 @@ function draftFrom(raw: Raw): TechniqueDraft | null {
     name: raw.name,
     description: typeof raw.description === 'string' ? raw.description : '',
     discipline: shape.discipline,
+    delivery: deliveryFrom(isRecord(raw.tags) ? raw.tags.delivery : undefined, shape.discipline),
     element: shape.element ?? null,
     rank: shape.rank,
     accuracy: shape.accuracy ?? 'steady',

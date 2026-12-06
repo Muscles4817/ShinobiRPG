@@ -1,6 +1,6 @@
 import type { GameContext } from '../../context';
 import type { ContentEdits, FighterEdit } from '../state';
-import { draftOf, draftProblems, madeTechnique, type TechniqueDraft } from './draft';
+import { draftOf, keepProblems, madeTechnique, type TechniqueDraft } from './draft';
 import { madeIdFor } from './ids';
 
 /**
@@ -23,14 +23,14 @@ export interface KeptTechnique {
 
 /**
  * The edits with a draft kept: as a new technique (no id yet) or in place of the one it was
- * made from. Null when the draft isn't ready (`draftProblems`).
+ * made from. Null when the draft isn't ready (`keepProblems`).
  */
 export function keepTechnique(
   ctx: GameContext,
   draft: TechniqueDraft,
   id: string | null,
 ): KeptTechnique | null {
-  if (draftProblems(draft).length > 0) return null;
+  if (keepProblems(draft).length > 0) return null;
   const made = ctx.edits.techniques ?? {};
   const keptId =
     id ?? madeIdFor(draft.name, (t) => t in made || ctx.content.techniques.get(t) !== undefined);

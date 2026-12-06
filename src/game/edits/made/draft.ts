@@ -2,6 +2,7 @@ import { landingProblem } from '@/systems/combat';
 import type { StatGrade } from '@/systems/stats';
 import type {
   Accuracy,
+  Delivery,
   Discipline,
   Element,
   MoveDistance,
@@ -10,6 +11,7 @@ import type {
   TechniqueNeeds,
 } from '@/systems/techniques';
 
+import { deliveryFrom, deliveryProblems, deliverySettled } from './delivery';
 import { shelfForRank } from './shelving';
 import { BOOSTABLE, isMadeVerb, VERB_FIELDS, type MadeVerb, type VerbField } from './verbFields';
 
@@ -33,6 +35,8 @@ export interface TechniqueDraft {
   readonly name: string;
   readonly description: string;
   readonly discipline: Discipline;
+  /** How it reaches its target; null where its verbs or art settle it, or it was never said. */
+  readonly delivery: Delivery | null;
   readonly element: Element | null;
   readonly rank: StatGrade;
   readonly accuracy: Accuracy;
@@ -70,6 +74,7 @@ export const BLANK_DRAFT: TechniqueDraft = {
   name: '',
   description: '',
   discipline: 'ninjutsu',
+  delivery: null,
   element: null,
   rank: 'D',
   accuracy: 'steady',
@@ -132,13 +137,16 @@ function needsOf(draft: TechniqueDraft): TechniqueNeeds | null {
 export function madeTechnique(draft: TechniqueDraft, id: string): TechniqueDef {
   const needs = needsOf(draft);
   const moulded = draft.moulded && BODY_ARTS.includes(draft.discipline);
+  const effects = draft.effects.map(effectOf);
+  const settled = deliverySettled({ discipline: draft.discipline, effects });
+  const delivery = settled ? null : draft.delivery;
   return {
     id,
     name: draft.name.trim(),
     description: draft.description.trim() || DEFAULT_DESCRIPTION,
     discipline: draft.discipline,
     ...(draft.element ? { element: draft.element } : {}),
-    effects: draft.effects.map(effectOf),
+    effects,
     chakraCost: 0,
     rank: draft.rank,
     difficulty: DIFFICULTY[draft.rank],
@@ -148,6 +156,7 @@ export function madeTechnique(draft: TechniqueDraft, id: string): TechniqueDef {
     ...(draft.lethal ? { lethal: true as const } : {}),
     ...(draft.oncePerFight ? { oncePerFight: true as const } : {}),
     ...(moulded ? { moulded: true as const } : {}),
+    ...(delivery ? { tags: { delivery: [delivery] } } : {}),
   };
 }
 
@@ -169,6 +178,8 @@ export function draftOf(def: TechniqueDef): TechniqueDraft {
     name: def.name,
     description: def.description === DEFAULT_DESCRIPTION ? '' : def.description,
     discipline: def.discipline,
+    // What its maker wrote, not what the fight reads: an unwritten one stays to be said.
+    delivery: deliveryFrom(def.tags?.delivery, def.discipline),
     element: def.element ?? null,
     rank: def.rank,
     accuracy: def.accuracy ?? 'steady',
@@ -248,4 +259,22 @@ export function draftProblems(draft: TechniqueDraft): string[] {
       ? ['An S technique can’t be taught in the village.']
       : []),
   ];
+}
+
+/**
+ * Why a draft can't be kept from the form, in words: what `draftProblems` asks, and how it
+ * reaches where nothing settles it. Only the form asks the second: a technique made before the
+ * forge asked is still read back (`madeFrom`), fighting by its art's guess until it is said.
+ */
+export function keepProblems(draft: TechniqueDraft): string[] {
+  const effects = draft.effects.filter(effectReady).map(effectOf);
+  return [
+    ...draftProblems(draft),
+    ...deliveryProblems({ discipline: draft.discipline, effects, delivery: draft.delivery }),
+  ];
+}
+
+/** Whether the form asks how the draft reaches: nothing in its verbs or art settles it. */
+export function asksDelivery(draft: TechniqueDraft): boolean {
+  return !deliverySettled({ discipline: draft.discipline, effects: draft.effects.map(effectOf) });
 }

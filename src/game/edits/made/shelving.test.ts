@@ -16,6 +16,7 @@ const original = contextForPack('original')!;
 const SPARK: TechniqueDraft = {
   ...BLANK_DRAFT,
   name: 'Wick Spark',
+  delivery: 'thrown',
   rank: 'D',
   taught: true,
 };

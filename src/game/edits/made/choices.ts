@@ -4,17 +4,19 @@ import {
   DISCIPLINES,
   ELEMENTS,
   type Accuracy,
+  type Delivery,
   type Discipline,
   type Element,
   type FightStat,
   type MoveDistance,
 } from '@/systems/techniques';
 
+import { DELIVERY_LABEL, deliveryChoices } from './delivery';
 import { BOOSTABLE } from './verbFields';
 
 /**
  * What the forge's form offers, with the words it says them in: the arts, elements, ranks,
- * how surely it lands, the distances and the stats a power-up raises.
+ * how surely it lands, the distances, the stats a power-up raises and, by art, how it reaches.
  */
 
 export interface ForgeChoice<T extends string> {
@@ -64,3 +66,8 @@ export const FORGE_CHOICES: ForgeChoices = {
   bands: (['close', 'mid', 'far'] as const).map((id) => ({ id, label: BAND_LABEL[id] })),
   boosts: BOOSTABLE.map((id) => ({ id, label: STAT_INFO[id].label })),
 };
+
+/** The ways a technique of this art may reach its target, as the forge offers them. */
+export function deliveryChoicesFor(art: Discipline): readonly ForgeChoice<Delivery>[] {
+  return deliveryChoices(art).map((id) => ({ id, label: DELIVERY_LABEL[id] }));
+}
