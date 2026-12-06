@@ -1,3 +1,4 @@
+import { benchTimeout } from './minds';
 import type { BenchLoadout, FighterSpec } from './fighters';
 import { castMember } from './matrixCast';
 import { benchSkirmish } from './runner';
@@ -13,7 +14,7 @@ type Way = (typeof WAYS)[number];
 const SEEDS = 24;
 /** Within this much of the best win rate counts as as good. */
 const TIE = 0.05;
-const BENCH_TIMEOUT = 600_000;
+const BENCH_TIMEOUT = benchTimeout(600_000);
 
 interface Matchup {
   readonly name: string;

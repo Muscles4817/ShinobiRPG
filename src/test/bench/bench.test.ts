@@ -1,3 +1,4 @@
+import { benchTimeout } from './minds';
 import { statTier } from '@/systems/stats';
 
 import { ARCHETYPE_IDS, archetype, foe, FOE_IDS, plainAtGrade, plainAtScale } from './archetypes';
@@ -67,7 +68,7 @@ const SENSE_CHAKRA_ALLOWANCE = 0.03;
 /** The two sides of a sense differ by a few fights in a hundred, so they get more seeds still. */
 const SENSE_SEEDS = 400;
 /** Four hundred fights a side, both hiders, takes a while on a slow runner. */
-const SENSE_TIMEOUT_MS = 90_000;
+const SENSE_TIMEOUT_MS = benchTimeout(90_000);
 
 /** The archetype-by-foe matrix is wide, so each pairing gets fewer seeds. */
 const MATRIX_SEEDS = 10;
@@ -75,7 +76,7 @@ const MATRIX_SEEDS = 10;
  * The whole matrix takes a few seconds alone and more on a busy CI runner, so it gets its own
  * room, like the other benches.
  */
-const MATRIX_TIMEOUT_MS = 30_000;
+const MATRIX_TIMEOUT_MS = benchTimeout(30_000);
 
 const REPORT = import.meta.env.VITE_BENCH_REPORT === 'true';
 

@@ -1,3 +1,4 @@
+import { benchTimeout } from './minds';
 import { DISCIPLINES } from '@/systems/techniques';
 import { ctx } from '@/test/gameFixtures';
 
@@ -35,7 +36,7 @@ const MIRROR_SEEDS = 1000;
  * A thousand fights take a while on a slow runner: about 50 seconds for the taijutsu mirror on a
  * fast machine, and past a minute on CI's, so the limit leaves room for that.
  */
-const MIRROR_TIMEOUT_MS = 180_000;
+const MIRROR_TIMEOUT_MS = benchTimeout(180_000);
 /** Against the genin of their year, a fresh character wins this often on average… */
 const CLASSMATES_AVERAGE = 0.25;
 /** …and no specialty falls below this. */

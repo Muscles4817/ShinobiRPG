@@ -14,3 +14,14 @@ export const THINKING = import.meta.env.VITE_BENCH_THINKING === 'true';
 export function benchMinds(): { readonly instinct?: true } {
   return THINKING ? {} : { instinct: true };
 }
+
+/** No time limit: a thinking run takes as long as it takes (`npm run test:thinking`). */
+const THINKING_LIMIT_MS = 3_600_000;
+
+/**
+ * A bench test's time limit. The limits are set for instinct, so a thinking run lifts them;
+ * otherwise a slow thinking fight reads as a timeout and hides what it actually found.
+ */
+export function benchTimeout(instinctMs: number): number {
+  return THINKING ? THINKING_LIMIT_MS : instinctMs;
+}
