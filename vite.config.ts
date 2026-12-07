@@ -48,7 +48,8 @@ function isolatedTests(): string[] {
   return [...kept, ...leaking];
 }
 
-const ISOLATED_TESTS = isolatedTests();
+// Only a test run needs it: `vite dev` and the builds load this config too.
+const ISOLATED_TESTS = process.env.VITEST ? isolatedTests() : [];
 
 /** Where the long test files live: fights by the thousand, a career lived day by day. */
 const LONG_RUNNING = /[\\/]src[\\/]test[\\/](bench|pacing)[\\/]/;

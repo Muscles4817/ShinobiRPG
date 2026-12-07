@@ -27,9 +27,9 @@ jobs:
 
       - run: npm ci
 
-      # The last run's test times, so the longest files start first (`LongFilesFirst` in
-      # vite.config.ts); restored after `npm ci`, which clears node_modules.
-      - uses: actions/cache@v4
+      # The last run's test times on main, so the longest files start first (`LongFilesFirst` in
+      # vite.config.ts); restored after `npm ci`, which clears node_modules, and saved by main.
+      - uses: actions/cache/restore@v4
         with:
           path: node_modules/.vite/vitest
           key: vitest-results-${{ github.run_id }}
@@ -49,6 +49,12 @@ jobs:
 
       - name: Tests
         run: npm test
+
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v4
+        with:
+          path: node_modules/.vite/vitest
+          key: vitest-results-${{ github.run_id }}
 
       - name: Build
         run: npm run build

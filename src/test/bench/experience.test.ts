@@ -13,6 +13,7 @@ import {
 import { describeExperience, experience, replanner, type ExperienceReport } from './experience';
 import { toSetup, type FighterSpec } from './fighters';
 import { benchMinds } from './minds';
+import { BENCH_REPORT } from './runner';
 
 /**
  * What fights are like to play (audit P0.4), held to baselines as the prose lint holds its
@@ -21,7 +22,6 @@ import { benchMinds } from './minds';
  * pull request. Set VITE_BENCH_REPORT=true (with `--silent=false`) to print every measurement.
  */
 
-const REPORT = import.meta.env.VITE_BENCH_REPORT === 'true';
 const SEEDS = 30;
 /** Room for a measure to move before it counts as worse. */
 const SLACK = 0.01;
@@ -112,7 +112,7 @@ describe('what fights are like to play', () => {
   for (const [label, setup] of Object.entries(CASES)) {
     it(`${label}: no worse than its baseline`, () => {
       const report = experience(setup, SEEDS);
-      if (REPORT) console.warn(describeExperience(label, report));
+      if (BENCH_REPORT) console.warn(describeExperience(label, report));
       holds(label, report);
     });
   }
@@ -120,7 +120,7 @@ describe('what fights are like to play', () => {
   it('says whether re-planning between rounds helps', () => {
     for (const label of ['equals (C)', 'fresh genin v their mirror']) {
       const replanned = experience(CASES[label]!, SEEDS, replanner);
-      if (REPORT) console.warn(describeExperience(`${label}, re-planned`, replanned));
+      if (BENCH_REPORT) console.warn(describeExperience(`${label}, re-planned`, replanned));
       expect(replanned.planScreens).toBeGreaterThan(0);
     }
   });
