@@ -10,7 +10,7 @@ import { ctx, draft, formTeam } from '@/test/gameFixtures';
 
 import { STALEMATE_EXCHANGES } from './runner';
 import { checkStory } from './storyCheck';
-import { benchMinds, benchTimeout } from './minds';
+import { benchMinds } from './minds';
 
 /**
  * The bench with the pack's own people: a character fresh out of creation, fighting the
@@ -104,33 +104,4 @@ export function contentBench(setup: CombatSetup, seeds = 60): ContentReport {
     exchanges += count;
   }
   return { winRate: wins / seeds, avgExchanges: exchanges / seeds, heavyHitRate: heavy / seeds };
-}
-
-/**
- * A fresh character's plan against the same fighter on the foes' instincts: about even, the plan
- * a little ahead. (Measured over 1000 fights when the avoid roll landed, a plan won 0.46–0.68
- * by specialty; the old 0.65 ceiling passed only on a lucky 200-fight sample.)
- */
-const MIRROR = { min: 0.4, max: 0.7 } as const;
-const MIRROR_SEEDS = 1000;
-/**
- * A thousand fights take a while on a slow runner: about 50 seconds for the taijutsu mirror on a
- * fast machine, and past a minute on CI's, so the limit leaves room for that.
- */
-const MIRROR_TIMEOUT_MS = benchTimeout(180_000);
-
-/**
- * A test for each specialty: a fresh character's plan against an AI copy of itself. Each is a
- * thousand fights, so they are shared between files (`contentMirror*.test.ts`) a worker each.
- */
-export function eachMirrorAboutEven(specialties: readonly Discipline[]): void {
-  it.each(specialties)(
-    'a %s specialist and an AI copy each win about half',
-    (specialty) => {
-      const report = contentBench(mirror(freshCharacter(specialty)), MIRROR_SEEDS);
-      expect(report.winRate).toBeGreaterThanOrEqual(MIRROR.min);
-      expect(report.winRate).toBeLessThanOrEqual(MIRROR.max);
-    },
-    MIRROR_TIMEOUT_MS,
-  );
 }
