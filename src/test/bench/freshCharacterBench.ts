@@ -31,7 +31,15 @@ import { benchTimeout } from './minds';
  */
 const MIRROR = { min: 0.4, max: 0.7 } as const;
 const MIRROR_SEEDS = 1000;
-/** Against the genin of their year, no specialty wins less often than this. */
+/** Against the genin of their year, a fresh character wins this often on average… */
+export const CLASSMATES_AVERAGE = 0.25;
+/**
+ * …measured over fewer fights than each specialty's own (`SEEDS`), since it takes them all: the
+ * average sits well clear of the line (0.39 over a hundred seeds), and twenty land within a few
+ * points of it (`contentBench.test.ts`).
+ */
+export const AVERAGE_SEEDS = 20;
+/** …and no specialty wins less often than this. */
 const CLASSMATES_FLOOR = 0.1;
 /** Fights with classmates last two rounds or more: long enough for the plan to matter. */
 const CLASSMATE_EXCHANGES = 8;

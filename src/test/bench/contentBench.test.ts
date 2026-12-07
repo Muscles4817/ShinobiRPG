@@ -1,7 +1,7 @@
 import { DISCIPLINES } from '@/systems/techniques';
 
 import { against, classmate, classmateIds, contentBench, freshCharacter } from './content';
-import { average } from './freshCharacterBench';
+import { average, AVERAGE_SEEDS, CLASSMATES_AVERAGE } from './freshCharacterBench';
 import { benchTimeout } from './minds';
 
 /**
@@ -9,13 +9,6 @@ import { benchTimeout } from './minds';
  * the year's genin are beaten often enough on average.
  */
 
-/** Against the genin of their year, a fresh character wins this often on average. */
-const CLASSMATES_AVERAGE = 0.25;
-/**
- * Fewer fights than each specialty's own (`SEEDS` there): the average over every specialty sits
- * well clear of the line (0.39 over a hundred seeds), and twenty land within a few points of it.
- */
-const AVERAGE_SEEDS = 20;
 const TIMEOUT_MS = benchTimeout(120_000);
 
 const capitalised = (s: string) => `${s[0]!.toUpperCase()}${s.slice(1)}`;
