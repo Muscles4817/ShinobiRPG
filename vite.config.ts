@@ -42,8 +42,9 @@ const LONG_RUNNING = /\/src\/test\/(bench|pacing)\//;
 
 /**
  * Starts the long files first, so the short ones fill the cores around them. Vitest orders by the
- * last run's times when it has them and by file size when it hasn't (always, on CI), and a bench
- * file is a few lines calling its helpers: by size it started last and ran alone at the end.
+ * last run's times when it has them (CI keeps them, `ci.yml`) and by file size when it hasn't (a
+ * new file, a cold cache), and a bench file is a few lines calling its helpers: by size it
+ * started last and ran alone at the end.
  */
 class LongFilesFirst extends BaseSequencer {
   override async sort(files: TestSpecification[]): Promise<TestSpecification[]> {
