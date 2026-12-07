@@ -6,6 +6,7 @@ import { fileURLToPath, URL } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { BaseSequencer, type TestSpecification } from 'vitest/node';
 
 /** The commit this build was made from, or 'dev' where git can't say (a copied folder). */
 function buildCommit(): string {
@@ -34,6 +35,22 @@ function isolatedTests(): string[] {
   const kept = ['src/ui/**/*.test.{ts,tsx}', 'src/platform/**/*.test.ts', 'electron/**/*.test.ts'];
   const leaking = globSync(TEST_FILES).filter((f) => LEAKS.test(readFileSync(f, 'utf8')));
   return [...kept, ...leaking];
+}
+
+/** Where the long test files live: fights by the thousand, a career lived day by day. */
+const LONG_RUNNING = /\/src\/test\/(bench|pacing)\//;
+
+/**
+ * Starts the long files first, so the short ones fill the cores around them. Vitest orders by the
+ * last run's times when it has them and by file size when it hasn't (always, on CI), and a bench
+ * file is a few lines calling its helpers: by size it started last and ran alone at the end.
+ */
+class LongFilesFirst extends BaseSequencer {
+  override async sort(files: TestSpecification[]): Promise<TestSpecification[]> {
+    const sorted = await super.sort(files);
+    const long = (f: TestSpecification) => LONG_RUNNING.test(f.moduleId);
+    return [...sorted.filter(long), ...sorted.filter((f) => !long(f))];
+  }
 }
 
 export default defineConfig({
@@ -85,6 +102,7 @@ export default defineConfig({
     // The benches are fights from start to finish, all CPU: a core left idle by the default
     // (one less than there are) is a quarter of a CI runner's four.
     maxWorkers: '100%',
+    sequence: { sequencer: LongFilesFirst },
     projects: [
       { extends: true, test: { name: 'isolated', include: isolatedTests() } },
       {
