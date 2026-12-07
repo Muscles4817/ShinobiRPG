@@ -1,5 +1,6 @@
 /// <reference types="vitest/config" />
 import { execSync } from 'node:child_process';
+import { globSync, readFileSync } from 'node:fs';
 import { fileURLToPath, URL } from 'node:url';
 
 import react from '@vitejs/plugin-react';
@@ -15,6 +16,24 @@ function buildCommit(): string {
   } catch {
     return 'dev';
   }
+}
+
+/** Every test file the suite runs. */
+const TEST_FILES = ['src/**/*.test.{ts,tsx}', 'electron/**/*.test.ts'];
+
+/** What in a test file reaches past it: a module mock, a stubbed global, a browser-like page. */
+const LEAKS = /\bvi\.(mock|doMock|stubGlobal|stubEnv)\(|@vitest-environment/;
+
+/**
+ * The test files that must each start from fresh modules: the screens and the device adapters
+ * (a page, storage and shells), and any file whose source reaches past itself (`LEAKS`), read
+ * from the files so a new mock is kept apart without anyone listing it. Every other file shares
+ * its worker's modules: re-importing the game for each of ~500 files was most of the suite's time.
+ */
+function isolatedTests(): string[] {
+  const kept = ['src/ui/**/*.test.{ts,tsx}', 'src/platform/**/*.test.ts', 'electron/**/*.test.ts'];
+  const leaking = globSync(TEST_FILES).filter((f) => LEAKS.test(readFileSync(f, 'utf8')));
+  return [...kept, ...leaking];
 }
 
 export default defineConfig({
@@ -59,10 +78,16 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
-    include: ['src/**/*.test.{ts,tsx}', 'electron/**/*.test.ts'],
     setupFiles: ['src/test/setup.ts'],
     // Whole fights and UI rounds take seconds each, and a busy CI runner can double that: the
     // default 5s failed tests that run in under 3s locally.
     testTimeout: 20_000,
+    projects: [
+      { extends: true, test: { name: 'isolated', include: isolatedTests() } },
+      {
+        extends: true,
+        test: { name: 'shared', include: TEST_FILES, exclude: isolatedTests(), isolate: false },
+      },
+    ],
   },
 });
