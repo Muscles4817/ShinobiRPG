@@ -1,4 +1,3 @@
-import { benchTimeout } from './minds';
 import { DISCIPLINES } from '@/systems/techniques';
 import { ctx } from '@/test/gameFixtures';
 
@@ -10,7 +9,6 @@ import {
   dRankFoeIds,
   foe,
   freshCharacter,
-  mirror,
   type ContentReport,
 } from './content';
 
@@ -22,21 +20,10 @@ import {
  * specialty, on their first (default) plan, against an AI copy of themselves, the genin of
  * their year and the foes of D-rank jobs. The combat review found a fresh genin winning a few
  * percent of these, one technique deciding a fight before the plan could matter; these targets
- * keep it from coming back.
+ * keep it from coming back. The mirrors, a thousand fights each, run beside it
+ * (`contentMirror*.test.ts`).
  */
 
-/**
- * A fresh character's plan against the same fighter on the foes' instincts: about even, the plan
- * a little ahead. (Measured over 1000 fights when the avoid roll landed, a plan won 0.46–0.68
- * by specialty; the old 0.65 ceiling passed only on a lucky 200-fight sample.)
- */
-const MIRROR = { min: 0.4, max: 0.7 } as const;
-const MIRROR_SEEDS = 1000;
-/**
- * A thousand fights take a while on a slow runner: about 50 seconds for the taijutsu mirror on a
- * fast machine, and past a minute on CI's, so the limit leaves room for that.
- */
-const MIRROR_TIMEOUT_MS = benchTimeout(180_000);
 /** Against the genin of their year, a fresh character wins this often on average… */
 const CLASSMATES_AVERAGE = 0.25;
 /** …and no specialty falls below this. */
@@ -85,16 +72,6 @@ const builds = DISCIPLINES.map((specialty) => {
 });
 
 describe('a fresh character in the fights the game gives them', () => {
-  it.each(DISCIPLINES)(
-    'a %s specialist and an AI copy each win about half',
-    (specialty) => {
-      const report = contentBench(mirror(freshCharacter(specialty)), MIRROR_SEEDS);
-      expect(report.winRate).toBeGreaterThanOrEqual(MIRROR.min);
-      expect(report.winRate).toBeLessThanOrEqual(MIRROR.max);
-    },
-    MIRROR_TIMEOUT_MS,
-  );
-
   it('holds their own against the genin of their year', () => {
     const all = builds.flatMap((b) => b.classmates);
     expect(average(all, (r) => r.winRate)).toBeGreaterThanOrEqual(CLASSMATES_AVERAGE);

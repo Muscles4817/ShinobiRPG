@@ -1362,7 +1362,7 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
   tools (`CarriedKit`, the same shape as an arsenal's, read by `carriedInto` and validated in
   `validateCarried.ts`); a read names what it wears and, past a glance, its pouch
   (`game/scoutingCarried.ts`). The bestiary bench
-  (`src/test/bench/bestiary.test.ts`) fights each at the scale its danger means.
+  (`src/test/bench/bestiaryCast.ts`) fights each at the scale its danger means.
 - **Add another village's shinobi:** a `ShinobiVillage` in the pack's `shinobiVillages.ts` (a
   `short` word for foe names, a `headband` line, its `natures`, twelve `rogueNames`), with the
   pack's `NatureKit` (a shot, a heavier and a jōnin's technique per element). Every archetype

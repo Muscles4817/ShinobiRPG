@@ -82,6 +82,9 @@ export default defineConfig({
     // Whole fights and UI rounds take seconds each, and a busy CI runner can double that: the
     // default 5s failed tests that run in under 3s locally.
     testTimeout: 20_000,
+    // The benches are fights from start to finish, all CPU: a core left idle by the default
+    // (one less than there are) is a quarter of a CI runner's four.
+    maxWorkers: '100%',
     projects: [
       { extends: true, test: { name: 'isolated', include: isolatedTests() } },
       {

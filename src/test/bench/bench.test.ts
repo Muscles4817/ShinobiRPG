@@ -12,9 +12,12 @@ import {
 } from './fighters';
 import {
   bench,
+  BENCH_REPORT,
   benchSkirmish,
   endedWithin,
   fightOnce,
+  head,
+  logged,
   summarise,
   wonWithin,
   type BenchReport,
@@ -59,17 +62,6 @@ const TWO_GRADES_ENDED_RATE = 0.9;
 const EQUALS_WIN_RATE = { min: 0.4, max: 0.65 } as const;
 /** Fairness is a close call, so it gets more seeds. */
 const FAIRNESS_SEEDS = 200;
-/**
- * What a sense's chakra may cost against hidden foes, as a share of fights won. (0.02 until a
- * hider's blade forms cost breath, not chakra: a stalker kept more chakra to hide again, so a
- * sense was paid for more often. Over 600 fights: 0.68 with a sense, 0.70 without.)
- */
-const SENSE_CHAKRA_ALLOWANCE = 0.03;
-/** The two sides of a sense differ by a few fights in a hundred, so they get more seeds still. */
-const SENSE_SEEDS = 400;
-/** Four hundred fights a side, both hiders, takes a while on a slow runner. */
-const SENSE_TIMEOUT_MS = benchTimeout(90_000);
-
 /** The archetype-by-foe matrix is wide, so each pairing gets fewer seeds. */
 const MATRIX_SEEDS = 10;
 /**
@@ -77,20 +69,6 @@ const MATRIX_SEEDS = 10;
  * room, like the other benches.
  */
 const MATRIX_TIMEOUT_MS = benchTimeout(30_000);
-
-const REPORT = import.meta.env.VITE_BENCH_REPORT === 'true';
-
-function logged(player: FighterSpec, opponent: FighterSpec, report: BenchReport): BenchReport {
-  if (REPORT) console.warn(summarise(player, opponent, report));
-  return report;
-}
-
-function head(player: FighterSpec, opponent: FighterSpec): BenchReport {
-  return logged(player, opponent, bench(player, opponent));
-}
-
-/** The archetypes who start every fight hidden. */
-const HIDERS = ['illusionist', 'stalker'] as const;
 
 const GRADE_LADDER = ['E', 'D', 'C', 'B', 'A'] as const;
 const ONE_APART = GRADE_LADDER.slice(1).map((g, i) => [g, GRADE_LADDER[i]!] as const);
@@ -172,7 +150,7 @@ describe('lethality (Phase 1 targets)', () => {
     (stronger, weaker) => {
       const report = head(plainAtGrade(stronger), plainAtGrade(weaker));
       const within = wonWithin(report, ONE_GRADE_EXCHANGES);
-      if (REPORT) console.warn(`  won within two rounds ${within}`);
+      if (BENCH_REPORT) console.warn(`  won within two rounds ${within}`);
       expect(within).toBeGreaterThanOrEqual(ONE_GRADE_WIN_RATE);
     },
   );
@@ -183,7 +161,7 @@ describe('lethality (Phase 1 targets)', () => {
     (stronger, weaker) => {
       const report = head(plainAtGrade(stronger), plainAtGrade(weaker));
       const quick = endedWithin(report, TWO_GRADES_EXCHANGES);
-      if (REPORT) console.warn(`  ended in ${TWO_GRADES_EXCHANGES} ${quick}`);
+      if (BENCH_REPORT) console.warn(`  ended in ${TWO_GRADES_EXCHANGES} ${quick}`);
       expect(quick).toBeGreaterThanOrEqual(TWO_GRADES_ENDED_RATE);
     },
   );
@@ -204,7 +182,7 @@ function inOneLine({ player, allies, foes }: Skirmish): Skirmish {
 
 function skirmish(label: string, fight: Skirmish): BenchReport {
   const report = benchSkirmish(fight);
-  if (REPORT) console.warn(`${label}: ${summarise(fight.player, fight.foes[0]!, report)}`);
+  if (BENCH_REPORT) console.warn(`${label}: ${summarise(fight.player, fight.foes[0]!, report)}`);
   return report;
 }
 
@@ -237,57 +215,6 @@ describe('rows (step 1.3)', () => {
 describe('every weakness can be built around (Phase 1–4 target)', () => {
   it.todo('a rusher with the right plan beats or escapes a trickster one grade up');
   it.todo('a versatile fighter low on stamina outlasts a brute of the same rank');
-});
-
-describe('hiding has counterplay (step 1.4b)', () => {
-  // A hider with little genjutsu behind it (the stalker) is found and hit by every foe. A
-  // master illusionist is found too, but usually wins before it matters: power is real.
-  it.each(SCALES)('a %s stalker who starts hidden still gets hit', (scale) => {
-    for (const opponent of FOE_IDS) {
-      const report = head(archetype('stalker', scale), foe(opponent, scale));
-      expect(report.avgHealthLeft).toBeLessThan(1);
-    }
-  });
-
-  it.each(SCALES)('%s hidden fighters do not stall each other', (scale) => {
-    for (const id of HIDERS) {
-      const report = head(archetype(id, scale), foe('trickster', scale));
-      expect(report.stalemateRate).toBe(0);
-    }
-  });
-
-  it.each(SCALES)(
-    'a %s fighter who knows a sense does no worse against hidden foes',
-    (scale) => {
-      // The versatile build without its sharp eyes (insight), with and without a sense. Without
-      // one, its default plan still brings a Search against a foe that hides. It is measured as
-      // the mid-range fighter this was written for, without its blade: a blade art reaches only
-      // as far as the sword in hand, so Lantern Cut no longer reaches mid, the kit's reach ties
-      // close, mid and far three each, and the tie made it a close fighter that loses its mid
-      // hold-off (Tide Lash) and pays more for a sense (400 fights against the stalker, with a
-      // sense and without: 0.215 to 0.265 at genin, 0.31 to 0.395 at chūnin; without the cut,
-      // 0.305 to 0.313 and 0.42 to 0.40).
-      const { perks: _eyes, ...armed } = archetype('versatile', scale);
-      const blind = {
-        ...armed,
-        techniques: armed.techniques.filter((t) => t.id !== 'lantern-cut'),
-      };
-      const sensing = {
-        ...blind,
-        name: `${blind.name} with a sense`,
-        techniques: [...blind.techniques, ...techniques(['wick-sense'])],
-      };
-      // Both sides win nearly every fight, so it takes many fights to tell them apart. A sense
-      // costs chakra where a Search is free, and clashes spend chakra too, so it may cost a fight
-      // or two in a couple of hundred, never more.
-      for (const hider of [archetype('stalker', scale), foe('trickster', scale)]) {
-        const withSense = bench(sensing, hider, SENSE_SEEDS).winRate;
-        const without = bench(blind, hider, SENSE_SEEDS).winRate;
-        expect(withSense).toBeGreaterThanOrEqual(without - SENSE_CHAKRA_ALLOWANCE);
-      }
-    },
-    SENSE_TIMEOUT_MS,
-  );
 });
 
 describe('fields, moves and substitutions find their niche (step 1.4c)', () => {
