@@ -462,7 +462,7 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
     intellect how much a round tells, and each is a `readLine` the plan screen lists as what you
     noticed (`views/noticed.ts`). The bench (`src/test/bench`) asserts the
     lethality targets (equals fight two to three rounds and win about half) and the content bench
-    (`contentBench.test.ts`) a fresh character's real fights: against an AI copy, the genin of
+    (`freshCharacterBench.ts`) a fresh character's real fights: against an AI copy, the genin of
     their year and D-rank foes; retune the named constants there, not by eye.
     Every number has a frame of reference (`docs/design/stat-model-plan.md`): values run 0–60, and
     `statTier` grades one E–S (S from 40), read by kind (`STAT_READING`, `statTierOf`): a skill
@@ -1362,7 +1362,7 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
   tools (`CarriedKit`, the same shape as an arsenal's, read by `carriedInto` and validated in
   `validateCarried.ts`); a read names what it wears and, past a glance, its pouch
   (`game/scoutingCarried.ts`). The bestiary bench
-  (`src/test/bench/bestiary.test.ts`) fights each at the scale its danger means.
+  (`src/test/bench/bestiaryCast.ts`) fights each at the scale its danger means.
 - **Add another village's shinobi:** a `ShinobiVillage` in the pack's `shinobiVillages.ts` (a
   `short` word for foe names, a `headband` line, its `natures`, twelve `rogueNames`), with the
   pack's `NatureKit` (a shot, a heavier and a jōnin's technique per element). Every archetype

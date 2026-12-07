@@ -10,7 +10,7 @@ import { restlessDead, seaRaiders, WILD_BEASTS } from './wild';
  * The bestiary every pack shares: foes written before any job needs them, by the kind of
  * country and trade they belong to (road, coast, mountain, marsh, desert, a lord's household), not by
  * the towns there are today, so a job written or generated anywhere that fits can use them.
- * A bench test fights each one at the grade its danger means (`src/test/bench/bestiary.test.ts`).
+ * A bench test fights each one at the grade its danger means (`src/test/bench/bestiaryCast.ts`).
  */
 
 export {

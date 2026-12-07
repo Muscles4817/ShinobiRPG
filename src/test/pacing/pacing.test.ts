@@ -5,6 +5,7 @@ import { evenAptitude, fightingPower, STAT_IDS } from '@/systems/stats';
 import { ctx, newGame } from '@/test/gameFixtures';
 
 import { benchTimeout } from '../bench/minds';
+import { BENCH_REPORT } from '../bench/runner';
 
 import {
   dayReached,
@@ -66,10 +67,8 @@ const TAIJUTSU_FOCUS: FocusPlan = {
 /** The same player, drilling alone: no sensei, no better genin. */
 const SOLO_FOCUS: FocusPlan = { ...TAIJUTSU_FOCUS, withTeachers: false };
 
-const REPORT = import.meta.env.VITE_BENCH_REPORT === 'true';
-
 function report(run: PacingRun, plan: FocusPlan): void {
-  if (!REPORT) return;
+  if (!BENCH_REPORT) return;
   for (const d of run.days) {
     const value = d.stats[plan.focus].toFixed(2);
     console.warn(`day ${d.day}: ${plan.focus} ${value} (${d.grades[plan.focus]}), ${d.ryo} ryo`);

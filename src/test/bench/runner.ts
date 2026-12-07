@@ -206,3 +206,17 @@ export function summarise(player: FighterSpec, opponent: FighterSpec, report: Be
     `${report.avgExchanges.toFixed(1)} exchanges, ${pct(report.avgHealthLeft)} health left`
   );
 }
+
+/** Whether the benches print what they measure (`VITE_BENCH_REPORT=true`). */
+export const BENCH_REPORT = import.meta.env.VITE_BENCH_REPORT === 'true';
+
+/** The report, printed as well when `VITE_BENCH_REPORT=true`. */
+export function logged(player: FighterSpec, opponent: FighterSpec, report: BenchReport) {
+  if (BENCH_REPORT) console.warn(summarise(player, opponent, report));
+  return report;
+}
+
+/** `bench` at the default seeds, printed as well when `VITE_BENCH_REPORT=true`. */
+export function head(player: FighterSpec, opponent: FighterSpec): BenchReport {
+  return logged(player, opponent, bench(player, opponent));
+}

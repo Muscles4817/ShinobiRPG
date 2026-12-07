@@ -707,7 +707,7 @@ and mercenary blades should be at least as fit as a graduate (D, stamina D–C).
 (ronin, retainer captain, wandering sword saint at speed 20 B) read right.
 
 **Lifting the graduate floor moves these too.** If graduates rise to mid D, armed foes at 8–10
-fall behind and the danger bands drift. The bestiary bench (`bestiary.test.ts`) and the
+fall behind and the danger bands drift. The bestiary bench (`bestiary*.test.ts`) and the
 foreign shinobi bench fight each danger at its scale; re-tune the bands with the floor, not after.
 
 #### Animals and spirits

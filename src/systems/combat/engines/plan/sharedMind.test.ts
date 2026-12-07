@@ -11,6 +11,7 @@ import { mindsAfter, mindsMark, stillFighting, watched } from './sharedMind';
 import { kitCall } from './calling';
 import { callSummon, summonsAfter } from './summons';
 import { decode, initialFighters, type PlanFighter, type Round } from './state';
+import { benchTimeout } from '@/test/bench/minds';
 
 /**
  * Bodies of one mind (`sharedMind.ts`): one judgement, one mark, no blind spots; a hidden source
@@ -194,24 +195,28 @@ describe('a shared mind', () => {
     expect(kept.fighters.filter((f) => f.summoner === 'you')).toHaveLength(2);
   });
 
-  it('a whole fight against a hidden source ends, one way or the other', () => {
-    const engine = createPlanEngine();
-    let state = engine.start(
-      {
-        player: setup('you', { attributes: { ...attributes, perception: 30, taijutsu: 25 } }),
-        allies: [],
-        enemies: keeperFight()
-          .fighters.filter((f) => f.side === 'enemy')
-          .map((f) => setup(f.id, { ...(f.mind ? { mind: f.mind } : {}), perks: f.perks })),
-        canFlee: false,
-        watch: true,
-      },
-      createRng(7),
-    );
-    const rng = createRng(8);
-    const done = engine.act(state, { optionId: 'finish' }, rng);
-    if (!done.ok) throw new Error(done.error);
-    state = done.value;
-    expect(decode(state).result).not.toBeNull();
-  });
+  it(
+    'a whole fight against a hidden source ends, one way or the other',
+    () => {
+      const engine = createPlanEngine();
+      let state = engine.start(
+        {
+          player: setup('you', { attributes: { ...attributes, perception: 30, taijutsu: 25 } }),
+          allies: [],
+          enemies: keeperFight()
+            .fighters.filter((f) => f.side === 'enemy')
+            .map((f) => setup(f.id, { ...(f.mind ? { mind: f.mind } : {}), perks: f.perks })),
+          canFlee: false,
+          watch: true,
+        },
+        createRng(7),
+      );
+      const rng = createRng(8);
+      const done = engine.act(state, { optionId: 'finish' }, rng);
+      if (!done.ok) throw new Error(done.error);
+      state = done.value;
+      expect(decode(state).result).not.toBeNull();
+    },
+    benchTimeout(20_000),
+  );
 });

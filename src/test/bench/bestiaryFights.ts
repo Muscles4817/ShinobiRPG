@@ -79,3 +79,34 @@ export function beatenAt(def: EnemyDef, scale: Scale, seeds: number): number {
   });
   return wins.reduce((sum, w) => sum + w, 0) / (seeds * wins.length);
 }
+
+/** A cast of foes held to the bands: how many seeds each is fought over, and a test's limit. */
+export interface FoeCast {
+  readonly foes: readonly EnemyDef[];
+  readonly seeds: number;
+  readonly timeoutMs: number;
+}
+
+/** A test for each foe: beaten often enough by fighters at the scale its danger means. */
+export function eachAFightAtItsOwnScale({ foes, seeds, timeoutMs }: FoeCast): void {
+  it.each(foes.map((f) => [f.id, f] as const))(
+    '%s is a fight at its own scale',
+    (_, def) => {
+      expect(beatenAt(def, SCALE_OF[def.danger], seeds)).toBeGreaterThanOrEqual(
+        BEATEN_AT_LEAST[def.danger],
+      );
+    },
+    timeoutMs,
+  );
+}
+
+/** A test for each deadly or elite foe: too much for fighters a scale below. */
+export function eachTooMuchAScaleBelow({ foes, seeds, timeoutMs }: FoeCast): void {
+  it.each(foes.filter((f) => SCALE_BELOW[f.danger] !== undefined).map((f) => [f.id, f] as const))(
+    '%s is too much for fighters a scale below',
+    (_, def) => {
+      expect(beatenAt(def, SCALE_BELOW[def.danger]!, seeds)).toBeLessThanOrEqual(TOO_MUCH_BELOW);
+    },
+    timeoutMs,
+  );
+}

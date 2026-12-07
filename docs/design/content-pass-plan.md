@@ -95,7 +95,7 @@ About forty foes in `packs/<id>/bestiary/`, one file per faction, each faction a
   (swift, pack, brawler, coward), size is `healthScale`, and meat is `drops`.
 - **Spirits:** a few more beside the wraiths and ghosts.
 
-A bestiary bench (`src/test/bench/bestiary.test.ts`) fights each against the grade its danger
+A bestiary bench (`src/test/bench/bestiaryCast.ts`) fights each against the grade its danger
 expects. Then some go into the job templates' fills so the board actually sends you after them.
 
 **As built.** Forty-four foes, written once in `content/shared/bestiary/` for every pack: each
