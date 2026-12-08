@@ -474,9 +474,10 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
     (threat, fighting style, and with sharp eyes their standout stats) for fights, sparring
     partners and mission notices, from the same stats the fight uses.
     **Foes think ahead** in every fight (`mind/planner/`, `withThinking`; in a bout only watched,
-    your side too, and anyone thinking plays what they announce, `byIntent`): once a round they
-    play their options out in the engine and keep the move they'd make anyway unless a plan
-    clearly beats it (`docs/design/research/planner-foes.md`). A fight's steps are played in a Web
+    your side too, and anyone thinking plays what they announce, `byIntent`): before every
+    exchange they play their options out in the engine and keep the move they'd make anyway unless
+    a plan clearly beats it (`docs/design/research/planner-foes.md`). How a thinking fighter
+    chooses is the search, never a rule for a situation (see the structural rules). A fight's steps are played in a Web
     Worker off the page's thread (`ui/fight/useThinking.ts`, `dispatchAlone` rebuilding the
     context from the state). Tests and the pipeline play every fight by instinct (the test
     runner's engines, `defaultEngines`; a bench's own setups, `CombatSetup.instinct` through
@@ -1645,6 +1646,17 @@ teachingFactor.ts`). A `TeacherProfile` on the `PersonDef` sets quirk, steering 
 - **Behaviour comes from declared data, not names or words.** If code checks an id, a name or a
   description's wording to decide behaviour, the data is missing a field or a tag: add it (as the
   technique tags did, `systems/techniques/tags.ts`).
+- **Fighters decide by playing it out, never by a rule for a situation.** A thinking fighter's
+  choice comes from the planner trying moves in the engine and keeping what scores best
+  (`mind/planner/`). When fighters choose badly, fix what the search sees, for every fighter at
+  once: which moves it tries (the shortlist, ordered by one general estimate), how it scores where
+  a fight stands (`value.ts`), how far it looks. Never write a list of moves for a goal, a kind of
+  foe or a moment ("facing a killer, try a hold, Evade, a step back"), and never copy an instinct
+  rule into the planner. Objectives only weight the score. The instinct rules (`survival.ts`,
+  `crowding.ts`, `resting.ts`, `setups.ts`…) are the fallback for fighters who don't think and
+  for the test runner: they shrink as the search covers them, and gain a branch only where a new
+  mechanic needs one for a fighter who doesn't think to use it at all. (Objectives proposing
+  their own moves slipped past this: `docs/design/research/objectives-choose.md`.)
 - **State the invariant, then test it.** For every pipeline, write down what must always hold
   (shown equals told; a cost is paid once; the fold of events equals the end state) and test it
   across everything the benches already play.
