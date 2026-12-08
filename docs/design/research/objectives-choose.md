@@ -1,5 +1,16 @@
 # Objectives choosing moves
 
+> **Superseded (December 2026).** The owner's direction is that combat is algorithmic: fighters
+> decide by playing moves out, never by a list of moves written for a goal or a moment. Proposals
+> are such lists, so this approach is retired (CLAUDE.md, structural rules). What it showed still
+> stands and points at the real fixes: Recover helped only because it put Gather on a shortlist
+> that orders moves by the harm they do, so moves that hurt no one now (Gather, Search, Evade, a
+> step back) rarely get played out at all; Survive failed because what stalling buys shows past a
+> two-exchange look. The work that replaces it: a shortlist ordered by one general estimate for
+> every move, a score that values chakra, breath and being able to see a foe for what they allow
+> later, and an estimate at the horizon of how the race ends. `proposals.ts` goes once the
+> shortlist matches what Recover gained.
+
 Step 5 of the objective-driven combat AI (`docs/design/combat-ai-plan.md` Parts 6, 7 and 10). Until
 now the objective a fighter held only weighed how the planner scored outcomes, and only four of the
 eight did anything; the moves tried came from the kit by worth and from today's hand-written rules,
@@ -62,7 +73,7 @@ once the gate burns out, past the horizon. Survive stays on today's rule until t
 that far (a terminal estimate of the race, Part 13's open item), or until opponent prediction
 (Part 5) lets it value getting clear.
 
-## Still to take on
+## Not taken further
 
-Find, set up with finish, escalate; then control distance and wear down. Survive waits on a longer
-look.
+Find, set up with finish, escalate, control distance and wear down were to propose their moves
+next. They won't: each is to come out of the general shortlist, scoring and horizon above.

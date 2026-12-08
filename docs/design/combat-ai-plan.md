@@ -541,6 +541,13 @@ Counter up close: fairly sure").
 
 ## Part 6: Objectives
 
+> **The owner's direction (December 2026): the combat is algorithmic.** An objective only weights
+> how the planner scores a fight. The "Typical plans" column below is what a good search should
+> _find_, never a list of moves it is handed: an objective that proposed its own moves (tried for
+> Recover and Survive, `docs/design/research/objectives-choose.md`) was hand-written logic per
+> situation and is being removed. Where fighters miss a move, the fix is in the shortlist, the
+> scoring or the horizon (CLAUDE.md, structural rules).
+
 An objective is a state of the fight the fighter is trying to bring about within a horizon of a
 few exchanges, with a test for success and conditions for giving up. **The catalogue below is
 illustrative.** It shows the range the system must handle, not the final list. Part 13 starts
@@ -1070,8 +1077,9 @@ These are mechanics, or knowledge the mind reads. They don't change.
 
 ### Absorbed into the mind
 
-Each of these is a tactical idea now written as an override. Under the mind each becomes an
-objective, a candidate generator, or a term in valuation, and its tests become scenario tests of
+Each of these is a tactical idea now written as an override. Under the mind each becomes a term
+in valuation, or something the general shortlist or horizon lets the search find (never a
+candidate generator for one objective or situation: see Part 6's note), and its tests become scenario tests of
 the mind ("facing a killer, a sharp fighter holds them or gets out of reach").
 
 | Module                                                                     | Becomes                                                                                   |
