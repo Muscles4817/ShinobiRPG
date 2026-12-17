@@ -75,8 +75,6 @@ ui ──► game ──► content ──► systems ──► core
 
 ### Key design decisions
 
-Decisions 1, 3 and 8 apply everywhere. The rest are in the files listed under "Where everything else is".
-
 1. **State is one immutable, JSON-serialisable `GameState`** (`src/game/state.ts`). Each field is a
    slice owned by one system. Never mutate; return new objects.
 
@@ -173,11 +171,21 @@ Decisions 1, 3 and 8 apply everywhere. The rest are in the files listed under "W
 3. Save compatibility preserved (migration + test if the shape changed).
 4. Works on a wide window and at phone width (≈390px), and offline.
 
+## How we work
+
+- `plan/STATUS.md` holds the goal, the task and what waits for MJ: keep it fit for a takeover.
+- One task per session and per pull request. Aim for under 800 changed lines, not counting tests,
+  content and golden files; split anything bigger.
+- New combat or technique systems need MJ's say-so first. Bug fixes are fine.
+- An idea outside the current goal becomes one line in `plan/parked.md`, not code.
+- Use subagents only for reviews, wide searches and long logs.
+- At the end of a task, run `/simplify`, then `/code-review`, once each. Fix real problems only.
+- MJ merges. You don't.
+
 ## Where everything else is
 
-Rules for one area are in `.claude/rules/`, loaded when you open a file their `paths` match (if you
-work through search or the shell, read the matching rule first). How things work is explained in
-`docs/reference/`, named by each rule. Recipes and the UI rules sit in the rule file of their area.
+Decisions 1, 3 and 8 are above. The rest keep their numbers in `.claude/rules/`, loaded when you
+open a file their `paths` match (by search or shell, read it first); explanations: `docs/reference/`.
 
 | Decisions                           | Rule (`.claude/rules/`)                                                               | Reference (`docs/reference/`)                                                                                                                      |
 | ----------------------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
