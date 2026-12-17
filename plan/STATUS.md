@@ -30,13 +30,11 @@ that added this page):
 
 ### What is missing or at risk
 
-1. **The nomination may come too late for a stranger.** The same keen player was refused at both
-   of the first two exams (day 63 and day 119). At the first, their sensei (a specialist) judged
-   them not ready: "You need the speed and eyes, or the ninjutsu, to get in close safely at chūnin
-   level (C), as a close fighter" (speed C, perception D). At the second, a teammate wasn't:
-   "Asuka isn't ready: they need the eyes to aim at chūnin level (C), as a marksman." The player
-   can't fix a teammate's readiness; whether a replacement is offered depends on the sensei. The
-   next exam after that is day 175. This may be intended pacing, but it needs a decision.
+1. **No team can enter the exam.** Investigated in
+   `docs/design/research/nomination-timing.md`: in 24 headless runs (four focuses, three seeds,
+   both senseis offered) no team entered any exam in 300 days. You are nominated at days 58–91
+   with most focuses, but teammates are judged on needs their training never works. The fixes
+   proposed are in the report.
 2. **The paper's highlighted answer can end the exam.** "Work it out" (intellect) is the primary
    choice on every question, even for a player whose perception is far better. With intellect E it
    failed all four and the exam ended at the first stage; "Read the question closely" passed.
@@ -57,18 +55,16 @@ that added this page):
 
 ## Current task
 
-None chosen. Proposed next: **find out why a keen player is not nominated by the second exam**
-(item 1 above): play the readiness rules (`game/exam/readiness.ts`, `fighterTypes.ts`) against
-the pacing harness for each sensei in the pool, report how long nomination takes, and propose
-whether to change the rule, the sensei's assignment, or the replacement. A report first, no code.
+Done: the nomination report (`docs/design/research/nomination-timing.md`, no code). Next, if MJ
+agrees: its proposals 1–3.
 
 ## Waiting for MJ
 
-- Merge the split of CLAUDE.md (#374) and this pull request.
+- Agree or change the nomination report's proposals.
 - Confirm or change the goal above.
 - Decide on the three recommendations given on 17 December: benches nightly, no save migrations
   until real players, removing the Classic and Deck engines.
-- Decide on items 1 and 2 under "missing or at risk".
+- Decide on item 2 under "missing or at risk".
 - The out-of-date lines listed in #374: the roadmap in `CLAUDE.md`, README (gear adding to stats, a
   fight-style picker, Travel "coming soon", "S kage"), the two "Add a technique" recipes.
 
