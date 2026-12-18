@@ -1,9 +1,12 @@
 import { act, ctx, freshGame, newGame, veteran } from '@/test/gameFixtures';
 import { evenAptitude, STAT_IDS, STAT_READING, statTier } from '@/systems/stats';
 
+import { contextForPack } from './context';
+import { personReadinessLine } from './exam/kitReadiness';
+import { readinessShortfall, readinessStandard } from './exam/readiness';
 import { companionCombatant } from './people/companions';
 import { peopleGrown, personAptitude, personStats, trainPerson } from './people/progress';
-import { isLessonDay } from './people/regimen';
+import { dailyRegimen, isLessonDay } from './people/regimen';
 import { scoutPerson } from './scouting';
 import type { GameState } from './state';
 
@@ -123,23 +126,26 @@ describe('peers grow on their own', () => {
   it('more talent means faster growth: a rival can pull ahead', () => {
     const start = started(newGame());
     const mate = teammate(start);
-    const specialty = mate.specialty ?? 'taijutsu';
     const withTalent = (value: number): GameState => {
       const generated = start.people.generated.map((p) =>
         p.id === mate.id ? { ...p, aptitude: evenAptitude(value) } : p,
       );
       return { ...start, people: { ...start.people, generated } };
     };
-    const gifted = personStats(mate, later(withTalent(1.6), 30))[specialty];
-    const poor = personStats(mate, later(withTalent(0.6), 30))[specialty];
-    expect(gifted).toBeGreaterThan(poor + 1);
+    // Measured over every stat: what they are working towards depends on what they can reach.
+    const grown = (value: number) => {
+      const stats = personStats(mate, later(withTalent(value), 30));
+      return STAT_IDS.reduce((sum, id) => sum + stats[id], 0);
+    };
+    expect(grown(1.6)).toBeGreaterThan(grown(0.6) + 1);
   });
 
-  it('teammates also get the sensei’s weekly lesson', () => {
+  it('teammates also get the sensei’s weekly lesson, in what the sensei wants of them', () => {
     const start = started(newGame());
     const mate = teammate(start);
-    const senseiId = start.people.team?.senseiId ?? '';
-    const taught = ctx.content.people.require(senseiId).sensei?.specialty ?? 'taijutsu';
+    const line = personReadinessLine(mate, start, ctx);
+    const wanted = readinessShortfall(line, readinessStandard(start, ctx))?.stat;
+    if (!wanted) throw new Error('the teammate should still have something to work on');
     const noSensei = {
       ...start,
       people: { ...start.people, team: { ...start.people.team!, senseiId: null } },
@@ -148,8 +154,8 @@ describe('peers grow on their own', () => {
       isLessonDay(mate.id, start.board.seed, d),
     );
     expect(lessons).toHaveLength(2);
-    const withLessons = personStats(mate, later(start, 15))[taught];
-    expect(withLessons).toBeGreaterThan(personStats(mate, later(noSensei, 15))[taught]);
+    const withLessons = personStats(mate, later(start, 15))[wanted];
+    expect(withLessons).toBeGreaterThan(personStats(mate, later(noSensei, 15))[wanted]);
   });
 
   it('a spar is practice for your partner too', () => {
@@ -158,5 +164,45 @@ describe('peers grow on their own', () => {
     const people = trainPerson(state, ctx, kaen, { ninjutsu: 0.5, speed: 0.3 });
     expect(people.progress.kaen?.stats.ninjutsu).toBeGreaterThan(kaen.stats.ninjutsu);
     expect(people.progress.kaen?.lastGrownDay).toBe(state.time.day - 1);
+  });
+});
+
+describe('genin work towards what they are judged on', () => {
+  const state = newGame();
+  const mate = teammate(state);
+  /** A day this teammate trains rather than rests. */
+  const trainingDay = Array.from({ length: 30 }, (_, i) => i + 1).find(
+    (day) => Object.keys(dailyRegimen(mate, { seed: 1, day, goal: null })).length > 0,
+  )!;
+
+  it('one of a day’s drills goes to their goal, the rest to their specialty', () => {
+    const specialty = mate.specialty ?? 'taijutsu';
+    const goal = 'intellect';
+    const free = dailyRegimen(mate, { seed: 1, day: trainingDay, goal: null });
+    const aimed = dailyRegimen(mate, { seed: 1, day: trainingDay, goal });
+    expect(aimed[specialty]).toBeCloseTo(((free[specialty] ?? 0) * 3) / 4);
+    expect(aimed[goal]).toBeCloseTo(((free[specialty] ?? 0) * 1) / 4 + (free[goal] ?? 0));
+  });
+
+  it('every genin who falls short has a stat to work towards it', () => {
+    // The invariant of `docs/design/genin-growth-plan.md`: nobody is judged on what they can't
+    // train. A need that rests on a clan's hive grows by its own care, so it is left out.
+    const cases = (['original', 'naruto'] as const).flatMap((pack) => {
+      const context = contextForPack(pack)!;
+      const game = newGame({}, context);
+      return game.people.generated
+        .map((person) => ({
+          id: `${pack} ${person.id}`,
+          line: personReadinessLine(person, game, context),
+        }))
+        .filter(({ line }) => line.hive === undefined);
+    });
+    expect(cases.length).toBeGreaterThan(10);
+    for (const { id, line } of cases) {
+      for (const standard of ['specialist', 'rounded'] as const) {
+        const short = readinessShortfall(line, standard);
+        expect(short?.stat !== null, `${id} ${standard}`).toBe(true);
+      }
+    }
   });
 });

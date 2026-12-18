@@ -11,7 +11,7 @@ import { underSensei } from '../mentorship';
 import { bondOf } from '../people/cast';
 import { pronounsOf } from '../people/pronouns';
 import type { Character, GameState } from '../state';
-import { readinessFocus } from '../exam/readiness';
+import { readinessShortfall } from '../exam/readiness';
 import { lensStat, senseiRead } from './read';
 import { rewardFor, type Given } from './rewards';
 import { meetingPlace } from './settle';
@@ -109,13 +109,16 @@ function reveal(state: GameState, ctx: GameContext, sensei: PersonDef) {
 }
 
 /**
- * The stat to set: their lens decides, except that a specialist steers a genin whose art is at
- * chūnin level towards what their kind of fighter still lacks (`exam/readiness.ts`).
+ * The stat to set: their lens decides, except that a specialist steers you towards what your
+ * kind of fighter still lacks, the art itself included: the stat your readiness shortfall
+ * names (`exam/readiness.ts`), as your teammates' goal drills are.
  */
 function assignedStat(state: GameState, ctx: GameContext, sensei: PersonDef): StatId {
   const ways = waysOf(sensei);
-  const steer =
-    ways?.gatekeeping.readiness === 'specialist' ? readinessFocus(readinessLine(state, ctx)) : null;
+  const specialist = ways?.gatekeeping.readiness === 'specialist';
+  const steer = specialist
+    ? (readinessShortfall(readinessLine(state, ctx), 'specialist')?.stat ?? null)
+    : null;
   return steer ?? lensStat(state, ctx, ways?.lens ?? 'weakest-stat');
 }
 

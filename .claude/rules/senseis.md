@@ -38,7 +38,7 @@ paths:
     companion, a hive user's hive, a summoner's summons; work is never set for those),
     each need met any of several ways, getting in close by speed and eyes or by ninjutsu; the
     canon cast against them, and what they miss, is in `docs/design/research/fighter-types-cast.md`); readiness reads skills and those needs, never a sharp mind or a fast body alone,
-    and a specialist steers the assignment to what your kind lacks once your art is at C. Their
+    and a specialist steers the assignment to what your kind lacks, the art itself included (`readinessShortfall`, the same answer your teammates' goal drills read). Their
     mission posture sets their stance in a job's
     fights. After each lesson they coach you (`game/sensei/coaching.ts`): judge last week's
     **assignment** (a stat to raise a step, set by their lens; open, it is a `ModifierSpec` on

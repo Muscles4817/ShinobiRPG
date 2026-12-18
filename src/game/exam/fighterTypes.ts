@@ -265,9 +265,15 @@ function fit(stats: ReadinessLine, def: FighterTypeDef): number {
 
 /** The kind of fighter a stat line fits best (the first listed on a tie: a hybrid). */
 export function fighterTypeOf(stats: ReadinessLine): FighterTypeDef {
-  return FIGHTER_TYPES.map((id) => FIGHTER_TYPE_DEFS[id]).reduce((best, def) =>
-    fit(stats, def) > fit(stats, best) ? def : best,
-  );
+  // Each kind is scored once: this runs for every genin on every day they grow.
+  let best = FIGHTER_TYPE_DEFS[FIGHTER_TYPES[0]];
+  let bestFit = fit(stats, best);
+  for (const id of FIGHTER_TYPES.slice(1)) {
+    const def = FIGHTER_TYPE_DEFS[id];
+    const score = fit(stats, def);
+    if (score > bestFit) [best, bestFit] = [def, score];
+  }
+  return best;
 }
 
 /** The value a grade begins at. */
@@ -290,15 +296,26 @@ function isStat(part: NeedPart): part is StatId {
   return !(KIT_PARTS as readonly string[]).includes(part);
 }
 
+/** Whether a stat can grow as far as the grade asked, for this fighter (their limits). */
+export type StatReach = (stat: StatId) => boolean;
+
 /**
  * The stat that would do most for a need: the weakest stat of its nearest way that training
- * can reach. Null when every way rests on what the fighter brings (a partner, a hive, a summons):
+ * can reach, among the ways the fighter's limits allow when `reach` is given (all of them if
+ * none does). Null when every way rests on what the fighter brings (a partner, a hive, a summons):
  * that grows by its own care, not by work set for the fighter.
  */
-export function statForNeed(stats: ReadinessLine, need: FighterNeed): StatId | null {
+export function statForNeed(
+  stats: ReadinessLine,
+  need: FighterNeed,
+  reach?: StatReach,
+): StatId | null {
   const trainable = need.ways.flatMap((way) => (way.every(isStat) ? [way.filter(isStat)] : []));
-  if (trainable.length === 0) return null;
-  const nearest = trainable.reduce((best, way) =>
+  // A way whose stats can't all reach the grade for this fighter is passed over while another can.
+  const reachable = reach ? trainable.filter((way) => way.every(reach)) : trainable;
+  const ways = reachable.length > 0 ? reachable : trainable;
+  if (ways.length === 0) return null;
+  const nearest = ways.reduce((best, way) =>
     wayValue(stats, way) > wayValue(stats, best) ? way : best,
   );
   return nearest.reduce((low, id) => (stats[id] < stats[low] ? id : low));

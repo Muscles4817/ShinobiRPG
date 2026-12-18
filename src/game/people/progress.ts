@@ -1,6 +1,7 @@
 import { createRng, hashString } from '@/core';
 import type { PersonDef } from '@/content';
 import { combine } from '@/systems/modifiers';
+import type { Discipline } from '@/systems/techniques';
 import {
   applyTraining,
   limitsFor,
@@ -17,14 +18,15 @@ import type { GameContext } from '../context';
 import { driven } from '../rival/drive';
 import type { GameState } from '../state';
 import { everyone, findPerson } from './cast';
-import { dailyRegimen, isLessonDay, lessonGains } from './regimen';
+import { goalReader } from './goal';
+import { dailyRegimen, isLessonDay, sessionGains } from './regimen';
 import { teachingFactor } from './teachingFactor';
 import type { People, PersonProgress } from './state';
 
 /**
  * People's real stats, and how genin grow on their own. Everyone starts from the stats on
- * their `PersonDef`; genin then train every day (`dailyRegimen`) through the same formula as
- * the player (solo efficiency by grade × aptitude × their traits, up to their natural limits), and your teammates also get
+ * their `PersonDef`; genin then train every day (`dailyRegimen`, one drill of it towards their
+ * goal: `goal.ts`) through the same formula as the player (solo efficiency by grade × aptitude × their traits, up to their natural limits), and your teammates also get
  * your sensei's weekly lesson (the teacher rule, as yours). Days are caught up lazily, like the jobs board, from a hash of
  * the save's seed: growing never touches the game's dice.
  */
@@ -64,15 +66,17 @@ function growthOf(person: PersonDef, ctx: GameContext, teacher = 1): Growth {
   return { scale, floors: mods.soloFloors, limits };
 }
 
-/** The weekly lesson this person gets from your sensei, if they are your teammate. */
+/** The sensei who gives this person a weekly lesson: yours, if they are your teammate. */
 interface WeeklyLesson {
-  readonly gains: StatDelta;
+  readonly sensei: PersonDef;
+  readonly specialty: Discipline;
   readonly growth: Growth;
 }
 
 /**
- * Your teammates' lesson: the sensei's specialty, grown by the teacher rule against the
- * sensei's own stats and teaching factor, as yours is.
+ * Your teammates' lesson: grown by the teacher rule against the sensei's own stats and
+ * teaching factor, as yours is. It works what the sensei wants of them (their goal), or the
+ * sensei's specialty once they are ready.
  */
 function weeklyLesson(state: GameState, ctx: GameContext, person: PersonDef): WeeklyLesson | null {
   const team = state.people.team;
@@ -80,10 +84,15 @@ function weeklyLesson(state: GameState, ctx: GameContext, person: PersonDef): We
   const sensei = findPerson(state, ctx, team.senseiId);
   const specialty = sensei?.sensei?.specialty;
   if (!sensei || !specialty) return null;
-  const gains = lessonGains(specialty);
-  const theirs = personStats(sensei, state);
+  return { sensei, specialty, growth: growthOf(person, ctx, teachingFactor(sensei)) };
+}
+
+/** A lesson in one stat, taught against the sensei's own grade in it. */
+function lessonIn(state: GameState, lesson: WeeklyLesson, stat: StatId) {
+  const gains = sessionGains(stat);
+  const theirs = personStats(lesson.sensei, state);
   const teachers = Object.fromEntries(Object.keys(gains).map((id) => [id, theirs[id as StatId]]));
-  return { gains, growth: { ...growthOf(person, ctx, teachingFactor(sensei)), teachers } };
+  return { gains, growth: { ...lesson.growth, teachers } };
 }
 
 function caughtUp(
@@ -96,13 +105,16 @@ function caughtUp(
   const { seed } = state.board;
   const solo = growthOf(person, ctx);
   const lesson = weeklyLesson(state, ctx, person);
+  const goalOf = goalReader(state, ctx, person, solo.limits);
   let stats = from.stats;
   const first = Math.max(from.lastGrownDay + 1, through - MAX_CATCH_UP_DAYS + 1);
   for (let day = first; day <= through; day++) {
-    const regimen = driven(state, person.id, stats, dailyRegimen(person, seed, day));
+    const drills = dailyRegimen(person, { seed, day, goal: goalOf(stats) });
+    const regimen = driven(state, person.id, stats, drills);
     stats = applyTraining(stats, regimen, solo);
     if (lesson && isLessonDay(person.id, seed, day)) {
-      stats = applyTraining(stats, lesson.gains, lesson.growth);
+      const taught = lessonIn(state, lesson, goalOf(stats) ?? lesson.specialty);
+      stats = applyTraining(stats, taught.gains, taught.growth);
     }
   }
   return { stats, lastGrownDay: through };

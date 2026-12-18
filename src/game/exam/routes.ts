@@ -15,13 +15,13 @@ import type { GameState } from '../state';
 import { examAnnounced } from './calendar';
 import { awardPromotion, promotionPending } from './promotionDay';
 import { nominationBlocker } from './entry';
-import { readinessGap, readinessStandard } from './readiness';
+import { readinessShortfall, readinessStandard } from './readiness';
 import type { Ceremony } from './state';
 import { readinessLine } from './kitReadiness';
 
 /**
  * The other roads to chūnin. The exam is the main one; beside it, a genin who is ready (some
- * grades at chūnin level, `readinessGap`) can be raised for one outstanding job (a field
+ * grades at chūnin level, `readinessShortfall`) can be raised for one outstanding job (a field
  * promotion), at the end of an arc whose patron puts them forward, or on their sensei's word
  * after a year of good work, when no exam is days away. Each sets the same ceremony as the exam,
  * marked with its route.
@@ -38,7 +38,7 @@ function raisable(state: GameState, ctx: GameContext): boolean {
     state.standing.rank === 'genin' &&
     !promotionPending(state) &&
     state.exams.run === null &&
-    readinessGap(readinessLine(state, ctx), readinessStandard(state, ctx)) === null
+    readinessShortfall(readinessLine(state, ctx), readinessStandard(state, ctx)) === null
   );
 }
 

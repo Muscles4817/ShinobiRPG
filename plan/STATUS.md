@@ -33,8 +33,11 @@ that added this page):
 1. **No team can enter the exam.** Investigated in
    `docs/design/research/nomination-timing.md`: in 24 headless runs (four focuses, three seeds,
    both senseis offered) no team entered any exam in 300 days. You are nominated at days 58–91
-   with most focuses, but teammates are judged on needs their training never works. The fix is
-   planned in `docs/design/genin-growth-plan.md`.
+   with most focuses, but teammates were judged on needs their training never works. Step 1 of
+   `docs/design/genin-growth-plan.md` (the goal drill) fixes most of it: over six saves and both
+   senseis, teammates ready by the third exam rose from 7 of 24 to 15, whole teams from 0 of 12
+   to 5. The rest have little talent in what they are judged on (decision 6) or need step 4's
+   tuning.
 2. **The paper's highlighted answer can end the exam.** "Work it out" (intellect) is the primary
    choice on every question, even for a player whose perception is far better. With intellect E it
    failed all four and the exam ended at the first stage; "Read the question closely" passed.
@@ -55,13 +58,17 @@ that added this page):
 
 ## Current task
 
-Done: the nomination report (`docs/design/research/nomination-timing.md`) and, from MJ's six
-decisions of 18 December, the plan for how genin grow (`docs/design/genin-growth-plan.md`), both
-without code. Next: **step 1 of that plan**, the goal drill, which is the fix for the report.
+Done: step 1 of `docs/design/genin-growth-plan.md`, the goal drill. One of each genin's daily
+drills, and a teammate's weekly lesson, go to what they are judged on; specialist senseis set
+your assignment from the same answer. Next: **step 2**, the rounded lens over a trainee.
 
 ## Waiting for MJ
 
-- Merge the nomination report and the genin growth plan.
+- Merge step 1. It also carries the genin growth plan itself: #377 was merged into the report's
+  branch after that branch had gone into main, so the plan never reached main.
+- Step 1 differs from the plan in one place: your sensei's weekly lesson for a teammate goes to
+  their goal too (the plan kept it in the sensei's specialty). Without it genin stall just short
+  of C, where practice alone slows to a tenth. Keep, or tune another way?
 - Confirm or change the goal above.
 - Decide on the three recommendations given on 17 December: benches nightly, no save migrations
   until real players, removing the Classic and Deck engines.

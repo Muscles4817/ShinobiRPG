@@ -1,6 +1,7 @@
 # How genin train and grow
 
-**Status:** planned 18 December 2026 from six decisions agreed with MJ. Nothing is built yet.
+**Status:** planned 18 December 2026 from six decisions agreed with MJ. Step 1 built; steps 2–4
+to come. Where step 1 had to differ from the plan, the text below says so ("Built:").
 
 Your teammates, your rival and every other genin grow on their own (decision 15,
 `.claude/rules/people.md`): daily drills in their specialty, its support stat and a body stat,
@@ -43,15 +44,18 @@ shortfall, so what is shown always matches what is told.
 - **Specialist:** the first unmet need of their kind (`fighterTypeOf`, `unmetNeeds`), art
   included, met by the nearest way **within their limits**. A way whose stat can't reach C for
   this genin is passed over for another way of the same need. If no way can, that is a case for
-  decision 6, not a goal that never moves.
+  decision 6, not a goal that never moves. Built: a stat counts as reaching C only if its limit
+  clears C by `LIMIT_EASE`, the stretch over which growth eases towards a limit; a limit just
+  above C left a genin crawling for months. With no reachable way, the nearest is still worked.
 - **Rounded:** the lens picks among the stats that would close the rounded gap, not among all
   stats. That way a weakest-stat lens can't send a genin to a stat that doesn't count.
   `lensStat` (`sensei/read.ts`) is generalised from the character to a trainee.
 - **Nothing is stored.** The shortfall is read from the stats each time, so the save gains
   nothing and nothing can fall out of step.
 
-**Whose standard.** Each genin is steered by their own sensei: yours for your teammates, theirs
-for a genin on another team when the cast has one, and the specialist default otherwise. Your
+**Whose standard.** Each genin is steered by their own sensei: yours for your teammates, and
+the specialist default for anyone else. Built: the save keeps no sensei for other teams, so
+"theirs when the cast has one" never applies yet. Your
 exam is still judged by your sensei, who does the vouching. So a would-be replacement from
 another team may have been steered towards a different shortfall than the one your sensei
 names. That is in keeping with the world.
@@ -59,7 +63,11 @@ names. That is in keeping with the world.
 ### The day's drills
 
 `dailyRegimen` keeps four sessions; one moves from the specialty to the shortfall's stat, so the
-specialty keeps three. The weekly lesson stays the sensei's own specialty. The rival's drive
+specialty keeps three. Built, unlike the plan: the weekly lesson also goes to the goal (the
+sensei's specialty once the teammate is ready). The goal drill alone took genin to just short
+of C and left them there, since practice alone slows to a tenth of its pace at the edge of C
+(`SOLO_EFFICIENCY`); a teacher is what gets anyone past it, as your sensei's sessions do you.
+It also fits decision 2: the sensei who sets the goal teaches it. The rival's drive
 scales the whole day, the goal drill included.
 
 The regimen stays a hash of the seed, the day and the person, so it never touches the Rng.
@@ -89,11 +97,13 @@ fight gives no growth.
 
 - **The invariant:** every genin can train everything they are judged on. For every genin in the
   benches' saves, every unmet need has a way their drills reach within their limits, or the genin
-  is listed as a decision-6 case.
+  is listed as a decision-6 case. Built (`peerGrowth.test.ts`): every generated genin of both
+  packs who falls short, under either standard, has a stat to work, leaving out a clan's hive.
 - **Pace, fast** (in `npm test`): time alone, `peopleGrown` over 175 days for the original pack's
-  years. It asserts decision 4 for teammates.
+  years. Built as `src/test/pacing/teammates.test.ts`, six saves and both senseis offered: floors
+  that may only rise until step 4 reaches decision 4.
 - **Pace, full** (`src/test/pacing/nomination.test.ts`, about a minute, a nightly candidate): the
-  report's 24 runs with the keen player. It replaces the report's scratch test.
+  report's 24 runs with the keen player. Built in step 4, once there is a target it can hold. It replaces the report's scratch test.
 
 The pace is tuned only by the goal drill's share and `GOAL_SESSION_BONUS`, never by lowering the
 C bar.
@@ -103,14 +113,17 @@ C bar.
 Each step is one pull request, under 800 changed lines without tests and goldens. Each one
 reruns the pace tests and updates the goldens.
 
-1. **The goal drill.** The shortfall replaces `readinessGap` and `readinessFocus`, and
-   `assignedStat` reads it for a specialist. Every genin is steered by their own sensei. One drill
-   goes to the shortfall. The invariant and both pace tests are added. Decisions 15 and 27 change
-   in `.claude/rules/`. This is the fix for the report.
+1. **The goal drill (built).** The shortfall replaces `readinessGap` and `readinessFocus`, and
+   `assignedStat` reads it for a specialist. One drill, and a teammate's weekly lesson, go to the
+   shortfall's stat. The invariant and the fast pace test are added. Decisions 15 and 27 change
+   in `.claude/rules/`. Measured over six saves and both senseis: teammates ready by the third
+   exam went from 7 of 24 to 15, and whole teams from 0 of 12 to 5. The rest are slow or
+   ceiling-bound in what they are judged on (decision 6) and step 4's tuning.
 2. **The rounded lens over a trainee.** `lensStat` works for anyone, so a rounded sensei steers
    genin, and you, among the stats that close the gap.
 3. **Fights teach the crew.** The pure fight lesson, applied to you and to each crew member.
 4. **What you see, and tuning.** The profile line, the goal-session bonus and the notice's
-   pointer. Then the drill share and the bonus are set to decision 4's targets.
+   pointer. Then the drill share and the bonus are set to decision 4's targets, and the full pace
+   bench is added.
 
 Left for later: decision 6, and the village changing over the years (`plan/parked.md`).
