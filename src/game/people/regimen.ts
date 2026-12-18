@@ -23,7 +23,7 @@ const SUPPORT_STAT: Readonly<Record<Discipline, StatId>> = {
 };
 
 /** A lesson in the sensei's specialty and the stat that supports it. */
-export function lessonGains(specialty: Discipline): StatDelta {
+function lessonGains(specialty: Discipline): StatDelta {
   return { [specialty]: LESSON_GAIN, [SUPPORT_STAT[specialty]]: LESSON_SUPPORT_GAIN };
 }
 
@@ -52,8 +52,11 @@ const BODY_STATS: readonly StatId[] = ['strength', 'speed', 'stamina'];
 export interface DrillDay {
   readonly seed: number;
   readonly day: number;
-  /** The stat their readiness shortfall names (`goal.ts`), or null once they are ready. */
-  readonly goal: StatId | null;
+  /**
+   * The stat their readiness shortfall names (`goal.ts`), or null once they are ready. Asked
+   * only on a training day: reading readiness is the dear part of a genin's day.
+   */
+  readonly goal: () => StatId | null;
 }
 
 /**
@@ -65,15 +68,16 @@ export function dailyRegimen(person: PersonDef, { seed, day, goal }: DrillDay): 
   if (hashUnit(seed, day, person.id, 'rest') < REST_DAY_CHANCE) return {};
   const body = BODY_STATS[Math.floor(hashUnit(seed, day, person.id, 'body') * BODY_STATS.length)];
   const gains: Partial<Record<StatId, number>> = {};
-  const add = (id: StatId | null | undefined, weight: number, sessions = SESSIONS_PER_DAY) => {
+  const add = (id: StatId | null | undefined, weight: number, sessions: number) => {
     if (id) gains[id] = (gains[id] ?? 0) + weight * sessions;
   };
-  const goalSessions = goal ? GOAL_SESSIONS : 0;
-  add(body, BODY_SESSION);
-  add(goal, SPECIALTY_SESSION, goalSessions);
+  const aim = goal();
+  const goalSessions = aim ? GOAL_SESSIONS : 0;
+  add(body, BODY_SESSION, SESSIONS_PER_DAY);
+  add(aim, SPECIALTY_SESSION, goalSessions);
   if (person.specialty) {
     add(person.specialty, SPECIALTY_SESSION, SESSIONS_PER_DAY - goalSessions);
-    add(SUPPORT_STAT[person.specialty], SUPPORT_SESSION);
+    add(SUPPORT_STAT[person.specialty], SUPPORT_SESSION, SESSIONS_PER_DAY);
   }
   return gains;
 }

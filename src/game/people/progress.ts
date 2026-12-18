@@ -68,7 +68,8 @@ function growthOf(person: PersonDef, ctx: GameContext, teacher = 1): Growth {
 
 /** The sensei who gives this person a weekly lesson: yours, if they are your teammate. */
 interface WeeklyLesson {
-  readonly sensei: PersonDef;
+  /** The sensei's own stats, which a lesson is taught against. */
+  readonly teachers: Stats;
   readonly specialty: Discipline;
   readonly growth: Growth;
 }
@@ -84,14 +85,16 @@ function weeklyLesson(state: GameState, ctx: GameContext, person: PersonDef): We
   const sensei = findPerson(state, ctx, team.senseiId);
   const specialty = sensei?.sensei?.specialty;
   if (!sensei || !specialty) return null;
-  return { sensei, specialty, growth: growthOf(person, ctx, teachingFactor(sensei)) };
+  const growth = growthOf(person, ctx, teachingFactor(sensei));
+  return { teachers: personStats(sensei, state), specialty, growth };
 }
 
 /** A lesson in one stat, taught against the sensei's own grade in it. */
-function lessonIn(state: GameState, lesson: WeeklyLesson, stat: StatId) {
+function lessonIn(lesson: WeeklyLesson, stat: StatId) {
   const gains = sessionGains(stat);
-  const theirs = personStats(lesson.sensei, state);
-  const teachers = Object.fromEntries(Object.keys(gains).map((id) => [id, theirs[id as StatId]]));
+  const teachers = Object.fromEntries(
+    Object.keys(gains).map((id) => [id, lesson.teachers[id as StatId]]),
+  );
   return { gains, growth: { ...lesson.growth, teachers } };
 }
 
@@ -109,11 +112,12 @@ function caughtUp(
   let stats = from.stats;
   const first = Math.max(from.lastGrownDay + 1, through - MAX_CATCH_UP_DAYS + 1);
   for (let day = first; day <= through; day++) {
-    const drills = dailyRegimen(person, { seed, day, goal: goalOf(stats) });
+    const today = stats;
+    const drills = dailyRegimen(person, { seed, day, goal: () => goalOf(today) });
     const regimen = driven(state, person.id, stats, drills);
     stats = applyTraining(stats, regimen, solo);
     if (lesson && isLessonDay(person.id, seed, day)) {
-      const taught = lessonIn(state, lesson, goalOf(stats) ?? lesson.specialty);
+      const taught = lessonIn(lesson, goalOf(stats) ?? lesson.specialty);
       stats = applyTraining(stats, taught.gains, taught.growth);
     }
   }

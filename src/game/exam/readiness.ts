@@ -1,5 +1,5 @@
 import type { ReadinessStandard } from '@/content';
-import { LIMIT_EASE, STAT_IDS, STAT_READING, type Limits, type StatId } from '@/systems/stats';
+import { limitRead, STAT_IDS, STAT_READING, type Limits, type StatId } from '@/systems/stats';
 
 import type { GameContext } from '../context';
 import { findPerson } from '../people/cast';
@@ -50,23 +50,22 @@ export interface Shortfall {
 }
 
 /**
- * Whether a stat can grow to `floor` in good time: its limit clears the floor by the stretch
- * over which growth eases towards a limit, so it isn't left crawling the last of the way.
+ * Whether a stat can grow to `floor` in good time: at `floor` it would still be clear of its
+ * limit (`limitRead`), not crawling the last of the way where growth eases.
  */
 const reaching =
   (limits: Limits | undefined, floor: number) =>
   (stat: StatId): boolean =>
-    limits === undefined || limits[stat] >= floor + LIMIT_EASE;
+    limits === undefined || limitRead(floor, limits[stat]) === 'open';
 
 /** The skill nearest `floor` from below, among those this fighter can take there. */
 function nearestSkill(stats: ReadinessLine, floor: number, limits?: Limits): StatId | null {
   const short = SKILLS.filter((id) => stats[id] < floor);
   const reachable = short.filter(reaching(limits, floor));
   const pool = reachable.length > 0 ? reachable : short;
-  return pool.reduce<StatId | null>(
-    (best, id) => (best && stats[best] >= stats[id] ? best : id),
-    null,
-  );
+  const [first, ...rest] = pool;
+  if (!first) return null;
+  return rest.reduce((best, id) => (stats[id] > stats[best] ? id : best), first);
 }
 
 function roundedShortfall(stats: ReadinessLine, limits?: Limits): Shortfall | null {

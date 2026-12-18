@@ -12,6 +12,7 @@ import { bondOf } from '../people/cast';
 import { pronounsOf } from '../people/pronouns';
 import type { Character, GameState } from '../state';
 import { readinessShortfall } from '../exam/readiness';
+import { naturalLimits } from '../profile';
 import { lensStat, senseiRead } from './read';
 import { rewardFor, type Given } from './rewards';
 import { meetingPlace } from './settle';
@@ -116,8 +117,9 @@ function reveal(state: GameState, ctx: GameContext, sensei: PersonDef) {
 function assignedStat(state: GameState, ctx: GameContext, sensei: PersonDef): StatId {
   const ways = waysOf(sensei);
   const specialist = ways?.gatekeeping.readiness === 'specialist';
+  const limits = naturalLimits(state.character, ctx);
   const steer = specialist
-    ? (readinessShortfall(readinessLine(state, ctx), 'specialist')?.stat ?? null)
+    ? (readinessShortfall(readinessLine(state, ctx), 'specialist', limits)?.stat ?? null)
     : null;
   return steer ?? lensStat(state, ctx, ways?.lens ?? 'weakest-stat');
 }

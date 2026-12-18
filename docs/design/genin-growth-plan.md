@@ -49,7 +49,10 @@ shortfall, so what is shown always matches what is told.
   above C left a genin crawling for months. With no reachable way, the nearest is still worked.
 - **Rounded:** the lens picks among the stats that would close the rounded gap, not among all
   stats. That way a weakest-stat lens can't send a genin to a stat that doesn't count.
-  `lensStat` (`sensei/read.ts`) is generalised from the character to a trainee.
+  `lensStat` (`sensei/read.ts`) is generalised from the character to a trainee. Built so far:
+  step 1 picks the skill nearest the grade asked. Still to do in step 2: hand that choice to
+  the lens, and read the shortfall for your assignment under a rounded sensei too (today only a
+  specialist's assignment reads it).
 - **Nothing is stored.** The shortfall is read from the stats each time, so the save gains
   nothing and nothing can fall out of step.
 

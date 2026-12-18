@@ -172,14 +172,14 @@ describe('genin work towards what they are judged on', () => {
   const mate = teammate(state);
   /** A day this teammate trains rather than rests. */
   const trainingDay = Array.from({ length: 30 }, (_, i) => i + 1).find(
-    (day) => Object.keys(dailyRegimen(mate, { seed: 1, day, goal: null })).length > 0,
+    (day) => Object.keys(dailyRegimen(mate, { seed: 1, day, goal: () => null })).length > 0,
   )!;
 
   it('one of a day’s drills goes to their goal, the rest to their specialty', () => {
     const specialty = mate.specialty ?? 'taijutsu';
     const goal = 'intellect';
-    const free = dailyRegimen(mate, { seed: 1, day: trainingDay, goal: null });
-    const aimed = dailyRegimen(mate, { seed: 1, day: trainingDay, goal });
+    const free = dailyRegimen(mate, { seed: 1, day: trainingDay, goal: () => null });
+    const aimed = dailyRegimen(mate, { seed: 1, day: trainingDay, goal: () => goal });
     expect(aimed[specialty]).toBeCloseTo(((free[specialty] ?? 0) * 3) / 4);
     expect(aimed[goal]).toBeCloseTo(((free[specialty] ?? 0) * 1) / 4 + (free[goal] ?? 0));
   });
