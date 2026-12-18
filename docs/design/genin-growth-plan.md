@@ -1,0 +1,116 @@
+# How genin train and grow
+
+**Status:** planned 18 December 2026 from six decisions agreed with MJ. Nothing is built yet.
+
+Your teammates, your rival and every other genin grow on their own (decision 15,
+`.claude/rules/people.md`): daily drills in their specialty, its support stat and a body stat,
+plus your sensei's weekly lesson for your teammates and whatever you train with them. Nothing in
+that growth reads how a genin is judged (`exam/readiness.ts`). A sealer is judged on chakra
+control, and nothing a sealer does trains it. So whole teams can never sit the chūnin exam
+(`docs/design/research/nomination-timing.md`: no team entered any exam in 24 runs of 300 days).
+This plan decides how genin should grow: a teammate works towards something, and the exam
+comes at about the second sitting.
+
+## The decisions
+
+1. **Every genin works towards a goal.** The goal is the stat that would do most for what they
+   are furthest from, the art itself included. One of their four daily drills goes to it.
+2. **Their sensei sets the goal.** A specialist steers to the next unmet need of the genin's
+   kind; a rounded sensei steers by their lens, as they set your assignment.
+3. **Jobs and fights grow them.** A crew member who fought beside you learns from the fight by
+   the rule that teaches you.
+4. **They keep pace with you.** The target: a keen player and an average teammate both ready by
+   the second exam (day 119), a gifted teammate sooner, a weak one by the third (day 175).
+5. **You can help.** Their profile says what they are working on and how far off it is, and a
+   session with them in that stat helps most.
+6. **Someone who won't make it:** left until the steps below are played. If a teammate is still
+   far off at the second exam, the sensei might then offer a swap even if they normally wouldn't.
+
+## The design
+
+### One shortfall, read by everything
+
+`exam/readiness.ts` works out one structured **shortfall** for a trainee under a standard:
+the need, the way chosen to meet it, the stat to work, and the words. It replaces both
+`readinessGap` and `readinessFocus`, which today decide separately (and `readinessFocus` with a
+gate on the art, which is what leaves the player in the report's showboat case unsteered). The
+exam blocker, the drill, your assignment, the profile line and the exam notice all read the same
+shortfall, so what is shown always matches what is told.
+
+- **The trainee** is one shape for you and for a genin: stats (with what they bring, as
+  `personReadinessLine` reads it), aptitude and limits. A genin's limits come from `growthOf`,
+  which `caughtUp` already works out.
+- **Specialist:** the first unmet need of their kind (`fighterTypeOf`, `unmetNeeds`), art
+  included, met by the nearest way **within their limits**. A way whose stat can't reach C for
+  this genin is passed over for another way of the same need. If no way can, that is a case for
+  decision 6, not a goal that never moves.
+- **Rounded:** the lens picks among the stats that would close the rounded gap, not among all
+  stats. That way a weakest-stat lens can't send a genin to a stat that doesn't count.
+  `lensStat` (`sensei/read.ts`) is generalised from the character to a trainee.
+- **Nothing is stored.** The shortfall is read from the stats each time, so the save gains
+  nothing and nothing can fall out of step.
+
+**Whose standard.** Each genin is steered by their own sensei: yours for your teammates, theirs
+for a genin on another team when the cast has one, and the specialist default otherwise. Your
+exam is still judged by your sensei, who does the vouching. So a would-be replacement from
+another team may have been steered towards a different shortfall than the one your sensei
+names. That is in keeping with the world.
+
+### The day's drills
+
+`dailyRegimen` keeps four sessions; one moves from the specialty to the shortfall's stat, so the
+specialty keeps three. The weekly lesson stays the sensei's own specialty. The rival's drive
+scales the whole day, the goal drill included.
+
+The regimen stays a hash of the seed, the day and the person, so it never touches the Rng.
+`caughtUp` reads each day's stats, so the goal follows them as they grow. It looks up the
+sensei, their ways and the limits once, before the day loop, as `weeklyLesson` does now.
+`fighterTypeOf` is then called every catch-up day for every genin, so step 1 makes it score each
+type once: today its `reduce` scores the running best again at every step.
+
+### Fights and jobs
+
+`fightGrowth.ts` today writes only to you. Step 3 pulls out a pure lesson: a fighter's outcome
+against the foes, as a stat change. Then you go through `growCharacter` and each crew member who
+fought goes through `trainPerson`. The crew's lesson comes in the same report and at the same
+moment as yours, as part of the fight's events (CLAUDE.md, "Order is a contract"). A job with no
+fight gives no growth.
+
+### What you see and what you can do
+
+- A teammate's profile (`views/personFacts.ts`) gains one line from the shortfall: "Working on
+  chakra control (D; their sensei wants C)".
+- A session with a genin in their goal stat (`trainWith`) is worth `GOAL_SESSION_BONUS` of an
+  ordinary one to them. It starts at 1.5.
+- The exam notice ("Saya isn't ready: she needs chakra control…") points to her profile, so a
+  refused player has something to do.
+
+### Tests
+
+- **The invariant:** every genin can train everything they are judged on. For every genin in the
+  benches' saves, every unmet need has a way their drills reach within their limits, or the genin
+  is listed as a decision-6 case.
+- **Pace, fast** (in `npm test`): time alone, `peopleGrown` over 175 days for the original pack's
+  years. It asserts decision 4 for teammates.
+- **Pace, full** (`src/test/pacing/nomination.test.ts`, about a minute, a nightly candidate): the
+  report's 24 runs with the keen player. It replaces the report's scratch test.
+
+The pace is tuned only by the goal drill's share and `GOAL_SESSION_BONUS`, never by lowering the
+C bar.
+
+## Steps
+
+Each step is one pull request, under 800 changed lines without tests and goldens. Each one
+reruns the pace tests and updates the goldens.
+
+1. **The goal drill.** The shortfall replaces `readinessGap` and `readinessFocus`, and
+   `assignedStat` reads it for a specialist. Every genin is steered by their own sensei. One drill
+   goes to the shortfall. The invariant and both pace tests are added. Decisions 15 and 27 change
+   in `.claude/rules/`. This is the fix for the report.
+2. **The rounded lens over a trainee.** `lensStat` works for anyone, so a rounded sensei steers
+   genin, and you, among the stats that close the gap.
+3. **Fights teach the crew.** The pure fight lesson, applied to you and to each crew member.
+4. **What you see, and tuning.** The profile line, the goal-session bonus and the notice's
+   pointer. Then the drill share and the bonus are set to decision 4's targets.
+
+Left for later: decision 6, and the village changing over the years (`plan/parked.md`).
