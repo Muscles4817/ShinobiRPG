@@ -46,4 +46,7 @@ reads facts), `event-stream-plan.md`, `range-per-foe-plan.md`, `sensei-generatio
 
 ## Ideas
 
-- (none yet)
+- The village changing over the years: a new class of genin graduating each year (your own
+  year's classmates are made in `people/graduates.ts`), people dying or retiring, graves,
+  funerals and memorials (MJ, 18 December 2026). Ties to the rival's fates and a fallen sensei's
+  replacement, above.
