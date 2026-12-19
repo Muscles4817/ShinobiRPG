@@ -25,6 +25,11 @@ import { withCalls } from '../combatants';
 /** Combatant ids for people start with this, so a fight's people can be traced back. */
 export const PERSON_PREFIX = 'person:';
 
+/** A person's combatant id in any fight they are in. */
+export function personCombatantId(personId: string): string {
+  return `${PERSON_PREFIX}${personId}`;
+}
+
 /**
  * How a genin fights follows from what they're good at: taijutsu specialists only fight up
  * close, blade specialists are quick on their feet, genjutsu specialists hide in illusions.
@@ -99,7 +104,7 @@ export function companionCombatant(
     ctx.content.techniques.require(id),
   );
   const fighter: CombatantSetup = {
-    id: `${PERSON_PREFIX}${person.id}`,
+    id: personCombatantId(person.id),
     name: person.name,
     grammar: pronounsOf(person),
     tag,

@@ -1,7 +1,7 @@
 # How genin train and grow
 
-**Status:** planned 18 December 2026 from six decisions agreed with MJ. Steps 1 and 2 built;
-steps 3 and 4 to come. Where a step had to differ from the plan, the text below says so ("Built:").
+**Status:** planned 18 December 2026 from six decisions agreed with MJ. Steps 1 to 3 built;
+step 4 to come. Where a step had to differ from the plan, the text below says so ("Built:").
 
 Your teammates, your rival and every other genin grow on their own (decision 15,
 `.claude/rules/people.md`): daily drills in their specialty, its support stat and a body stat,
@@ -87,7 +87,8 @@ type once: today its `reduce` scores the running best again at every step.
 against the foes, as a stat change. Then you go through `growCharacter` and each crew member who
 fought goes through `trainPerson`. The crew's lesson comes in the same report and at the same
 moment as yours, as part of the fight's events (CLAUDE.md, "Order is a contract"). A job with no
-fight gives no growth.
+fight gives no growth. Built: the crew's lesson is applied in `growFromFight`, with yours, as the
+fight is settled; the journal entry names who learned.
 
 ### What you see and what you can do
 
@@ -127,7 +128,10 @@ reruns the pace tests and updates the goldens.
 2. **The rounded lens over a trainee (built).** A rounded sensei's lens picks among the skills
    that close the gap, for your teammates' goals and your assignment alike; your assignment
    reads the shortfall under either standard, and the lens over everything once you are ready.
-3. **Fights teach the crew.** The pure fight lesson, applied to you and to each crew member.
+3. **Fights teach the crew (built).** The pure fight lesson, applied to you and to each crew
+   member. Built: a crew member's lesson reads their own work in the fight (techniques, blows,
+   footwork, the hits they took, the chakra they paid) against the same foes; the job's leader
+   or sensei learns nothing. Those who visibly learned are named in the fight's journal entry.
 4. **What you see, and tuning.** The profile line, the goal-session bonus and the notice's
    pointer. Then the drill share and the bonus are set to decision 4's targets, and the full pace
    bench is added.
