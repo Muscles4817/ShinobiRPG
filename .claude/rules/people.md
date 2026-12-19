@@ -49,8 +49,11 @@ paths:
     generated genin get theirs at generation from the save's seed. Genin train every day
     (`game/people/regimen.ts`) through the same growth formula as you, caught up lazily per day
     like the board (`peopleGrown` in `game/people/progress.ts`, hashing the seed, never the
-    Rng) into `people.progress` (stats plus `lastGrownDay`); your teammates also get your
-    sensei's weekly lesson, and a spar trains your partner too. Fights and scouting read
+    Rng) into `people.progress` (stats plus `lastGrownDay`). One of a day's drills goes to their
+    **goal**, the stat their readiness shortfall names (`game/people/goal.ts`,
+    `docs/design/genin-growth-plan.md`), so a genin works at what they are judged on; your
+    teammates also get your sensei's weekly lesson, in that goal (the sensei's specialty once
+    they are ready), and a spar trains your partner too. Fights and scouting read
     `personStats`. **Training with people** (`trainWith`, at a training place where they are):
     anyone ranked shinobi offers the stats they are ahead of you in, grown by the teacher rule
     (`systems/stats/teaching.ts`, the grade gap) × their rank and quirk (`game/people/

@@ -7,7 +7,7 @@ import { bondOf, findPerson, requirePerson, villagers } from '../people/cast';
 import { personSlots } from '../people/pronouns';
 import type { GameState } from '../state';
 import { waysOf } from '../sensei/generate';
-import { readinessGap, readinessStandard } from './readiness';
+import { readinessShortfall, readinessStandard } from './readiness';
 import { personReadinessLine, readinessLine } from './kitReadiness';
 
 /**
@@ -65,8 +65,8 @@ export function nominationBlocker(state: GameState, ctx: GameContext): string | 
       personSlots('sensei', sensei),
     );
   }
-  const gap = readinessGap(readinessLine(state, ctx), readinessStandard(state, ctx));
-  if (gap) return `${name} doesn’t think you’re ready. You need ${gap}.`;
+  const short = readinessShortfall(readinessLine(state, ctx), readinessStandard(state, ctx));
+  if (short) return `${name} doesn’t think you’re ready. You need ${short.text}.`;
   const done = state.standing.missionsCompleted;
   const wanted = nominationMissions(sensei);
   if (done < wanted) {
@@ -84,7 +84,8 @@ export function teammateBlocker(
   ctx: GameContext,
   person: PersonDef,
 ): string | null {
-  const gap = readinessGap(personReadinessLine(person, state, ctx), readinessStandard(state, ctx));
+  const line = personReadinessLine(person, state, ctx);
+  const gap = readinessShortfall(line, readinessStandard(state, ctx))?.text;
   const slots = { ...personSlots('mate', person), gap: gap ?? '' };
   if (gap) return fillSlots('{mate} isn’t ready: {mate.they} need{mate.s} {gap}.', slots);
   if (stageOf(bondOf(state, person.id).points) < TEAMMATE_WILLING_STAGE) {
@@ -106,7 +107,8 @@ export function replacementCandidates(state: GameState, ctx: GameContext): Perso
       p.role === 'genin' &&
       !team.has(p.id) &&
       stageOf(bondOf(state, p.id).points) >= REPLACEMENT_STAGE &&
-      readinessGap(personReadinessLine(p, state, ctx), readinessStandard(state, ctx)) === null,
+      readinessShortfall(personReadinessLine(p, state, ctx), readinessStandard(state, ctx)) ===
+        null,
   );
 }
 

@@ -629,9 +629,9 @@ day 5, talk-specialty-1-opinion (ninjutsu): Goro scowls at two genin sparring ne
 day 6, talk-trait-2-instructors (brash): Goro watches a few academy students run past. “The instructors never knew what to do with me. Still don’t, I bet.”
 day 7, generic-dream (own): “Can I tell you something?” Goro says. “I want to be more than a genin who catches cats.”
 
-coaching by Gōran, met: The first thing Gōran checks is your speed. “That’ll do. That’s the work I wanted,” he says. “Your taijutsu is the best thing you have, but anyone with an illusion walks straight through you. I want more of it by the next lesson.” Afterwards Gōran takes you out to eat, and won’t hear of you paying. [Assignment done] [A meal on him] [Assignment: Taijutsu]
+coaching by Gōran, met: The first thing Gōran checks is your speed. “That’ll do. That’s the work I wanted,” he says. “Your taijutsu is the best thing you have, but anyone with an illusion walks straight through you. By the next lesson I want your perception better than this.” Afterwards Gōran takes you out to eat, and won’t hear of you paying. [Assignment done] [A meal on him] [Assignment: Perception]
 
-coaching by Gōran, missed: Gōran checks your speed, and it isn’t where he wanted it. “Not enough, and you know it isn’t,” he says. “Your taijutsu is the best thing you have, but anyone with an illusion walks straight through you. I want more of it by the next lesson.” [Gōran’s regard falls] [Assignment: Taijutsu]
+coaching by Gōran, missed: Gōran checks your speed, and it isn’t where he wanted it. “Not enough, and you know it isn’t,” he says. “Your taijutsu is the best thing you have, but anyone with an illusion walks straight through you. By the next lesson I want your perception better than this.” [Gōran’s regard falls] [Assignment: Perception]
 
 farewell of Gōran: Gōran finds you after the ceremony, when the crowd has thinned, and stands beside you for a while without saying much. “I don’t say this often, so listen. You earned every bit of it.” Then he takes you out to eat one more time, and won’t hear of you paying. At last he leaves you to the people waiting to congratulate you.
 

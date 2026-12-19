@@ -23,7 +23,7 @@ paths:
     (`conduct.ts`), and the verdict weighs conduct with results. A promotion is its own scene
     (`exams.ceremony`): the rank, the vest, and unlocks derived from data (`exam/unlocks.ts`).
     The exam is the main road to chūnin, not the only one (`exam/routes.ts`; each ceremony keeps
-    its `route`, which picks what is said): a genin who is ready (`readinessGap`) is raised in the
+    its `route`, which picks what is said): a genin who is ready (`readinessShortfall`) is raised in the
     field for a clean B-rank or deadly job, at the end of an arc with `recommends` (its patron's
     words), or on their sensei's word at a lesson after a year (high regard, no exam days away,
     never a sensei who holds students back).

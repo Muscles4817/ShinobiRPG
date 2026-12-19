@@ -1,5 +1,5 @@
 import type { ReadinessStandard } from '@/content';
-import { STAT_IDS, STAT_READING, type StatId } from '@/systems/stats';
+import { limitRead, STAT_IDS, STAT_READING, type Limits, type StatId } from '@/systems/stats';
 
 import type { GameContext } from '../context';
 import { findPerson } from '../people/cast';
@@ -8,7 +8,6 @@ import type { GameState } from '../state';
 import {
   fighterTypeOf,
   gradeFloor,
-  needValue,
   statForNeed,
   unmetNeeds,
   type ReadinessLine,
@@ -20,8 +19,9 @@ import {
  * wants one skill at chūnin level and breadth across the rest; a specialist wants every need of
  * the kind of fighter the genin fits best (`fighterTypes.ts`) at chūnin level, judging them by
  * the kind their stats (and the partner, hive or summons they bring: `kitReadiness.ts`) suit
- * rather than one they picked, and steers their training towards what it lacks once their art
- * is there (`readinessFocus`).
+ * rather than one they picked. What is missing is one answer, `readinessShortfall`: the words,
+ * and the stat that training should go to (yours by your assignment, a genin's by their goal
+ * drill).
  */
 
 /** Chūnin level: the ordinary chūnin's grade in their art. */
@@ -34,24 +34,76 @@ const DEFAULT_STANDARD: ReadinessStandard = 'specialist';
 
 const SKILLS: readonly StatId[] = STAT_IDS.filter((id) => STAT_READING[id] === 'skill');
 
-function roundedGap(stats: ReadinessLine): string | null {
-  if (!SKILLS.some((id) => stats[id] >= CHUNIN_FLOOR)) return 'a skill at chūnin level (C)';
-  const broad = SKILLS.filter((id) => stats[id] >= BREADTH_FLOOR).length;
-  return broad >= ROUNDED_BREADTH ? null : `${ROUNDED_BREADTH} skills at D or better`;
+/**
+ * What stands between a genin and being called ready: the words a sensei says, and the stat
+ * to work towards it. The exam's blockers, a genin's goal drill and your assignment all read
+ * this one answer, so what is said is what is worked.
+ */
+export interface Shortfall {
+  /** "chakra control at chūnin level (C), as a sealer" */
+  readonly text: string;
+  /**
+   * The stat to work, or null when no training would help: what is missing is a partner, a
+   * hive or a summons, which grow by their own care.
+   */
+  readonly stat: StatId | null;
 }
 
-function specialistGap(stats: ReadinessLine): string | null {
+/**
+ * Whether a stat can grow to `floor` in good time: at `floor` it would still be clear of its
+ * limit (`limitRead`), not crawling the last of the way where growth eases.
+ */
+const reaching =
+  (limits: Limits | undefined, floor: number) =>
+  (stat: StatId): boolean =>
+    limits === undefined || limitRead(floor, limits[stat]) === 'open';
+
+/** The skill nearest `floor` from below, among those this fighter can take there. */
+function nearestSkill(stats: ReadinessLine, floor: number, limits?: Limits): StatId | null {
+  const short = SKILLS.filter((id) => stats[id] < floor);
+  const reachable = short.filter(reaching(limits, floor));
+  const pool = reachable.length > 0 ? reachable : short;
+  const [first, ...rest] = pool;
+  if (!first) return null;
+  return rest.reduce((best, id) => (stats[id] > stats[best] ? id : best), first);
+}
+
+function roundedShortfall(stats: ReadinessLine, limits?: Limits): Shortfall | null {
+  if (!SKILLS.some((id) => stats[id] >= CHUNIN_FLOOR)) {
+    return { text: 'a skill at chūnin level (C)', stat: nearestSkill(stats, CHUNIN_FLOOR, limits) };
+  }
+  const broad = SKILLS.filter((id) => stats[id] >= BREADTH_FLOOR).length;
+  if (broad >= ROUNDED_BREADTH) return null;
+  return {
+    text: `${ROUNDED_BREADTH} skills at D or better`,
+    stat: nearestSkill(stats, BREADTH_FLOOR, limits),
+  };
+}
+
+/**
+ * A specialist names the need furthest off, and sets work on the furthest-off need that
+ * training can reach (the art itself included), by a way the fighter's limits allow. Limits
+ * are optional: without them every stat is taken to reach.
+ */
+function specialistShortfall(stats: ReadinessLine, limits?: Limits): Shortfall | null {
   const type = fighterTypeOf(stats);
-  const [need] = unmetNeeds(stats, type, CHUNIN_FLOOR);
-  return need ? `${need.what} at chūnin level (C), as ${type.name}` : null;
+  const unmet = unmetNeeds(stats, type, CHUNIN_FLOOR);
+  const [furthest] = unmet;
+  if (!furthest) return null;
+  const reach = reaching(limits, CHUNIN_FLOOR);
+  const stat = unmet.map((need) => statForNeed(stats, need, reach)).find((id) => id !== null);
+  return { text: `${furthest.what} at chūnin level (C), as ${type.name}`, stat: stat ?? null };
 }
 
 /** What a sensei of this standard would say is missing, or null when they'd call them ready. */
-export function readinessGap(
+export function readinessShortfall(
   stats: ReadinessLine,
   standard: ReadinessStandard = DEFAULT_STANDARD,
-): string | null {
-  return standard === 'rounded' ? roundedGap(stats) : specialistGap(stats);
+  limits?: Limits,
+): Shortfall | null {
+  return standard === 'rounded'
+    ? roundedShortfall(stats, limits)
+    : specialistShortfall(stats, limits);
 }
 
 /** The standard your sensei holds you (and anyone sitting with you) to. */
@@ -60,18 +112,4 @@ export function readinessStandard(state: GameState, ctx: GameContext): Readiness
   const sensei = id ? findPerson(state, ctx, id) : undefined;
   const ways = sensei ? waysOf(sensei) : null;
   return ways?.gatekeeping.readiness ?? DEFAULT_STANDARD;
-}
-
-/**
- * Where a specialist steers a genin whose art is at chūnin level but who isn't ready: the stat
- * that would do most for the need they are furthest from. Null while the art itself is short
- * (the sensei works it their own way) and once they are ready.
- */
-export function readinessFocus(stats: ReadinessLine): StatId | null {
-  const type = fighterTypeOf(stats);
-  const [art] = type.needs;
-  if (!art || needValue(stats, art) < CHUNIN_FLOOR) return null;
-  // A need resting on a partner, a hive or a summons is passed over: it grows by its own care.
-  const steers = unmetNeeds(stats, type, CHUNIN_FLOOR).map((need) => statForNeed(stats, need));
-  return steers.find((id) => id !== null) ?? null;
 }

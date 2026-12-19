@@ -1,5 +1,5 @@
 import { evenAptitude } from '@/systems/stats';
-import { ctx, newGame } from '@/test/gameFixtures';
+import { ctx, newGame, withAllStats } from '@/test/gameFixtures';
 
 import { lessonAway } from './actions/trainWith';
 import { requirePerson } from './people/cast';
@@ -36,9 +36,14 @@ function withStat(state: GameState, stat: keyof GameState['character']['stats'],
   return { ...state, character: { ...state.character, stats } };
 }
 
+/** At chūnin level in everything, taijutsu best: nothing missing, so a sensei's lens decides. */
+function ready(state: GameState = newGame()): GameState {
+  return withStat(withAllStats(state, 15), 'taijutsu', 20);
+}
+
 describe('the assignment your sensei sets', () => {
   it('is set at the lesson, by their lens, a step up from where the stat stands', () => {
-    const goran = coach(under('goran'));
+    const goran = coach(under('goran', ready()));
     const work = goran.character.assignment!;
     expect(work.stat).toBe('taijutsu');
     expect(work.target).toBeGreaterThan(work.from);
@@ -57,13 +62,20 @@ describe('the assignment your sensei sets', () => {
       3,
     );
     expect(coach(under('goran', slow)).character.assignment?.stat).toBe('ninjutsu');
+    // Quick and sharp-eyed, but their taijutsu short of chūnin level: the art is the work.
+    const unskilled = withStat(
+      withStat(withStat(newGame(), 'taijutsu', 11), 'speed', 15),
+      'perception',
+      15,
+    );
+    expect(coach(under('goran', unskilled)).character.assignment?.stat).toBe('taijutsu');
     // Tetsu holds a rounded standard: their lens decides, as ever.
     const tetsu = coach(under('tetsu', slow)).character.assignment!;
     expect(LAYER_STATS[weakestLayer(slow.character.stats)]).toContain(tetsu.stat);
   });
 
   it('comes with the lesson itself, and says so in their word', () => {
-    const state = under('goran');
+    const state = under('goran', ready());
     const taught = lessonAway(state, ctx, requirePerson(state, ctx, 'goran'))!;
     expect(taught.character.assignment).not.toBeNull();
     const word = taught.journal.entries.find((e) => e.heading === 'Gōran’s word');
@@ -129,7 +141,7 @@ describe('your sensei’s word, as one speech', () => {
   });
 
   it('says the art once when the work judged and the next are the same', () => {
-    const set = coach(under('goran'));
+    const set = coach(under('goran', ready()));
     expect(set.character.assignment?.stat).toBe('taijutsu');
     expect(timesSaid(coach(set), 'taijutsu')).toBe(1);
   });
@@ -142,7 +154,7 @@ describe('your sensei’s word, as one speech', () => {
 
 describe('your sensei’s read', () => {
   it('a sensei who looks for hidden talent names one you haven’t found', () => {
-    const start = under('akari');
+    const start = under('akari', ready());
     const aptitude = { ...evenAptitude(1), fuuinjutsu: 1.6 };
     const unknown = { ...start.character.aptitudeKnown, fuuinjutsu: 'unknown' as const };
     const gifted = {
