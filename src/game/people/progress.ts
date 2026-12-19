@@ -152,8 +152,26 @@ export function trainPerson(
   person: PersonDef,
   gains: StatDelta,
 ): People {
+  return teachPerson(state, ctx, person, { gains });
+}
+
+/** What someone learns from: the gains, and who they learned each from (the teacher rule). */
+export interface PersonLesson {
+  readonly gains: StatDelta;
+  readonly teachers?: StatDelta | undefined;
+}
+
+/** A person grows from a lesson, such as a fight beside you, at once (not on catch-up). */
+export function teachPerson(
+  state: GameState,
+  ctx: GameContext,
+  person: PersonDef,
+  lesson: PersonLesson,
+): People {
   const entry = state.people.progress[person.id];
-  const stats = applyTraining(personStats(person, state), gains, growthOf(person, ctx));
+  const growth = growthOf(person, ctx);
+  const taught = lesson.teachers ? { ...growth, teachers: lesson.teachers } : growth;
+  const stats = applyTraining(personStats(person, state), lesson.gains, taught);
   const lastGrownDay = entry?.lastGrownDay ?? state.time.day - 1;
   return {
     ...state.people,

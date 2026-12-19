@@ -17,7 +17,7 @@ import type { GameContext } from './context';
 import { combatStats } from './gear';
 import { hungerEffect } from './hunger';
 import { injuryFightEffect } from './injuries';
-import { companionTraits, PERSON_PREFIX } from './people/companions';
+import { companionTraits, personCombatantId, PERSON_PREFIX } from './people/companions';
 import { personStats } from './people/progress';
 import { findPerson } from './people/cast';
 import { poolsSeen, retinueSeen, summonsSeen, type RetinueKnowledge } from './retinueSight';
@@ -314,7 +314,7 @@ export function scoutPerson(
   ctx: GameContext,
   personId: string,
 ): ScoutingRead | null {
-  const id = `${PERSON_PREFIX}${personId}`;
+  const id = personCombatantId(personId);
   return scoutOpponents(state, ctx, [id])[id] ?? null;
 }
 

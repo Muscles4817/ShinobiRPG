@@ -82,7 +82,7 @@ describe('chakra reserves', () => {
 
   it('deepen with the chakra spent in a fight, in a journal line without numbers', () => {
     const before = newGame();
-    const lessons = { outcome: fought, foes: [], hurt: 0, reportsBefore: 0 };
+    const lessons = { outcome: fought, foes: [], hurt: 0, reportsBefore: 0, crew: [] };
     const after = growFromFight(before, lessons, ctx);
     expect(after.character.stats.reserves).toBeGreaterThan(before.character.stats.reserves);
     const entry = lastEntry(after)!;

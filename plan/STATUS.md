@@ -58,16 +58,15 @@ that added this page):
 
 ## Current task
 
-Done: steps 1 and 2 of `docs/design/genin-growth-plan.md`. One of each genin's daily drills,
+Done: steps 1 to 3 of `docs/design/genin-growth-plan.md`. One of each genin's daily drills,
 and a teammate's weekly lesson, go to what they are judged on; your sensei sets your assignment
-from the same answer, a rounded sensei's lens choosing among the skills that close the gap.
-Next: **step 3**, fights teach the crew.
+from the same answer, a rounded sensei's lens choosing among the skills that close the gap; and
+each crew member who fights beside you learns from the fight by your rule. Next: **step 4**,
+what you see (the profile line, the goal-session bonus, the notice's pointer) and the tuning.
 
 ## Waiting for MJ
 
-- Merge step 1 (#378), then step 2. Step 1 also carries the genin growth plan itself: #377 was
-  merged into the report's branch after that branch had gone into main, so the plan never
-  reached main.
+- Merge step 3 of the genin growth plan.
 - Confirm or change the goal above.
 - Decide on the three recommendations given on 17 December: benches nightly, no save migrations
   until real players, removing the Classic and Deck engines.

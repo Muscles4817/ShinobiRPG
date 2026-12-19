@@ -53,7 +53,8 @@ paths:
     **goal**, the stat their readiness shortfall names (`game/people/goal.ts`,
     `docs/design/genin-growth-plan.md`), so a genin works at what they are judged on; your
     teammates also get your sensei's weekly lesson, in that goal (the sensei's specialty once
-    they are ready), and a spar trains your partner too. Fights and scouting read
+    they are ready), a spar trains your partner too, and each crew member who fought beside
+    you learns from the fight by your rule (`fightGrowth.ts`, `teachPerson`). Fights and scouting read
     `personStats`. **Training with people** (`trainWith`, at a training place where they are):
     anyone ranked shinobi offers the stats they are ahead of you in, grown by the teacher rule
     (`systems/stats/teaching.ts`, the grade gap) × their rank and quirk (`game/people/
