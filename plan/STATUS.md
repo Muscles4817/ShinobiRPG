@@ -33,8 +33,11 @@ that added this page):
 1. **No team can enter the exam.** Investigated in
    `docs/design/research/nomination-timing.md`: in 24 headless runs (four focuses, three seeds,
    both senseis offered) no team entered any exam in 300 days. You are nominated at days 58–91
-   with most focuses, but teammates are judged on needs their training never works. The fixes
-   proposed are in the report.
+   with most focuses, but teammates were judged on needs their training never works. Step 1 of
+   `docs/design/genin-growth-plan.md` (the goal drill) fixes most of it: over six saves and both
+   senseis, teammates ready by the third exam rose from 7 of 24 to 15, whole teams from 0 of 12
+   to 5. The rest have little talent in what they are judged on (decision 6) or need step 4's
+   tuning.
 2. **The paper's highlighted answer can end the exam.** "Work it out" (intellect) is the primary
    choice on every question, even for a player whose perception is far better. With intellect E it
    failed all four and the exam ended at the first stage; "Read the question closely" passed.
@@ -55,18 +58,28 @@ that added this page):
 
 ## Current task
 
-Done: the nomination report (`docs/design/research/nomination-timing.md`, no code). Next, if MJ
-agrees: its proposals 1–3.
+Done: step 1 of `docs/design/genin-growth-plan.md`, the goal drill. One of each genin's daily
+drills, and a teammate's weekly lesson, go to what they are judged on; specialist senseis set
+your assignment from the same answer. Next: **step 2**, the rounded lens over a trainee.
 
 ## Waiting for MJ
 
-- Agree or change the nomination report's proposals.
+- Merge step 1. It also carries the genin growth plan itself: #377 was merged into the report's
+  branch after that branch had gone into main, so the plan never reached main.
 - Confirm or change the goal above.
 - Decide on the three recommendations given on 17 December: benches nightly, no save migrations
   until real players, removing the Classic and Deck engines.
 - Decide on item 2 under "missing or at risk".
 - The out-of-date lines listed in #374: the roadmap in `CLAUDE.md`, README (gear adding to stats, a
   fight-style picker, Travel "coming soon", "S kage"), the two "Add a technique" recipes.
+
+## Decided
+
+- 19 December, left to Claude by MJ: a teammate's weekly lesson goes to their goal (step 1;
+  without it genin stall just short of C). A specialist sets your work from what you are
+  missing until you are ready, as decision 2 says; their own lens (Gōran's best art, Akari's
+  hidden gift) shows once you are. Their character still shows in their words, formats, rewards
+  and read. Revisit if play shows senseis feeling alike.
 
 ## Noticed but left alone
 

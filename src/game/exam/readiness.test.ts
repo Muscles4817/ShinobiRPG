@@ -1,10 +1,21 @@
-import { createStats } from '@/systems/stats';
+import { createStats, STAT_IDS, type Limits, type StatId } from '@/systems/stats';
 
-import { fighterTypeOf } from './fighterTypes';
-import { readinessFocus, readinessGap } from './readiness';
+import type { ReadinessStandard } from '@/content';
+
+import { fighterTypeOf, type ReadinessLine } from './fighterTypes';
+import { readinessShortfall } from './readiness';
 
 /** A genin's stats: the academy line, with what they have worked at. */
 const genin = (marks: Parameters<typeof createStats>[1]) => createStats(5, marks);
+/** What a sensei says is missing. */
+const gapOf = (line: ReadinessLine, standard: ReadinessStandard) =>
+  readinessShortfall(line, standard)?.text ?? null;
+/** The stat a specialist sets work on. */
+const focusOf = (line: ReadinessLine, limits?: Limits) =>
+  readinessShortfall(line, 'specialist', limits)?.stat ?? null;
+/** Limits that let every stat grow far, except those named. */
+const limitedIn = (capped: Partial<Record<StatId, number>>): Limits =>
+  Object.fromEntries(STAT_IDS.map((id) => [id, capped[id] ?? 60])) as Record<StatId, number>;
 
 describe('kinds of fighter', () => {
   it('reads the kind a stat line fits best', () => {
@@ -47,36 +58,52 @@ describe('a specialist sensei', () => {
   it('wants every need of the kind at chūnin level, the way in as much as the art', () => {
     // C taijutsu, but too slow and blind to get in close, and no ninjutsu to do it instead.
     const slow = genin({ taijutsu: 10, speed: 2, perception: 2 });
-    expect(readinessGap(slow, 'specialist')).toMatch(/to get in close safely at chūnin level/);
+    expect(gapOf(slow, 'specialist')).toMatch(/to get in close safely at chūnin level/);
     // The same art with the body to close: ready.
-    expect(readinessGap(genin({ taijutsu: 10, speed: 9, perception: 9 }), 'specialist')).toBeNull();
+    expect(gapOf(genin({ taijutsu: 10, speed: 9, perception: 9 }), 'specialist')).toBeNull();
     // Or ninjutsu to close with instead of raw speed.
-    expect(readinessGap(genin({ taijutsu: 10, ninjutsu: 9 }), 'specialist')).toBeNull();
+    expect(gapOf(genin({ taijutsu: 10, ninjutsu: 9 }), 'specialist')).toBeNull();
   });
 
   it('judges a genin by the kind they suit, and steers them to what it lacks', () => {
     const illusionist = genin({ genjutsu: 10, chakraControl: 9, intellect: 3 });
-    expect(readinessGap(illusionist, 'specialist')).toMatch(/wits.*as an illusionist/);
-    expect(readinessFocus(illusionist)).toBe('intellect');
+    expect(gapOf(illusionist, 'specialist')).toMatch(/wits.*as an illusionist/);
+    expect(focusOf(illusionist)).toBe('intellect');
     // Ready: nothing to steer towards.
-    expect(readinessFocus(genin({ genjutsu: 10, chakraControl: 9, intellect: 9 }))).toBeNull();
-    // While the art itself is short, the sensei works it their own way.
-    expect(readinessFocus(genin({ genjutsu: 6, chakraControl: 9, intellect: 3 }))).toBeNull();
+    expect(focusOf(genin({ genjutsu: 10, chakraControl: 9, intellect: 9 }))).toBeNull();
+    // The art itself is a need like any other: short of it, they are set to work it.
+    expect(focusOf(genin({ genjutsu: 6, chakraControl: 9, intellect: 9 }))).toBe('genjutsu');
+  });
+
+  it('sets work by a way the genin can grow into', () => {
+    // A close fighter short of the way in: speed and eyes, or ninjutsu.
+    const slow = genin({ taijutsu: 10, speed: 6, perception: 4, ninjutsu: 3 });
+    expect(focusOf(slow)).toBe('perception');
+    // Eyes that can never reach chūnin level: they close with ninjutsu instead.
+    expect(focusOf(slow, limitedIn({ perception: 6 }))).toBe('ninjutsu');
+    // When no way can, the nearest is still worked, as far as it will go.
+    expect(focusOf(slow, limitedIn({ perception: 6, ninjutsu: 4 }))).toBe('perception');
   });
 
   it('never counts a sharp mind or a fast body alone', () => {
-    expect(
-      readinessGap(genin({ intellect: 30, speed: 25, strength: 20 }), 'specialist'),
-    ).not.toBeNull();
+    expect(gapOf(genin({ intellect: 30, speed: 25, strength: 20 }), 'specialist')).not.toBeNull();
   });
 });
 
 describe('a rounded sensei', () => {
   it('wants a skill at chūnin level and breadth across the rest', () => {
-    expect(readinessGap(createStats(12), 'rounded')).toMatch(/chūnin level/);
-    expect(readinessGap(genin({ taijutsu: 9 }), 'rounded')).toMatch(/4 skills at D/);
+    expect(gapOf(createStats(12), 'rounded')).toMatch(/chūnin level/);
+    expect(gapOf(genin({ taijutsu: 9 }), 'rounded')).toMatch(/4 skills at D/);
     const broad = genin({ taijutsu: 9, ninjutsu: 4, chakraControl: 4, kenjutsu: 4 });
-    expect(readinessGap(broad, 'rounded')).toBeNull();
+    expect(gapOf(broad, 'rounded')).toBeNull();
+  });
+
+  it('sets work on the skill nearest what is missing', () => {
+    // No skill at C yet: the best of them is worked up.
+    expect(readinessShortfall(genin({ ninjutsu: 7 }), 'rounded')?.stat).toBe('ninjutsu');
+    // A skill at C, too few at D: the next nearest D.
+    const narrow = genin({ taijutsu: 9, kenjutsu: 2 });
+    expect(readinessShortfall(narrow, 'rounded')?.stat).toBe('kenjutsu');
   });
 });
 
@@ -95,10 +122,10 @@ describe('what a fighter brings', () => {
   it('says what is missing of what they bring, but never sets work for it', () => {
     const pup = { ...genin({ taijutsu: 10, speed: 9 }), companion: 9 };
     expect(fighterTypeOf(pup).id).toBe('beast-partner');
-    expect(readinessGap(pup, 'specialist')).toMatch(/partner who can fight.*beast partner/);
+    expect(gapOf(pup, 'specialist')).toMatch(/partner who can fight.*beast partner/);
     // The partner grows by its own care: the sensei steers to what training reaches.
-    expect(readinessFocus(pup)).toBeNull();
+    expect(focusOf(pup)).toBeNull();
     const slow = { ...genin({ taijutsu: 10, speed: 4 }), companion: 16 };
-    expect(readinessFocus(slow)).toBe('speed');
+    expect(focusOf(slow)).toBe('speed');
   });
 });

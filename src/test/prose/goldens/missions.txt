@@ -699,7 +699,7 @@ view:
 >>> missionContinue (Travel on)
   journal «Lesson with Gōran»: Gōran has you hit the striking post until it splinters, then hands you a new one. [Strength, a little] [Taijutsu, a little] [+3 bond]
   journal «A travel pass»: Gōran signs a pass. “Safe roads, back by the next lesson. Don’t make me come and find you.” [Pass for 7 days]
-  journal «Gōran’s word»: When the lesson is done, Gōran walks a little way with you. “Your taijutsu is the best thing you have, but anyone with an illusion walks straight through you,” he says. “I want more of it by the next lesson.” [Assignment: Taijutsu]
+  journal «Gōran’s word»: When the lesson is done, Gōran walks a little way with you. “Your taijutsu is the best thing you have, but anyone with an illusion walks straight through you,” he says. “By the next lesson I want your perception better than this.” [Assignment: Perception]
   journal «On the road»: Old Saburō carries the chest on his back and sings wedding songs, badly, for the first hour of the climb. [A day on the road]
   journal: Gōran has asked for you at the training ground this morning, for drills.
 
