@@ -1,4 +1,4 @@
-import { evenAptitude } from '@/systems/stats';
+import { evenAptitude, STAT_READING, STAT_TIERS } from '@/systems/stats';
 import { ctx, newGame, withAllStats } from '@/test/gameFixtures';
 
 import { lessonAway } from './actions/trainWith';
@@ -10,7 +10,7 @@ import {
   ASSIGNMENT_STEP,
   coachAfterLesson,
 } from './sensei/coaching';
-import { LAYER_STATS, weakestLayer } from './sensei/read';
+import { LAYER_STATS, weakestLayer } from './sensei/lens';
 import { ASSIGNMENT_GROWTH } from './sensei/state';
 import type { GameState } from './state';
 import { senseiWeekView } from './views/senseiWeek';
@@ -47,9 +47,10 @@ describe('the assignment your sensei sets', () => {
     const work = goran.character.assignment!;
     expect(work.stat).toBe('taijutsu');
     expect(work.target).toBeGreaterThan(work.from);
-    // Tetsu reads what will get you killed: the work is in your thinnest layer of defence.
-    const tetsu = coach(under('tetsu')).character.assignment!;
-    expect(LAYER_STATS[weakestLayer(newGame().character.stats)]).toContain(tetsu.stat);
+    // Tetsu reads what will get you killed: once you are ready by his standard, the work is in
+    // your thinnest layer of defence.
+    const tetsu = coach(under('tetsu', ready())).character.assignment!;
+    expect(LAYER_STATS[weakestLayer(ready().character.stats)]).toContain(tetsu.stat);
     expect(ASSIGNMENT_STEP.E).toBeGreaterThan(ASSIGNMENT_STEP.C);
   });
 
@@ -69,9 +70,11 @@ describe('the assignment your sensei sets', () => {
       15,
     );
     expect(coach(under('goran', unskilled)).character.assignment?.stat).toBe('taijutsu');
-    // Tetsu holds a rounded standard: their lens decides, as ever.
+    // Tetsu holds a rounded standard: one art at C, and too few at D. The work is a skill
+    // still short of D, the breadth he wants.
     const tetsu = coach(under('tetsu', slow)).character.assignment!;
-    expect(LAYER_STATS[weakestLayer(slow.character.stats)]).toContain(tetsu.stat);
+    expect(STAT_READING[tetsu.stat]).toBe('skill');
+    expect(slow.character.stats[tetsu.stat]).toBeLessThan(STAT_TIERS[1]!.min);
   });
 
   it('comes with the lesson itself, and says so in their word', () => {
@@ -108,7 +111,7 @@ describe('the assignment your sensei sets', () => {
   });
 
   it('pushes growth on the work, but not on your best art', () => {
-    const set = coach(under('tetsu'));
+    const set = coach(under('tetsu', ready()));
     const work = set.character.assignment!;
     expect(work.stat).not.toBe('taijutsu');
     expect(characterModifiers(set.character, ctx).growth[work.stat]).toBeCloseTo(

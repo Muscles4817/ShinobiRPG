@@ -108,7 +108,8 @@ function caughtUp(
   const { seed } = state.board;
   const solo = growthOf(person, ctx);
   const lesson = weeklyLesson(state, ctx, person);
-  const goalOf = goalReader(state, ctx, person, solo.limits);
+  const aptitude = personAptitude(person, ctx);
+  const goalOf = goalReader(state, ctx, { person, aptitude, limits: solo.limits });
   let stats = from.stats;
   const first = Math.max(from.lastGrownDay + 1, through - MAX_CATCH_UP_DAYS + 1);
   for (let day = first; day <= through; day++) {

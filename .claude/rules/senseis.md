@@ -41,7 +41,9 @@ paths:
     and a specialist steers the assignment to what your kind lacks, the art itself included (`readinessShortfall`, the same answer your teammates' goal drills read). Their
     mission posture sets their stance in a job's
     fights. After each lesson they coach you (`game/sensei/coaching.ts`): judge last week's
-    **assignment** (a stat to raise a step, set by their lens; open, it is a `ModifierSpec` on
+    **assignment** (a stat to raise a step: while you fall short of their standard, the stat
+    your readiness shortfall names, a rounded sensei's lens choosing among the skills that close
+    the gap (`sensei/lens.ts`); once you are ready, their lens over everything; open, it is a `ModifierSpec` on
     the character, off your best art) with a reward of their kind or lost regard, may name a
     talent you haven't found, and read you aloud (`read.ts`: your thinnest defence, what beat
     you, your edge). The **first meeting** (`opening.ts`, a scene after the chakra paper) is

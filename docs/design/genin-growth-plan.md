@@ -1,7 +1,7 @@
 # How genin train and grow
 
-**Status:** planned 18 December 2026 from six decisions agreed with MJ. Step 1 built; steps 2–4
-to come. Where step 1 had to differ from the plan, the text below says so ("Built:").
+**Status:** planned 18 December 2026 from six decisions agreed with MJ. Steps 1 and 2 built;
+steps 3 and 4 to come. Where a step had to differ from the plan, the text below says so ("Built:").
 
 Your teammates, your rival and every other genin grow on their own (decision 15,
 `.claude/rules/people.md`): daily drills in their specialty, its support stat and a body stat,
@@ -49,10 +49,12 @@ shortfall, so what is shown always matches what is told.
   above C left a genin crawling for months. With no reachable way, the nearest is still worked.
 - **Rounded:** the lens picks among the stats that would close the rounded gap, not among all
   stats. That way a weakest-stat lens can't send a genin to a stat that doesn't count.
-  `lensStat` (`sensei/read.ts`) is generalised from the character to a trainee. Built so far:
-  step 1 picks the skill nearest the grade asked. Still to do in step 2: hand that choice to
-  the lens, and read the shortfall for your assignment under a rounded sensei too (today only a
-  specialist's assignment reads it).
+  `lensStat` (`sensei/read.ts`) is generalised from the character to a trainee. Built:
+  `lensPick` (`sensei/lens.ts`) takes a trainee (stats, talent, what they can't grow) and the
+  candidates: the skills short of the grade, those already at D first when the gap is a skill
+  at C. A lens with nothing of its kind among them (most lenses read the body and mind, the
+  rounded standard counts skills) leaves it to the nearest. `lensStat` over everything stays
+  for once you are ready.
 - **Nothing is stored.** The shortfall is read from the stats each time, so the save gains
   nothing and nothing can fall out of step.
 
@@ -122,8 +124,9 @@ reruns the pace tests and updates the goldens.
    in `.claude/rules/`. Measured over six saves and both senseis: teammates ready by the third
    exam went from 7 of 24 to 15, and whole teams from 0 of 12 to 5. The rest are slow or
    ceiling-bound in what they are judged on (decision 6) and step 4's tuning.
-2. **The rounded lens over a trainee.** `lensStat` works for anyone, so a rounded sensei steers
-   genin, and you, among the stats that close the gap.
+2. **The rounded lens over a trainee (built).** A rounded sensei's lens picks among the skills
+   that close the gap, for your teammates' goals and your assignment alike; your assignment
+   reads the shortfall under either standard, and the lens over everything once you are ready.
 3. **Fights teach the crew.** The pure fight lesson, applied to you and to each crew member.
 4. **What you see, and tuning.** The profile line, the goal-session bonus and the notice's
    pointer. Then the drill share and the bonus are set to decision 4's targets, and the full pace
