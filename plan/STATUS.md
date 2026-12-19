@@ -66,19 +66,20 @@ your assignment from the same answer. Next: **step 2**, the rounded lens over a 
 
 - Merge step 1. It also carries the genin growth plan itself: #377 was merged into the report's
   branch after that branch had gone into main, so the plan never reached main.
-- Step 1 differs from the plan in one place: your sensei's weekly lesson for a teammate goes to
-  their goal too (the plan kept it in the sensei's specialty). Without it genin stall just short
-  of C, where practice alone slows to a tenth. Keep, or tune another way?
-- A side effect of decision 2 as agreed: a specialist sensei now sets your work from what you
-  are missing until you are ready, so their own lens (Gōran's best art, Akari's hidden gift) only
-  shows once you are. Before, the lens decided until your art reached C. Fine, or should the
-  lens get some weeks?
 - Confirm or change the goal above.
 - Decide on the three recommendations given on 17 December: benches nightly, no save migrations
   until real players, removing the Classic and Deck engines.
 - Decide on item 2 under "missing or at risk".
 - The out-of-date lines listed in #374: the roadmap in `CLAUDE.md`, README (gear adding to stats, a
   fight-style picker, Travel "coming soon", "S kage"), the two "Add a technique" recipes.
+
+## Decided
+
+- 19 December, left to Claude by MJ: a teammate's weekly lesson goes to their goal (step 1;
+  without it genin stall just short of C). A specialist sets your work from what you are
+  missing until you are ready, as decision 2 says; their own lens (Gōran's best art, Akari's
+  hidden gift) shows once you are. Their character still shows in their words, formats, rewards
+  and read. Revisit if play shows senseis feeling alike.
 
 ## Noticed but left alone
 
