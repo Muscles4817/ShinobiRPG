@@ -58,32 +58,62 @@ const reaching =
   (stat: StatId): boolean =>
     limits === undefined || limitRead(floor, limits[stat]) === 'open';
 
-/** The skill nearest `floor` from below, among those this fighter can take there. */
-function nearestSkill(stats: ReadinessLine, floor: number, limits?: Limits): StatId | null {
-  const short = SKILLS.filter((id) => stats[id] < floor);
-  const reachable = short.filter(reaching(limits, floor));
-  const pool = reachable.length > 0 ? reachable : short;
+/** How a trainee's shortfall is read: how far they can grow, and who picks the work. */
+export interface ShortfallReading {
+  /** Their limits; without them every stat is taken to reach. */
+  readonly limits?: Limits | undefined;
+  /**
+   * Which of the skills that would close a rounded gap to set: a rounded sensei's lens
+   * (`sensei/read.ts`). Null, or left out, takes the nearest.
+   */
+  readonly choose?: ((candidates: readonly StatId[]) => StatId | null) | undefined;
+}
+
+/** Of these, the stat nearest the grade: the highest. */
+function nearest(stats: ReadinessLine, pool: readonly StatId[]): StatId | null {
   const [first, ...rest] = pool;
   if (!first) return null;
   return rest.reduce((best, id) => (stats[id] > stats[best] ? id : best), first);
 }
 
-function roundedShortfall(stats: ReadinessLine, limits?: Limits): Shortfall | null {
+/** The first of these lists with anything in it: the most fitting candidates there are. */
+function firstFilled(...pools: readonly (readonly StatId[])[]): readonly StatId[] {
+  return pools.find((pool) => pool.length > 0) ?? [];
+}
+
+/**
+ * The skill to work towards `floor`: among the skills short of it (those already at `from` or
+ * better first, then those the trainee's limits let reach it), the lens's pick or the nearest.
+ */
+function rounding(
+  stats: ReadinessLine,
+  { floor, from }: { readonly floor: number; readonly from: number },
+  reading: ShortfallReading,
+): StatId | null {
+  const short = SKILLS.filter((id) => stats[id] < floor);
+  const reachable = short.filter(reaching(reading.limits, floor));
+  const pool = firstFilled(
+    reachable.filter((id) => stats[id] >= from),
+    reachable,
+    short,
+  );
+  return reading.choose?.(pool) ?? nearest(stats, pool);
+}
+
+function roundedShortfall(stats: ReadinessLine, reading: ShortfallReading): Shortfall | null {
   if (!SKILLS.some((id) => stats[id] >= CHUNIN_FLOOR)) {
-    return { text: 'a skill at chūnin level (C)', stat: nearestSkill(stats, CHUNIN_FLOOR, limits) };
+    const stat = rounding(stats, { floor: CHUNIN_FLOOR, from: BREADTH_FLOOR }, reading);
+    return { text: 'a skill at chūnin level (C)', stat };
   }
   const broad = SKILLS.filter((id) => stats[id] >= BREADTH_FLOOR).length;
   if (broad >= ROUNDED_BREADTH) return null;
-  return {
-    text: `${ROUNDED_BREADTH} skills at D or better`,
-    stat: nearestSkill(stats, BREADTH_FLOOR, limits),
-  };
+  const stat = rounding(stats, { floor: BREADTH_FLOOR, from: 0 }, reading);
+  return { text: `${ROUNDED_BREADTH} skills at D or better`, stat };
 }
 
 /**
  * A specialist names the need furthest off, and sets work on the furthest-off need that
- * training can reach (the art itself included), by a way the fighter's limits allow. Limits
- * are optional: without them every stat is taken to reach.
+ * training can reach (the art itself included), by a way the fighter's limits allow.
  */
 function specialistShortfall(stats: ReadinessLine, limits?: Limits): Shortfall | null {
   const type = fighterTypeOf(stats);
@@ -99,11 +129,11 @@ function specialistShortfall(stats: ReadinessLine, limits?: Limits): Shortfall |
 export function readinessShortfall(
   stats: ReadinessLine,
   standard: ReadinessStandard = DEFAULT_STANDARD,
-  limits?: Limits,
+  reading: ShortfallReading = {},
 ): Shortfall | null {
   return standard === 'rounded'
-    ? roundedShortfall(stats, limits)
-    : specialistShortfall(stats, limits);
+    ? roundedShortfall(stats, reading)
+    : specialistShortfall(stats, reading.limits);
 }
 
 /** The standard your sensei holds you (and anyone sitting with you) to. */

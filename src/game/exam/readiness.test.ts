@@ -12,7 +12,7 @@ const gapOf = (line: ReadinessLine, standard: ReadinessStandard) =>
   readinessShortfall(line, standard)?.text ?? null;
 /** The stat a specialist sets work on. */
 const focusOf = (line: ReadinessLine, limits?: Limits) =>
-  readinessShortfall(line, 'specialist', limits)?.stat ?? null;
+  readinessShortfall(line, 'specialist', { limits })?.stat ?? null;
 /** Limits that let every stat grow far, except those named. */
 const limitedIn = (capped: Partial<Record<StatId, number>>): Limits =>
   Object.fromEntries(STAT_IDS.map((id) => [id, capped[id] ?? 60])) as Record<StatId, number>;
@@ -104,6 +104,20 @@ describe('a rounded sensei', () => {
     // A skill at C, too few at D: the next nearest D.
     const narrow = genin({ taijutsu: 9, kenjutsu: 2 });
     expect(readinessShortfall(narrow, 'rounded')?.stat).toBe('kenjutsu');
+  });
+
+  it('lets the sensei’s lens choose among the skills that would close the gap', () => {
+    // No skill at C: the candidates are the skills already at D, nearest the mark.
+    const two = genin({ ninjutsu: 7, genjutsu: 4 });
+    const offered: StatId[][] = [];
+    const choose = (candidates: readonly StatId[]) => {
+      offered.push([...candidates]);
+      return candidates.includes('genjutsu') ? 'genjutsu' : null;
+    };
+    expect(readinessShortfall(two, 'rounded', { choose })?.stat).toBe('genjutsu');
+    expect(offered[0]?.sort()).toEqual(['genjutsu', 'ninjutsu']);
+    // A lens that finds nothing of its kind leaves it to the nearest.
+    expect(readinessShortfall(two, 'rounded', { choose: () => null })?.stat).toBe('ninjutsu');
   });
 });
 
