@@ -51,8 +51,12 @@ const DAYS = CHUNIN_READY_DAYS + CHUNIN_READY_WINDOW;
 const C_STALL_SHARE = 0.25;
 const C_BAND = 7;
 const MONTH = 30;
-/** Over a month, a teammate's specialty grows at least this much on their own… */
-const PEER_MONTHLY_GROWTH = 1.5;
+/**
+ * Over a month, a teammate's specialty grows at least this much on their own… (Half their drills
+ * go to their goal while they have one, `regimen.ts`: measured 1.37; it was over 1.5 with all of
+ * them in the specialty.)
+ */
+const PEER_MONTHLY_GROWTH = 1.2;
 /** …and their fighting power stays within this share of the player's, either way. */
 const PEER_BAND = 0.25;
 
