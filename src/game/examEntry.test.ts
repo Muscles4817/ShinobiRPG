@@ -14,6 +14,7 @@ import {
 import type { GameState } from './state';
 import { hubView } from './views/hub';
 import { examNotice } from './views/examNotice';
+import { personSheet } from './views/personSheet';
 import { rumoursToday } from './village';
 
 /** The exam calendar and who may sit: nomination, a record, and a team of three. */
@@ -125,6 +126,20 @@ describe('a team of three', () => {
   it('can’t sit with a teammate who isn’t ready', () => {
     const held = teammateNotReady(examDay());
     expect(blockerFor(held.state, ENTER, ctx)).toMatch(/isn’t ready/);
+  });
+
+  it('points from a teammate who isn’t ready to what they are working on', () => {
+    const held = teammateNotReady(examDay());
+    const [out, ready] = examNotice(held.state, ctx)?.team ?? [];
+    expect(out?.personId).toBe(held.id);
+    expect(out?.help).toMatch(/is working on/);
+    expect(ready?.help).toBeNull();
+    // Their profile says the same as the notice: the stat they drill, and what the sensei wants.
+    const sheet = personSheet(held.state, ctx, held.id);
+    const sensei = senseiOf(held.state, ctx)!.name;
+    expect(sheet?.workingOn).toMatch(new RegExp(`^Working on .+, now [A-S]\\. ${sensei} wants `));
+    expect(out?.blocker).toContain(sheet?.workingOn?.split(' wants ')[1]?.replace(/\.$/, ''));
+    expect(personSheet(examDay(), ctx, held.id)?.workingOn).toBeNull();
   });
 
   it('refuses a replacement when the sensei won’t tolerate one', () => {

@@ -50,3 +50,6 @@ reads facts), `event-stream-plan.md`, `range-per-foe-plan.md`, `sensei-generatio
   year's classmates are made in `people/graduates.ts`), people dying or retiring, graves,
   funerals and memorials (MJ, 18 December 2026). Ties to the rival's fates and a fallen sensei's
   replacement, above.
+- One `scaleDelta(delta, factor)` for a stat change times a number: written out by hand six times
+  (`growth.ts`, `senseiSession.ts`, `rival/drive.ts`, `sensei/teamDays.ts`, `fightGrowth.ts`,
+  `people/progress.ts`), found reviewing genin growth step 4 (20 December 2026).

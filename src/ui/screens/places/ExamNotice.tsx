@@ -1,12 +1,17 @@
 import { examNotice } from '@/game';
 
-import type { ScreenProps } from '../types';
+import type { PlaceProps, ScreenProps } from '../types';
 
 /**
  * The exam's notice, pinned above the jobs in the week before and on the day: when it is, your
  * sensei's word, where your team stands, and (on the day) the ways to sign up.
  */
-export function ExamNotice({ ctx, state, perform }: ScreenProps) {
+export function ExamNotice({
+  ctx,
+  state,
+  perform,
+  onOpenPerson,
+}: ScreenProps & Pick<PlaceProps, 'onOpenPerson'>) {
   const notice = examNotice(state, ctx);
   if (!notice) return null;
   return (
@@ -20,12 +25,23 @@ export function ExamNotice({ ctx, state, perform }: ScreenProps) {
       )}
       <ul className="exam-team">
         {notice.team.map((t) => (
-          <li key={t.name}>
+          <li key={t.personId}>
             <b>{t.name}</b>
             {t.blocker ? (
               <small className="blocker">{t.blocker}</small>
             ) : (
               <span className="exam-ready">Ready</span>
+            )}
+            {t.help && (
+              <button
+                type="button"
+                className="btn ghost"
+                onClick={() => {
+                  onOpenPerson(t.personId);
+                }}
+              >
+                {t.help}
+              </button>
             )}
           </li>
         ))}

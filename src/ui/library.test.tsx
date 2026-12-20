@@ -30,6 +30,7 @@ describe('sources (smoke test)', () => {
         perform={ignore}
         onBack={ignore}
         placeId="lantern-archive"
+        onOpenPerson={() => undefined}
       />,
     );
     const lattice = screen.getByRole('region', { name: 'The stacks' });
@@ -45,6 +46,7 @@ describe('sources (smoke test)', () => {
         perform={ignore}
         onBack={ignore}
         placeId="lantern-archive"
+        onOpenPerson={() => undefined}
       />,
     );
     const restricted = screen.getByRole('region', { name: 'Restricted stacks' });
@@ -61,6 +63,7 @@ describe('sources (smoke test)', () => {
         perform={(a) => done.push(a)}
         onBack={ignore}
         placeId="lantern-archive"
+        onOpenPerson={() => undefined}
       />,
     );
     const ninjutsu = screen.getByRole('region', { name: 'Ninjutsu' });
@@ -82,6 +85,7 @@ describe('sources (smoke test)', () => {
         perform={(a) => done.push(a)}
         onBack={ignore}
         placeId="home"
+        onOpenPerson={() => undefined}
       />,
     );
     expect(screen.getByRole('button', { name: 'Read scrolls' })).toBeInTheDocument();

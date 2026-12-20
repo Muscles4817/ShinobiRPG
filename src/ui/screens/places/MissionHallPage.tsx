@@ -14,7 +14,7 @@ import type { PlaceProps } from '../types';
 const TILT = ['r1', 'r2', 'r3', 'r4'];
 
 /** The mission hall as a notice board. Tap a notice to read it and accept. */
-export function MissionHallPage({ ctx, state, perform, onBack }: PlaceProps) {
+export function MissionHallPage({ ctx, state, perform, onBack, onOpenPerson }: PlaceProps) {
   const view = missionBoardView(state, ctx);
   const header = headerView(state, ctx);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -32,7 +32,7 @@ export function MissionHallPage({ ctx, state, perform, onBack }: PlaceProps) {
       />
       <main className="board">
         <PromotionNotice ctx={ctx} state={state} perform={perform} />
-        <ExamNotice ctx={ctx} state={state} perform={perform} />
+        <ExamNotice ctx={ctx} state={state} perform={perform} onOpenPerson={onOpenPerson} />
         {view.arcs.map((arc) => (
           <ArcCard
             key={arc.id}

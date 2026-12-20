@@ -3,6 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import type { GameAction, GameState } from '@/game';
+import { createStats } from '@/systems/stats';
 import { examDay } from '@/test/examFixtures';
 import { act, ctx } from '@/test/gameFixtures';
 
@@ -32,6 +33,7 @@ describe('exams (smoke test)', () => {
         perform={(a) => done.push(a)}
         onBack={() => undefined}
         placeId="mission-hall"
+        onOpenPerson={() => undefined}
       />,
     );
     const notice = screen.getByRole('region', { name: 'The Lantern Trials' });
@@ -39,6 +41,28 @@ describe('exams (smoke test)', () => {
     expect(within(notice).getAllByText('Ready')).toHaveLength(2);
     await user.click(within(notice).getByRole('button', { name: 'Sign up as a team' }));
     expect(done).toEqual([{ type: 'enterExam' }]);
+  });
+
+  it('opens the profile of a teammate who isn’t ready', async () => {
+    const user = userEvent.setup();
+    const state = examDay();
+    const [id = ''] = state.people.team?.teammateIds ?? [];
+    const progress = { ...state.people.progress, [id]: { stats: createStats(5), lastGrownDay: 0 } };
+    const held = { ...state, people: { ...state.people, progress } };
+    const opened: string[] = [];
+    render(
+      <MissionHallPage
+        ctx={ctx}
+        state={held}
+        perform={() => undefined}
+        onBack={() => undefined}
+        onOpenPerson={(personId) => opened.push(personId)}
+        placeId="mission-hall"
+      />,
+    );
+    const notice = screen.getByRole('region', { name: 'The Lantern Trials' });
+    await user.click(within(notice).getByRole('button', { name: /is working on/ }));
+    expect(opened).toEqual([id]);
   });
 
   it('plays the written test: the stages, the question and the ways to answer', async () => {

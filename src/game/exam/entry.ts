@@ -5,6 +5,7 @@ import { stageForPair, stageOf } from '@/systems/bonds';
 import type { GameContext } from '../context';
 import { bondOf, findPerson, requirePerson, villagers } from '../people/cast';
 import { personSlots } from '../people/pronouns';
+import { shortfallToday } from '../people/progress';
 import type { GameState } from '../state';
 import { waysOf } from '../sensei/generate';
 import { readinessShortfall, readinessStandard } from './readiness';
@@ -84,8 +85,8 @@ export function teammateBlocker(
   ctx: GameContext,
   person: PersonDef,
 ): string | null {
-  const line = personReadinessLine(person, state, ctx);
-  const gap = readinessShortfall(line, readinessStandard(state, ctx))?.text;
+  // The same shortfall their goal drill and their profile read (`shortfallToday`).
+  const gap = shortfallToday(state, ctx, person)?.text;
   const slots = { ...personSlots('mate', person), gap: gap ?? '' };
   if (gap) return fillSlots('{mate} isn’t ready: {mate.they} need{mate.s} {gap}.', slots);
   if (stageOf(bondOf(state, person.id).points) < TEAMMATE_WILLING_STAGE) {

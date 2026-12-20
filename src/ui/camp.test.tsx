@@ -20,6 +20,7 @@ describe('the camp page', () => {
         perform={(a) => done.push(a)}
         onBack={() => undefined}
         placeId="cedar-deep-camp"
+        onOpenPerson={() => undefined}
       />,
     );
     expect(screen.getByText('2 days of food in your pack')).toBeInTheDocument();

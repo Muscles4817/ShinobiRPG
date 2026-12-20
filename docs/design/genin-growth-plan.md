@@ -1,7 +1,7 @@
 # How genin train and grow
 
-**Status:** planned 18 December 2026 from six decisions agreed with MJ. Steps 1 to 3 built;
-step 4 to come. Where a step had to differ from the plan, the text below says so ("Built:").
+**Status:** planned 18 December 2026 from six decisions agreed with MJ. All four steps built; decision 6 is left for
+play. Where a step had to differ from the plan, the text below says so ("Built:").
 
 Your teammates, your rival and every other genin grow on their own (decision 15,
 `.claude/rules/people.md`): daily drills in their specialty, its support stat and a body stat,
@@ -108,7 +108,8 @@ fight is settled; the journal entry names who learned.
 - **Pace, fast** (in `npm test`): time alone, `peopleGrown` over 175 days for the original pack's
   years. Built as `src/test/pacing/teammates.test.ts`, six saves and both senseis offered: floors
   that may only rise until step 4 reaches decision 4.
-- **Pace, full** (`src/test/pacing/nomination.test.ts`, about a minute, a nightly candidate): the
+- **Pace, full** (`src/test/pacing/teamsToExam.ts`, one `toExam<seed>.test.ts` per save, about forty
+  seconds side by side, a nightly candidate): the
   report's 24 runs with the keen player. Built in step 4, once there is a target it can hold. It replaces the report's scratch test.
 
 The pace is tuned only by the goal drill's share and `GOAL_SESSION_BONUS`, never by lowering the
@@ -132,8 +133,15 @@ reruns the pace tests and updates the goldens.
    member. Built: a crew member's lesson reads their own work in the fight (techniques, blows,
    footwork, the hits they took, the chakra they paid) against the same foes; the job's leader
    or sensei learns nothing. Those who visibly learned are named in the fight's journal entry.
-4. **What you see, and tuning.** The profile line, the goal-session bonus and the notice's
-   pointer. Then the drill share and the bonus are set to decision 4's targets, and the full pace
-   bench is added.
+4. **What you see, and tuning (built).** The profile line, the goal-session bonus and the
+   notice's pointer. Then the drill share and the bonus are set to decision 4's targets, and the
+   full pace bench is added. Built: two of four drills go to the goal (three slowed some genin,
+   their specialty starved); the bonus stays 1.5, since the pace benches play time alone. Over
+   six saves and both senseis, every teammate whose talent reaches C is ready by day 113, the
+   gifted by day 36 to 50: 18 of 24, and whole teams 6 of 12, by the third exam. The other six
+   stop just short of C in the one stat their kind needs (decision 6). The full bench
+   (`teamsToExam.ts`) has the keen player nominated by the second exam
+   in 16 of 24 runs (the rest drill an art their sensei's standard doesn't count) and a whole
+   team able to sit by the third in 7 (none before).
 
 Left for later: decision 6, and the village changing over the years (`plan/parked.md`).

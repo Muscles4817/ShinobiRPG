@@ -49,9 +49,13 @@ export function freshGame(context: GameContext = ctx): GameState {
  * rival when they come to find you, and clears the result cards. The rival never needles you
  * (a provocation holds play up until answered); tests of provocations set the day themselves.
  */
-export function formTeam(state: GameState, context: GameContext = ctx): GameState {
+export function formTeam(
+  state: GameState,
+  context: GameContext = ctx,
+  senseiOption = 0,
+): GameState {
   const assigned = act(state, { type: 'assignTeam' }, context);
-  const senseiId = assigned.people.team?.senseiOptions[0] ?? '';
+  const senseiId = assigned.people.team?.senseiOptions[senseiOption] ?? '';
   const formed = act(assigned, { type: 'chooseSensei', senseiId }, context);
   let met = act(formed, { type: 'testChakraPaper' }, context);
   while (met.mentor.opening) met = act(met, { type: 'senseiTest', optionIndex: 0 }, context);

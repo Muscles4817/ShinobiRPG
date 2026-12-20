@@ -12,6 +12,7 @@ import {
 } from '../exam/entry';
 import { requirePerson } from '../people/cast';
 import { fillNames } from '../people/talk';
+import { shortfallToday } from '../people/progress';
 import type { GameState } from '../state';
 import { choice } from './common';
 
@@ -25,9 +26,12 @@ import { choice } from './common';
 const MAX_CANDIDATES = 3;
 
 export interface ExamTeammate {
+  readonly personId: string;
   readonly name: string;
   /** Why they can't sit it, or null when they will. */
   readonly blocker: string | null;
+  /** When they can't, what opens their profile: what they work on, and how you can help. */
+  readonly help: string | null;
 }
 
 export interface ExamEntry {
@@ -100,7 +104,9 @@ export function examNotice(state: GameState, ctx: GameContext): ExamNotice | nul
   if (!coming) return null;
   const team = (state.people.team?.teammateIds ?? []).map((id) => {
     const person = requirePerson(state, ctx, id);
-    return { name: person.name, blocker: teammateBlocker(state, ctx, person) };
+    const blocker = teammateBlocker(state, ctx, person);
+    const help = shortfallToday(state, ctx, person) ? `What ${person.name} is working on` : null;
+    return { personId: person.id, name: person.name, blocker, help };
   });
   const someoneOut = team.some((t) => t.blocker !== null);
   const sensei = senseiOf(state, ctx);

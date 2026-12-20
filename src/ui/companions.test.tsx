@@ -94,6 +94,7 @@ describe('companions (smoke test)', () => {
         perform={(a) => done.push(a)}
         onBack={() => undefined}
         placeId="animal-clinic"
+        onOpenPerson={() => undefined}
       />,
     );
     expect(screen.getByText(/Ash is in good health/)).toBeTruthy();
@@ -112,6 +113,7 @@ describe('companions (smoke test)', () => {
         perform={(a) => done.push(a)}
         onBack={() => undefined}
         placeId="animal-clinic"
+        onOpenPerson={() => undefined}
       />,
     );
     expect(screen.getByRole('heading', { name: 'The litter' })).toBeTruthy();
@@ -130,6 +132,7 @@ describe('companions (smoke test)', () => {
         perform={(a) => done.push(a)}
         onBack={() => undefined}
         placeId="lantern-woods"
+        onOpenPerson={() => undefined}
       />,
     );
     expect(screen.getByRole('heading', { name: 'Signs of a forest wolf' })).toBeTruthy();
@@ -150,6 +153,7 @@ describe('companions (smoke test)', () => {
         perform={(a) => done.push(a)}
         onBack={() => undefined}
         placeId="animal-clinic"
+        onOpenPerson={() => undefined}
       />,
     );
     expect(screen.getByRole('heading', { name: 'Mochi is waiting' })).toBeTruthy();
@@ -184,6 +188,7 @@ describe('companions (smoke test)', () => {
         perform={(a) => done.push(a)}
         onBack={() => undefined}
         placeId="animal-clinic"
+        onOpenPerson={() => undefined}
       />,
     );
     await user.click(screen.getByRole('button', { name: 'Have Kaori drill Ash in Taijutsu' }));
@@ -224,6 +229,7 @@ describe('companions (smoke test)', () => {
         perform={(a) => done.push(a)}
         onBack={() => undefined}
         placeId={shop.id}
+        onOpenPerson={() => undefined}
       />,
     );
     const shelf = screen.getByRole('region', { name: 'For handlers' });
