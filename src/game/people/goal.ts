@@ -3,7 +3,7 @@ import type { Aptitude, Limits, StatId, Stats } from '@/systems/stats';
 
 import type { GameContext } from '../context';
 import { personLineFrom } from '../exam/personLine';
-import { readinessShortfall, readinessStandard } from '../exam/readiness';
+import { readinessShortfall, readinessStandard, type Shortfall } from '../exam/readiness';
 import { waysOf } from '../sensei/generate';
 import { lensPick } from '../sensei/lens';
 import type { GameState } from '../state';
@@ -17,9 +17,6 @@ import { findPerson } from './cast';
  * else is held to the default, since the save keeps no sensei for other teams. Read from their
  * stats on each day they grow, never stored.
  */
-
-/** A genin's goal for a day, from their stats that day; null once they are ready. */
-export type GoalOf = (stats: Stats) => StatId | null;
 
 /** Who a genin grows towards: their limits and talent, looked up once for a catch-up. */
 export interface GrowingGenin {
@@ -35,8 +32,15 @@ function steeringLens(state: GameState, ctx: GameContext): SenseiLens | null {
   return (sensei && waysOf(sensei)?.lens) ?? null;
 }
 
-/** How to read this genin's goal as they grow: their standard, lens and limits, looked up once. */
-export function goalReader(state: GameState, ctx: GameContext, genin: GrowingGenin): GoalOf {
+/**
+ * How to read this genin's shortfall as they grow: their standard, lens and limits, looked up
+ * once; then, from their stats on any day, what they lack and the stat they work (their goal).
+ */
+export function shortfallReader(
+  state: GameState,
+  ctx: GameContext,
+  genin: GrowingGenin,
+): (stats: Stats) => Shortfall | null {
   const { person, aptitude, limits } = genin;
   const teammate = state.people.team?.teammateIds.includes(person.id) === true;
   const standard = teammate ? readinessStandard(state, ctx) : undefined;
@@ -48,6 +52,6 @@ export function goalReader(state: GameState, ctx: GameContext, genin: GrowingGen
       ? (candidates: readonly StatId[]) => lensPick({ stats, aptitude, hopeless }, lens, candidates)
       : undefined;
     const line = personLineFrom(person, stats, ctx);
-    return readinessShortfall(line, standard, { limits, choose })?.stat ?? null;
+    return readinessShortfall(line, standard, { limits, choose });
   };
 }

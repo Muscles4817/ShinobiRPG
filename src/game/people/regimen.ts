@@ -40,8 +40,11 @@ export function sessionGains(stat: StatId): StatDelta {
 const REST_DAY_CHANCE = 0.15;
 /** Drills a genin does on a training day, about as many as a keen player fits in. */
 const SESSIONS_PER_DAY = 4;
-/** Of those, how many go to their goal while they have one; the rest to their specialty. */
-const GOAL_SESSIONS = 1;
+/**
+ * Of those, how many go to their goal while they have one; the rest to their specialty. Two
+ * gets an ordinary teammate ready by the second exam (`src/test/pacing/teammates.test.ts`).
+ */
+const GOAL_SESSIONS = 2;
 const SPECIALTY_SESSION = 1.2;
 const SUPPORT_SESSION = 0.5;
 const BODY_SESSION = 0.6;
@@ -61,7 +64,7 @@ export interface DrillDay {
 
 /**
  * What a genin drills on a given day: their specialty, its support stat and one body stat, with
- * one drill moved from the specialty to their goal while they have one; nothing on a day off.
+ * `GOAL_SESSIONS` drills moved from the specialty to their goal while they have one; nothing on a day off.
  * A hash of the save's seed, the day and the person, so it never touches the game's dice.
  */
 export function dailyRegimen(person: PersonDef, { seed, day, goal }: DrillDay): StatDelta {

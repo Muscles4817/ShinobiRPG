@@ -6,15 +6,18 @@ import { slotName, TIME_SLOTS, type TimeSlot } from '@/systems/time';
 
 import type { GameContext } from '../context';
 import { canDoNow } from '../people/capable';
-import { growsOnTheirOwn, personStats } from '../people/progress';
+import { senseiOf } from '../exam/entry';
+import { growsOnTheirOwn, personStats, shortfallToday } from '../people/progress';
 import { pronounsOf } from '../people/pronouns';
+import { relationTo } from './people';
 import type { GameState } from '../state';
 
 /**
  * What a profile shows of someone beyond your bond: their day (where they are at each time,
  * now marked), what they can do today and what they're still growing into (with what unlocks
  * each: their grade in its art, their control, their reserves; `capable.ts` decides), and for a
- * genin, where they've grown since the academy (peers train on their own).
+ * genin, where they've grown since the academy (peers train on their own) and, for a
+ * teammate, what they are working on for the exam.
  */
 
 export interface DaySlot {
@@ -127,4 +130,18 @@ export function growthOf(state: GameState, person: PersonDef): Growth[] | null {
     const to = statTier(now[id]).grade;
     return from === to ? [] : [{ stat: STAT_INFO[id].label, from, to }];
   });
+}
+
+/**
+ * For your teammate, what their goal drill works on and what your sensei wants of them: the
+ * same shortfall the exam notice names. Null once they are ready, or for anyone else.
+ */
+export function workingOnOf(state: GameState, ctx: GameContext, person: PersonDef): string | null {
+  if (relationTo(state, person.id) !== 'teammate') return null;
+  const short = shortfallToday(state, ctx, person);
+  if (!short) return null;
+  const wants = `${senseiOf(state, ctx)?.name ?? 'Your sensei'} wants ${short.text}.`;
+  if (!short.stat) return wants;
+  const grade = statTier(personStats(person, state)[short.stat]).grade;
+  return `Working on ${STAT_INFO[short.stat].label.toLowerCase()}, now ${grade}. ${wants}`;
 }

@@ -10,9 +10,9 @@ import { act, ctx, draft } from '@/test/gameFixtures';
  *
  * How soon your teammates are ready for the chūnin exam on time alone: their daily drills (one
  * towards their goal) and your sensei's weekly lesson, in the original pack, for six saves and
- * both senseis each is offered (`docs/design/genin-growth-plan.md`, decision 4). The full aim
- * is every teammate ready by the third exam; until the plan's tuning step gets there, these
- * floors hold what is reached and may only rise.
+ * both senseis each is offered (`docs/design/genin-growth-plan.md`, decision 4). Every teammate
+ * whose talent reaches what they are judged on is ready by the third exam; the six who aren't
+ * are decision 6's. These floors hold what is reached and may only rise.
  */
 
 const SEEDS = [11, 22, 33, 44, 55, 66];
@@ -22,9 +22,9 @@ const THIRD_EXAM_DAY = 175;
 /** Days between readings: a week. */
 const STEP = 7;
 /** Of the 24 teammates, at least this many ready by the third exam (before the goal drill: 7). */
-const READY_BY_THIRD_EXAM = 15;
+const READY_BY_THIRD_EXAM = 18;
 /** Of the 12 teams, at least this many with both teammates ready by then (before: 0). */
-const TEAMS_READY_BY_THIRD_EXAM = 5;
+const TEAMS_READY_BY_THIRD_EXAM = 6;
 
 function teamFor(seed: number, option: number): GameState {
   const fresh = createNewGame({ draft: draft(), seed }, ctx);

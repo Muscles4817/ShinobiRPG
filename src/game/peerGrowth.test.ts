@@ -5,9 +5,17 @@ import { contextForPack } from './context';
 import { personReadinessLine } from './exam/kitReadiness';
 import { readinessShortfall, readinessStandard } from './exam/readiness';
 import { companionCombatant } from './people/companions';
-import { peopleGrown, personAptitude, personStats, trainPerson } from './people/progress';
-import { dailyRegimen, isLessonDay } from './people/regimen';
+import {
+  peopleGrown,
+  personAptitude,
+  personStats,
+  shortfallToday,
+  trainAlongside,
+  trainPerson,
+} from './people/progress';
+import { dailyRegimen, isLessonDay, sessionGains } from './people/regimen';
 import { scoutPerson } from './scouting';
+import type { People } from './people/state';
 import type { GameState } from './state';
 
 /** The same game, `days` later, with the people caught up. */
@@ -158,6 +166,21 @@ describe('peers grow on their own', () => {
     expect(withLessons).toBeGreaterThan(personStats(mate, later(noSensei, 15))[wanted]);
   });
 
+  it('a session with you helps a genin most in what they are working on', () => {
+    const state = started(newGame());
+    const mate = teammate(state);
+    const goal = shortfallToday(state, ctx, mate)?.stat;
+    if (!goal) throw new Error('the teammate should still have something to work on');
+    const other = STAT_IDS.find((id) => id !== goal && STAT_READING[id] === STAT_READING[goal])!;
+    const rise = (people: People, stat: typeof goal) =>
+      (people.progress[mate.id]?.stats[stat] ?? 0) - personStats(mate, state)[stat];
+    const gain = (stat: typeof goal) => rise(trainAlongside(state, ctx, mate, stat), stat);
+    const plain = (stat: typeof goal) =>
+      rise(trainPerson(state, ctx, mate, sessionGains(stat)), stat);
+    expect(gain(goal)).toBeGreaterThan(plain(goal));
+    expect(gain(other)).toBeCloseTo(plain(other));
+  });
+
   it('a spar is practice for your partner too', () => {
     const kaen = ctx.content.people.require('kaen');
     const state = newGame();
@@ -175,13 +198,13 @@ describe('genin work towards what they are judged on', () => {
     (day) => Object.keys(dailyRegimen(mate, { seed: 1, day, goal: () => null })).length > 0,
   )!;
 
-  it('one of a day’s drills goes to their goal, the rest to their specialty', () => {
+  it('half a day’s drills go to their goal, the rest to their specialty', () => {
     const specialty = mate.specialty ?? 'taijutsu';
     const goal = 'intellect';
     const free = dailyRegimen(mate, { seed: 1, day: trainingDay, goal: () => null });
     const aimed = dailyRegimen(mate, { seed: 1, day: trainingDay, goal: () => goal });
-    expect(aimed[specialty]).toBeCloseTo(((free[specialty] ?? 0) * 3) / 4);
-    expect(aimed[goal]).toBeCloseTo(((free[specialty] ?? 0) * 1) / 4 + (free[goal] ?? 0));
+    expect(aimed[specialty]).toBeCloseTo((free[specialty] ?? 0) / 2);
+    expect(aimed[goal]).toBeCloseTo((free[specialty] ?? 0) / 2 + (free[goal] ?? 0));
   });
 
   it('every genin who falls short has a stat to work towards it', () => {

@@ -11,7 +11,7 @@ import {
 import type { PlaceProps } from '../types';
 
 /** A section of the home page: it shows your home, so it needs no place id of its own. */
-type HomeSectionProps = Omit<PlaceProps, 'placeId'>;
+type HomeSectionProps = Omit<PlaceProps, 'placeId' | 'onOpenPerson'>;
 
 type Perform = (action: GameAction) => void;
 

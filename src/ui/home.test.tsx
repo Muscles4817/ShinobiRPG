@@ -25,6 +25,7 @@ describe('making a home (smoke test)', () => {
         perform={(a) => done.push(a)}
         onBack={() => undefined}
         placeId="lettings"
+        onOpenPerson={() => undefined}
       />,
     );
     expect(screen.getByText('The river houses are still being built.')).toBeInTheDocument();

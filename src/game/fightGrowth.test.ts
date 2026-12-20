@@ -12,6 +12,9 @@ import {
 } from '@/test/gameFixtures';
 
 import { PLAYER_COMBATANT_ID } from './combatants';
+import { personCombatantId } from './people/companions';
+import { findPerson } from './people/cast';
+import { personStats } from './people/progress';
 import { growFromFight, type FightLessons } from './fightGrowth';
 import { growCharacter } from './growth';
 import type { GameState } from './state';
@@ -30,7 +33,7 @@ function lessons(used: Partial<CombatUsage>, foe: number, hurt = 0): FightLesson
     player: { health: 80, chakra: 30 },
     used: { [PLAYER_COMBATANT_ID]: { techniqueIds: [], chakraSpent: 0, ...used } },
   };
-  return { outcome, foes: [createStats(foe)], hurt, reportsBefore: 0 };
+  return { outcome, foes: [createStats(foe)], hurt, reportsBefore: 0, crew: [] };
 }
 
 function grown(state: GameState, taught: FightLessons, id: StatId): number {
@@ -91,5 +94,31 @@ describe('fights teach', () => {
     const entry = s.journal.entries.find((e) => e.heading === 'What the fight taught you');
     expect(entry?.text).not.toMatch(/\d/);
     expect(entry?.chips?.length).toBeGreaterThan(0);
+  });
+
+  it('teaches each crew member who fought by the same rule, at the same moment', () => {
+    const start = fighterAt(6);
+    const [mateId, otherId] = start.people.team?.teammateIds ?? [];
+    const mate = findPerson(start, ctx, mateId ?? '')!;
+    const other = findPerson(start, ctx, otherId ?? '')!;
+    const base = lessons({ blows: 3 }, 15);
+    // Only the first fought: the other stood by, and learns nothing from it.
+    const outcome = {
+      ...base.outcome,
+      used: {
+        ...base.outcome.used,
+        [personCombatantId(mate.id)]: { techniqueIds: [], chakraSpent: 0, blows: 4 },
+      },
+    };
+    const after = growFromFight(start, { ...base, outcome, crew: [mate, other] }, ctx);
+    const gain = (p: typeof mate, id: StatId) =>
+      personStats(p, after)[id] - personStats(p, start)[id];
+    expect(gain(mate, 'taijutsu')).toBeGreaterThan(0);
+    expect(gain(mate, 'strength')).toBeGreaterThan(0);
+    expect(gain(other, 'taijutsu')).toBe(0);
+    // One entry tells both lessons: yours in its chips, theirs by name.
+    const entry = after.journal.entries.find((e) => e.heading === 'What the fight taught you');
+    expect(entry?.text).toContain(mate.name);
+    expect(entry?.text).not.toContain(other.name);
   });
 });

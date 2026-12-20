@@ -28,7 +28,7 @@ import {
 import { bondOf, findPerson, requirePerson, whereNow } from '../people/cast';
 import { warmed } from '../people/warmth';
 import { readPrice, ryoPerSession } from '../people/price';
-import { personStats, trainPerson } from '../people/progress';
+import { personStats, trainAlongside } from '../people/progress';
 import { sessionGains } from '../people/regimen';
 import { teachSignature, type Taught } from '../people/signatures';
 import {
@@ -211,7 +211,8 @@ function teachSession(
   const lesson = Math.max(1, Math.round(base * (quirk ? QUIRK_BOND[quirk] : 1)));
   const bond = warmed(state, ctx, lesson, person);
   // A genin practises alongside you: the session is theirs too.
-  const people = person.rank === 'genin' ? trainPerson(state, ctx, person, gains) : state.people;
+  const people =
+    person.rank === 'genin' ? trainAlongside(state, ctx, person, statId) : state.people;
   const trained: GameState = {
     ...state,
     character: grown.character,

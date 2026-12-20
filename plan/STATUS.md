@@ -33,11 +33,10 @@ that added this page):
 1. **No team can enter the exam.** Investigated in
    `docs/design/research/nomination-timing.md`: in 24 headless runs (four focuses, three seeds,
    both senseis offered) no team entered any exam in 300 days. You are nominated at days 58–91
-   with most focuses, but teammates were judged on needs their training never works. Step 1 of
-   `docs/design/genin-growth-plan.md` (the goal drill) fixes most of it: over six saves and both
-   senseis, teammates ready by the third exam rose from 7 of 24 to 15, whole teams from 0 of 12
-   to 5. The rest have little talent in what they are judged on (decision 6) or need step 4's
-   tuning.
+   with most focuses, but teammates were judged on needs their training never works.
+   `docs/design/genin-growth-plan.md` fixes most of it: every teammate whose talent reaches C is
+   now ready by the second exam, and a whole team can sit by the third in 7 of 24 keen runs.
+   The rest are decision 6 (talent) or a player drilling what their sensei doesn't count.
 2. **The paper's highlighted answer can end the exam.** "Work it out" (intellect) is the primary
    choice on every question, even for a player whose perception is far better. With intellect E it
    failed all four and the exam ended at the first stage; "Read the question closely" passed.
@@ -58,16 +57,26 @@ that added this page):
 
 ## Current task
 
-Done: steps 1 and 2 of `docs/design/genin-growth-plan.md`. One of each genin's daily drills,
-and a teammate's weekly lesson, go to what they are judged on; your sensei sets your assignment
-from the same answer, a rounded sensei's lens choosing among the skills that close the gap.
-Next: **step 3**, fights teach the crew.
+Done: all four steps of `docs/design/genin-growth-plan.md`. Two of each genin's four daily
+drills, and a teammate's weekly lesson, go to what they are judged on; your sensei sets your
+assignment from the same answer; crew members learn from fights beside you; a teammate's
+profile says what they are working on, the exam notice links to it, and a session with them in
+it helps them most. Every teammate whose talent reaches C is ready by the second exam, and a
+whole team can sit by the third in 7 of 24 keen runs (none before). Next: MJ's call on what
+remains (below).
 
 ## Waiting for MJ
 
-- Merge step 1 (#378), then step 2. Step 1 also carries the genin growth plan itself: #377 was
-  merged into the report's branch after that branch had gone into main, so the plan never
-  reached main.
+- Merge step 3 of the genin growth plan (#380), then step 4.
+- Decision 6 of the genin growth plan, now measurable: a teammate whose talent stops them just
+  short of C (6 of 24 in the pace bench, the same genin under either sensei) never gets ready.
+  Should the sensei offer a swap, or is that the world?
+- A keen player drilling an art their sensei's standard doesn't count (a blade under a sensei
+  who wants a close fighter's way in) isn't nominated by the second exam (8 of 24 runs).
+  Whether that reads clearly in play, or needs steering, is a play question.
+- The full pace bench (`src/test/pacing/toExam*.test.ts`) adds about forty seconds of three cores
+  to `npm test`: keep it there, or nightly with the other benches (the 17 December
+  recommendation)?
 - Confirm or change the goal above.
 - Decide on the three recommendations given on 17 December: benches nightly, no save migrations
   until real players, removing the Classic and Deck engines.

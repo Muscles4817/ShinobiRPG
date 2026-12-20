@@ -98,6 +98,7 @@ function TabContent({
           kind={place.kind}
           placeId={place.id}
           onOpenPlace={openPlace}
+          onOpenPerson={onOpenPerson}
           onBack={() => {
             setNav({ tab: 'here', placeId: place.parentId });
           }}

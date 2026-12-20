@@ -16,20 +16,24 @@ import {
 import { rollCharacterAptitude } from '../aptitude';
 import type { GameContext } from '../context';
 import { driven } from '../rival/drive';
+import type { Shortfall } from '../exam/readiness';
 import type { GameState } from '../state';
 import { everyone, findPerson } from './cast';
-import { goalReader } from './goal';
+import { shortfallReader } from './goal';
 import { dailyRegimen, isLessonDay, sessionGains } from './regimen';
 import { teachingFactor } from './teachingFactor';
 import type { People, PersonProgress } from './state';
 
 /**
  * People's real stats, and how genin grow on their own. Everyone starts from the stats on
- * their `PersonDef`; genin then train every day (`dailyRegimen`, one drill of it towards their
+ * their `PersonDef`; genin then train every day (`dailyRegimen`, two drills of it towards their
  * goal: `goal.ts`) through the same formula as the player (solo efficiency by grade × aptitude × their traits, up to their natural limits), and your teammates also get
  * your sensei's weekly lesson (the teacher rule, as yours). Days are caught up lazily, like the jobs board, from a hash of
  * the save's seed: growing never touches the game's dice.
  */
+
+/** A session with you in the stat a genin's goal drill works on is worth this many of another. */
+export const GOAL_SESSION_BONUS = 1.5;
 
 /** After a long gap, only this many days of training are caught up. */
 const MAX_CATCH_UP_DAYS = 60;
@@ -98,6 +102,24 @@ function lessonIn(lesson: WeeklyLesson, stat: StatId) {
   return { gains, growth: { ...lesson.growth, teachers } };
 }
 
+/** Who a genin grows towards: their talent and limits, looked up once. */
+function growingGenin(person: PersonDef, ctx: GameContext, limits = growthOf(person, ctx).limits) {
+  return { person, aptitude: personAptitude(person, ctx), limits };
+}
+
+/**
+ * What a genin is working towards today, as their goal drill reads it: what they lack, and the
+ * stat they work. Null once they are ready, or for anyone who doesn't grow on their own.
+ */
+export function shortfallToday(
+  state: GameState,
+  ctx: GameContext,
+  person: PersonDef,
+): Shortfall | null {
+  if (!growsOnTheirOwn(person)) return null;
+  return shortfallReader(state, ctx, growingGenin(person, ctx))(personStats(person, state));
+}
+
 function caughtUp(
   state: GameState,
   ctx: GameContext,
@@ -108,8 +130,8 @@ function caughtUp(
   const { seed } = state.board;
   const solo = growthOf(person, ctx);
   const lesson = weeklyLesson(state, ctx, person);
-  const aptitude = personAptitude(person, ctx);
-  const goalOf = goalReader(state, ctx, { person, aptitude, limits: solo.limits });
+  const shortfallOf = shortfallReader(state, ctx, growingGenin(person, ctx, solo.limits));
+  const goalOf = (stats: Stats) => shortfallOf(stats)?.stat ?? null;
   let stats = from.stats;
   const first = Math.max(from.lastGrownDay + 1, through - MAX_CATCH_UP_DAYS + 1);
   for (let day = first; day <= through; day++) {
@@ -152,8 +174,43 @@ export function trainPerson(
   person: PersonDef,
   gains: StatDelta,
 ): People {
+  return teachPerson(state, ctx, person, { gains });
+}
+
+/**
+ * A genin practises alongside you in a session (`trainWith`): its gains are theirs too, worth
+ * `GOAL_SESSION_BONUS` of them in the stat their goal drill works on, so you help most there.
+ */
+export function trainAlongside(
+  state: GameState,
+  ctx: GameContext,
+  person: PersonDef,
+  stat: StatId,
+): People {
+  const share = shortfallToday(state, ctx, person)?.stat === stat ? GOAL_SESSION_BONUS : 1;
+  const gains: StatDelta = Object.fromEntries(
+    Object.entries(sessionGains(stat)).map(([id, v]) => [id, v * share]),
+  );
+  return trainPerson(state, ctx, person, gains);
+}
+
+/** What someone learns from: the gains, and who they learned each from (the teacher rule). */
+export interface PersonLesson {
+  readonly gains: StatDelta;
+  readonly teachers?: StatDelta | undefined;
+}
+
+/** A person grows from a lesson, such as a fight beside you, at once (not on catch-up). */
+export function teachPerson(
+  state: GameState,
+  ctx: GameContext,
+  person: PersonDef,
+  lesson: PersonLesson,
+): People {
   const entry = state.people.progress[person.id];
-  const stats = applyTraining(personStats(person, state), gains, growthOf(person, ctx));
+  const growth = growthOf(person, ctx);
+  const taught = lesson.teachers ? { ...growth, teachers: lesson.teachers } : growth;
+  const stats = applyTraining(personStats(person, state), lesson.gains, taught);
   const lastGrownDay = entry?.lastGrownDay ?? state.time.day - 1;
   return {
     ...state.people,

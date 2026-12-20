@@ -158,10 +158,17 @@ export function TheyTeach({ teaches }: { readonly teaches: NonNullable<Sheet['te
   );
 }
 
-/** For a genin: the stats whose grade has risen since the academy. */
-export function SinceTheAcademy({ growth }: { readonly growth: NonNullable<Sheet['growth']> }) {
+/** For a genin: the stats whose grade has risen since the academy, and what they work on. */
+export function SinceTheAcademy({
+  growth,
+  workingOn,
+}: {
+  readonly growth: NonNullable<Sheet['growth']>;
+  readonly workingOn: Sheet['workingOn'];
+}) {
   return (
     <Section title="Since the academy">
+      {workingOn && <p className="profile-note">{workingOn}</p>}
       {growth.length === 0 ? (
         <p className="profile-note">Much where they started. They train every day, as you do.</p>
       ) : (

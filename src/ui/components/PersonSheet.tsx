@@ -180,7 +180,7 @@ export function PersonPage({ p, rivalry, perform, onClose, className }: PersonPa
       {p.day && <TheirDay day={p.day} />}
       {p.arts && <TheirArts arts={p.arts} />}
       {p.teaches && <TheyTeach teaches={p.teaches} />}
-      {p.growth && <SinceTheAcademy growth={p.growth} />}
+      {p.growth && <SinceTheAcademy growth={p.growth} workingOn={p.workingOn} />}
       {p.sizing && <SizingUp sizing={p.sizing} />}
       <Remembered p={p} />
       <PersonActions sheet={p} perform={perform} onClose={onClose} />

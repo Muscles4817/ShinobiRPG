@@ -11,7 +11,15 @@ import type { GameState } from '../state';
 import { bondPath, TASTES_REVEALED_AT, TRAITS_REVEALED_AT, type BondPath } from './bondPath';
 import { choice, type Choice } from './common';
 import { personCard, toneLabel, type PersonCard } from './people';
-import { artsOf, dayOf, growthOf, type Arts, type DaySlot, type Growth } from './personFacts';
+import {
+  artsOf,
+  dayOf,
+  growthOf,
+  workingOnOf,
+  type Arts,
+  type DaySlot,
+  type Growth,
+} from './personFacts';
 import { signatureFor, type TeacherOffer } from './teachers';
 
 /**
@@ -43,6 +51,8 @@ export interface PersonSheet extends PersonCard {
   readonly teaches: TeacherOffer['signature'];
   /** For a genin you know: how they've grown since the academy. */
   readonly growth: readonly Growth[] | null;
+  /** For a teammate short of the exam: what they work on, and what your sensei wants. */
+  readonly workingOn: string | null;
   /** How a fight with them would go, read against you. */
   readonly sizing: {
     readonly threat: Threat;
@@ -126,12 +136,13 @@ function sizingOf(state: GameState, ctx: GameContext, person: PersonDef): Person
 
 /** What a sheet shows once you know someone (or they're on your team). */
 function knownFacts(state: GameState, ctx: GameContext, person: PersonDef, known: boolean) {
-  if (!known) return { day: null, arts: null, teaches: null, growth: null };
+  if (!known) return { day: null, arts: null, teaches: null, growth: null, workingOn: null };
   return {
     day: dayOf(state, ctx, person),
     arts: artsOf(state, ctx, person),
     teaches: signatureFor(state, ctx, person),
     growth: growthOf(state, person),
+    workingOn: workingOnOf(state, ctx, person),
   };
 }
 

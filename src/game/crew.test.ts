@@ -3,6 +3,7 @@ import { act, ctx, intoFight, newGame, pressOn, veteran, withAllStats } from '@/
 import { spying } from '@/test/encounterFixtures';
 
 import { crewFor } from './board';
+import { fightLessons } from './fightGrowth';
 import { assigneeOf, crewOn, jobOf } from './crew';
 import { requirePerson } from './people/cast';
 import type { GameState } from './state';
@@ -128,5 +129,19 @@ describe('a jōnin-led job', () => {
         (m) => m.orders?.stanceLocked === `${jonin.name} gives the orders on this job.`,
       ),
     ).toBe(true);
+  });
+
+  it('a fight teaches the genin of the crew, never chūnin beside you', () => {
+    const victory = { result: 'victory', rounds: 1, player: { health: 100, chakra: 0 } } as const;
+    const crewTaught = (kind: CrewKind) => {
+      const start = withAllStats(postedWith(ranked(newGame(), 'chunin'), C_JOB, kind), 40);
+      const s = act(start, { type: 'startMission', missionId: C_JOB });
+      return { members: s.mission!.crew.memberIds, taught: fightLessons(s, victory, ctx).crew };
+    };
+    const genin = crewTaught('genin-squad');
+    expect(genin.taught.map((p) => p.id)).toEqual(genin.members);
+    const chunin = crewTaught('chunin-squad');
+    expect(chunin.members.length).toBeGreaterThan(0);
+    expect(chunin.taught).toEqual([]);
   });
 });
