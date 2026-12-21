@@ -8,8 +8,7 @@ import { personSlots } from '../people/pronouns';
 import { shortfallToday } from '../people/progress';
 import type { GameState } from '../state';
 import { waysOf } from '../sensei/generate';
-import { readinessShortfall, readinessStandard } from './readiness';
-import { personReadinessLine, readinessLine } from './kitReadiness';
+import { yourShortfall } from './kitReadiness';
 
 /**
  * Who may sit an exam. Your sensei nominates you: they must trust you (a bond stage) and judge
@@ -66,7 +65,7 @@ export function nominationBlocker(state: GameState, ctx: GameContext): string | 
       personSlots('sensei', sensei),
     );
   }
-  const short = readinessShortfall(readinessLine(state, ctx), readinessStandard(state, ctx));
+  const short = yourShortfall(state, ctx);
   if (short) return `${name} doesn’t think you’re ready. You need ${short.text}.`;
   const done = state.standing.missionsCompleted;
   const wanted = nominationMissions(sensei);
@@ -108,8 +107,7 @@ export function replacementCandidates(state: GameState, ctx: GameContext): Perso
       p.role === 'genin' &&
       !team.has(p.id) &&
       stageOf(bondOf(state, p.id).points) >= REPLACEMENT_STAGE &&
-      readinessShortfall(personReadinessLine(p, state, ctx), readinessStandard(state, ctx)) ===
-        null,
+      shortfallToday(state, ctx, p, true) === null,
   );
 }
 

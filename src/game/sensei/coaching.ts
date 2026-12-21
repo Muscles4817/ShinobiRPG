@@ -11,8 +11,6 @@ import { underSensei } from '../mentorship';
 import { bondOf } from '../people/cast';
 import { pronounsOf } from '../people/pronouns';
 import type { Character, GameState } from '../state';
-import { readinessShortfall, readinessStandard } from '../exam/readiness';
-import { naturalLimits } from '../profile';
 import { lensPick } from './lens';
 import { lensStat, senseiRead, traineeOf } from './read';
 import { rewardFor, type Given } from './rewards';
@@ -20,7 +18,7 @@ import { meetingPlace } from './settle';
 import { withRegard, type Assignment } from './state';
 import { waysOf } from './generate';
 import { said, speakerFor, spoken, type Speaker } from './voice';
-import { readinessLine } from '../exam/kitReadiness';
+import { yourShortfall } from '../exam/kitReadiness';
 
 /**
  * What your sensei does at the end of each weekly lesson: judges last week's assignment
@@ -119,12 +117,7 @@ function reveal(state: GameState, ctx: GameContext, sensei: PersonDef) {
 function assignedStat(state: GameState, ctx: GameContext, sensei: PersonDef): StatId {
   const lens = waysOf(sensei)?.lens ?? 'weakest-stat';
   const trainee = traineeOf(state, ctx);
-  const reading = {
-    limits: naturalLimits(state.character, ctx),
-    choose: (candidates: readonly StatId[]) => lensPick(trainee, lens, candidates),
-  };
-  const standard = readinessStandard(state, ctx);
-  const short = readinessShortfall(readinessLine(state, ctx), standard, reading);
+  const short = yourShortfall(state, ctx, (candidates) => lensPick(trainee, lens, candidates));
   return short?.stat ?? lensStat(state, ctx, lens);
 }
 

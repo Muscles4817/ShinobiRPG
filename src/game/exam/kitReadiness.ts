@@ -9,9 +9,16 @@ import type { GameContext } from '../context';
 import { swarmOf, yourHive } from '../hives/hive';
 import { heldContract } from '../contracts/summons';
 import { personStats } from '../people/progress';
+import { naturalLimits } from '../profile';
 import type { GameState } from '../state';
 import type { ReadinessLine } from './fighterTypes';
 import { hiveValue, personLineFrom } from './personLine';
+import {
+  readinessShortfall,
+  readinessStandard,
+  type Shortfall,
+  type ShortfallReading,
+} from './readiness';
 
 /**
  * What a fighter brings besides their own stats, read for readiness on the same scale
@@ -52,4 +59,19 @@ export function personReadinessLine(
   ctx: GameContext,
 ): ReadinessLine {
   return personLineFrom(person, personStats(person, state), ctx);
+}
+
+/**
+ * What you still lack by your sensei's standard, read against your natural limits as your
+ * assignment is (`sensei/coaching.ts`): the one answer the nomination, the other roads to the
+ * rank and the work your sensei sets all read, so you are judged as a kind you can become.
+ */
+export function yourShortfall(
+  state: GameState,
+  ctx: GameContext,
+  choose?: ShortfallReading['choose'],
+): Shortfall | null {
+  const limits = naturalLimits(state.character, ctx);
+  const standard = readinessStandard(state, ctx);
+  return readinessShortfall(readinessLine(state, ctx), standard, { limits, choose });
 }

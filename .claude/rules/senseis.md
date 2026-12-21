@@ -31,7 +31,8 @@ paths:
     laid up), and the nomination reads it. Their gatekeeping sets the pass and permit bond stages,
     how many jobs a nomination wants and their **readiness** standard (`game/exam/readiness.ts`,
     read for every road to chūnin): `rounded` (a skill at C and breadth across the rest) or
-    `specialist` (every need of the kind of fighter you fit best at C: `exam/fighterTypes.ts`,
+    `specialist` (every need of the kind of fighter you fit best at C, among the kinds your limits
+    let you become: `exam/fighterTypes.ts`,
     a close fighter, a weapons fighter, a marksman, a ninjutsu fighter, an illusionist, a sealer, a medic, a sensor,
     hybrids, all-rounders and tacticians (two arts), a Gentle Fist striker, a binder and a swarmer,
     and those read by what they bring (`exam/kitReadiness.ts`, on the stat scale: a beast partner's

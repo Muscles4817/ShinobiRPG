@@ -35,14 +35,15 @@ function steeringLens(state: GameState, ctx: GameContext): SenseiLens | null {
 /**
  * How to read this genin's shortfall as they grow: their standard, lens and limits, looked up
  * once; then, from their stats on any day, what they lack and the stat they work (their goal).
+ * `teammate` reads them as your sensei would (a replacement is judged as one before joining).
  */
 export function shortfallReader(
   state: GameState,
   ctx: GameContext,
   genin: GrowingGenin,
+  teammate = state.people.team?.teammateIds.includes(genin.person.id) === true,
 ): (stats: Stats) => Shortfall | null {
   const { person, aptitude, limits } = genin;
-  const teammate = state.people.team?.teammateIds.includes(person.id) === true;
   const standard = teammate ? readinessStandard(state, ctx) : undefined;
   const lens = teammate ? steeringLens(state, ctx) : null;
   // A genin knows what they will never grow; a lens passes those over.

@@ -110,14 +110,17 @@ function growingGenin(person: PersonDef, ctx: GameContext, limits = growthOf(per
 /**
  * What a genin is working towards today, as their goal drill reads it: what they lack, and the
  * stat they work. Null once they are ready, or for anyone who doesn't grow on their own.
+ * `teammate` judges them by your sensei's standard whether or not they are on your team yet.
  */
 export function shortfallToday(
   state: GameState,
   ctx: GameContext,
   person: PersonDef,
+  teammate?: boolean,
 ): Shortfall | null {
   if (!growsOnTheirOwn(person)) return null;
-  return shortfallReader(state, ctx, growingGenin(person, ctx))(personStats(person, state));
+  const read = shortfallReader(state, ctx, growingGenin(person, ctx), teammate);
+  return read(personStats(person, state));
 }
 
 function caughtUp(

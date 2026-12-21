@@ -37,6 +37,26 @@ describe('kinds of fighter', () => {
     expect(fighterTypeOf(genin({ taijutsu: 9, ninjutsu: 9, speed: 9 })).id).toBe('close-caster');
   });
 
+  it('never judges a fighter as a kind whose needs lie past their talent', () => {
+    // Sharp eyes and a blade read as a marksman, who needs the speed to keep a fight at range.
+    const thrower = genin({ kenjutsu: 5, speed: 5, perception: 7 });
+    expect(fighterTypeOf(thrower).id).toBe('marksman');
+    // A body that will never be that fast is judged as the kind it can become.
+    const slow = limitedIn({ speed: 11 });
+    const reach = (stat: StatId) => stat !== 'speed';
+    expect(fighterTypeOf(thrower, reach).id).not.toBe('marksman');
+    expect(gapOf(thrower, 'specialist')).toMatch(/as a marksman/);
+    expect(readinessShortfall(thrower, 'specialist', { limits: slow })?.text).not.toMatch(
+      /marksman/,
+    );
+  });
+
+  it('never judges a fighter as a kind whose partner, hive or summons they lack', () => {
+    const plain = genin({ chakraControl: 4, reserves: 4 });
+    const kitOnly = (stat: StatId) => stat === 'chakraControl' || stat === 'reserves';
+    expect(fighterTypeOf(plain, kitOnly).id).not.toBe('hive-user');
+  });
+
   it('reads all-rounders, tacticians, Gentle Fist strikers, binders and swarmers', () => {
     // Two arts and control, with the legs to choose the distance.
     const rounded = genin({ ninjutsu: 9, genjutsu: 9, chakraControl: 9, perception: 9 });
@@ -81,8 +101,12 @@ describe('a specialist sensei', () => {
     expect(focusOf(slow)).toBe('perception');
     // Eyes that can never reach chūnin level: they close with ninjutsu instead.
     expect(focusOf(slow, limitedIn({ perception: 6 }))).toBe('ninjutsu');
-    // When no way can, the nearest is still worked, as far as it will go.
-    expect(focusOf(slow, limitedIn({ perception: 6, ninjutsu: 4 }))).toBe('perception');
+    // When no way can, they are not judged as a close fighter at all.
+    expect(focusOf(slow, limitedIn({ perception: 6, ninjutsu: 4 }))).not.toBe('perception');
+    // When no kind can be reached, the nearest is still worked, as far as it will go.
+    expect(focusOf(slow, limitedIn(Object.fromEntries(STAT_IDS.map((id) => [id, 6]))))).toBe(
+      'perception',
+    );
   });
 
   it('never counts a sharp mind or a fast body alone', () => {
