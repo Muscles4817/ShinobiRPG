@@ -1,6 +1,7 @@
 import { alive } from '../../../../rules/body';
-import { seesTheHidden } from '../../../../rules/eyes';
+import { inSight, opponentsOf } from '../../senses';
 import type { PlanFighter, PlanState } from '../../state';
+import { bodiesOf } from './sides';
 
 /**
  * The knowledge contest (`docs/design/combat-ai-plan.md` Part 2b), the parts a look ahead can
@@ -16,11 +17,11 @@ const SHOWN_WORTH = 2;
 
 function unseen(state: PlanState, f: PlanFighter): boolean {
   if (!f.hidden || !alive(f)) return false;
-  return !state.fighters.some((o) => o.side !== f.side && alive(o) && seesTheHidden(o));
+  return !opponentsOf(state.fighters, f).some((o) => inSight(o, f));
 }
 
 function sideKnowledge(state: PlanState, enemy: boolean): number {
-  const side = state.fighters.filter((f) => (f.side === 'enemy') === enemy);
+  const side = bodiesOf(state, enemy);
   const hidden = side.filter((f) => unseen(state, f)).length;
   const shown = side.reduce((n, f) => n + (state.seen[f.id]?.length ?? 0), 0);
   return HIDDEN_WORTH * hidden - SHOWN_WORTH * shown;

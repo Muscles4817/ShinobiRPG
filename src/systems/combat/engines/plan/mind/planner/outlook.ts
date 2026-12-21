@@ -1,9 +1,6 @@
-import { MAX_HEALTH } from '@/systems/vitals';
-
-import { alive } from '../../../../rules/body';
-import { bandOf } from '../../distance';
-import { attackWorthAt } from '../../fighterModel';
-import type { PlanFighter, PlanState } from '../../state';
+import type { PlanState } from '../../state';
+import { reachWorth } from './ground';
+import { ENDED, scaled, standingOn } from './sides';
 
 /**
  * The estimate at the end of a look (`docs/design/combat-ai-plan.md` Part 7, "a terminal estimate
@@ -14,27 +11,17 @@ import type { PlanFighter, PlanState } from '../../state';
  * what a win is worth, as the move from where the fight stood.
  */
 
-/** A win or a fall, against health: as the look's own (`value.ts`). */
-const ENDED = 150;
 /** A side that hits for nothing still finishes nobody: a floor that keeps the turns finite. */
 const LEAST_RATE = 0.5;
 
-const counted = (f: PlanFighter, enemy: boolean) =>
-  (f.side === 'enemy') === enemy && f.shadowOf === undefined && alive(f);
-
-/** Health a side has left, on the human scale (`race.ts`). */
+/** Health a side has left, on the human scale (`sides.ts`). */
 function lifeLeft(state: PlanState, enemy: boolean): number {
-  return state.fighters
-    .filter((f) => counted(f, enemy))
-    .reduce((sum, f) => sum + (MAX_HEALTH * f.health) / Math.max(MAX_HEALTH, f.maxHealth), 0);
+  return standingOn(state, enemy).reduce((sum, f) => sum + scaled(f, f.health), 0);
 }
 
-/** Health a side takes off the other a turn, from where its bodies stand. */
+/** Health a side takes off the other a turn, from where its bodies stand (`ground.ts`). */
 function rate(state: PlanState, enemy: boolean): number {
-  const hits = state.fighters
-    .filter((f) => counted(f, enemy))
-    .reduce((sum, f) => sum + attackWorthAt(f, bandOf(state, f)), 0);
-  return Math.max(LEAST_RATE, hits);
+  return Math.max(LEAST_RATE, reachWorth(state, enemy));
 }
 
 /** The chance the given side wins the race from here: its opponent's share of the turns. */

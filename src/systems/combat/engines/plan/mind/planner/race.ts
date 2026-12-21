@@ -1,7 +1,6 @@
-import { MAX_HEALTH } from '@/systems/vitals';
-
 import type { PlanFighter, PlanState } from '../../state';
 import { calledFighter } from '../../state';
+import { bodiesOf, scaled } from './sides';
 
 /**
  * The race a look ahead is scored on (`value.ts`): how much health a side lost between two points
@@ -10,21 +9,6 @@ import { calledFighter } from '../../state';
  * (arriving is not healing), one that goes home counts the health it left with (going is not
  * harm), and one beaten or lost for the fight counts as lost whole.
  */
-
-/**
- * A body's health on a human's scale (`MAX_HEALTH`). A bigger body's points (`rules/size.ts`)
- * count as a share of its own, or a huge beast's heals and hurts would weigh nearly twice what
- * they mean; a smaller one's count point for point, never as a whole person.
- */
-function scaled(body: PlanFighter, health: number): number {
-  return (MAX_HEALTH * Math.max(0, health)) / Math.max(MAX_HEALTH, body.maxHealth);
-}
-
-const isEnemy = (f: PlanFighter) => f.side === 'enemy';
-
-/** Shadow clones are their maker's chakra, not bodies of their own (`rules/shadowClones.ts`). */
-const counted = (f: PlanFighter, enemy: boolean) =>
-  isEnemy(f) === enemy && f.shadowOf === undefined;
 
 function callerIn(state: PlanState, body: PlanFighter): PlanFighter | undefined {
   return body.summoner === undefined
@@ -52,8 +36,8 @@ function leftWith(state: PlanState, body: PlanFighter): number {
 
 /** Health one side lost from `start` to `end`, on the human scale. */
 export function healthLost(start: PlanState, end: PlanState, enemy: boolean): number {
-  const before = start.fighters.filter((f) => counted(f, enemy));
-  const after = end.fighters.filter((f) => counted(f, enemy));
+  const before = bodiesOf(start, enemy);
+  const after = bodiesOf(end, enemy);
   const stayed = before.reduce((sum, b) => {
     const a = after.find((f) => f.id === b.id);
     const health = a ? a.health : leftWith(end, b);

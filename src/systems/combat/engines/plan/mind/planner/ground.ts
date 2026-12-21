@@ -1,7 +1,7 @@
-import { alive } from '../../../../rules/body';
 import { bandOf } from '../../distance';
 import { attackWorthAt } from '../../fighterModel';
-import type { PlanFighter, PlanState } from '../../state';
+import type { PlanState } from '../../state';
+import { standingOn } from './sides';
 
 /**
  * The ground contest (`docs/design/combat-ai-plan.md` Part 2b): where the fight happens, read as
@@ -16,10 +16,8 @@ import type { PlanFighter, PlanState } from '../../state';
 const GROUND_TURNS = 1;
 
 /** Shadow clones are their maker's chakra, not bodies of their own (`rules/shadowClones.ts`). */
-function reachWorth(state: PlanState, enemy: boolean): number {
-  return state.fighters
-    .filter((f) => (f.side === 'enemy') === enemy && f.shadowOf === undefined && alive(f))
-    .reduce((sum, f: PlanFighter) => sum + attackWorthAt(f, bandOf(state, f)), 0);
+export function reachWorth(state: PlanState, enemy: boolean): number {
+  return standingOn(state, enemy).reduce((sum, f) => sum + attackWorthAt(f, bandOf(state, f)), 0);
 }
 
 /** What one side gained in reach from `start` to `end`, in health. */

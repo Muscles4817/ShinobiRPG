@@ -1,8 +1,8 @@
-import { alive } from '../../../../rules/body';
 import { distanceBetween } from '../../distance';
 import { inSight } from '../../senses';
 import type { PlanFighter, PlanState } from '../../state';
 import { heaviest } from '../../survival';
+import { standingOn } from './sides';
 
 /**
  * Threats in hand (`docs/design/combat-ai-plan.md` Part 2b): what can still end the fight, for
@@ -19,7 +19,7 @@ const THREAT_WORTH = 30;
 
 function threatOn(state: PlanState, side: readonly PlanFighter[], target: PlanFighter): number {
   const blows = side
-    .filter((a) => alive(a) && a.shadowOf === undefined && inSight(a, target))
+    .filter((a) => inSight(a, target))
     .map((a) => heaviest(a, target, distanceBetween(state, a.id, target.id)));
   const blow = Math.max(0, ...blows);
   return target.health > 0 ? Math.min(1, blow / target.health) : 0;
@@ -27,10 +27,8 @@ function threatOn(state: PlanState, side: readonly PlanFighter[], target: PlanFi
 
 /** How near a side has its opponents to falling, summed over them. */
 function threatHeld(state: PlanState, enemy: boolean): number {
-  const side = state.fighters.filter((f) => (f.side === 'enemy') === enemy);
-  const opponents = state.fighters.filter(
-    (f) => (f.side === 'enemy') !== enemy && alive(f) && f.shadowOf === undefined,
-  );
+  const side = standingOn(state, enemy);
+  const opponents = standingOn(state, !enemy);
   return opponents.reduce((sum, t) => sum + threatOn(state, side, t), 0);
 }
 

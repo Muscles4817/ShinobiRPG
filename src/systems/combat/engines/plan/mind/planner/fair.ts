@@ -1,4 +1,5 @@
 import { hasPerk } from '../../../../rules/body';
+import { cardId } from '../../cards';
 import { defaultLoadout, defaultReadiness } from '../../defaults';
 import type { PlanFighter, PlanState } from '../../state';
 
@@ -13,16 +14,13 @@ import type { PlanFighter, PlanState } from '../../state';
  * announcement is told to everyone it faces (`intent.ts`).
  */
 
-const JUTSU = 'jutsu:';
-const ITEM = 'item:';
-
 /** An opponent cut down to what the thinker knows of their kit. */
 function knownOf(foe: PlanFighter, seen: readonly string[]): PlanFighter {
   const known = new Set(seen);
   return {
     ...foe,
-    techniques: foe.techniques.filter((t) => known.has(`${JUTSU}${t.id}`)),
-    items: foe.items.filter((i) => known.has(`${ITEM}${i.id}`)),
+    techniques: foe.techniques.filter((t) => known.has(cardId({ kind: 'jutsu', technique: t }))),
+    items: foe.items.filter((i) => known.has(cardId({ kind: 'item', item: i }))),
   };
 }
 
