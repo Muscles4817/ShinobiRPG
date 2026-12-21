@@ -6,6 +6,7 @@ import type { PlanState, Round } from './state';
  */
 export function carriedIn(state: PlanState): Partial<Round> {
   return {
+    ...(state.engaged ? { engaged: state.engaged } : {}),
     ...(state.reads ? { reads: state.reads } : {}),
     ...(state.field ? { field: state.field } : {}),
     ...(state.ground ? { ground: state.ground } : {}),

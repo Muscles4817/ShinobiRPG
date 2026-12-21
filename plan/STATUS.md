@@ -70,7 +70,8 @@ it (that plan's last section). Then back to step 3 of the genin growth plan.
   the press), read and right. The rows bench now reads the back row (the archer as player);
   the matrix pair puppeteer>counterer is listed in `matrixOutliers.ts` (19 in 100 over 100
   fights, 20 before; 1 of 8 on the matrix's eight).
-- Stages 2 to 4: next, in order.
+- Stage 2, turning your back: built (`plan/engagement.ts`); see the plan for what was decided.
+- Stages 3 and 4: next, in order.
 - Stage 5, the screens: from `docs/design/fight-screen-plan.md` and its mockups.
 
 Before this, done: steps 1 and 2 of `docs/design/genin-growth-plan.md`. One of each genin's daily drills,
