@@ -37,15 +37,6 @@
   animation: rise 0.3s ease-out both;
 }
 
-.stopped-for-you {
-  padding: 6px 10px;
-  font-size: 0.8rem;
-  color: var(--gold);
-  border: 1px solid var(--cost);
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--cost) 12%, transparent);
-}
-
 .playback {
   display: flex;
   flex-direction: column;
@@ -157,4 +148,9 @@
   font-family: var(--font-story);
   font-style: italic;
   color: var(--ink);
+}
+
+/* A control's key shows only on the desktop layout (wide.css). */
+.key-cap {
+  display: none;
 }

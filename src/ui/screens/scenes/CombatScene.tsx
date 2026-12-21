@@ -236,7 +236,6 @@ export function CombatScene({ seeAll = false, thinking, state, ctx, perform }: C
       waiting={thinking}
       onPick={act}
       before={watch.before}
-      beforeField={watch.beforeField}
       place={fightPlace(state, ctx)}
       sightOf={sightOf}
       onWatched={watched}

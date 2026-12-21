@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 
-import type { CombatantView, CombatView } from '@/game';
+import { readyDefences, type CombatantView, type CombatView, type ReadyDefence } from '@/game';
 
 /**
  * Where watching a staged fight stands. The stage is set by what the fight's story holds, never by
@@ -17,18 +17,29 @@ export interface Watching {
   readonly seen: number;
   /** The stage stays up after its beats until you go back to plan. */
   readonly holding: boolean;
-  /** Everyone as they stood when you last played on, for the gauges and the first beat. */
-  readonly before: readonly CombatantView[] | null;
+  /** How things stood when you last played on. */
+  readonly before: StageStart | null;
+}
+
+/** How things stood when you last played on: where the stage starts its beats from. */
+export interface StageStart {
+  /** Everyone, for the gauges and the first beat. */
+  readonly combatants: readonly CombatantView[];
   /**
-   * The field as it stood then: the stage draws its groups while the beats play, since the beats
-   * say no distances, and the field as it ends only once they have played.
+   * The field: the stage draws its groups while the beats play, since a beat carries one
+   * distance and not every pair, and the field as it ends only once they have played.
    */
-  readonly beforeField: CombatView['spacing'] | null;
+  readonly spacing: CombatView['spacing'] | null;
+  /**
+   * Your ready defences, as the plan set them for the round (`readyDefences`): the view offers
+   * them only at the card table, so they are kept from there through the round's exchanges.
+   */
+  readonly ready: readonly ReadyDefence[];
 }
 
 /** Watching from the end of a story of `length` events, with nothing on the stage. */
 function caughtUp(length: number): Watching {
-  return { from: length, seen: length, holding: false, before: null, beforeField: null };
+  return { from: length, seen: length, holding: false, before: null };
 }
 
 /**
@@ -45,6 +56,13 @@ export function nextWatching(watch: Watching, length: number, staged: boolean): 
   return { ...watch, from: watch.seen, holding: true };
 }
 
+/** The stage's start as you play on from `view`, the ready defences kept from the card table. */
+export function stageStart(view: CombatView, previous: StageStart | null): StageStart {
+  const offered = readyDefences(view);
+  const ready = offered.length > 0 ? offered : (previous?.ready ?? []);
+  return { combatants: view.combatants, spacing: view.spacing ?? null, ready };
+}
+
 export function useWatching(length: number, staged: boolean) {
   const [watch, setWatch] = useState<Watching>(() => caughtUp(length));
   // Adjusting state while rendering (React's pattern for "state from changed props"): React
@@ -52,8 +70,8 @@ export function useWatching(length: number, staged: boolean) {
   const next = nextWatching(watch, length, staged);
   if (next) setWatch(next);
   /** You play on: everyone as they stand now is how the stage begins. */
-  const playOn = useCallback((view: Pick<CombatView, 'combatants' | 'spacing'>) => {
-    setWatch((w) => ({ ...w, before: view.combatants, beforeField: view.spacing ?? null }));
+  const playOn = useCallback((view: CombatView) => {
+    setWatch((w) => ({ ...w, before: stageStart(view, w.before) }));
   }, []);
   /** The last beat on the stage has played (or been skipped to). */
   const watched = useCallback(() => {

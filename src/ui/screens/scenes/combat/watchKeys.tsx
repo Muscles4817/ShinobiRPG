@@ -8,7 +8,7 @@ type Playback = ReturnType<typeof usePlayback>;
 
 /**
  * On the desktop layout: Space plays or pauses, the arrows step a beat back or on, S skips to
- * the end, and once it has played Enter goes on.
+ * the end, and once it has played Enter goes on. Each control shows its key (`KeyCap`).
  */
 export function useWatchKeys(play: Playback, props: WatchNextProps): void {
   const wide = useWideScreen();
@@ -23,16 +23,7 @@ export function useWatchKeys(play: Playback, props: WatchNextProps): void {
     s: play.skip,
     S: play.skip,
   };
-  useKeys(play.done ? { Enter: enterGoesOn(props) } : playing, wide);
-}
-
-/** The keys, said once under the playback on the desktop layout. */
-export function KeyNote() {
-  const wide = useWideScreen();
-  if (!wide) return null;
-  return (
-    <p className="key-note">
-      Space plays or pauses, the arrows step a beat, S skips, and Enter goes on.
-    </p>
-  );
+  // Stopped because something came at you, Enter carries on as Space does.
+  const stopped = play.stoppedForYou ? { ...playing, Enter: play.toggle } : playing;
+  useKeys(play.done ? { Enter: enterGoesOn(props) } : stopped, wide);
 }

@@ -175,8 +175,17 @@ from the pairs standing close, capped per side.
    the one acting lit; Play in lantern gold. The formation strip it replaced is gone. Decided:
    while the beats play the stage draws the field as the round began, and as it ends once they
    have played, because a beat carries one distance (stamped on the stage's head), not every
-   pair; drawing the end state early would read ahead. **5d**: the incoming stop, both screens on a wide window, and costs as their own
-   field.
+   pair; drawing the end state early would read ahead. **5d, the incoming stop and the
+   watch on a wide window** (done): when the play stops for a blow at you, "Coming at you"
+   across the scene, the defence you keep ready at that distance (`Incoming`, the plan's
+   `ReadyRow`) and Carry on, which Enter presses too; on a wide window the told lines, or the
+   stop, beside the stage over everyone's vitals, and every watch control showing its key.
+   Decided: the view offers the ready defences only at the card table, so the watch keeps them
+   from there through the round's exchanges (`stageStart`). The stop says what was kept ready,
+   not what met the blow, since `react.ts` decides that (a daze, a clone or a counter can come
+   first) and the beat's line tells it; and it shows no chance, since the round is already
+   fought. **5e**: the plan screen on a wide window (the scene and vitals on the left; the read,
+   the plan and Fight on the right), and costs in their resource's colour as their own field.
 
 ## How this is built
 

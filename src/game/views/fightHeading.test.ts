@@ -87,9 +87,9 @@ describe('the defences ready', () => {
       ready('Far', 'Dodge', true, 'rin'),
     ];
     expect(readyDefences({ ...view, options })).toEqual([
-      { band: 'close', where: 'Up close', defence: 'Guard', here: false },
-      { band: 'mid', where: 'At mid range', defence: 'Dodge', here: true },
-      { band: 'far', where: 'Far off', defence: 'Nothing', here: false },
+      { band: 'close', where: 'Up close', defence: 'Guard', held: true, here: false },
+      { band: 'mid', where: 'At mid range', defence: 'Dodge', held: true, here: true },
+      { band: 'far', where: 'Far off', defence: 'Nothing', held: false, here: false },
     ]);
   });
 

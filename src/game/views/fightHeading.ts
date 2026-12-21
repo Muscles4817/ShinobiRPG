@@ -87,6 +87,8 @@ export interface ReadyDefence {
   readonly where: string;
   /** What the defence is: "Guard", or "Nothing" when none is kept there. */
   readonly defence: string;
+  /** Whether a defence is kept there at all. */
+  readonly held: boolean;
   /** Where you stand now: this one answers the next blow. */
   readonly here: boolean;
 }
@@ -97,10 +99,14 @@ export function readyDefences(view: CombatView): readonly ReadyDefence[] {
   const yours = view.options.filter(
     (o) => o.setting === REACTION_SETTING && o.owner === undefined && o.selected,
   );
-  return RANGE_BANDS.map((band) => ({
-    band,
-    where: WHERE_HIT[band],
-    defence: yours.find((o) => o.group === RANGE_LABEL[band])?.label ?? 'Nothing',
-    here: band === view.range,
-  }));
+  return RANGE_BANDS.map((band) => {
+    const kept = yours.find((o) => o.group === RANGE_LABEL[band]);
+    return {
+      band,
+      where: WHERE_HIT[band],
+      defence: kept?.label ?? 'Nothing',
+      held: kept !== undefined,
+      here: band === view.range,
+    };
+  });
 }

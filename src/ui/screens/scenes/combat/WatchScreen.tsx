@@ -19,8 +19,10 @@ import { fightMeters, Gauges, type SightOf } from './Gauges';
 import { useBeatSounds } from './useBeatSounds';
 import { usePlayback } from './usePlayback';
 import { NextSteps, PlaybackBar } from './WatchControls';
-import { KeyNote, useWatchKeys } from './watchKeys';
-import { beatPulses, type HealthPulse } from './useHealthPulses';
+import { useWatchKeys } from './watchKeys';
+import type { StageStart } from './useWatching';
+import { Incoming } from './Incoming';
+import { beatPulses } from './useHealthPulses';
 
 type OnPick = (option: CombatOption) => void;
 
@@ -38,10 +40,8 @@ interface WatchScreenProps {
   readonly onPlan: (() => void) | null;
   /** The fight is over: leave the scene (to its result) once you have watched it end. */
   readonly onLeave: (() => void) | null;
-  /** Everyone as they stood before these beats, where the beats haven't yet said. */
-  readonly before: readonly CombatantView[] | null;
-  /** The field as it stood before these beats: their groups, while the beats play. */
-  readonly beforeField: CombatView['spacing'] | null;
+  /** How things stood before these beats, where the beats haven't yet said. */
+  readonly before: StageStart | null;
   /** Where the fight happens, for the stage's backdrop. */
   readonly place: FightPlace;
   /** How much of each fighter's bars you can see. */
@@ -127,26 +127,23 @@ function BeatText({ beats, at }: { readonly beats: readonly FightBeat[]; readonl
 
 /** Beside the stage on a wide screen: every line told so far, newest last. */
 function ToldSoFar({ beats, at }: { readonly beats: readonly FightBeat[]; readonly at: number }) {
-  const wide = useWideScreen();
   const told = beats.slice(0, at + 1);
-  if (!wide || told.length === 0) return null;
+  if (told.length === 0) return null;
   return (
-    <Pane name="told">
-      <section className="told-so-far" aria-label="So far">
-        <h3 className="plan-heading">So far</h3>
-        {told.map((b, i) =>
-          b.kind === 'divider' ? (
-            <p key={i} className="divider">
-              {b.text}
-            </p>
-          ) : (
-            <p key={i} className="story log-line">
-              {b.text} <Chips chips={b.chips} />
-            </p>
-          ),
-        )}
-      </section>
-    </Pane>
+    <section className="told-so-far" aria-label="Told so far">
+      <h3 className="plan-heading">Told so far</h3>
+      {told.map((b, i) =>
+        b.kind === 'divider' ? (
+          <p key={i} className="divider">
+            {b.text}
+          </p>
+        ) : (
+          <p key={i} className="story log-line">
+            {b.text} <Chips chips={b.chips} />
+          </p>
+        ),
+      )}
+    </section>
   );
 }
 
@@ -193,19 +190,17 @@ interface StageProps {
   readonly view: CombatView;
   readonly beat: FightBeat | undefined;
   readonly fighters: readonly CombatantView[];
-  /** The field the stage draws (`beforeField` while the beats play). */
+  /** The field the stage draws (as it stood before the beats, while they play). */
   readonly field: CombatView['spacing'];
   readonly place: FightPlace;
-  /** The bars the beat flashes. */
-  readonly pulses: Readonly<Record<string, HealthPulse>>;
-  readonly sightOf: SightOf;
-  /** What is told of the beat, between the stage and the bars. */
+  /** The play has stopped because this beat comes at you: the scene says so across it. */
+  readonly atYou: boolean;
+  /** What is told of the beat, under the stage. */
   readonly children: ReactNode;
 }
 
-/** Both sides as the beat leaves them, the beat told, and every fighter's bars, the one acting lit. */
-function Stage({ view, beat, fighters, field, place, pulses, sightOf, children }: StageProps) {
-  const actorId = beat?.actorId ?? null;
+/** Both sides as the beat leaves them, the one acting lit, and the beat told under them. */
+function Stage({ view, beat, fighters, field, place, atYou, children }: StageProps) {
   const names = fightNames(view);
   const shown = useMemo(
     () => ({ ...view, combatants: fighters, ...(field ? { spacing: field } : {}) }),
@@ -218,20 +213,46 @@ function Stage({ view, beat, fighters, field, place, pulses, sightOf, children }
         backdrop={place.backdrop}
         slot={place.slot}
         names={names}
-        actorId={actorId}
+        actorId={beat?.actorId ?? null}
         targetId={beat?.targetId ?? null}
         range={beat?.range ?? view.range ?? null}
+        banner={atYou ? 'Coming at you' : null}
       />
       {children}
-      <Gauges
-        fighters={fighters}
-        pulses={pulses}
-        shared={fightMeters(view)}
-        sightOf={sightOf}
-        names={names}
-        lit={actorId}
-      />
     </>
+  );
+}
+
+/** The field the stage draws: as it stood before the beats while they play, and as it ends after. */
+function fieldShown(view: CombatView, start: StageStart | null, done: boolean) {
+  return done ? view.spacing : (start?.spacing ?? view.spacing);
+}
+
+/** Who on the stage is you; watching only, no one is, and nothing stops the play for you. */
+function yourId(view: CombatView): string | null {
+  if (view.watched) return null;
+  return view.combatants.find((c) => c.side === 'player')?.id ?? null;
+}
+
+/** Everyone's bars as the beat leaves them, flashing what it moved, the one acting lit. */
+function Vitals(props: {
+  readonly view: CombatView;
+  readonly beats: readonly FightBeat[];
+  readonly fighters: readonly CombatantView[];
+  readonly play: ReturnType<typeof usePlayback>;
+  readonly before: readonly CombatantView[] | null;
+  readonly sightOf: SightOf;
+}) {
+  const { view, play } = props;
+  return (
+    <Gauges
+      fighters={props.fighters}
+      pulses={beatPulses(props.beats, play.at, play.arrival, props.before)}
+      shared={fightMeters(view)}
+      sightOf={props.sightOf}
+      names={fightNames(view)}
+      lit={play.beat?.actorId ?? null}
+    />
   );
 }
 
@@ -239,22 +260,27 @@ function Stage({ view, beat, fighters, field, place, pulses, sightOf, children }
  * The fight as it plays: both sides on the stage, one beat at a time. Whoever acts is lit,
  * whoever they act on is marked, health moves as it happens, and the line is told below. It
  * plays on its own (faster if you like), stops when something comes at you, and once it has
- * played offers what comes next. On a wide screen what has been told so far stays beside it.
+ * played offers what comes next. On a wide screen what has been told so far, or what meets the
+ * blow when it stopped for you, stays beside it over everyone's bars.
  */
 export function WatchScreen(props: WatchScreenProps) {
   const { view, beats, fresh, onWatched } = props;
-  // Watching only, no one on the stage is you: nothing stops the play for you.
-  const you = view.watched ? undefined : view.combatants.find((c) => c.side === 'player');
-  const youId = you?.id ?? null;
+  const youId = yourId(view);
   const play = usePlayback({ beats, youId, fresh, onDone: onWatched });
   const beat = play.beat;
   useWatchKeys(play, props);
   useBeatSounds(beat, youId, play.arrival);
   // Once played, everyone stands as they are now (pools gathered back, dazes worn off at the end).
-  const before = props.before;
+  const start = props.before;
+  const before = start?.combatants ?? null;
   const fighters = useMemo(
     () => (play.done ? view.combatants : fightersAt(view, beat, before)),
     [play.done, view, beat, before],
+  );
+  const wide = useWideScreen();
+  const vitals = <Vitals {...{ view, beats, fighters, play, before }} sightOf={props.sightOf} />;
+  const incoming = play.stoppedForYou && (
+    <Incoming ready={start?.ready ?? []} range={beat?.range} onCarryOn={play.toggle} />
   );
   // The heading names the stretch you are in; a divider being told now is the beat itself.
   const heading = beats.slice(0, play.at).findLast((b) => b.kind === 'divider')?.text;
@@ -275,20 +301,22 @@ export function WatchScreen(props: WatchScreenProps) {
             view={view}
             beat={beat}
             fighters={fighters}
-            field={play.done ? view.spacing : (props.beforeField ?? view.spacing)}
+            field={fieldShown(view, start, play.done)}
             place={props.place}
-            pulses={beatPulses(beats, play.at, play.arrival, props.before)}
-            sightOf={props.sightOf}
+            atYou={play.stoppedForYou}
           >
             <BeatText beats={beats} at={play.at} />
-            {play.stoppedForYou && (
-              <p className="stopped-for-you">That one was aimed at you. Press play to carry on.</p>
-            )}
+            {!wide && incoming}
           </Stage>
+          {!wide && vitals}
           <PlaybackBar play={play} watched={view.watched ?? false} />
-          <KeyNote />
         </Pane>
-        <ToldSoFar beats={beats} at={play.at} />
+        {wide && (
+          <Pane name="beside">
+            {incoming || <ToldSoFar beats={beats} at={play.at} />}
+            {vitals}
+          </Pane>
+        )}
       </main>
       {play.done && (
         <NextSteps

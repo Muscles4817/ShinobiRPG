@@ -127,6 +127,7 @@ function Scene({
   readonly field: FightField;
   readonly backdrop: BackdropId;
   readonly slot: TimeSlot;
+  /** Over the place: who measures the distances, or how far apart the beat stands. */
   readonly head?: ReactNode;
   readonly children: ReactNode;
 }) {
@@ -231,6 +232,7 @@ export function FightStage({
   actorId,
   targetId,
   range,
+  banner,
 }: {
   readonly view: CombatView;
   readonly backdrop: BackdropId;
@@ -242,12 +244,19 @@ export function FightStage({
   readonly targetId: string | null;
   /** How far apart the fight stands as the beat leaves it (the groups are the round's start). */
   readonly range: RangeBand | null;
+  /** Across the scene when the play stops for a big moment ("Coming at you"). */
+  readonly banner: string | null;
 }) {
   const field = useMemo(() => fightField(view), [view]);
-  const head = range && (
-    <p className="scene-from">
-      Fighting at <b>{range}</b> range
-    </p>
+  const head = (
+    <>
+      {range && (
+        <p className="scene-from">
+          Fighting at <b>{range}</b> range
+        </p>
+      )}
+      {banner && <p className="scene-banner">{banner}</p>}
+    </>
   );
   const role = (id: string): string | false =>
     (id === actorId && 'acting') || (id === targetId && 'struck');

@@ -80,8 +80,8 @@ it (that plan's last section). Then back to step 3 of the genin growth plan.
   requests. 5a, the plan screen's scene (groups in rings, distances from whoever is picked, this
   round's lines), the vitals by side and the plan as technique rows: built. 5b, the rest of the
   plan screen (heading, the field's note, ready defences, the read on paper, kana seals): built.
-  5c, the watch screen on the scene: built. 5d, the incoming stop, the wide window, and costs
-  in their resource's colour.
+  5c, the watch screen on the scene: built. 5d, the incoming stop and the watch on a wide
+  window: built. 5e, the plan screen on a wide window, and costs in their resource's colour.
 
 Before this, done: steps 1 and 2 of `docs/design/genin-growth-plan.md`. One of each genin's daily drills,
 and a teammate's weekly lesson, go to what they are judged on; your sensei sets your assignment
@@ -115,8 +115,11 @@ Next: **step 3**, fights teach the crew.
 
 - 21 December, Claude (engagement groups, stage 5c): the watch stage draws the field as the round
   began until its beats have played, with each beat's one distance stamped on its head. Left for
-  later: one snapshot in place of `before` and `beforeField` in `useWatching`, and the paper
-  slip's ink tokens set on `.paper-sheet` itself rather than per slip in `fight.css`.
+  later: the paper slip's ink tokens set on `.paper-sheet` itself rather than per slip in
+  `fight.css`.
+- 21 December, Claude (stage 5d): stage 5 grew a fifth part, 5e, for the plan screen on a wide
+  window and costs as a field. The incoming stop shows your ready defence without a chance: the
+  round is already fought, and its odds were never worked out for the screen.
 - 21 December, Claude (engagement groups, stage 1): groups are read from the distances (foes
   standing close, joined), not kept as a field of their own. The distances stay the one source of
   truth, so the two can never disagree, and an old save needs no migration: `regrouped` rebuilds

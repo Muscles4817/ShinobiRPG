@@ -312,7 +312,10 @@
   }
 }
 
-/* The number key that takes a choice in a scene. */
+/* The number key that takes a choice in a scene, and the key on a control (`KeyCap`). */
+.app.wide .key-cap {
+  display: inline-block;
+}
 .app.wide .key-hint {
   flex: none;
   min-width: 22px;
