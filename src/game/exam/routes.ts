@@ -15,9 +15,8 @@ import type { GameState } from '../state';
 import { examAnnounced } from './calendar';
 import { awardPromotion, promotionPending } from './promotionDay';
 import { nominationBlocker } from './entry';
-import { readinessShortfall, readinessStandard } from './readiness';
+import { yourShortfall } from './kitReadiness';
 import type { Ceremony } from './state';
-import { readinessLine } from './kitReadiness';
 
 /**
  * The other roads to chūnin. The exam is the main one; beside it, a genin who is ready (some
@@ -38,7 +37,7 @@ function raisable(state: GameState, ctx: GameContext): boolean {
     state.standing.rank === 'genin' &&
     !promotionPending(state) &&
     state.exams.run === null &&
-    readinessShortfall(readinessLine(state, ctx), readinessStandard(state, ctx)) === null
+    yourShortfall(state, ctx) === null
   );
 }
 

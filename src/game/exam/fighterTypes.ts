@@ -263,17 +263,40 @@ function fit(stats: ReadinessLine, def: FighterTypeDef): number {
   return (mean + Math.min(...values)) / 2;
 }
 
-/** The kind of fighter a stat line fits best (the first listed on a tie: a hybrid). */
-export function fighterTypeOf(stats: ReadinessLine): FighterTypeDef {
-  // Each kind is scored once: this runs for every genin on every day they grow.
-  let best = FIGHTER_TYPE_DEFS[FIGHTER_TYPES[0]];
-  let bestFit = fit(stats, best);
-  for (const id of FIGHTER_TYPES.slice(1)) {
-    const def = FIGHTER_TYPE_DEFS[id];
+/** Every kind, in listed order: the first listed wins a tie. */
+const FIGHTER_KINDS = FIGHTER_TYPES.map((id) => FIGHTER_TYPE_DEFS[id]);
+
+/**
+ * Whether every need of a kind has a way this fighter can take to the grade: every stat of the
+ * way within reach, and any partner, hive or summons it asks for one they bring.
+ */
+function attainable(def: FighterTypeDef, stats: ReadinessLine, reach: StatReach): boolean {
+  return def.needs.every((need) =>
+    need.ways.some((way) =>
+      way.every((part) => (isStat(part) ? reach(part) : (stats[part] ?? 0) > 0)),
+    ),
+  );
+}
+
+/**
+ * The kind of fighter a stat line fits best (the first listed on a tie: a hybrid). Given what
+ * the fighter can reach, only kinds they can become are weighed, while there is one: nobody is
+ * judged as a kind whose needs lie past their talent.
+ */
+export function fighterTypeOf(stats: ReadinessLine, reach?: StatReach): FighterTypeDef {
+  // Each kind is scored once, and tested for reach only when it would lead: this runs for
+  // every genin on every day they grow.
+  let best: FighterTypeDef | undefined;
+  let bestFit = -Infinity;
+  let anyKind: FighterTypeDef = FIGHTER_TYPE_DEFS[FIGHTER_TYPES[0]];
+  let anyFit = -Infinity;
+  for (const def of FIGHTER_KINDS) {
     const score = fit(stats, def);
-    if (score > bestFit) [best, bestFit] = [def, score];
+    if (score > anyFit) [anyKind, anyFit] = [def, score];
+    if (score > bestFit && (!reach || attainable(def, stats, reach)))
+      [best, bestFit] = [def, score];
   }
-  return best;
+  return best ?? anyKind;
 }
 
 /** The value a grade begins at. */

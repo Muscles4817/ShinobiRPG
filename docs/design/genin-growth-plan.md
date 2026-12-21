@@ -1,7 +1,7 @@
 # How genin train and grow
 
-**Status:** planned 18 December 2026 from six decisions agreed with MJ. All four steps built; decision 6 is left for
-play. Where a step had to differ from the plan, the text below says so ("Built:").
+**Status:** planned 18 December 2026 from six decisions agreed with MJ. All four steps built, and the first part of
+decision 6. Where a step had to differ from the plan, the text below says so ("Built:").
 
 Your teammates, your rival and every other genin grow on their own (decision 15,
 `.claude/rules/people.md`): daily drills in their specialty, its support stat and a body stat,
@@ -26,6 +26,8 @@ comes at about the second sitting.
    session with them in that stat helps most.
 6. **Someone who won't make it:** left until the steps below are played. If a teammate is still
    far off at the second exam, the sensei might then offer a swap even if they normally wouldn't.
+   Built (agreed with MJ after step 4, in two parts): first, a fighter is judged as a kind they
+   can become; then the swap, for those still slow.
 
 ## The design
 
@@ -144,4 +146,15 @@ reruns the pace tests and updates the goldens.
    in 16 of 24 runs (the rest drill an art their sensei's standard doesn't count) and a whole
    team able to sit by the third in 7 (none before).
 
-Left for later: decision 6, and the village changing over the years (`plan/parked.md`).
+5. **Judged as a kind they can become (decision 6, first part; built).** The six of step 4 were
+   not short of C by talent: their stats fitted a kind whose need their limits cap (a close
+   fighter with a speed limit of 11.5), so the goal never moved. Now `fighterTypeOf`, given
+   what a fighter can reach, weighs only kinds whose every need has a way within their limits,
+   and falls back to all kinds when none can be reached. You are read the same way
+   (`yourShortfall`), so your exam blocker and your assignment name one kind. Over six saves
+   and both senseis, teammates ready by days 119, 175 and 231 stay 18 of 24 each; the three
+   who never got ready (each under both senseis) are ready at days 246 to 288, past the third
+   exam, since their new goals start at E.
+6. **The swap at the second exam (decision 6, second part).** Next.
+
+Left for later: the village changing over the years (`plan/parked.md`).

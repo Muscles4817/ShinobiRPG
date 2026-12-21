@@ -19,9 +19,9 @@ import {
  * wants one skill at chūnin level and breadth across the rest; a specialist wants every need of
  * the kind of fighter the genin fits best (`fighterTypes.ts`) at chūnin level, judging them by
  * the kind their stats (and the partner, hive or summons they bring: `kitReadiness.ts`) suit
- * rather than one they picked. What is missing is one answer, `readinessShortfall`: the words,
- * and the stat that training should go to (yours by your assignment, a genin's by their goal
- * drill).
+ * rather than one they picked, among the kinds their limits let them become. What is missing is
+ * one answer, `readinessShortfall`: the words, and the stat that training should go to (yours by
+ * your assignment, a genin's by their goal drill).
  */
 
 /** Chūnin level: the ordinary chūnin's grade in their art. */
@@ -116,11 +116,13 @@ function roundedShortfall(stats: ReadinessLine, reading: ShortfallReading): Shor
  * training can reach (the art itself included), by a way the fighter's limits allow.
  */
 function specialistShortfall(stats: ReadinessLine, limits?: Limits): Shortfall | null {
-  const type = fighterTypeOf(stats);
+  // A stat already at the grade is within reach, whatever its limit.
+  const reachable = reaching(limits, CHUNIN_FLOOR);
+  const reach = (stat: StatId) => stats[stat] >= CHUNIN_FLOOR || reachable(stat);
+  const type = fighterTypeOf(stats, limits && reach);
   const unmet = unmetNeeds(stats, type, CHUNIN_FLOOR);
   const [furthest] = unmet;
   if (!furthest) return null;
-  const reach = reaching(limits, CHUNIN_FLOOR);
   const stat = unmet.map((need) => statForNeed(stats, need, reach)).find((id) => id !== null);
   return { text: `${furthest.what} at chūnin level (C), as ${type.name}`, stat: stat ?? null };
 }

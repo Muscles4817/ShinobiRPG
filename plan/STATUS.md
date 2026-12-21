@@ -36,7 +36,8 @@ that added this page):
    with most focuses, but teammates were judged on needs their training never works.
    `docs/design/genin-growth-plan.md` fixes most of it: every teammate whose talent reaches C is
    now ready by the second exam, and a whole team can sit by the third in 7 of 24 keen runs.
-   The rest are decision 6 (talent) or a player drilling what their sensei doesn't count.
+   The rest are slow genin (decision 6: now judged as a kind they can become, ready by days
+   246 to 288) or a player drilling what their sensei doesn't count.
 2. **The paper's highlighted answer can end the exam.** "Work it out" (intellect) is the primary
    choice on every question, even for a player whose perception is far better. With intellect E it
    failed all four and the exam ended at the first stage; "Read the question closely" passed.
@@ -68,9 +69,8 @@ remains (below).
 ## Waiting for MJ
 
 - Merge step 3 of the genin growth plan (#380), then step 4.
-- Decision 6 of the genin growth plan, now measurable: a teammate whose talent stops them just
-  short of C (6 of 24 in the pace bench, the same genin under either sensei) never gets ready.
-  Should the sensei offer a swap, or is that the world?
+- Merge decision 6's first part (a fighter judged as a kind they can become) after step 4.
+  Its second part, the sensei's swap at the second exam for a teammate still far off, is next.
 - A keen player drilling an art their sensei's standard doesn't count (a blade under a sensei
   who wants a close fighter's way in) isn't nominated by the second exam (8 of 24 runs).
   Whether that reads clearly in play, or needs steering, is a play question.
