@@ -8,7 +8,9 @@ import {
   type BackdropId,
   type CombatView,
   type FieldTag,
+  type RangeBand,
   type FightField,
+  type FightNames,
   type TimeSlot,
 } from '@/game';
 
@@ -67,7 +69,7 @@ function Tag({
   readonly tag: FieldTag;
   /** The word and seal that tell them apart from everyone else in the fight. */
   readonly short: ShortName;
-  readonly pace: string | null;
+  readonly pace?: string | null;
   /** On the watch stage: acting, or struck. */
   readonly marks?: string | false;
   /** On the plan screen; a stage you only watch has nothing to tap. */
@@ -94,31 +96,21 @@ function Tag({
       )}
     </>
   );
-  const place = { left: `${tag.x}%`, top: `${tag.y}%` };
+  const common = {
+    className: `scene-tag ${state}`,
+    style: { left: `${tag.x}%`, top: `${tag.y}%` },
+    'data-fighter': tag.id,
+    'aria-label': tagLabel(tag),
+  };
   if (!tap) {
     return (
-      <span
-        role="img"
-        className={`scene-tag ${state}`}
-        style={place}
-        data-fighter={tag.id}
-        aria-label={tagLabel(tag)}
-      >
+      <span role="img" {...common}>
         {body}
       </span>
     );
   }
   return (
-    <button
-      type="button"
-      className={`scene-tag ${state}`}
-      style={place}
-      data-fighter={tag.id}
-      aria-pressed={tap.picked}
-      aria-label={tagLabel(tag)}
-      onClick={tap.onTap}
-      {...tap.hover}
-    >
+    <button type="button" {...common} aria-pressed={tap.picked} onClick={tap.onTap} {...tap.hover}>
       {body}
     </button>
   );
@@ -226,12 +218,6 @@ export function FightScene({
   );
 }
 
-/** Who is acting in the beat being shown, and on whom. */
-export interface StageMarks {
-  readonly actorId: string | null;
-  readonly targetId: string | null;
-}
-
 /**
  * The watch screen's scene: the same field as a stage, whoever acts in the beat lit and whoever
  * they act on marked. It keeps the groups and drops the distance stamps (`docs/design/
@@ -241,27 +227,34 @@ export function FightStage({
   view,
   backdrop,
   slot,
-  stage,
+  names,
+  actorId,
+  targetId,
+  range,
 }: {
   readonly view: CombatView;
   readonly backdrop: BackdropId;
   readonly slot: TimeSlot;
-  readonly stage: StageMarks;
+  /** The fight's names, from the whole fight's view (the stage's is one beat's). */
+  readonly names: FightNames;
+  /** Who acts in the beat being shown, and on whom. */
+  readonly actorId: string | null;
+  readonly targetId: string | null;
+  /** How far apart the fight stands as the beat leaves it (the groups are the round's start). */
+  readonly range: RangeBand | null;
 }) {
   const field = useMemo(() => fightField(view), [view]);
-  const names = fightNames(view);
+  const head = range && (
+    <p className="scene-from">
+      Fighting at <b>{range}</b> range
+    </p>
+  );
   const role = (id: string): string | false =>
-    (id === stage.actorId && 'acting') || (id === stage.targetId && 'struck');
+    (id === actorId && 'acting') || (id === targetId && 'struck');
   return (
-    <Scene field={field} backdrop={backdrop} slot={slot}>
+    <Scene field={field} backdrop={backdrop} slot={slot} head={head}>
       {field.tags.map((t) => (
-        <Tag
-          key={t.id}
-          tag={t}
-          short={names.get(t.id) ?? unnamed(t)}
-          pace={null}
-          marks={role(t.id)}
-        />
+        <Tag key={t.id} tag={t} short={names.get(t.id) ?? unnamed(t)} marks={role(t.id)} />
       ))}
     </Scene>
   );

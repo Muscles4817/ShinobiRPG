@@ -17,10 +17,8 @@
   align-items: center;
   gap: 6px;
   font-size: 0.75rem;
-  color: var(--muted);
-}
-.acting-order {
   flex-wrap: wrap;
+  color: var(--muted);
 }
 
 .beat-text {
@@ -61,7 +59,7 @@
   min-height: 44px;
   min-width: 44px;
 }
-.playback-buttons .btn:nth-child(2) {
+.playback-buttons .btn.play {
   flex: 1;
 }
 .stop-toggle {

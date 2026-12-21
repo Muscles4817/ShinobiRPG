@@ -104,7 +104,7 @@ export function PlaybackBar({
           >
             ‹
           </button>
-          <button type="button" className="btn small" onClick={play.toggle}>
+          <button type="button" className="btn small play" onClick={play.toggle}>
             {play.playing ? 'Pause' : 'Play'}
           </button>
           <button

@@ -174,8 +174,8 @@ from the pairs standing close, capped per side.
    through once done; the beat told on a paper slip under the scene, then everyone's vitals,
    the one acting lit; Play in lantern gold. The formation strip it replaced is gone. Decided:
    while the beats play the stage draws the field as the round began, and as it ends once they
-   have played, because the beats say no distances; drawing the end state early would read
-   ahead. **5d**: the incoming stop, both screens on a wide window, and costs as their own
+   have played, because a beat carries one distance (stamped on the stage's head), not every
+   pair; drawing the end state early would read ahead. **5d**: the incoming stop, both screens on a wide window, and costs as their own
    field.
 
 ## How this is built

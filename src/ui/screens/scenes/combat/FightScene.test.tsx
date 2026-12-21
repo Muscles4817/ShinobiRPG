@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import type { CombatView, ScoutingRead } from '@/game';
+import { fightNames, type CombatView, type ScoutingRead } from '@/game';
 
 import { FightScene, FightStage } from './FightScene';
 
@@ -68,12 +68,16 @@ describe('the fight scene', () => {
         view={view}
         backdrop="leaf-village"
         slot="evening"
-        stage={{ actorId: 'aoi', targetId: 'goro' }}
+        names={fightNames(view)}
+        actorId="aoi"
+        targetId="goro"
+        range="mid"
       />,
     );
     expect(screen.getByRole('img', { name: /^Aoi/ }).className).toContain('acting');
     expect(screen.getByRole('img', { name: /^Goro/ }).className).toContain('struck');
     expect(screen.queryByText('Close')).toBeNull();
+    expect(screen.getByText('mid').closest('p')?.textContent).toBe('Fighting at mid range');
     expect(screen.queryByRole('button')).toBeNull();
   });
 });

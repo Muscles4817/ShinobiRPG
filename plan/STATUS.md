@@ -113,6 +113,10 @@ Next: **step 3**, fights teach the crew.
 
 ## Decided
 
+- 21 December, Claude (engagement groups, stage 5c): the watch stage draws the field as the round
+  began until its beats have played, with each beat's one distance stamped on its head. Left for
+  later: one snapshot in place of `before` and `beforeField` in `useWatching`, and the paper
+  slip's ink tokens set on `.paper-sheet` itself rather than per slip in `fight.css`.
 - 21 December, Claude (engagement groups, stage 1): groups are read from the distances (foes
   standing close, joined), not kept as a field of their own. The distances stay the one source of
   truth, so the two can never disagree, and an old save needs no migration: `regrouped` rebuilds

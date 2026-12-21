@@ -206,6 +206,7 @@ interface StageProps {
 /** Both sides as the beat leaves them, the beat told, and every fighter's bars, the one acting lit. */
 function Stage({ view, beat, fighters, field, place, pulses, sightOf, children }: StageProps) {
   const actorId = beat?.actorId ?? null;
+  const names = fightNames(view);
   const shown = useMemo(
     () => ({ ...view, combatants: fighters, ...(field ? { spacing: field } : {}) }),
     [view, fighters, field],
@@ -216,7 +217,10 @@ function Stage({ view, beat, fighters, field, place, pulses, sightOf, children }
         view={shown}
         backdrop={place.backdrop}
         slot={place.slot}
-        stage={{ actorId, targetId: beat?.targetId ?? null }}
+        names={names}
+        actorId={actorId}
+        targetId={beat?.targetId ?? null}
+        range={beat?.range ?? view.range ?? null}
       />
       {children}
       <Gauges
@@ -224,7 +228,7 @@ function Stage({ view, beat, fighters, field, place, pulses, sightOf, children }
         pulses={pulses}
         shared={fightMeters(view)}
         sightOf={sightOf}
-        names={fightNames(view)}
+        names={names}
         lit={actorId}
       />
     </>
@@ -247,7 +251,11 @@ export function WatchScreen(props: WatchScreenProps) {
   useWatchKeys(play, props);
   useBeatSounds(beat, youId, play.arrival);
   // Once played, everyone stands as they are now (pools gathered back, dazes worn off at the end).
-  const fighters = play.done ? [...view.combatants] : fightersAt(view, beat, props.before);
+  const before = props.before;
+  const fighters = useMemo(
+    () => (play.done ? view.combatants : fightersAt(view, beat, before)),
+    [play.done, view, beat, before],
+  );
   // The heading names the stretch you are in; a divider being told now is the beat itself.
   const heading = beats.slice(0, play.at).findLast((b) => b.kind === 'divider')?.text;
   return (

@@ -25,14 +25,16 @@
 /* A side's colours, set once wherever something belongs to a side. */
 .scene-tag.player,
 .side-vitals.player,
-.gauge-seal.player {
+.gauge-seal.player,
+.order-tag.player {
   --side: var(--fight-ours);
   --side-tile: var(--fight-our-tile);
   --side-ink: var(--on-lantern);
 }
 .scene-tag.enemy,
 .side-vitals.enemy,
-.gauge-seal.enemy {
+.gauge-seal.enemy,
+.order-tag.enemy {
   --side: var(--fight-theirs);
   --side-tile: var(--fight-their-tile);
   --side-ink: #2a0d0e;
@@ -290,8 +292,9 @@
   color: var(--fight-quiet);
 }
 
-/* The main button: lantern gold with a pressed edge. */
-.plan-table .choice.primary {
+/* The main button, on the plan and on the watch screen: lantern gold with a pressed edge. */
+.plan-table .choice.primary,
+.watch-screen .btn.play {
   font-family: var(--font-story);
   font-size: 20px;
   font-weight: 800;
@@ -396,14 +399,8 @@ span.scene-tag {
   border: 1.5px solid var(--side);
   border-radius: 2px;
 }
-.order-tag.player {
-  --side: var(--fight-ours);
-}
-.order-tag.enemy {
-  --side: var(--fight-theirs);
-}
 .order-tag.now {
-  color: var(--on-lantern);
+  color: var(--side-ink);
   background: var(--side);
 }
 .order-tag.done {
@@ -414,14 +411,4 @@ span.scene-tag {
 .watch-screen .beat-text {
   padding: 10px 12px;
   border-radius: var(--radius);
-}
-/* Play and pause: lantern gold with a pressed edge, like the plan's main button. */
-.watch-screen .playback-buttons .btn:nth-child(2) {
-  font-family: var(--font-story);
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--on-lantern);
-  background: var(--fight-ours);
-  border: 0;
-  border-bottom: 4px solid color-mix(in srgb, var(--fight-ours) 60%, black);
 }
