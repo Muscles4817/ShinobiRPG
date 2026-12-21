@@ -1,0 +1,140 @@
+# Engagement groups
+
+Status: approved by MJ on 20 December 2026 (his say-so for a new combat system, `CLAUDE.md`).
+To be built in one unattended session, all five stages; see "How this is built" at the end.
+
+Per-foe range (`range-per-foe-plan.md`) gave every pair of foes a distance of its own. It left
+one hole: nothing keeps those distances true to a single place. Traced through `movesFor` and
+`withMoves`, starting at far:
+
+```
+A steps in on X twice    A ── close ── X
+B steps in on Y twice    B ── close ── Y
+B steps in on X twice    B ── close ── X
+
+A ── far ── Y   (unchanged)
+```
+
+B is within reach of both X and Y, so X and Y stand together, and A is within reach of X. Y is
+a few steps from A, yet the engine has them far apart. Y can't be hit by A's close-only cards
+and can hold A off with kunai as if from across the clearing. Only the stepper's own pairs
+change on a move, and teammates have no distance to each other, so nothing ever corrects it.
+
+Groups fix it by making a fight in one patch of ground a thing of its own.
+
+## The model
+
+- **A group** is everyone, from both sides, fighting in one patch of ground. It always holds at
+  least one fighter from each side. Teammates standing together with no foe near them are not a
+  group: that is still rows and formation.
+- **Joining.** A fighter who comes close to a foe in a group joins it, if there's room. Two
+  fighters who come close outside any group start one.
+- **The cap.** A group holds at most three fighters per side. A fighter who steps in on a full
+  side lands next to the group, at mid from everyone in it, and can step in when a place opens.
+  This is also what stops groups chaining until the whole fight is one group.
+- **Inside a group** every pair of foes is close. Switching targets inside the group is cheap: no
+  step, no step contest, no hold-off.
+- **Engaged.** Inside a group, each fighter is engaged with the foes they are trading blows
+  with: whoever they stepped in on, attacked, or were attacked by up close. The rest of the
+  group they are only near. Engagement decides who is busy, who gets a free strike, and who is
+  distracted. Two or more engaged with one target is a **pincer**.
+- **From outside**, a group is one patch of ground: a fighter outside it stands at one distance
+  from everyone in it. This replaces their per-pair distances to its members. Pairs where neither
+  fighter is in a group keep per-pair distances as now.
+- **Leaving.** A fighter who ends up mid or further from the group leaves it: a step back, a
+  body flicker, a knock. A group left with only one side in it ends.
+
+## Turning your back
+
+One rule covers both leaving a group and the opportunity attack:
+
+- A fighter in a group **turns their back** when they leave the group, or when they attack
+  someone outside their own engagements (a foe outside the group, or one in the group they
+  aren't engaged with).
+- When they do, each foe engaged with them who is not **busy** gets a chance at a free strike:
+  the basic close blow everyone has. It takes no slot and no loadout.
+- A foe is **busy** if one of the turner's teammates is also engaged with them, or if they are
+  being attacked this beat from anywhere. That last part makes covering fire work: a teammate
+  shooting from range as you step out ties up the foe who would have hit you.
+- So leaving is near free when your side outnumbers theirs in the group, and costly when you
+  are pincered with nobody to cover you.
+
+## Distraction
+
+A fighter engaged with someone defends worse against an attack from outside their engagements:
+a shot from beyond the group, or a blow from a group member they aren't trading with. This is
+what makes a brawler up close plus a caster or archer at range a real combination.
+
+## Big moves
+
+Each technique has a spread:
+
+| Spread | Who it reaches                                                                 |
+| ------ | ------------------------------------------------------------------------------ |
+| Single | The target only.                                                               |
+| Splash | The target, and everyone else in their group, who dodge it more easily.        |
+| Area   | Everyone in the group, at the same odds.                                       |
+| Vast   | Everyone. Every pair goes to far and every group breaks (as a vast blast now). |
+
+A splash or area move reaches the maker's own teammates in the group too.
+
+## Walls
+
+- A small wall covers its maker and one teammate in the same group.
+- A big wall (high-level techniques) covers the maker's whole side of the group.
+- A wall stops attacks from outside the group. It never stops a foe already engaged with you.
+
+## Numbers set from the benches, not guessed
+
+- The free strike's chance when someone turns their back.
+- How much worse an engaged fighter defends against an attack from outside their engagements.
+- How much easier a splash is to dodge for those it wasn't aimed at.
+
+Each is tuned against the existing benches (the gang, the bandit chief) and new 2v2 and 3v3
+benches built for groups, before it ships.
+
+## Saves
+
+Groups are state and are saved with the fight. A fight saved without them rebuilds them on load
+from the pairs standing close, capped per side.
+
+## Stages
+
+1. **State and coherence.** Groups, the cap, inside-is-close and outside-is-one-distance. Every
+   one-on-one fight plays as before: the goldens and benches show it.
+2. **Turning your back.** Engagements, busy, the free strike, covering fire.
+3. **Distraction.**
+4. **Spread and walls.** Each technique tagged with a spread, and walls with a size. This is
+   content work across the technique packs as well as engine work.
+5. **The screens.** On the plan screen's scene, a group is drawn as one locked cluster: its
+   fighters' seals overlapping inside a dotted red ring, with a short "Locked" tag above it.
+   Fighters outside any group stand apart. Under each foe's seal, a chip gives their distance
+   from the fighter picked at the top of the scene (you by default; tapping a teammate's name
+   switches it), coloured red for close, gold for mid, blue for far. A few lines show only what
+   matters this round: an open shot (dotted blue), a hold-off kept ready (dashed gold), someone
+   circling round towards a target (dashed, with an arrow). A small legend in the corner names
+   the three distances. The watch screen keeps the clusters and drops the chips, as it drops the
+   distance tags today. Everything else on both screens stays as it is.
+
+## How this is built
+
+MJ wants every stage built without him, so that when the session ends he can load the game and
+play. So:
+
+- **Don't stop to ask.** Where this plan leaves a choice open, decide, note it under "Decided"
+  in `plan/STATUS.md` with the reason, and carry on. Anything that truly needs MJ goes under
+  "Waiting for MJ" and the work goes on around it.
+- **One pull request per stage**, each branched from the one before (stacked), so each stays
+  reviewable and the last branch holds the whole thing. MJ merges, as `CLAUDE.md` says; until
+  he does, the last stage's branch is the one to play (`npm run dev`).
+- **Every stage is done by the definition of done:** `npm run check` and `npm run check:release`
+  green, goldens updated and their diffs read, saves migrated with a test.
+- **One-on-one fights don't change.** Every stage keeps the existing one-on-one goldens and
+  benches as they were; a stage that moves them has a bug.
+- **Numbers come from benches.** Add 2v2 and 3v3 benches in stage 1. Tune the free strike, the
+  distraction and the splash dodge against them and the existing benches, and give each pull
+  request a before-and-after table.
+- **Spread tags (stage 4)** go on every technique in every pack, as declared data (decision:
+  behaviour comes from data, never names). Judge each from what it does; most are single.
+- At the end of each stage, run `/simplify`, then `/code-review`, once each, and update
+  `plan/STATUS.md`.
