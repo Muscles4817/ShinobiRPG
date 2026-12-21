@@ -50,3 +50,4 @@ reads facts), `event-stream-plan.md`, `range-per-foe-plan.md`, `sensei-generatio
   year's classmates are made in `people/graduates.ts`), people dying or retiring, graves,
   funerals and memorials (MJ, 18 December 2026). Ties to the rival's fates and a fallen sensei's
   replacement, above.
+- Choosing a response when the watch stops for a blow coming at you (the fight-screen mockup's "How do you meet it?" list): the round is resolved before the watch plays, so this is a new combat system and needs MJ's say-so (`docs/design/fight-screen-plan.md`).

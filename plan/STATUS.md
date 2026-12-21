@@ -61,7 +61,9 @@ that added this page):
 **Engagement groups**, all five stages of `docs/design/engagement-groups-plan.md`, approved by
 MJ on 20 December 2026 to be built in one unattended session. One pull request per stage; MJ
 let each be merged once CI is green, so each stage branches from main after the last merged.
-After it, back to step 3 of the genin growth plan.
+Stage 5 builds the new fight screens (`docs/design/fight-screen-plan.md`). Next, the design
+slice: an app-wide review of the UI and UX that sets a visual language and hierarchy and applies
+it (that plan's last section). Then back to step 3 of the genin growth plan.
 
 - Stage 1, state and coherence: done (`plan/groups.ts`, the group bench). One-on-one
   goldens unchanged; a 4v2 mission golden moved (the fourth teammate is left at the edge of
@@ -69,8 +71,7 @@ After it, back to step 3 of the genin growth plan.
   the matrix pair puppeteer>counterer is listed in `matrixOutliers.ts` (19 in 100 over 100
   fights, 20 before; 1 of 8 on the matrix's eight).
 - Stages 2 to 4: next, in order.
-- Stage 5, the screens: waits for MJ. Another session is adding design mockups to the plan
-  for a combat UI redo; build the screens from them once that is merged.
+- Stage 5, the screens: from `docs/design/fight-screen-plan.md` and its mockups.
 
 Before this, done: steps 1 and 2 of `docs/design/genin-growth-plan.md`. One of each genin's daily drills,
 and a teammate's weekly lesson, go to what they are judged on; your sensei sets your assignment
@@ -106,6 +107,10 @@ Next: **step 3**, fights teach the crew.
   draws a free strike unless the foe is busy, engaged fighters defend worse against attacks from
   outside, techniques get a spread, walls a size. The free strike, distraction and splash
   numbers are set from benches, not guessed.
+- 21 December, MJ: the fight screens get the look in `docs/design/fight-screen-plan.md`, the
+  game's materials made brighter and bolder, in fight scenes only. The slice after engagement
+  groups is design: one visual language for the whole app, in layers (the game, each kind of
+  place, each country).
 - 19 December, left to Claude by MJ: a teammate's weekly lesson goes to their goal (step 1;
   without it genin stall just short of C). A specialist sets your work from what you are
   missing until you are ready, as decision 2 says; their own lens (Gōran's best art, Akari's
