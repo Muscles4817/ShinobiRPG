@@ -18,7 +18,7 @@ import type { Card } from './cards';
 import { readyDefences } from './readiness';
 import { defenceKind, noteDefence, noteFared } from './reads';
 import { throughClones } from './decoys';
-import { substituted, type Swap } from './footwork';
+import { substituted, type Swap, type Swapped } from './footwork';
 import { walledOff } from './walls';
 import { riposteFirst } from './lingering';
 import { leapClear } from './leap';
@@ -252,9 +252,17 @@ function swapOf({ attacker, target, blow }: Hit): Swap {
  * A ready substitution's answer, else a teammate's wall's (`walls.ts`): escaped, or the round the
  * hit lands in (a wall may break).
  */
-function throughSwap(round: Round, ready: readonly Card[], hit: Hit) {
+function throughSwap(round: Round, ready: readonly Card[], hit: Hit): Swapped & Sheltering {
   const swap = swapOf(hit);
-  return substituted(round, ready, swap) ?? walledOff(round, swap) ?? { round, escaped: false };
+  const own = substituted(round, ready, swap);
+  if (own) return own;
+  const walled = walledOff(round, swap);
+  return walled ? { ...walled, sheltered: true } : { round, escaped: false };
+}
+
+/** A mate's wall answered the hit: the target's own defence did nothing to it. */
+interface Sheltering {
+  readonly sheltered?: true;
 }
 
 /** A plain blow (a technique's are met as it is used, `jutsu.ts`) meeting a waiting counter. */
@@ -344,7 +352,8 @@ export function react(start: Round, struck: Hit): Round {
   const evasion = exposed(target) ? { slipped: null, tried: false } : evade(round, hit, has);
   if (evasion.slipped) return fared(evasion.slipped, 'slipped');
   const swap = blow.light ? { round, escaped: false } : throughSwap(round, ready, hit);
-  if (swap.escaped) return fared(swap.round, 'turned');
+  // A mate's wall that took it is no credit to the target's own defence (`noteFared`).
+  if (swap.escaped) return 'sheltered' in swap ? swap.round : fared(swap.round, 'turned');
   const { guarded, smashed, lets } = guardOn(hit, has('guard'));
   const caught = fared(swap.round, 'landed');
   const landing = Math.max(1, Math.round(kitted(caught, attacker, target, blow) * lets));

@@ -3,6 +3,10 @@ import type { Element } from '@/systems/techniques';
 import type { CombatantSetup, CombatTechnique } from '../../contract';
 import { substitutionsReady } from './footwork';
 import { initialFighters, type PlanFighter, type Round } from './state';
+import { createRng } from '@/core';
+
+import { react } from './react';
+import { readOf } from './reads';
 import { walledOff } from './walls';
 
 const attributes = {
@@ -86,8 +90,24 @@ describe('a wall raised over a teammate', () => {
     expect(maker.sheltering).toBe('a');
   });
 
-  it('never stands between foes in the same group', () => {
-    expect(strike(field(wall('big')), 'x', 'a')).toBeNull();
+  it('never stands between foes in the same group, nor against their shadow clones', () => {
+    const round = field(wall('big'));
+    expect(strike(round, 'x', 'a')).toBeNull();
+    const shadow = { ...who(round, 'z'), id: 'x-shade', shadowOf: 'x' };
+    const cloned = { ...round, fighters: [...round.fighters, shadow] };
+    const hit = {
+      target: who(round, 'a'),
+      attacker: shadow,
+      what: 'a blow',
+      discipline: undefined,
+    };
+    expect(walledOff(cloned, hit)).toBeNull();
+  });
+
+  it('stands in front: a trap going off beneath goes under it', () => {
+    const round = field(wall('big'));
+    const trap = { target: who(round, 'a'), attacker: who(round, 'z'), what: 'trap' };
+    expect(walledOff(round, { ...trap, discipline: undefined, came: 'ground' })).toBeNull();
   });
 
   it('a small one shelters one teammate a round, a big one all of them', () => {
@@ -114,5 +134,30 @@ describe('a wall raised over a teammate', () => {
     const round = field(wall('big'));
     const apart = { ...round, distances: { ...round.distances, 'b|x': 'mid' as const } };
     expect(strike(apart, 'z', 'a')).toBeNull();
+  });
+
+  it('is no credit to the guard its teammate kept up', () => {
+    const start = field(wall('small'));
+    const guarding = {
+      ...who(start, 'a'),
+      reactions: { close: 'guard', mid: 'guard', far: 'guard' },
+    };
+    const round = { ...start, fighters: start.fighters.map((f) => (f.id === 'a' ? guarding : f)) };
+    const blow = {
+      raw: 20,
+      what: 'Ember Breath',
+      dodgeable: false,
+      physical: false,
+      kind: 'jutsu' as const,
+    };
+    const after = react(round, {
+      attacker: who(round, 'z'),
+      target: guarding,
+      blow: { ...blow, discipline: 'ninjutsu' },
+      rng: createRng(1),
+    });
+    expect(who(after, 'a').health).toBe(100);
+    expect(who(after, 'b').sheltering).toBe('a');
+    expect(readOf(after.reads, 'a').fared).toBeUndefined();
   });
 });

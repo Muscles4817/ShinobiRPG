@@ -3,6 +3,7 @@ import type { WallSize } from '@/systems/techniques';
 import { alive, chakraCost } from '../../rules/body';
 import { substitutable } from '../../rules/verbs';
 import { groupsIn } from './engaged';
+import { standsFor } from './groups';
 import { told, type Bank } from './fresh';
 import { raised, substitution, type Raising, type Swap, type Swapped } from './footwork';
 import { readyDefences } from './readiness';
@@ -55,10 +56,14 @@ function raisedBy(round: Round, maker: PlanFighter, swap: Swap): Raising | undef
 /** The first mate in the target's group with a wall up that can still shelter them. */
 function wallOver(round: Round, swap: Swap): Raising | undefined {
   const { target, attacker } = swap;
-  if (!substitutable(swap.discipline)) return undefined;
+  // A wall stands in front: what comes up from the ground beneath (a trap) goes under it.
+  if (!substitutable(swap.discipline) || swap.came === 'ground') return undefined;
   const group = groupsIn(round).find((g) => g.includes(target.id));
-  // Only an attack from outside the group: a wall never stands between engaged foes.
-  if (!group || group.includes(attacker.id)) return undefined;
+  // Only an attack from outside the group: a wall never stands between engaged foes (a shadow
+  // clone's blow is its maker's, `standsFor`).
+  if (!group || group.includes(attacker.id) || group.includes(standsFor(attacker))) {
+    return undefined;
+  }
   for (const id of group) {
     const mate = id === target.id ? undefined : fighterIn(round, id);
     const raising = mate?.side === target.side ? raisedBy(round, mate, swap) : undefined;
