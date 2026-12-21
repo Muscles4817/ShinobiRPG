@@ -25,6 +25,9 @@ const WHERE_HIT: Readonly<Record<RangeBand, string>> = {
   far: 'Far off',
 };
 
+/** The largest count written in words (`numberWord`). */
+const WORDS_UP_TO = 12;
+
 /** Only so many of the field's lines are told, the rest left to the scene. */
 const LINES_TOLD = 3;
 
@@ -32,6 +35,11 @@ export interface FightHeading {
   readonly title: string;
   /** Where, when, and how many a side: "Tōrōgakure in the evening, three against two". */
   readonly phrase: string;
+}
+
+/** Counted in words while there are words for it, else in figures (a heading, not story text). */
+function counted(n: number): string {
+  return n > 0 && n <= WORDS_UP_TO ? numberWord(n) : n === 0 ? 'none' : String(n);
 }
 
 function standing(view: CombatView, side: CombatSide): number {
@@ -42,10 +50,10 @@ export function fightHeading(
   view: CombatView,
   place: Pick<FightPlace, 'where' | 'slot'>,
 ): FightHeading {
-  const round = capitalise(`round ${numberWord(view.round)}`);
+  const round = capitalise(`round ${counted(view.round)}`);
   const [ours, theirs] = [standing(view, 'player'), standing(view, 'enemy')];
   const odds =
-    ours === 1 && theirs === 1 ? 'one on one' : `${numberWord(ours)} against ${numberWord(theirs)}`;
+    ours === 1 && theirs === 1 ? 'one on one' : `${counted(ours)} against ${counted(theirs)}`;
   return {
     title: view.called ? `${round}, stopped` : round,
     phrase: `${place.where} ${SLOT_PHRASE[place.slot]}, ${odds}`,

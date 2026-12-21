@@ -77,8 +77,30 @@ describe('short names on the stage', () => {
       options: [],
     };
     const names = fightNames(view);
-    expect([...names.keys()]).toEqual(['aoi', 'ao', 'clone']);
+    expect([...names.keys()]).toEqual(['clone', 'aoi', 'ao']);
     expect(names.get('aoi')).toEqual(shortName('Aoi', [...view.combatants, ...view.cast!], 'aoi'));
     expect(fightNames(view)).toBe(names);
+  });
+
+  it('keeps twins’ numbers once one of them is gone', () => {
+    const clone = { name: 'Shadow clone', side: 'player' as const };
+    const body = { health: 9, maxHealth: 9, chakra: 0, maxChakra: 0, statuses: [] };
+    const cast = ['a', 'b', 'c'].map((id) => ({ id, ...clone }));
+    const view: CombatView = {
+      round: 3,
+      combatants: [
+        { id: 'b', ...clone, ...body },
+        { id: 'c', ...clone, ...body },
+      ],
+      cast,
+      story: [],
+      options: [],
+    };
+    const names = fightNames(view);
+    expect(['a', 'b', 'c'].map((id) => names.get(id)?.label)).toEqual([
+      'clone 1',
+      'clone 2',
+      'clone 3',
+    ]);
   });
 });

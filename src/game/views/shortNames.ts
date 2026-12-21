@@ -98,8 +98,10 @@ const byView = new WeakMap<CombatView, FightNames>();
 export function fightNames(view: CombatView): FightNames {
   const known = byView.get(view);
   if (known) return known;
-  const gone = (view.cast ?? []).filter((c) => !view.combatants.some((v) => v.id === c.id));
-  const names = shortNames([...view.combatants, ...gone]);
+  // In the cast's order, which never changes, so twins keep their numbers when one is gone.
+  const cast = view.cast ?? [];
+  const newcomers = view.combatants.filter((c) => !cast.some((m) => m.id === c.id));
+  const names = shortNames([...cast, ...newcomers]);
   byView.set(view, names);
   return names;
 }

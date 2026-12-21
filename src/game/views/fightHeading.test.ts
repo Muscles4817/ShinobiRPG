@@ -44,6 +44,10 @@ describe('the fight’s heading', () => {
       phrase: 'Tōrōgakure at night, one on one',
     });
   });
+
+  it('counts in figures past twelve', () => {
+    expect(fightHeading({ ...view, round: 13 }, place).title).toBe('Round 13');
+  });
 });
 
 describe('what matters on the field', () => {
