@@ -1,4 +1,3 @@
-import { inTheGroup } from './engagement';
 import type { Rng } from '@/core';
 
 import type { CombatResult } from '../../contract';
@@ -26,6 +25,7 @@ import { afterEmpowers } from './empower';
 import { fieldAfter, lostInField } from './field';
 import { byIntent, intendedCard, keepsTo } from './intent';
 import { aimFitting, firstBreach, turnedBack } from './gate';
+import { engagedAfter, inTheGroup } from './engagement';
 import { castAfter } from './cast';
 import { momentIn } from './moment';
 import { recovered } from './tiring';
@@ -283,7 +283,7 @@ function turn(start: Round, actorId: string, rng: Rng): Round {
   const tried = inTheGroup(aim.round, aimed, card, (r, t) =>
     followThrough(r, attempt(r, t, card), t, follow),
   );
-  const played = afterStep(aim.round, tried, aimed, card);
+  const played = engagedAfter(afterStep(aim.round, tried, aimed, card), aimed, card);
   const noted = noteAttack(played, actor.id, card);
   const acted = [...(noted.acted ?? []), actor.id];
   const id = cardId(card);

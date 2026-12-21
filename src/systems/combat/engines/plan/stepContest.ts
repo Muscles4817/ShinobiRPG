@@ -19,7 +19,7 @@ const STEP_MIN = 0.25;
 const STEP_MAX = 0.85;
 
 /** Whether someone else on the stepper's side is already up close with `foe`, keeping them busy. */
-function engaged(round: Round, actor: PlanFighter, foe: PlanFighter): boolean {
+function mateUpClose(round: Round, actor: PlanFighter, foe: PlanFighter): boolean {
   return round.fighters.some(
     (f) =>
       f.side === actor.side &&
@@ -39,7 +39,7 @@ export function stepChance(
   foe: PlanFighter,
   direction: 'in' | 'back',
 ): number {
-  if (direction === 'in' && engaged(round, actor, foe)) return 1;
+  if (direction === 'in' && mateUpClose(round, actor, foe)) return 1;
   const speedGap = actor.attributes.speed - foe.attributes.speed;
   // A bigger body leans its weight into a step in (`size.ts`).
   const weight = direction === 'in' ? Math.max(0, sizeGap(actor, foe)) * STEP_PER_SIZE : 0;

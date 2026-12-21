@@ -3,7 +3,8 @@ import type { CombatantSetup } from '../../contract';
 /**
  * What one exchange keeps while it plays, as a shape only so `Round` can hold it: the elemental
  * hits landed (for clashes and cycles) and the illusions sunk in, by mind and target
- * (`oneNightmare.ts`), who has been attacked (busy, `engagement.ts`), and who is engaged with whom.
+ * (`oneNightmare.ts`), who has been attacked (busy, `engagement.ts`), and, carried on from one
+ * exchange to the next, who is engaged with whom.
  */
 
 export interface ElementHit {

@@ -2,6 +2,7 @@ import { createRng } from '@/core';
 
 import type { CombatantSetup } from '../../contract';
 import { engagedAfter, engagedWith, FREE_STRIKE_CHANCE, turningBack } from './engagement';
+import type { Card } from './cards';
 import type { Engagement } from './exchangeShape';
 import { initialFighters, type PlanFighter, type Round } from './state';
 
@@ -40,16 +41,17 @@ function crowd(ours: readonly string[], theirs: readonly string[], engaged: Enga
 const who = (round: Round, id: string): PlanFighter => round.fighters.find((f) => f.id === id)!;
 const STEP_BACK = { kind: 'step', direction: 'back' } as const;
 const STRIKE = { kind: 'strike' } as const;
+const SEEDS = 40;
+const PINCER: Engagement[] = [
+  ['a', 'x'],
+  ['a', 'y'],
+];
 
-/** Whether the turn drew a free strike from anyone, over many seeds. */
-function strikesDrawn(round: Round, actor: string, target: string | undefined) {
-  return [...Array(40).keys()].filter((seed) => {
-    const turn = {
-      actor: who(round, actor),
-      target: target ? who(round, target) : undefined,
-      rng: createRng(seed + 1),
-    };
-    return turningBack(round, turn, STEP_BACK).story.length > 0;
+/** How many of the seeds the turn drew a free strike from anyone. */
+function strikesDrawn(round: Round, actor: string, target: string, card: Card = STEP_BACK) {
+  return [...Array(SEEDS).keys()].filter((seed) => {
+    const turn = { actor: who(round, actor), target: who(round, target), rng: createRng(seed + 1) };
+    return turningBack(round, turn, card).story.length > 0;
   }).length;
 }
 
@@ -60,6 +62,10 @@ describe('engagements and turning your back', () => {
     const after = engagedAfter(round, turn, STRIKE);
     expect(engagedWith(after, 'a')).toEqual(['y']);
     expect(after.harried).toEqual(['y']);
+    expect(engagedAfter(after, turn, STRIKE)).toMatchObject({
+      engaged: [['a', 'y']],
+      harried: ['y'],
+    });
     const apart = engagedAfter({ ...after, range: 'mid' }, turn, { kind: 'guard' });
     expect(apart.engaged).toBeUndefined();
   });
@@ -70,50 +76,20 @@ describe('engagements and turning your back', () => {
   });
 
   it('pincered with nobody to cover you, drawing back draws a strike about as often as the chance', () => {
-    const round = crowd(
-      ['a'],
-      ['x', 'y'],
-      [
-        ['a', 'x'],
-        ['a', 'y'],
-      ],
-    );
-    const drawn = strikesDrawn(round, 'a', 'x') / 40;
+    const drawn = strikesDrawn(crowd(['a'], ['x', 'y'], PINCER), 'a', 'x') / SEEDS;
     expect(drawn).toBeGreaterThan(FREE_STRIKE_CHANCE - 0.25);
     expect(drawn).toBeLessThan(FREE_STRIKE_CHANCE + 0.25);
   });
 
   it('a foe a teammate is also engaged with is busy, and so is one under attack', () => {
-    const covered = crowd(
-      ['a', 'b'],
-      ['x', 'y'],
-      [
-        ['a', 'x'],
-        ['a', 'y'],
-        ['b', 'y'],
-      ],
-    );
+    const covered = crowd(['a', 'b'], ['x', 'y'], [...PINCER, ['b', 'y']]);
     expect(strikesDrawn(covered, 'a', 'x')).toBe(0);
-    const shotAt = {
-      ...crowd(
-        ['a'],
-        ['x', 'y'],
-        [
-          ['a', 'x'],
-          ['a', 'y'],
-        ],
-      ),
-      harried: ['y'],
-    };
+    const shotAt = { ...crowd(['a'], ['x', 'y'], PINCER), harried: ['y'] };
     expect(strikesDrawn(shotAt, 'a', 'x')).toBe(0);
   });
 
   it('attacking someone outside your engagements turns your back on them', () => {
     const round = crowd(['a'], ['x', 'y'], [['a', 'x']]);
-    const drawn = [...Array(40).keys()].filter((seed) => {
-      const turn = { actor: who(round, 'a'), target: who(round, 'y'), rng: createRng(seed + 1) };
-      return turningBack(round, turn, STRIKE).story.length > 0;
-    }).length;
-    expect(drawn).toBeGreaterThan(0);
+    expect(strikesDrawn(round, 'a', 'y', STRIKE)).toBeGreaterThan(0);
   });
 });
