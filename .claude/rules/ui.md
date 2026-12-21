@@ -49,6 +49,9 @@ The arrangement on a wide window is in `.claude/rules/ui-wide.md`; drawings in `
   sentence case; a section label is a serif heading), no " · "-joined meta lines (write a
   phrase), no coloured left-edge bars on cards, no emoji. Check new screens by screenshot on a
   wide window and at 390px, not just by tests.
+- **Fight scenes have their own look**, brighter and bolder than the rest of the game but made
+  of the same materials: `docs/design/fight-screen-plan.md` sets it, and lists the few rules above
+  that fight scenes bend. Everything else here still holds in them.
 - **Tokens only**: colours, fonts and radii come from `ui/theme/tokens.css`. Icons and scenery
   are inline SVG in `ui/art/` (offline, no image files). Tap targets ≥ 40px. Motion is subtle
   and always disabled under `prefers-reduced-motion`. Night is the default theme.
