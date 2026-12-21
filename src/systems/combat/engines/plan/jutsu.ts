@@ -10,7 +10,7 @@ import { breakRating } from '../../rules/conditions';
 import { confuseTurns, driveOf, isHarmful, profileOf, type EffectUse } from '../../rules/verbs';
 import { aftermath } from './blast';
 import { avoidOdds, dodgesHere, techniqueIncoming, type Incoming } from './avoid';
-import { reachedBy, splashedAt } from './spread';
+import { reachedBy } from './spread';
 import { dodgedHere, slipNoted } from './reads';
 import { clash } from './clash';
 import { makeClones } from './clones';
@@ -46,7 +46,6 @@ import { leapClear } from './leap';
 import { weightOf } from './weight';
 import { stillFree, sunkIn } from './oneNightmare';
 import { slipCause, slipCauseBeside, withCause } from './causes';
-import type { NarrationCause } from '../../rules/causes';
 import { approachOf } from '../../rules/tags';
 
 /**
@@ -265,12 +264,6 @@ function incomingAt(round: Round, { actor, foe, t, splash }: Slipped): Incoming 
   return incoming && splash ? { ...incoming, splash } : incoming;
 }
 
-/** Why a foe slipped a technique (`causes.ts`), from the same incoming the roll weighed. */
-function slipCauseOf(round: Round, slipped: Slipped): NarrationCause | null {
-  const incoming = incomingAt(round, slipped);
-  return incoming ? slipCause(round, incoming) : null;
-}
-
 /** Whether one foe slips a technique: the avoid roll (`avoid.ts`). */
 function slips(round: Round, turn: Turn, slipped: Slipped): boolean {
   const incoming = incomingAt(round, slipped);
@@ -282,7 +275,8 @@ function toldSlip(round: Round, slipped: Slipped & { readonly rng: Rng }): Round
   const { actor, foe, t, rng } = slipped;
   const moment = momentOf(round, foe.id);
   const slip = { target: foe, attacker: actor, what: t.name, came: approachOf(t) };
-  const cause = slipCauseOf(round, slipped);
+  const incoming = incomingAt(round, slipped);
+  const cause = incoming ? slipCause(round, incoming) : null;
   if (!dodgesHere(round, foe)) {
     const seenIt = seenLine(moment, slip, t.discipline === 'genjutsu', cause);
     const seen = reactionLine(seenIt, { by: foe.id, on: actor.id }, 'missed');
@@ -295,7 +289,6 @@ function toldSlip(round: Round, slipped: Slipped & { readonly rng: Rng }): Round
   const said = say(noted, withCause(dodged, stamped, actor.id));
   // A ready Dodge may leap clear of what it slipped (`leap.ts`); an illusion seen through isn't.
   if (t.discipline === 'genjutsu') return said;
-  const incoming = incomingAt(round, slipped);
   const weight = incoming ? weightOf(incoming) : 'medium';
   return leapClear(said, foe, { attacker: actor, weight, rng });
 }
@@ -317,15 +310,26 @@ function single(round: Round, turn: Turn, t: CombatTechnique): Round {
   }
   // A technique works only on targets it fits (`fitting.ts`), and one mind's illusion holds once
   // on a target this exchange (`oneNightmare.ts`).
-  const fitting = fittingTargets(paid, { actor, t, targets: reachedBy(paid, turn, t) });
+  const reach = reachedBy(paid, turn, t);
+  const fitting = fittingTargets(paid, { actor, t, targets: reach.reached });
   const free = stillFree(fitting.round, actor, { t, targets: fitting.targets });
   const met = metByCounters(free.round, turn, { t, targets: free.targets }); // `counter.ts`
   const targets = met.targets;
   if (isHarmful(t) && targets.length === 0) return met.round;
-  const at = (foe: PlanFighter): Slipped =>
-    splashedAt(met.round, turn, foe, t) ? { actor, foe, t, splash: true } : { actor, foe, t };
-  const seen = targets.filter((foe) => slips(met.round, turn, at(foe)));
-  const told = seen.reduce((r, foe) => toldSlip(r, { ...at(foe), rng: turn.rng }), met.round);
+  const edge = (foe: PlanFighter) =>
+    reach.splashCentre !== undefined && foe.id !== reach.splashCentre;
+  const meeting = targets.map((foe): Slipped => ({
+    actor,
+    foe,
+    t,
+    ...(edge(foe) ? { splash: true } : {}),
+  }));
+  const slipping = meeting.filter((slipped) => slips(met.round, turn, slipped));
+  const seen = slipping.map(({ foe }) => foe);
+  const told = slipping.reduce(
+    (r, slipped) => toldSlip(r, { ...slipped, rng: turn.rng }),
+    met.round,
+  );
   if (isHarmful(t) && seen.length === targets.length) {
     return aftermath(told, turn, { t, caught: targets });
   }

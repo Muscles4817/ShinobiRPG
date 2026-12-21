@@ -61,18 +61,17 @@ const spreads: readonly string[] = SPREADS;
 
 /**
  * A declared spread (`Spread`) that agrees with the technique's area: one that covers ground
- * reaches more than its target, and a vast one reaches everyone.
+ * reaches more than its target, and only a vast one reaches everyone.
  */
 function spreadProblems(t: TechniqueDef): string[] {
   const { spread } = t;
   if (spread === undefined) return [`technique "${t.id}" declares no spread`];
   if (!spreads.includes(spread)) return [`technique "${t.id}" has unknown spread "${spread}"`];
   const area = t.effects.find((e) => e.verb === 'area');
-  if (!area) return spread === 'vast' ? [`technique "${t.id}" is vast with no area`] : [];
-  const vast = area.size === 'vast';
-  if (vast !== (spread === 'vast'))
+  if ((spread === 'vast') !== (area?.size === 'vast')) {
     return [`technique "${t.id}" is vast only in its area or spread`];
-  return spread === 'single' ? [`technique "${t.id}" covers an area but reaches one`] : [];
+  }
+  return area && spread === 'single' ? [`technique "${t.id}" covers an area but reaches one`] : [];
 }
 
 function rankProblems(t: TechniqueDef): string[] {

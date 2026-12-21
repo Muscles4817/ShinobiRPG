@@ -3,9 +3,10 @@ import type { Spread } from '@/systems/techniques';
 import type { CombatTechnique } from '../../contract';
 import { alive } from '../../rules/body';
 import { groundRule } from '../../rules/ground';
-import { effectsOf, isHarmful } from '../../rules/verbs';
+import { readSpread } from '../../rules/tags';
+import { isHarmful } from '../../rules/verbs';
 import { distanceBetween, facing } from './distance';
-import { groupsIn } from './engaged';
+import { groupsIn, within } from './engaged';
 import { opponentsOf, type Turn } from './senses';
 import type { PlanFighter, Round } from './state';
 
@@ -18,14 +19,13 @@ import type { PlanFighter, Round } from './state';
  * one also catches the maker's own side (never the maker).
  */
 
-/** A technique's spread: its declared one; a bare setup's area reaches everyone, as it always did. */
-export function spreadOf(t: CombatTechnique): Spread {
-  if (t.spread) return t.spread;
-  return effectsOf(t, 'area').length > 0 ? 'vast' : 'single';
+/** A technique's spread: its declared one, else as it reads (`readSpread`). */
+function spreadOf(t: CombatTechnique): Spread {
+  return t.spread ?? readSpread(t);
 }
 
 /** Where a splash or an area is aimed: its target, else the foe its maker faces. */
-export function centreOf(round: Round, turn: Turn): PlanFighter | undefined {
+function centreOf(round: Round, turn: Turn): PlanFighter | undefined {
   return turn.target ?? facing(round, turn.actor);
 }
 
@@ -40,9 +40,9 @@ function caughtBy(round: Round, turn: Turn): PlanFighter[] {
 /** The patch of ground a centre stands on, everyone on it but the maker. */
 function patchOf(round: Round, maker: PlanFighter, centre: PlanFighter): PlanFighter[] {
   const groups = groupsIn(round);
-  const group = groups.find((g) => g.includes(centre.id));
-  if (group) {
-    return round.fighters.filter((f) => group.includes(f.id) && f.id !== maker.id && alive(f));
+  if (groups.some((g) => g.includes(centre.id))) {
+    const onIt = (f: PlanFighter) => f.id === centre.id || within(groups, centre.id, f.id);
+    return round.fighters.filter((f) => onIt(f) && f.id !== maker.id && alive(f));
   }
   const band = distanceBetween(round, maker.id, centre.id);
   const grouped = new Set(groups.flat());
@@ -52,25 +52,25 @@ function patchOf(round: Round, maker: PlanFighter, centre: PlanFighter): PlanFig
   );
 }
 
-/** Everyone a technique reaches as it is used. */
-export function reachedBy(round: Round, turn: Turn, t: CombatTechnique): PlanFighter[] {
-  if (!isHarmful(t)) return [];
-  const spread = spreadOf(t);
-  if (spread === 'single') return turn.target ? [turn.target] : [];
-  const caught = caughtBy(round, turn);
-  if (spread === 'vast') return [...opponentsOf(round.fighters, turn.actor), ...caught];
-  const centre = centreOf(round, turn);
-  if (!centre) return [];
-  const patch = patchOf(round, turn.actor, centre);
-  return [...patch, ...caught.filter((f) => !patch.includes(f))];
+/** Everyone a technique reaches as it is used, and whom a splash is centred on. */
+export interface Reach {
+  readonly reached: readonly PlanFighter[];
+  /** A splash's centre: everyone else it reaches is at its edge, and slips it more easily. */
+  readonly splashCentre?: string;
 }
 
-/** Whether a foe is caught at the edge of a splash, not at its centre. */
-export function splashedAt(
-  round: Round,
-  turn: Turn,
-  foe: PlanFighter,
-  t: CombatTechnique,
-): boolean {
-  return spreadOf(t) === 'splash' && centreOf(round, turn)?.id !== foe.id;
+/** Everyone a technique reaches as it is used. */
+export function reachedBy(round: Round, turn: Turn, t: CombatTechnique): Reach {
+  if (!isHarmful(t)) return { reached: [] };
+  const spread = spreadOf(t);
+  if (spread === 'single') return { reached: turn.target ? [turn.target] : [] };
+  const caught = caughtBy(round, turn);
+  if (spread === 'vast')
+    return { reached: [...opponentsOf(round.fighters, turn.actor), ...caught] };
+  const centre = centreOf(round, turn);
+  if (!centre) return { reached: [] };
+  const patch = patchOf(round, turn.actor, centre);
+  const ids = new Set(patch.map((f) => f.id));
+  const reached = [...patch, ...caught.filter((f) => !ids.has(f.id))];
+  return spread === 'splash' ? { reached, splashCentre: centre.id } : { reached };
 }

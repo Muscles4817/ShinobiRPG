@@ -64,7 +64,7 @@ import { DODGE_BY_WEIGHT, weightOf } from './weight';
 export const SWIFT_INSTINCT = 0.5;
 
 /** How much more of a splash its edge slips than its centre (`spread.ts`). */
-export const SPLASH_SLIPS = 1.5;
+const SPLASH_SLIPS = 1.5;
 
 /** One attack on its way to one defender. */
 export interface Incoming {

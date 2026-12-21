@@ -57,11 +57,19 @@ function teamsRow(
   return skirmishRow(named, { player, allies, foes, watch: true });
 }
 
-/** A team of the matrix cast at chūnin against another: builds the archetypes don't hold. */
-function castRow(ours: readonly FighterSpec[], theirs: readonly CastId[], label: string): Row {
+/** The matrix cast at chūnin, by id. */
+function chunin(ids: readonly CastId[]): FighterSpec[] {
+  return ids.map((id) => castMember(id, 'chunin'));
+}
+
+/** One team of bench fighters against another. */
+function fightersRow(
+  ours: readonly FighterSpec[],
+  foes: readonly FighterSpec[],
+  label: string,
+): Row {
   const [player, ...allies] = ours;
   if (!player) throw new Error('a team of one or more');
-  const foes = theirs.map((id) => castMember(id, 'chunin'));
   return skirmishRow(label, { player, allies, foes, watch: true });
 }
 
@@ -156,15 +164,14 @@ describe('the group bench', () => {
     'teams whose big moves reach a group end, and either side can win',
     () => {
       // Spread (stage 4): an area or a splash lands on the group its centre stands in.
-      const crowd: CastId[] = ['powerhouse', 'rusher', 'stalker'];
-      const mates = (ids: readonly CastId[]) => ids.map((id) => castMember(id, 'chunin'));
+      const crowd = chunin(['powerhouse', 'rusher', 'stalker']);
       const rows = [
-        castRow(
-          mates(['areaCaster', 'powerhouse', 'versatile']),
+        fightersRow(
+          chunin(['areaCaster', 'powerhouse', 'versatile']),
           crowd,
           'Area caster team v crowd',
         ),
-        castRow([sweeper(), ...mates(['versatile', 'rusher'])], crowd, 'Sweeper team v crowd'),
+        fightersRow([sweeper(), ...chunin(['versatile', 'rusher'])], crowd, 'Sweeper team v crowd'),
       ];
       for (const row of rows) {
         expect(row.stalemateRate, row.label).toBeLessThanOrEqual(STALEMATE_CEILING);
