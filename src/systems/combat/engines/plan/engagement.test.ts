@@ -107,5 +107,9 @@ describe('engagements and turning your back', () => {
     expect(distraction(round, { ...x, id: 'x-shadow', shadowOf: 'x' }, 'a')).toBe(1);
     expect(distraction(round, who(round, 'y'), 'a')).toBe(DISTRACTED_SLIPS);
     expect(distraction(round, who(round, 'y'), 'b')).toBe(1);
+    const shadow = { ...x, id: 'x-shadow', shadowOf: 'x' };
+    const struckByShadow = { ...round, fighters: [...round.fighters, shadow] };
+    const engaged: Engagement[] = [['x-shadow', 'a']];
+    expect(distraction({ ...struckByShadow, engaged }, x, 'a')).toBe(1);
   });
 });

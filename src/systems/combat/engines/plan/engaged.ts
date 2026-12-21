@@ -1,6 +1,6 @@
 import { groupsOf, standsFor, type Group } from './groups';
 import type { Engagement } from './exchangeShape';
-import type { PlanFighter, Round } from './state';
+import { fighterIn, type PlanFighter, type Round } from './state';
 
 /**
  * Who is engaged with whom (`docs/design/engagement-groups-plan.md`): the pairs kept as `engaged`
@@ -54,5 +54,8 @@ export function engagedWith(round: Round, id: string): string[] {
  */
 export function distraction(round: Round, attacker: PlanFighter, targetId: string): number {
   const engaged = engagedWith(round, targetId);
-  return engaged.length > 0 && !engaged.includes(standsFor(attacker)) ? DISTRACTED_SLIPS : 1;
+  if (engaged.length === 0) return 1;
+  const from = standsFor(attacker);
+  const trading = engaged.some((id) => standsFor(fighterIn(round, id) ?? { id }) === from);
+  return trading ? 1 : DISTRACTED_SLIPS;
 }
