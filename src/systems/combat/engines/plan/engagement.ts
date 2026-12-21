@@ -5,8 +5,8 @@ import { strike } from './arms';
 import { canCrowd } from './closeQuarters';
 import { isFootwork, isOffence, type Card } from './cards';
 import { facing, pairKey } from './distance';
-import { engagedIn, within } from './engaged';
-import { groupsOf, type Group } from './groups';
+import { engagedIn, groupsIn, within } from './engaged';
+import type { Group } from './groups';
 import type { Turn } from './senses';
 import type { Engagement } from './exchangeShape';
 import { fighterIn, say, type PlanFighter, type Round } from './state';
@@ -64,7 +64,7 @@ function freeStrike(round: Round, striker: PlanFighter, turnerId: string, rng: R
 export function turningBack(round: Round, turn: Turn, card: Card): Round {
   if (!round.engaged?.length) return round;
   const { actor } = turn;
-  const groups = groupsOf(round);
+  const groups = groupsIn(round);
   const reading = { round, groups, engaged: engagedIn(round, groups, actor.id) };
   if (reading.engaged.length === 0 || !turnsBack(reading, turn, card)) return round;
   const faced = (turn.target ?? facing(round, actor))?.id;
@@ -82,7 +82,7 @@ function engages(card: Card): boolean {
 
 /** The pairs still standing in one group, and the one a turn joins if it does. */
 function engagementsAfter(round: Round, { actor, target }: Turn, card: Card): Engagement[] {
-  const groups = groupsOf(round);
+  const groups = groupsIn(round);
   const kept = (round.engaged ?? []).filter(([a, b]) => within(groups, a, b));
   if (!target || !engages(card) || !within(groups, actor.id, target.id)) return kept;
   const key = pairKey(actor.id, target.id);

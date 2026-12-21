@@ -30,8 +30,8 @@ const WITHOUT: readonly (readonly [NarrationCause, (p: AvoidParts) => AvoidParts
   ['quicker', (p) => ({ ...p, roll: withoutQuickness(p.roll) })],
   ['read-it', (p) => ({ ...p, roll: { ...p.roll, read: p.familiar } })],
   ['ready-for-it', (p) => ({ ...p, braced: 0 })],
-  ['blinded', (p) => ({ ...p, scales: [1, 1, p.scales[2], p.scales[3]] })],
-  ['small-target', (p) => ({ ...p, scales: [p.scales[0], p.scales[1], p.scales[2], 1] })],
+  ['blinded', (p) => ({ ...p, scales: { ...p.scales, insects: 1, dust: 1 } })],
+  ['small-target', (p) => ({ ...p, scales: { ...p.scales, body: 1 } })],
 ];
 
 /** The roll from a body no quicker than the attack, without a swift body's instinct. */

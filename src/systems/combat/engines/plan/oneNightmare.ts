@@ -2,6 +2,7 @@ import type { CombatTechnique } from '../../contract';
 import { tell } from '../../rules/telling';
 import { isHarmful } from '../../rules/verbs';
 import { say, type PlanFighter, type Round } from './state';
+import { standsFor } from './groups';
 
 /**
  * One mind, one nightmare (the owner's decision after Itachi against Pain,
@@ -16,12 +17,8 @@ const LOST_IN_IT = '{t} {t.is} already lost in {a.poss} illusion; another adds n
 
 type Minded = Pick<PlanFighter, 'id' | 'shadowOf'>;
 
-/** Whose mind a fighter's illusions come from: a shadow clone's are its maker's. */
-function mindOf(f: Minded): string {
-  return f.shadowOf ?? f.id;
-}
-
-const keyOf = (actor: Minded, target: Minded) => `${mindOf(actor)}>${target.id}`;
+/** Illusions by whose mind they come from: a shadow clone's are its maker's (`standsFor`). */
+const keyOf = (actor: Minded, target: Minded) => `${standsFor(actor)}>${target.id}`;
 
 /** Only harmful illusions are held once a mind; anything else plays as it always has. */
 function heldOnce(t: CombatTechnique): boolean {
