@@ -54,6 +54,8 @@ export * from './persistence';
 export type { Choice, Discipline } from './views/common';
 export { headerView, type HeaderView, type HungerNote, type Meter } from './views/header';
 export { fightPlace, type FightPlace } from './views/header';
+export { fieldNote, fightHeading, readyDefences } from './views/fightHeading';
+export type { FightHeading, ReadyDefence } from './views/fightHeading';
 export { hubView, isRestKind, type HubView, type PlaceCard, type RestKind } from './views/hub';
 export { senseiWeekView, type SenseiWeekDay, type SenseiWeekView } from './views/senseiWeek';
 export { examFinalsView, type ExamFinalsView } from './views/examFinals';
@@ -199,13 +201,9 @@ export { missionSoFar, type MissionSoFar } from './views/missionSoFar';
 export { sceneBeside, type SceneBeside } from './views/sceneBeside';
 export { combatLog, type CombatLogLine } from './views/combatLog';
 export { fightReplay, storyEnd, type FightBeat } from './views/fightReplay';
-export {
-  fightField,
-  type FieldMark,
-  type FieldRing,
-  type FieldTag,
-  type FightField,
-} from './views/fightField';
+export { fightField } from './views/fightField';
+export { shortName, type ShortName } from './views/shortNames';
+export type { FieldMark, FieldRing, FieldTag, FightField } from './views/fightField';
 export { roundWhy, type WhyRow } from './views/roundWhy';
 export { roundAdvice } from './views/roundAdvice';
 export { noticed, withoutReads } from './views/noticed';

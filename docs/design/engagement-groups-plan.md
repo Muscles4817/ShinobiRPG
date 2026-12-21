@@ -160,9 +160,16 @@ from the pairs standing close, capped per side.
    the plan's slots as wide technique rows (`TechniqueCard row`) and a lantern-gold Fight the
    round. Decided: tapping a teammate both reads them and measures from them; a fallen teammate
    measures from you again; the closing line has no arrowhead yet (a marker is distorted by the
-   scene's stretched drawing), its colour is its side's. **5b**: the rest of the planning screen
-   (the place phrase, what matters this round, the ready defence per distance, the read on
-   paper). **5c**: the watch and incoming screens, and both on a wide window.
+   scene's stretched drawing), its colour is its side's. **5b, the rest of the planning screen**
+   (done): the round in words with where, when and how many a side (`fightHeading`); what
+   matters on the field in a sentence each (`fieldNote`, from the scene's lines); the defence
+   ready at each distance, the one where you stand stamped Ready (`readyDefences`); the read on
+   a paper slip. Decided: a fighter's seal is the first sound of their short name in kana
+   (`people/seal.ts`), or its letters when another's sound is the same, worked out once in the
+   game (`views/shortNames.ts`, moved from the UI) for every screen. Costs on the right in their
+   resource's colour wait for 5c: options carry their cost only in words, and taking it out of
+   the words touches every list that shows them. **5c**: the watch and incoming screens, both
+   on a wide window, and costs as their own field.
 
 ## How this is built
 

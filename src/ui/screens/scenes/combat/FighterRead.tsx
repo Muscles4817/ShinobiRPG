@@ -1,7 +1,6 @@
-import type { CombatantView, ScoutingRead } from '@/game';
+import { shortName, type CombatantView, type ScoutingRead } from '@/game';
 
 import { Read } from './Foes';
-import { shortName } from './shortNames';
 import { StatusWords } from './StatusWords';
 
 const DISTANCE_LINE = {

@@ -239,8 +239,9 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 22px;
+  min-width: 22px;
   height: 22px;
+  padding: 0 3px;
   font-family: var(--font-story);
   font-weight: 800;
   font-size: 13px;
@@ -299,4 +300,73 @@
   border: 0;
   border-bottom: 4px solid color-mix(in srgb, var(--fight-ours) 60%, black);
   box-shadow: 0 0 18px color-mix(in srgb, var(--fight-ours) 35%, transparent);
+}
+
+/* The heading: the round, and where it happens in a phrase. */
+.plan-place {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--fight-quiet);
+}
+/* What matters on the field this round, under the scene. */
+.field-note {
+  margin: 6px 2px 0;
+  font-size: 14px;
+  color: var(--fight-quiet);
+}
+
+/* Your read on a fighter: a paper slip. The game's inks are redefined on it, so everything
+   inside, the read's notes and stamps included, reads dark on paper. */
+.plan-table .fighter-read {
+  --ink: var(--paper-ink);
+  --story: var(--paper-ink);
+  --muted: var(--paper-muted);
+  --gold: var(--paper-cost);
+  --lantern: var(--paper-cost);
+  --cost: var(--paper-cost);
+  --gain: var(--paper-gain);
+  color: var(--ink);
+  background: var(--grain), var(--paper);
+  border: 0;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.4);
+}
+.plan-table .fighter-read-name b {
+  font-family: var(--font-story);
+  font-size: 17px;
+}
+
+/* If you are hit: the defence ready at each distance, the one where you stand stamped. */
+.if-hit ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.if-hit li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 48px;
+  padding: 6px 8px;
+  color: var(--fight-text);
+  background: var(--fight-panel);
+  border: 1px solid var(--fight-line);
+  border-radius: var(--radius-sm);
+}
+.if-hit li .small {
+  color: var(--fight-quiet);
+}
+.if-hit li.ready-here {
+  border: 2px solid var(--fight-ours);
+}
+.if-hit .badge {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  color: var(--fight-ours);
+  border-color: var(--fight-ours);
+  rotate: -4deg;
 }

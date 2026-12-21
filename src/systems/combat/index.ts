@@ -177,3 +177,4 @@ export {
 export { HARM_STATUS } from './engines/plan/lingering';
 export { stepStatus } from './engines/plan/ladderWords';
 export { SHROUD_STATUS } from './engines/plan/shrouds';
+export { REACTION_SETTING } from './engines/plan/readinessTable';

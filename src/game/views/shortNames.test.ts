@@ -33,7 +33,20 @@ describe('short names on the stage', () => {
     ];
     expect(shortName('Hiruzen’s shadow clone', all, 'b')).toEqual({ label: 'clone 1', mark: 'C1' });
     expect(shortName('Hiruzen’s shadow clone', all, 'c').mark).toBe('C2');
-    expect(shortName('Hiruzen', all, 'a').mark).toBe('H');
+    expect(shortName('Hiruzen', all, 'a').mark).toBe('ひ');
+  });
+
+  it('seals a fighter with the first sound of their short name, unless another’s matches', () => {
+    const all = [
+      { id: 'chief', name: 'Bandit Chief' },
+      { id: 'archer', name: 'Bandit Archer' },
+      { id: 'thug', name: 'Bandit Thug' },
+      { id: 'kaito', name: 'Kaito' },
+      { id: 'kame', name: 'Kame' },
+    ];
+    const seal = (id: string) => shortName(all.find((f) => f.id === id)!.name, all, id).mark;
+    expect(['chief', 'archer', 'thug'].map(seal)).toEqual(['ち', 'あ', 'T']);
+    expect(seal('kaito')).not.toBe(seal('kame'));
   });
 
   it('keeps every seal in a crowded fight apart', () => {

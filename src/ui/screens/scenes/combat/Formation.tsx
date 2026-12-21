@@ -1,11 +1,10 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 
-import type { CombatantView, RangeBand, ScoutingRead } from '@/game';
+import { shortName, type CombatantView, type RangeBand, type ScoutingRead } from '@/game';
 
 import type { HoverHandlers } from '../../../layout/useHoverPreview';
 
 import { HealthBar } from './HealthBar';
-import { shortName } from './shortNames';
 import type { HealthPulse } from './useHealthPulses';
 
 /**

@@ -1,5 +1,9 @@
+import { sealFor } from '../people/seal';
+
 /**
- * The word that tells a fighter apart, and their seal's letters: "Bandit Archer" is Archer (A),
+ * The word that tells a fighter apart, and their seal: told against everyone in the fight, the
+ * seal is the first sound of that word in kana (`people/seal.ts`; Archer is あ), unless another
+ * fighter's would be the same, when it is the word's letters: "Bandit Archer" is Archer (A),
  * "Hungry Ghost 2" is Ghost 2 (G2), "Kaen" is Kaen (K). Read against everyone in the fight, so
  * no two fighters share one: a label that would collide takes the word before it ("First
  * Hokage", FH), and a seal that would still collide takes another letter (Kaen Ka, Kiba Ki).
@@ -53,13 +57,21 @@ function wordsNeeded(name: string, others: readonly string[]): number {
 export function shortName(name: string, field: readonly Named[] = [], id?: string): ShortName {
   if (id !== undefined) {
     const named = field.map((f) => ({ name: tallied(f.name, field, f.id) }));
-    return shortName(tallied(name, field, id), named);
+    const short = shortName(tallied(name, field, id), named);
+    const seal = sealFor(short.label);
+    const othersSeals = field
+      .filter((f) => f.id !== id)
+      .map((f) => sealFor(shortName(tallied(f.name, field, f.id), named).label));
+    return othersSeals.includes(seal) ? short : { ...short, mark: seal };
   }
   const others = [...new Set(field.map((f) => f.name))].filter((n) => n !== name);
   const words = trailing(name, wordsNeeded(name, others));
   const label = words.join(' ');
-  const otherMarks = others.map((o) => markOf(trailing(o, wordsNeeded(o, [name, ...others])), 1));
+  const otherWords = others.map((o) => trailing(o, wordsNeeded(o, [name, ...others])));
+  // Each takes letters until no other name, given as many, reads the same (Kaito Kai, Kame Kam).
+  const clashes = (letters: number): boolean =>
+    otherWords.some((o) => markOf(o, letters) === markOf(words, letters));
   let letters = 1;
-  while (otherMarks.includes(markOf(words, letters)) && letters < label.length) letters++;
+  while (clashes(letters) && letters < label.length) letters++;
   return { label, mark: markOf(words, letters) };
 }

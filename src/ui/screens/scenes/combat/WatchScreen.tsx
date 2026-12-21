@@ -1,11 +1,17 @@
 import { goneSince } from './stageCast';
-import type { CombatantView, CombatOption, CombatView, FightBeat, ScoutingRead } from '@/game';
+import {
+  shortName,
+  type CombatantView,
+  type CombatOption,
+  type CombatView,
+  type FightBeat,
+  type ScoutingRead,
+} from '@/game';
 
 import { Chips } from '../../../components/Chips';
 import { Pane } from '../../../layout/Pane';
 import { useWideScreen } from '../../../layout/useWideScreen';
 import { Formation } from './Formation';
-import { shortName } from './shortNames';
 import { fightMeters, Gauges, type SightOf } from './Gauges';
 import { useBeatSounds } from './useBeatSounds';
 import { usePlayback } from './usePlayback';

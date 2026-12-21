@@ -1,5 +1,6 @@
 import {
   gaugeRead,
+  shortName,
   SEEN_IN_FULL,
   type CombatantView,
   type CombatMeter,
@@ -8,7 +9,6 @@ import {
 } from '@/game';
 
 import { HealthBar } from './HealthBar';
-import { shortName } from './shortNames';
 import { StatusWords } from './StatusWords';
 import type { HealthPulse } from './useHealthPulses';
 

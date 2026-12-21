@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 
 import {
   fightField,
+  shortName,
+  type ShortName,
   type ScoutingRead,
   type BackdropId,
   type CombatView,
@@ -11,8 +13,6 @@ import {
 
 import { Backdrop } from '../../../art/Backdrop';
 import type { HoverHandlers } from '../../../layout/useHoverPreview';
-
-import { shortName, type ShortName } from './shortNames';
 
 /**
  * The fight scene (`docs/design/fight-screen-plan.md`): the place the fight happens, by land and

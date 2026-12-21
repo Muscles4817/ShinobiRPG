@@ -243,7 +243,7 @@ describe('CombatScene (smoke test)', () => {
     }
     render(<CombatScene ctx={ctx} state={state} perform={() => undefined} thinking={false} />);
     expect(screen.getAllByText('Slots full. Take a card out first.')).toHaveLength(1);
-    expect(screen.getAllByRole('heading', { name: /^Plan round \d+$/ })).toHaveLength(1);
+    expect(screen.getAllByRole('heading', { name: /^Round \w+$/ })).toHaveLength(1);
   });
 
   it('lets you set a friend’s stance and cards', () => {
