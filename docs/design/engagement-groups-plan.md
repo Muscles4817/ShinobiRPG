@@ -100,8 +100,12 @@ from the pairs standing close, capped per side.
 
 ## Stages
 
-1. **State and coherence.** Groups, the cap, inside-is-close and outside-is-one-distance. Every
-   one-on-one fight plays as before: the goldens and benches show it.
+1. **State and coherence** (done). Groups, the cap, inside-is-close and outside-is-one-distance. Every
+   one-on-one fight plays as before: the goldens and benches show it. Built as `plan/groups.ts`:
+   groups are read from the distances (close pairs of foes), so the distances are their one
+   source of truth and saves need no new field; `regrouped` rebuilds an old save's as each
+   exchange opens. Shadow clones take no place under the cap. The group bench
+   (`src/test/bench/groupBench.test.ts`) holds the 2v2, 3v3 and 4v4 fights.
 2. **Turning your back.** Engagements, busy, the free strike, covering fire.
 3. **Distraction.**
 4. **Spread and walls.** Each technique tagged with a spread, and walls with a size. This is

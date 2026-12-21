@@ -188,16 +188,19 @@ function skirmish(label: string, fight: Skirmish): BenchReport {
 
 describe('rows (step 1.3)', () => {
   const twoBrutes = [foe('brute', 'chunin'), foe('brute', 'chunin')];
+  // Read from the back row: the archer is the player, a plain C teammate stands in front. (Read
+  // from the front, the engagement groups blur it: in one line the archer shares the front
+  // fighter's patch of ground, and the brutes trade blows with both.)
   const covered: Skirmish = {
-    player: plainAtGrade('C'),
-    allies: [foe('archer', 'chunin')],
+    player: { ...foe('archer', 'chunin'), row: 'back' },
+    allies: [{ ...plainAtGrade('C'), name: 'Mate', row: 'front' }],
     foes: twoBrutes,
   };
 
   it('the front row takes the blows meant for the back', () => {
-    const rows = skirmish('C + archer v two brutes, in rows', covered);
-    const line = skirmish('C + archer v two brutes, in one line', inOneLine(covered));
-    expect(rows.avgHealthLeft).toBeLessThan(line.avgHealthLeft);
+    const rows = skirmish('Archer behind a C v two brutes, in rows', covered);
+    const line = skirmish('Archer beside a C v two brutes, in one line', inOneLine(covered));
+    expect(rows.avgHealthLeft).toBeGreaterThan(line.avgHealthLeft);
   });
 
   it('team fights end cleanly', () => {

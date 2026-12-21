@@ -57,36 +57,14 @@ export function facing(
   );
 }
 
-/** One pair put at a new distance. */
-export interface PairMove {
-  readonly a: string;
-  readonly b: string;
-  readonly to: RangeBand;
-}
-
-/** The pairs' distances once these pairs have moved; every other pair keeps its own. */
-export function withMoves(spacing: Spacing, moves: readonly PairMove[]): Distances {
-  const next: Record<string, RangeBand> = { ...spacing.distances };
-  for (const move of moves) next[pairKey(move.a, move.b)] = move.to;
-  return next;
-}
-
 /**
- * Bodies that join the fight beside another (a summons by its caller, shadow clones by their
- * maker) stand from every foe where they stand. Nothing to keep while every pair stands at the
- * fight's distance.
+ * One pair put at a new distance: `mover` goes to `to` from `from`. Who moves matters to the
+ * groups (`groups.ts`, `withMoves`): a stepper, the one thrown or pulled, a body joining.
  */
-export function joinedBeside(
-  spacing: FieldSpacing,
-  joinerIds: readonly string[],
-  beside: PlanFighter,
-): Pick<Spacing, 'distances'> {
-  if (!spacing.distances) return {};
-  const foes = spacing.fighters.filter((f) => f.side !== beside.side);
-  const moves = joinerIds.flatMap((joiner) =>
-    foes.map((foe) => ({ a: joiner, b: foe.id, to: distanceBetween(spacing, beside.id, foe.id) })),
-  );
-  return { distances: withMoves(spacing, moves) };
+export interface PairMove {
+  readonly mover: string;
+  readonly from: string;
+  readonly to: RangeBand;
 }
 
 /** Whether everyone stands where they stood: the fight's distance and every pair's. */

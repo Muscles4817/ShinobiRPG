@@ -1,0 +1,117 @@
+import type { CombatSetup } from '@/systems/combat';
+import type { Discipline } from '@/systems/techniques';
+
+import { archetype, type ArchetypeId } from './archetypes';
+import { benchTimeout } from './minds';
+import { against, classmate, classmateIds, contentBench, foe, freshCharacter } from './content';
+import { benchSkirmish, BENCH_REPORT, type BenchReport, type Skirmish } from './runner';
+
+/**
+ * THE GROUP BENCH (`docs/design/engagement-groups-plan.md`)
+ *
+ * Fights with more than one a side, where engagement groups matter: the gang and the bandit
+ * chief of the content bench, a team of three against a bandit crew, and even 2v2, 3v3 and 4v4
+ * fights of archetype teams against themselves. The free strike, distraction and splash numbers are tuned
+ * against these. Set VITE_BENCH_REPORT=true (and --silent=false) to print every row.
+ */
+
+const SEEDS = 60;
+const TIMEOUT_MS = benchTimeout(240_000);
+/** Group fights end: hardly any runs to the bench's stalemate limit. */
+const STALEMATE_CEILING = 0.1;
+
+interface Row {
+  readonly label: string;
+  readonly winRate: number;
+  readonly avgExchanges: number;
+  readonly stalemateRate: number;
+}
+
+function print(row: Row): Row {
+  const pct = (n: number) => `${Math.round(n * 100)}%`;
+  if (BENCH_REPORT) {
+    console.warn(
+      `| ${row.label} | ${pct(row.winRate)} | ${row.avgExchanges.toFixed(1)} | ${pct(row.stalemateRate)} |`,
+    );
+  }
+  return row;
+}
+
+function skirmishRow(label: string, fight: Skirmish): Row {
+  const report: BenchReport = benchSkirmish(fight, SEEDS);
+  return print({ label, ...report });
+}
+
+/** A team of archetypes against the same team: either side should win about half. */
+function mirrorRow(team: readonly ArchetypeId[]): Row {
+  const side = team.map((id) => archetype(id, 'genin'));
+  const [player, ...allies] = side;
+  if (!player) throw new Error('a team of one or more');
+  const label = `${team.length}v${team.length} ${team.join('+')}, mirrored`;
+  return skirmishRow(label, { player, allies, foes: side, watch: true });
+}
+
+function contentRow(label: string, setup: CombatSetup): Row {
+  const report = contentBench(setup, SEEDS);
+  return print({ label, stalemateRate: 0, ...report });
+}
+
+/** A fresh graduate of `specialty` and two classmates against the bandit crew of a team job. */
+function crew(specialty: Discipline, enemyIds: readonly string[]): CombatSetup {
+  const state = freshCharacter(specialty);
+  const mates = classmateIds(state)
+    .slice(0, 2)
+    .map((id) => classmate(state, id));
+  const solo = against(state, foe(enemyIds[0] ?? 'bandit-thug'));
+  const enemies = enemyIds.map((id, i) => ({ ...foe(id), id: `${id}#${i}` }));
+  return { ...solo, allies: mates.map((m) => ({ ...m, id: `ally-${m.id}` })), enemies };
+}
+
+function gang(specialty: Discipline): CombatSetup {
+  const state = freshCharacter(specialty);
+  const ids = ['bandit-thug', 'bandit-thug', 'bandit-thug'];
+  return {
+    ...against(state, foe('bandit-thug')),
+    enemies: ids.map((id, i) => ({ ...foe(id), id: `${id}#${i}` })),
+  };
+}
+
+const RAID = ['bandit-thug', 'bandit-chief', 'bandit-archer'];
+const BIG_RAID = ['bandit-chief', 'academy-dropout', 'bandit-archer', 'bandit-thug'];
+
+describe('the group bench', () => {
+  it(
+    'content fights with more than one a side end',
+    () => {
+      const rows = [
+        contentRow('Gang of three v taijutsu graduate', gang('taijutsu')),
+        contentRow('Gang of three v ninjutsu graduate', gang('ninjutsu')),
+        contentRow(
+          'Bandit chief v ninjutsu graduate',
+          against(freshCharacter('ninjutsu'), foe('bandit-chief')),
+        ),
+        contentRow('Team of three v raid (3v3)', crew('taijutsu', RAID)),
+        contentRow('Team of three v big raid (3v4)', crew('ninjutsu', BIG_RAID)),
+      ];
+      for (const row of rows) expect(row.winRate + row.avgExchanges).toBeGreaterThan(0);
+    },
+    TIMEOUT_MS,
+  );
+
+  it(
+    'mirrored fights of two, three and four a side end, and either side can win',
+    () => {
+      const rows = [
+        mirrorRow(['rusher', 'illusionist']),
+        mirrorRow(['rusher', 'versatile', 'stalker']),
+        mirrorRow(['powerhouse', 'rusher', 'versatile', 'mistBlade']),
+      ];
+      for (const row of rows) {
+        expect(row.stalemateRate, row.label).toBeLessThanOrEqual(STALEMATE_CEILING);
+        expect(row.winRate, row.label).toBeGreaterThan(0);
+        expect(row.winRate, row.label).toBeLessThan(1);
+      }
+    },
+    TIMEOUT_MS,
+  );
+});

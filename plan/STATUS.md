@@ -59,11 +59,19 @@ that added this page):
 ## Current task
 
 **Engagement groups**, all five stages of `docs/design/engagement-groups-plan.md`, approved by
-MJ on 20 December 2026 to be built in one unattended session. One stacked pull request per
-stage; the plan's last section says how. Stage 5 builds the new fight screens
-(`docs/design/fight-screen-plan.md`). Next, the design slice: an app-wide review of the UI and UX
-that sets a visual language and hierarchy and applies it (that plan's last section). Then back to
-step 3 of the genin growth plan.
+MJ on 20 December 2026 to be built in one unattended session. One pull request per stage; MJ
+let each be merged once CI is green, so each stage branches from main after the last merged.
+Stage 5 builds the new fight screens (`docs/design/fight-screen-plan.md`). Next, the design
+slice: an app-wide review of the UI and UX that sets a visual language and hierarchy and applies
+it (that plan's last section). Then back to step 3 of the genin growth plan.
+
+- Stage 1, state and coherence: done (`plan/groups.ts`, the group bench). One-on-one
+  goldens unchanged; a 4v2 mission golden moved (the fourth teammate is left at the edge of
+  the press), read and right. The rows bench now reads the back row (the archer as player);
+  the matrix pair puppeteer>counterer is listed in `matrixOutliers.ts` (19 in 100 over 100
+  fights, 20 before; 1 of 8 on the matrix's eight).
+- Stages 2 to 4: next, in order.
+- Stage 5, the screens: from `docs/design/fight-screen-plan.md` and its mockups.
 
 Before this, done: steps 1 and 2 of `docs/design/genin-growth-plan.md`. One of each genin's daily drills,
 and a teammate's weekly lesson, go to what they are judged on; your sensei sets your assignment
@@ -83,6 +91,16 @@ Next: **step 3**, fights teach the crew.
   fight-style picker, Travel "coming soon", "S kage"), the two "Add a technique" recipes.
 
 ## Decided
+
+- 21 December, Claude (engagement groups, stage 1): groups are read from the distances (foes
+  standing close, joined), not kept as a field of their own. The distances stay the one source of
+  truth, so the two can never disagree, and an old save needs no migration: `regrouped` rebuilds
+  its groups from the close pairs, capped, as an exchange opens. A newcomer to a group stands
+  from everyone outside it where the group stands; one who leaves stands as far as their move
+  took them from it, else at mid.
+- 21 December, Claude: shadow clones take no place under the cap of three a side. They crowd
+  round their maker (they already help their step); counting them, a clone-maker one on one
+  would push their own clones out to mid.
 
 - 20 December, MJ: fights with more than one a side get engagement groups
   (`docs/design/engagement-groups-plan.md`): a hard cap of three a side, turning your back

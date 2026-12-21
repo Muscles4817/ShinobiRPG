@@ -16,7 +16,8 @@ import { blockedStepLine, chargeLine, momentOf, stepLine } from './voice';
 import { tell } from '../../rules/telling';
 import { toldOn } from './toldPools';
 import type { CombatEvent } from '../../storyContract';
-import { bandOf, distanceBetween, sameSpacing, withMoves } from './distance';
+import { bandOf, distanceBetween, sameSpacing } from './distance';
+import { SHUT_OUT, shutOut, withMoves } from './groups';
 import { movesFor } from './pairMoves';
 import { causeLine } from '../../rules/causes';
 import { stepCause } from './causes';
@@ -49,11 +50,19 @@ function arrive(
   const closing = RANGE_BANDS.indexOf(to) < RANGE_BANDS.indexOf(from(round, { actor, target }));
   const told = { actor, to, closing, ...(target ? { foe: target } : {}) };
   // Only the pairs the step concerns move (`pairMoves.ts`); the ground was asked by the stride.
-  const moves = movesFor(round, actor, target, to).filter((m) => !keptUp.includes(m.b));
-  const stepped: Round = {
-    ...say(round, stepLine(momentOf(round, actor.id), told)),
-    distances: withMoves(round, moves),
-  };
+  // Whoever keeps pace stays as near as they stood, and goes with the stepper out of any group.
+  const pace = keptUp.map((id) => ({
+    mover: id,
+    from: actor.id,
+    to: distanceBetween(round, actor.id, id),
+  }));
+  const moves = movesFor(round, actor, target, to).filter((m) => !keptUp.includes(m.from));
+  const distances = withMoves(round, [...moves, ...pace]);
+  // A full side of a group leaves no room to get in (`groups.ts`).
+  const line = shutOut(moves, { range: round.range, distances })
+    ? tell(SHUT_OUT, { a: actor })
+    : stepLine(momentOf(round, actor.id), told);
+  const stepped: Round = { ...say(round, line), distances };
   return keptUp.reduce((r, id) => {
     const foe = fighterIn(r, id);
     return foe ? say(r, causeLine(tell(KEPT_UP, { a: actor, b: foe }), 'kept-pace', actor.id)) : r;
@@ -67,9 +76,9 @@ const KEPT_UP = '{b} keep{b.s} pace with {a}.';
  * (the same contest as the step): one step never shakes off a whole gang.
  */
 function keepingPace(round: Round, { actor, target, rng }: Turn, to: RangeBand): string[] {
-  const near = movesFor(round, actor, target, to).filter((m) => m.b !== target?.id);
+  const near = movesFor(round, actor, target, to).filter((m) => m.from !== target?.id);
   return near
-    .map((m) => fighterIn(round, m.b))
+    .map((m) => fighterIn(round, m.from))
     .filter(
       (f): f is PlanFighter => f !== undefined && !rng.chance(stepChance(round, actor, f, 'back')),
     )
