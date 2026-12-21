@@ -60,6 +60,12 @@ the centre and the foes standing as far from the maker as they do; a `vast` one 
 of a splash slips it more easily (`SPLASH_SLIPS`, a scale of the avoid roll). In close quarters
 any spread but a single one also catches the maker's whole side, softened.
 
+A **wall** is a substitution raised as a barrier (`TechniqueDef.wall`, `small` or `big`). Kept
+ready, it swaps its maker out of a hit as any substitution does, and it also shelters the maker's
+side of their group from an attack from outside the group, never from a foe in it (`plan/walls.ts`,
+asked after the target's own substitution): a small wall one teammate a round, a big wall all of
+them. It meets the attack's element as the maker's own wall would, and its maker pays for it.
+
 ## Holding off, entries and screens
 
 At mid and far a plan may **hold off** with kunai, a volley of shuriken or a wounding technique

@@ -5,7 +5,7 @@ import type { CostTemplate } from './costs';
 import type { MoveDistance, TechniqueEffect } from './effects';
 import type { LadderStep } from './ladders';
 import type { TechniqueLevel } from './levels';
-import type { Spread, WrittenTags } from './tags';
+import type { Spread, WallSize, WrittenTags } from './tags';
 import {
   controlStudyFactor,
   gradeIndex,
@@ -95,6 +95,8 @@ export interface TechniqueDef {
   readonly tags?: WrittenTags;
   /** Whom it reaches (`tags.ts`); content declares it on every technique. */
   readonly spread?: Spread;
+  /** A substitution raised as a barrier, and how many of its side it shelters (`tags.ts`). */
+  readonly wall?: WallSize;
   /** Sizes it can be cast at, each a card of its own in a fight (`levels.ts`). */
   readonly levels?: readonly TechniqueLevel[];
   /**

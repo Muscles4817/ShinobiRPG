@@ -32,6 +32,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'fire',
     spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 11 }],
     chakraCost: 10,
     rank: 'C',

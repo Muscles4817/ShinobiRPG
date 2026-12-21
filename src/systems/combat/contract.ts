@@ -68,6 +68,7 @@ export type CombatTechnique = Pick<
   | 'guarded'
   | 'tags'
   | 'spread'
+  | 'wall'
   | 'levels'
   | 'then'
   | 'clan'

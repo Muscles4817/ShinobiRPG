@@ -194,6 +194,7 @@ export const WIKI_NINJUTSU5: readonly TechniqueDef[] = [
       'Sand surges up between its master and the blow, catching it in a heavy wall that crumbles back to the ground.',
     discipline: 'ninjutsu',
     spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 16 }],
     chakraCost: 0,
     dustCost: 15,

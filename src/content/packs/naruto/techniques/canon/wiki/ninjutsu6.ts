@@ -238,6 +238,7 @@ export const WIKI_NINJUTSU6: readonly TechniqueDef[] = [
       'Dense sand packs itself into a squat Shukaku before its maker, and the blow breaks on its belly.',
     discipline: 'ninjutsu',
     spread: 'single',
+    wall: 'big',
     effects: [{ verb: 'substitute', power: 18 }],
     chakraCost: 0,
     dustCost: 30,

@@ -51,6 +51,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     element: 'earth',
     needs: { nature: 'earth' },
     spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 14 }],
     chakraCost: 0,
     rank: 'B',

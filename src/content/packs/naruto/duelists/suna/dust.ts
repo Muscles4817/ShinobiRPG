@@ -65,6 +65,7 @@ export const SUNA_DUST_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Sand surges up out of the ground into a wall between him and the blow.',
     discipline: 'ninjutsu',
     spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 14 }],
     chakraCost: 10,
     dustDraw: 60,

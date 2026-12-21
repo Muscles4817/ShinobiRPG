@@ -36,6 +36,7 @@ export const WIND_ARTS: readonly TechniqueDef[] = [
     element: 'wind',
     school: SCHOOL,
     spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 12 }],
     chakraCost: 10,
     rank: 'B',

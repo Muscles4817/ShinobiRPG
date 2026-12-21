@@ -34,6 +34,7 @@ export const FOURTH_ARTS: readonly TechniqueDef[] = [
     discipline: 'fuuinjutsu',
     clan: 'uzumaki',
     spread: 'single',
+    wall: 'big',
     effects: [{ verb: 'substitute', power: 18 }],
     chakraCost: 18,
     rank: 'S',

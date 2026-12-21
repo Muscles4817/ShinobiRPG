@@ -48,6 +48,7 @@ export const SAKON_ARTS: readonly TechniqueDef[] = [
     description: 'A great demon-faced gate rises out of the ground between him and the blow.',
     discipline: 'ninjutsu',
     spread: 'single',
+    wall: 'big',
     effects: [{ verb: 'substitute', power: 16 }],
     chakraCost: 16,
     rank: 'B',
