@@ -3,6 +3,7 @@ import { statTier } from '@/systems/stats';
 import type { CardId, PlanState } from '../../state';
 import type { Objective } from '../shape';
 import { candidatesFor, type Candidate } from './candidates';
+import { asKnownTo } from './fair';
 import type { Fact } from './facts';
 import { forwardFrom, silent } from './forward';
 import { HORIZON, TIERS } from './ladder';
@@ -14,7 +15,8 @@ import { worthOf } from './value';
  * is played out in the real engine (`forward.ts`) over a few seeds of the mind's own, two
  * exchanges deep with its default plan playing on, and valued by its objective (`value.ts`). How
  * much it considers, and how true its read of the others is, comes from its tier (`ladder.ts`);
- * how many exchanges it may simulate comes from the round's budget. No combination is written
+ * how many exchanges it may simulate comes from the round's budget. It sees the others only as it
+ * could know them (`fair.ts`): never an opponent's real plan, nor a card it hasn't seen. No combination is written
  * anywhere: what it plays is what scored best.
  */
 
@@ -117,7 +119,8 @@ export function planFor(request: PlanRequest): Planned | undefined {
   const real = request.state.fighters.find((f) => f.id === request.selfId);
   if (!real) return undefined;
   const tier = TIERS[statTier(real.attributes.intellect).grade];
-  const view = silent(believed(request.state, request.selfId, tier.blur));
+  const known = asKnownTo(request.state, request.selfId);
+  const view = silent(believed(known, request.selfId, tier.blur));
   const self = view.fighters.find((f) => f.id === request.selfId);
   if (!self) return undefined;
   const { candidates, all, usual } = candidatesFor(view, self, { tier, keep: request.keep });
