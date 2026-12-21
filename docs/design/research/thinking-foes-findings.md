@@ -185,3 +185,8 @@ overall rate and rows that move by far more than that are read.
   fighter would do anyway is still one of the moves tried. The rows that moved most with no margin
   against 1.5: the assassin 36% to 55%, the summoner 27% to 55%, the stalker 68% to 77% up; the
   sensor 64% to 45%, the gates 77% to 55% down.
+
+- **After the review's fixes** (the look keeps a foe's announced card and what its effects in play
+  run on, a tie goes to what the fighter would do anyway, and the glance's plays count as paid, so
+  a small budget scores the plans it affords): 49.8%, margin +0.040, 1784 ms a fight. The sensor
+  stays down (45%, 64% by instinct); not yet looked into.
