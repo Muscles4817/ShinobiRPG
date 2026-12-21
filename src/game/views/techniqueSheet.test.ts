@@ -75,6 +75,13 @@ describe('the technique sheet', () => {
     expect(reach('vast')).toBe('Hits every foe');
   });
 
+  it('says whom a wall shelters besides you', () => {
+    const wall = ctx.content.techniques.require('clay-wall');
+    expect(techniqueSheet(state, ctx, wall).effects.at(-1)?.text).toMatch(
+      /^Also shelters one mate/,
+    );
+  });
+
   it('says what a hit takes from an equal, in words', () => {
     expect(sheet('palm-strike').inYourHands).toMatch(/of an equal’s health$/);
     expect(sheet('paper-veil').inYourHands).toBeNull();

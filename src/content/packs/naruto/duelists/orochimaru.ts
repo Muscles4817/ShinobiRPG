@@ -95,6 +95,7 @@ export const OROCHIMARU_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'water',
     spread: 'single',
+    wall: 'big',
     effects: [{ verb: 'substitute', power: 14 }],
     chakraCost: 16,
     rank: 'A',

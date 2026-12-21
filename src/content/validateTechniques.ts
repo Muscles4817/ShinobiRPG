@@ -5,7 +5,9 @@ import {
   ELEMENTS,
   NEEDED_WEAPONS,
   SPREADS,
+  WALL_SIZES,
   atEachLevel,
+  type EffectOf,
   type TechniqueDef,
 } from '@/systems/techniques';
 
@@ -21,6 +23,7 @@ export function validateTechniques(pack: ContentPack): string[] {
     ...pack.techniques.flatMap(rankProblems),
     ...pack.techniques.flatMap(shapeProblems),
     ...pack.techniques.flatMap(atEachLevel).flatMap(spreadProblems),
+    ...pack.techniques.flatMap(wallProblems),
     ...starterProblems(pack),
     ...beginnerProblems(pack),
     ...renameProblems(pack),
@@ -73,6 +76,16 @@ function spreadProblems(t: TechniqueDef): string[] {
     return [`technique "${t.id}" is vast only in its area or spread`];
   }
   return area && spread === 'single' ? [`technique "${t.id}" covers an area but reaches one`] : [];
+}
+
+const wallSizes: readonly string[] = WALL_SIZES;
+
+/** A wall is a substitution that stands as a barrier: never a spin, never anything else. */
+function wallProblems(t: TechniqueDef): string[] {
+  if (t.wall === undefined) return [];
+  if (!wallSizes.includes(t.wall)) return [`technique "${t.id}" has unknown wall "${t.wall}"`];
+  const swap = t.effects.find((e): e is EffectOf<'substitute'> => e.verb === 'substitute');
+  return swap && swap.spins !== true ? [] : [`technique "${t.id}" is a wall but no substitution`];
 }
 
 function rankProblems(t: TechniqueDef): string[] {

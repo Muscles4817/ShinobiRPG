@@ -64,6 +64,14 @@ export type Shape = (typeof SHAPES)[number];
 export const SPREADS = ['single', 'splash', 'area', 'vast'] as const;
 export type Spread = (typeof SPREADS)[number];
 
+/**
+ * How far a wall (a substitution raised as a barrier) shelters its maker's side of their group
+ * against attacks from outside it (`docs/design/engagement-groups-plan.md`, "Walls"): `small` one
+ * teammate besides its maker, `big` all of them. A substitution that is no wall declares none.
+ */
+export const WALL_SIZES = ['small', 'big'] as const;
+export type WallSize = (typeof WALL_SIZES)[number];
+
 /** What a target must be, as things stand at that moment, for the technique to work at all. */
 export const TARGET_NEEDS = [
   /** Light enough for the user to lift, by the user's strength against the target's size. */

@@ -135,7 +135,15 @@ from the pairs standing close, capped per side.
    the centre and the foes standing as far from the maker as they do, so one on one nothing
    changes. Its edge slips a splash `SPLASH_SLIPS` (1.5) times as easily; no bench fighter picks
    a splash by its own choice, so 1.5 is set by design (the sweeper row moves not at all from 1
-   to 2.5). Close quarters still catch the maker's whole side, as before. **Walls**: next.
+   to 2.5). Close quarters still catch the maker's whole side, as before. **Walls** (done): 32
+   substitutions that raise a barrier declare `wall` (`small` or `big`, judged from each one's
+   description; checked to be a substitution and never a spin), read in `plan/walls.ts`. Decided
+   while building: the maker's own wall still swaps them out of any hit, as before, so one on one
+   nothing changes; it shelters a teammate only from outside the group, which already leaves out
+   every foe engaged with them; it is asked after the target's own substitution, the first mate
+   in the group with a wall ready shelters them, pays for it and is spent as their own wall would
+   be; a small wall's one teammate is the first it shelters that round. The benches barely see
+   it: no bench mind keeps a wall up for a mate's sake (3 to 9 shelters in 60 fights).
 5. **The screens.** Build the new fight screens in `fight-screen-plan.md`, whose scene draws
    groups like this: a group is one locked cluster, its fighters' tags overlapping inside a dotted
    red ring, with a "Locked" stamp above it. Fighters outside any group stand apart. Under each

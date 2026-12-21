@@ -202,6 +202,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'water',
     spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 12 }],
     chakraCost: 12,
     rank: 'B',

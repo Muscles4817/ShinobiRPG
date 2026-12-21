@@ -49,6 +49,7 @@ export const LANTERN_FUUINJUTSU: readonly TechniqueDef[] = [
       'Zigzag paper streamers snap out on a rope between you and the blow, and take it in your place.',
     discipline: 'fuuinjutsu',
     spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 8 }],
     chakraCost: 0,
     rank: 'D',

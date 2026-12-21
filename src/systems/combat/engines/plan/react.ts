@@ -19,6 +19,7 @@ import { readyDefences } from './readiness';
 import { defenceKind, noteDefence, noteFared } from './reads';
 import { throughClones } from './decoys';
 import { substituted, type Swap } from './footwork';
+import { walledOff } from './walls';
 import { riposteFirst } from './lingering';
 import { leapClear } from './leap';
 import { weightOf } from './weight';
@@ -247,9 +248,13 @@ function swapOf({ attacker, target, blow }: Hit): Swap {
   };
 }
 
-/** A ready substitution's answer: escaped, or the round the hit lands in (a wall may break). */
+/**
+ * A ready substitution's answer, else a teammate's wall's (`walls.ts`): escaped, or the round the
+ * hit lands in (a wall may break).
+ */
 function throughSwap(round: Round, ready: readonly Card[], hit: Hit) {
-  return substituted(round, ready, swapOf(hit)) ?? { round, escaped: false };
+  const swap = swapOf(hit);
+  return substituted(round, ready, swap) ?? walledOff(round, swap) ?? { round, escaped: false };
 }
 
 /** A plain blow (a technique's are met as it is used, `jutsu.ts`) meeting a waiting counter. */

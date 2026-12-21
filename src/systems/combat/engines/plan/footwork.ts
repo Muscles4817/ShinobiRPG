@@ -33,9 +33,9 @@ import { noteFared } from './reads';
  * is never spent: only its owner's chakra, and illusions, get past it.
  */
 
-/** Between rounds, every substitution is ready again. */
+/** Between rounds, every substitution is ready again, and every wall shelters afresh. */
 export function substitutionsReady(fighters: readonly PlanFighter[]): PlanFighter[] {
-  return fighters.map(({ substituteSpent: _spent, ...f }) => f);
+  return fighters.map(({ substituteSpent: _spent, sheltering: _sheltered, ...f }) => f);
 }
 
 type JutsuCard = Extract<Card, { kind: 'jutsu' }>;

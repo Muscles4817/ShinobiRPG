@@ -18,6 +18,7 @@ import {
   type AreaSize,
   type FieldId,
   type Spread,
+  type WallSize,
   type Accuracy,
   type TechniqueDef,
   type TechniqueEffect,
@@ -137,6 +138,12 @@ const SPREAD_WORDS: Readonly<Record<Spread, string | null>> = {
   splash: 'Splashes onto everyone in the press around its target, who slip it more easily',
   area: 'Lands on everyone in the press around its target, your own side too',
   vast: 'Hits every foe',
+};
+
+/** Whom a wall shelters besides you (`walls.ts`), after its own line says it takes the blow. */
+const WALL_WORDS: Readonly<Record<WallSize, string>> = {
+  small: 'Also shelters one mate beside you in the press from attacks from outside it',
+  big: 'Also shelters every mate beside you in the press from attacks from outside it',
 };
 
 const FIELD_WORDS: Readonly<Record<FieldId, string>> = {
@@ -300,6 +307,7 @@ export function sheetFor({ ctx, def, you, unstable }: SheetReading): TechniqueSh
     effects: [
       ...spreadLines(def),
       ...def.effects.map(effectLine),
+      ...(def.wall ? [{ text: WALL_WORDS[def.wall], chip: null }] : []),
       ...(def.lethal
         ? [{ text: 'Kills in one strike a foe who can’t see it coming or can’t move', chip: null }]
         : []),

@@ -155,6 +155,7 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     clan: 'aburame',
     spread: 'single',
+    wall: 'big',
     effects: [{ verb: 'substitute', power: 12 }],
     chakraCost: 10,
     swarmCost: 25,

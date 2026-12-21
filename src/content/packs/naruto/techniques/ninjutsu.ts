@@ -138,6 +138,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'earth',
     spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 13 }],
     chakraCost: 13,
     rank: 'B',

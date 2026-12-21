@@ -76,6 +76,7 @@ export {
   SPREADS,
   TARGET_NEEDS,
   TELLS,
+  WALL_SIZES,
   type Answer,
   type Catches,
   type Delivery,
@@ -86,6 +87,7 @@ export {
   type TargetNeed,
   type TechniqueTags,
   type Tell,
+  type WallSize,
   type WrittenTags,
 } from './tags';
 export { DELIVERIES_OFFERED, offersDelivery } from './deliveryArts';

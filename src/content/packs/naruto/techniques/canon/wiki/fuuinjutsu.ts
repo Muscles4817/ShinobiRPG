@@ -64,6 +64,7 @@ export const WIKI_FUUINJUTSU: readonly TechniqueDef[] = [
       'A barrier of formula flares up, and whatever strikes it vanishes, sent somewhere far away.',
     discipline: 'fuuinjutsu',
     spread: 'single',
+    wall: 'big',
     effects: [{ verb: 'substitute', power: 18 }],
     chakraCost: 0,
     rank: 'S',

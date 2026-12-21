@@ -107,6 +107,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
       'Segmented arms open and a thin pale-blue sheet of chakra spreads between them to stop the blow.',
     discipline: 'ninjutsu',
     spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 14 }],
     chakraCost: 0,
     rank: 'B',

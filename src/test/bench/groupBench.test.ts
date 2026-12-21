@@ -79,6 +79,12 @@ function sweeper(): FighterSpec {
   return { ...brawler, techniques: techniques(['ash-whirlwind', 'ash-sweep', 'gutter-sweep']) };
 }
 
+/** A brawler who can keep a wall up for the mates beside them in the press (`terrace-wall`, small). */
+function waller(): FighterSpec {
+  const brawler = castMember('powerhouse', 'chunin');
+  return { ...brawler, techniques: [...brawler.techniques, ...techniques(['terrace-wall'])] };
+}
+
 /** A team of archetypes against the same team: either side should win about half. */
 function mirrorRow(team: readonly ArchetypeId[]): Row {
   return teamsRow(team, team, `${team.length}v${team.length} ${team.join('+')}, mirrored`);
@@ -177,6 +183,23 @@ describe('the group bench', () => {
         expect(row.stalemateRate, row.label).toBeLessThanOrEqual(STALEMATE_CEILING);
         expect(row.winRate, row.label).toBeLessThan(1);
       }
+    },
+    TIMEOUT_MS,
+  );
+
+  it(
+    'a team with a wall up against foes shooting in from outside the press ends, and either side can win',
+    () => {
+      // Walls (stage 4): a teammate's wall takes what comes in from outside the group.
+      const shooters = chunin(['areaCaster', 'versatile', 'powerhouse']);
+      const row = fightersRow(
+        [waller(), ...chunin(['versatile', 'rusher'])],
+        shooters,
+        'Wall team v shooters',
+      );
+      expect(row.stalemateRate, row.label).toBeLessThanOrEqual(STALEMATE_CEILING);
+      expect(row.winRate, row.label).toBeGreaterThan(0);
+      expect(row.winRate, row.label).toBeLessThan(1);
     },
     TIMEOUT_MS,
   );

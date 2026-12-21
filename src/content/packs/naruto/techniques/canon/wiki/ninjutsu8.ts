@@ -112,6 +112,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     element: 'wind',
     needs: { nature: 'wind' },
     spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 14 }],
     chakraCost: 0,
     rank: 'B',

@@ -183,6 +183,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
       'Kekkai. A pane of sealing script stands up between you and the attack, and whatever comes through it comes through to nothing.',
     discipline: 'fuuinjutsu',
     spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 15 }],
     chakraCost: 18,
     rank: 'B',
