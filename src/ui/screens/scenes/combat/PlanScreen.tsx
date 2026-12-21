@@ -18,6 +18,7 @@ import { Chips } from '../../../components/Chips';
 import { JutsuDetail } from '../../../components/JutsuDetail';
 import { Pane } from '../../../layout/Pane';
 import { useHoverPreview } from '../../../layout/useHoverPreview';
+import { KeyCap } from '../../../layout/KeyHint';
 import { useKeys } from '../../../layout/useKeys';
 import { useWideScreen } from '../../../layout/useWideScreen';
 
@@ -141,7 +142,7 @@ function TeamPanel({ view, onPick }: { readonly view: CombatView; readonly onPic
   );
 }
 
-/** Begin the round, or try to flee: under the table on a phone, under the field on desktop. */
+/** Begin the round, or try to flee: under the table on a phone, under your plan on desktop. */
 function BeginBar({ view, onPick }: { readonly view: CombatView; readonly onPick: Pick }) {
   const begin = view.options.find((o) => o.kind === 'continue');
   const flee = view.options.find((o) => o.kind === 'escape');
@@ -170,7 +171,7 @@ function BeginBar({ view, onPick }: { readonly view: CombatView; readonly onPick
             onPick(begin);
           }}
         >
-          {begin.label}
+          {begin.label} <KeyCap name="Enter" />
         </button>
       )}
     </nav>
@@ -252,7 +253,6 @@ export function PlanScreen(props: PlanScreenProps) {
   const fighterRead = <FighterRead fighter={shown} read={shown ? reads[shown.id] : undefined} />;
   const cards = (
     <section className="your-cards" aria-label="Your cards">
-      <WhoPlans options={view.options} onPick={pickCard} />
       {byOrders ? (
         <details className="plan-folded">
           <summary className="plan-heading">What the mind will play</summary>
@@ -266,6 +266,7 @@ export function PlanScreen(props: PlanScreenProps) {
         </>
       )}
       <IfHit view={view} />
+      <WhoPlans options={view.options} onPick={pickCard} />
     </section>
   );
   const head = <PlanHead view={view} place={place} />;
@@ -275,28 +276,19 @@ export function PlanScreen(props: PlanScreenProps) {
         {head}
         <fieldset className="plan-table" disabled={waiting}>
           <main className="page plan-screen">
-            <Pane name="cards">
-              <PlanPreviewContext.Provider value={previewFor}>
-                {cards}
-                <TeamPanel view={view} onPick={pickCard} />
-              </PlanPreviewContext.Provider>
-            </Pane>
             <Pane name="field">
               {formation}
               {reserves}
               <HowItWent view={view} />
-              <BeginBar view={view} onPick={onPick} />
-              <p className="key-note">Enter begins.</p>
             </Pane>
-            <Pane name="read">
-              {technique ? (
-                <JutsuDetail card={technique} />
-              ) : (
-                <>
-                  {fighterRead}
-                  <FoeMoves foes={foes} names={fightNames(view)} />
-                </>
-              )}
+            <Pane name="plan">
+              {technique ? <JutsuDetail card={technique} /> : fighterRead}
+              <PlanPreviewContext.Provider value={previewFor}>
+                {cards}
+                <TeamPanel view={view} onPick={pickCard} />
+              </PlanPreviewContext.Provider>
+              <FoeMoves foes={foes} names={fightNames(view)} />
+              <BeginBar view={view} onPick={onPick} />
             </Pane>
           </main>
         </fieldset>

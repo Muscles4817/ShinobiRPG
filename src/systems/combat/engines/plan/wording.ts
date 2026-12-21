@@ -4,6 +4,7 @@ import type { TechniqueEffect, Verb } from '@/systems/techniques';
 
 import type { CombatItem, CombatItemEffect, CombatTechnique } from '../../contract';
 import { effortOf } from './effort';
+import type { Effort } from '../../rules/breath';
 import { styleMoves } from './repertoire';
 import { shapeOf, type CombatGear } from '../../gearContract';
 import { COMMIT_BREATH } from '../../rules/commitment';
@@ -145,25 +146,45 @@ export function cardLabel(card: Card, fighter: Armed): string {
 }
 
 /** Dodge clear, as its card says. */
-const DODGE_CLEAR_DETAIL = `Always ready, may slip a hit and spring back a distance, ${LEAP_BREATH} breath`;
+const DODGE_CLEAR_DETAIL = 'Always ready, may slip a hit and spring back a distance';
 
 /** What each defence does, as its card says. */
 const DEFENCE_DETAIL: Readonly<Record<DefenceCard['kind'], string>> = {
   guard: 'Always ready, takes the edge off every hit',
   dodge: 'Always ready, may slip any hit and stay in reach',
   counter: COUNTER_DETAIL.blow,
-  evade: `Spend the turn keeping clear of everything, ${COMMIT_BREATH.evade} breath`,
-  brace: `Spend the turn standing firm against blows and holds, ${COMMIT_BREATH.brace} breath`,
+  evade: 'Spend the turn keeping clear of everything',
+  brace: 'Spend the turn standing firm against blows and holds',
 };
 
 function defenceDetail(card: DefenceCard): string {
-  if (card.kind === 'counter') {
-    const breath = COMMIT_BREATH[COUNTER_IDS[card.waits]];
-    return `${COUNTER_DETAIL[card.waits]}; read wrong, you are open. ${breath} breath`;
-  }
+  if (card.kind === 'counter') return `${COUNTER_DETAIL[card.waits]}; read wrong, you are open`;
   return card.kind === 'dodge' && card.clear ? DODGE_CLEAR_DETAIL : DEFENCE_DETAIL[card.kind];
 }
 
+/** The breath a defence commits, if it costs any: a leap clear, a turn spent evading or braced. */
+function defenceBreath(card: DefenceCard): number | null {
+  if (card.kind === 'counter') return COMMIT_BREATH[COUNTER_IDS[card.waits]];
+  if (card.kind === 'evade' || card.kind === 'brace') return COMMIT_BREATH[card.kind];
+  return card.kind === 'dodge' && card.clear ? LEAP_BREATH : null;
+}
+
+/** What a card costs from a pool, shown apart from its words (`CombatOption.effort`); none if free. */
+export function cardEffort(card: Card, fighter: PlanFighter): Effort | null {
+  if (isDefenceCard(card)) {
+    const breath = defenceBreath(card);
+    return breath === null ? null : { pool: 'breath', amount: breath };
+  }
+  if (card.kind === 'dispel') return { pool: 'chakra', amount: DISPEL_CHAKRA };
+  return card.kind === 'jutsu' ? effortOf(fighter, card.technique) : null;
+}
+
+/** A technique's limits, after its words: once per fight, unstable. */
+function extraWords(technique: CombatTechnique): string {
+  return `${technique.oncePerFight ? ', once per fight' : ''}${technique.unstable ? ', unstable' : ''}`;
+}
+
+/** A card in words; its cost is `cardEffort`, shown apart. */
 export function cardDetail(card: Card, fighter: PlanFighter): string {
   if (isDefenceCard(card)) return defenceDetail(card);
   switch (card.kind) {
@@ -178,18 +199,12 @@ export function cardDetail(card: Card, fighter: PlanFighter): string {
     case 'gather':
       return 'Spend the turn drawing chakra and breath back, open until your next turn';
     case 'dispel':
-      return `Break illusions, ${DISPEL_CHAKRA} chakra`;
+      return 'Break illusions';
     case 'jutsu':
-      return `${techniqueWords(card.technique)}, ${effortWords(fighter, card.technique)}${card.technique.oncePerFight ? ', once per fight' : ''}${card.technique.unstable ? ', unstable' : ''}`;
+      return `${techniqueWords(card.technique)}${extraWords(card.technique)}`;
     case 'item':
       return toolDetail(card.item);
   }
-}
-
-/** What a technique costs, in words: so much chakra, or so much breath for a body move. */
-function effortWords(fighter: PlanFighter, technique: CombatTechnique): string {
-  const { pool, amount } = effortOf(fighter, technique);
-  return `${amount} ${pool}`;
 }
 
 /** A strike that plays from your style says which moves: the one that suits the moment. */

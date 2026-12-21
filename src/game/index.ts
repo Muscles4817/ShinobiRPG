@@ -245,6 +245,7 @@ export type {
   CombatView,
   CombatPreviewExchange,
   CombatOption,
+  Effort,
   CombatantView,
   CombatMeter,
   RangeBand,

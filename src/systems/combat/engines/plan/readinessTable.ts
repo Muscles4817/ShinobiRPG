@@ -3,7 +3,7 @@ import { RANGE_BANDS, RANGE_LABEL } from '../../rules/range';
 import { cardId } from './cards';
 import { defaultReactions, reactionAt, reactionChoices } from './readiness';
 import type { PlanFighter, PlanState } from './state';
-import { cardDetail, cardLabel } from './wording';
+import { cardDetail, cardEffort, cardLabel } from './wording';
 import { keepTryingOptions, withKeepTrying } from './keepTryingTable';
 import { holdOffAt, holdOffChoices, NO_HOLD_OFF } from './zoning';
 
@@ -40,15 +40,19 @@ const KEEP_DETAIL: Readonly<Record<RangeBand | typeof ANYWHERE, string>> = {
 
 function reactionOptions(fighter: PlanFighter, band: RangeBand): CombatOption[] {
   const current = reactionAt(fighter, band);
-  return reactionChoices(fighter, band).map((card) => ({
-    id: `${READY_PREFIX}${band}:${cardId(card)}`,
-    label: cardLabel(card, fighter),
-    detail: cardDetail(card, fighter),
-    kind: 'plan',
-    group: RANGE_LABEL[band],
-    setting: REACTION_SETTING,
-    selected: current !== null && cardId(current) === cardId(card),
-  }));
+  return reactionChoices(fighter, band).map((card) => {
+    const effort = cardEffort(card, fighter);
+    return {
+      id: `${READY_PREFIX}${band}:${cardId(card)}`,
+      label: cardLabel(card, fighter),
+      detail: cardDetail(card, fighter),
+      ...(effort ? { effort } : {}),
+      kind: 'plan',
+      group: RANGE_LABEL[band],
+      setting: REACTION_SETTING,
+      selected: current !== null && cardId(current) === cardId(card),
+    };
+  });
 }
 
 function keepOptions(fighter: PlanFighter, band: RangeBand): CombatOption[] {
