@@ -123,20 +123,24 @@ export function planFor(request: PlanRequest): Planned | undefined {
   const view = silent(believed(known, request.selfId, tier.blur));
   const self = view.fighters.find((f) => f.id === request.selfId);
   if (!self) return undefined;
-  const { candidates, all, usual } = candidatesFor(view, self, { tier, keep: request.keep });
-  if (candidates.length === 0) return undefined;
-  // As many candidates as one seed each affords, then as many seeds as the budget allows.
-  const affordable = candidates.slice(0, Math.max(1, Math.floor(request.budget / HORIZON)));
-  const rollouts = Math.max(
-    1,
-    Math.min(tier.rollouts, Math.floor(request.budget / (affordable.length * HORIZON))),
-  );
   const forward = forwardFrom(view, request.selfId, request.seedBase);
   const objective: Objective | undefined = real.objective?.id;
+  const mind = { selfId: request.selfId, objective };
+  const rank = (first: readonly CardId[]) =>
+    glanced(first, request.budget, (id) => worthOf(view, forward.leaf([id], 1, 0), mind));
+  const { candidates, all, usual } = candidatesFor(view, self, { tier, keep: request.keep, rank });
+  if (candidates.length === 0) return undefined;
+  // As many candidates as one seed each affords, then as many seeds as the budget allows.
+  const room = Math.max(HORIZON, request.budget - forward.played());
+  const affordable = candidates.slice(0, Math.max(1, Math.floor(room / HORIZON)));
+  const rollouts = Math.max(
+    1,
+    Math.min(tier.rollouts, Math.floor(room / (affordable.length * HORIZON))),
+  );
   const score = (c: Candidate): Scored => {
     const values = Array.from({ length: rollouts }, (_, seed) => {
       const end = forward.leaf(c.sequence, Math.max(HORIZON, c.sequence.length), seed);
-      return worthOf(view, end, { selfId: request.selfId, objective });
+      return worthOf(view, end, mind);
     });
     return { ...c, values, value: values.reduce((s, v) => s + v, 0) / rollouts };
   };
@@ -155,6 +159,22 @@ export function planFor(request: PlanRequest): Planned | undefined {
     tried: ranked.length,
   };
   return { ...best, simulated: forward.played(), weighed };
+}
+
+/**
+ * The shortlist's one estimate: every card the fighter could play now, played one exchange ahead
+ * on one seed and scored as the look scores (the full look reuses that exchange). Half the budget
+ * at most goes on it; cards past that keep their order, after those glanced at.
+ */
+export function glanced(
+  first: readonly CardId[],
+  budget: number,
+  glance: (id: CardId) => number,
+): CardId[] {
+  const room = Math.max(1, Math.floor(budget / 2));
+  const looked = first.slice(0, room).map((id) => ({ id, value: glance(id) }));
+  looked.sort((a, b) => b.value - a.value);
+  return [...looked.map((l) => l.id), ...first.slice(room)];
 }
 
 /** The best first card tried with every follow-up, while the budget lasts. */

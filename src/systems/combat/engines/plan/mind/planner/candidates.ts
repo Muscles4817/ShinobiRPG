@@ -1,15 +1,11 @@
 import type { Discipline } from '@/systems/techniques';
 
-import { alive } from '../../../../rules/body';
 import { RANGE_BANDS } from '../../../../rules/range';
 import { cardId, findCard, isReaction, kitCards, type Card } from '../../cards';
-import { bandOf } from '../../distance';
 import { asRound } from '../../intent';
 import { plannedPlay } from '../../priority';
-import { opponentsOf } from '../../senses';
 import { fromSlot } from '../../slots';
 import type { CardId, PlanFighter, PlanState } from '../../state';
-import { cardWorth } from '../../worth';
 import { competenceOf, tierFor } from '../competence';
 import { enabledBy, holdsNow, makes, type Fact } from './facts';
 import { TIERS, type Tier } from './ladder';
@@ -17,9 +13,11 @@ import { proposalsFor } from './proposals';
 
 /**
  * What the planner scores (`search.ts`): what the fighter's objective proposes (`proposals.ts`),
- * then single first cards by a prior that costs no exchange (what the fighter would play now
- * first, then attacks by what they are worth against the nearest foe), and pairs where the first card makes true what the second needs (`facts.ts`), proposed as
- * deep as the mind sees: tactical intelligence, lifted by expertise for a pair inside one art.
+ * then single first cards in the order the search's glance puts them (`rank`: every card it could
+ * play, one exchange ahead in the real engine, so a step, a Gather or an Evade is weighed as an
+ * attack is), as many as its tier looks at, and pairs where the first card makes true what the
+ * second needs (`facts.ts`), proposed as deep as the mind sees: tactical intelligence, lifted by
+ * expertise for a pair inside one art.
  */
 
 export interface Candidate {
@@ -50,21 +48,6 @@ function pairsFor(self: PlanFighter, cards: readonly Card[], tier: Tier): boolea
   const arts = cards.map(artOf).filter((a): a is Discipline => a !== null);
   if (arts.length < cards.length) return false;
   return TIERS[tierFor(competenceOf(self), arts)].chain >= 1;
-}
-
-/** First cards in prior order: what they'd play now, then attacks by worth, then the rest. */
-function priorOrder(state: PlanState, self: PlanFighter, first: readonly CardId[]): CardId[] {
-  const now = cardId(plannedPlay(self, asRound(state)).card);
-  const foe = opponentsOf(state.fighters, self).find(alive);
-  const where = { band: bandOf(state, self), fighters: state.fighters };
-  const worth = (id: CardId) => {
-    const card = findCard(self, id);
-    return id === now ? Infinity : card && foe ? (cardWorth(self, foe, card, where) ?? -1) : -1;
-  };
-  return first
-    .map((id, i) => ({ id, i, w: worth(id) }))
-    .sort((a, b) => (b.w !== a.w ? b.w - a.w : a.i - b.i))
-    .map((s) => s.id);
 }
 
 function pairs(
@@ -99,7 +82,16 @@ function withSingle(singles: Candidate[], id: CardId): void {
 export function candidatesFor(
   state: PlanState,
   self: PlanFighter,
-  { tier, keep }: { readonly tier: Tier; readonly keep?: CardId | undefined },
+  {
+    tier,
+    keep,
+    rank,
+  }: {
+    readonly tier: Tier;
+    readonly keep?: CardId | undefined;
+    /** The first cards best first, by the search's glance. */
+    readonly rank: (first: readonly CardId[]) => CardId[];
+  },
 ): {
   readonly candidates: Candidate[];
   readonly all: readonly CardId[];
@@ -109,7 +101,7 @@ export function candidatesFor(
   const all = actionsOf(self);
   const now = asRound(state);
   const first = all.filter((id) => fromSlot(self, now, { card: id }) !== null);
-  const singles = priorOrder(state, self, first)
+  const singles = rank(first)
     .slice(0, tier.firstK)
     .map((id): Candidate => ({ sequence: [id], relies: [[]] }));
   // The next step of a plan already held is what it would do anyway; else its plan of cards.

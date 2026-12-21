@@ -8,6 +8,9 @@ import { candidatesFor } from './candidates';
 import { TIERS } from './ladder';
 import { proposalsFor } from './proposals';
 
+/** First cards in the order the kit lists them (the search's glance is tested in `search.test.ts`). */
+const asIs = (first: readonly string[]) => [...first];
+
 /** What an objective proposes, and that its first proposal is the move to beat. */
 
 const jab: CombatTechnique = {
@@ -87,14 +90,14 @@ describe('what an objective proposes', () => {
 
   it('the first proposal it can play is the move to beat, and is scored', () => {
     const { state, foe } = fight('mid', 'recover');
-    const { candidates, usual } = candidatesFor(state, foe, { tier: TIERS.C });
+    const { candidates, usual } = candidatesFor(state, foe, { tier: TIERS.C, rank: asIs });
     expect(usual).toBe('gather');
     expect(candidates.some((c) => c.sequence.join(' ') === 'gather')).toBe(true);
   });
 
   it('a held plan’s next step still comes before a proposal', () => {
     const { state, foe } = fight('mid', 'recover');
-    const { usual } = candidatesFor(state, foe, { tier: TIERS.C, keep: 'jutsu:jab' });
+    const { usual } = candidatesFor(state, foe, { tier: TIERS.C, keep: 'jutsu:jab', rank: asIs });
     expect(usual).toBe('jutsu:jab');
   });
 });
