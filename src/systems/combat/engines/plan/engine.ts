@@ -57,6 +57,7 @@ import { fightSummary } from './summary';
 import { humanHealth } from './sizing';
 import { bandOf, spacingOf } from './distance';
 import { combatantView } from './combatantView';
+import { fieldView } from './fieldView';
 import { options, prompt } from './engineOptions';
 
 export { ROUND_EXCHANGES } from './roundEnd';
@@ -297,6 +298,7 @@ export function createPlanEngine({ instinct = false }: { instinct?: boolean } = 
         ...previewOf(plan),
         options: options(plan),
         range: bandOf(plan, playerOf(plan)),
+        spacing: fieldView(plan),
         prompt: prompt(plan),
         ...(meters.length > 0 ? { meters } : {}),
         ...(plan.watching ? { watched: true as const } : {}),

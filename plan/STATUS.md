@@ -76,7 +76,10 @@ it (that plan's last section). Then back to step 3 of the genin growth plan.
 - Stage 3, distraction: built (`plan/engaged.ts`, `DISTRACTED_SLIPS` 0.7 from a bench sweep).
 - Stage 4, spread: built (`plan/spread.ts`, a `spread` declared on every technique).
 - Stage 4, walls: built (`plan/walls.ts`, a `wall` size declared on every wall).
-- Stage 5, the screens: from `docs/design/fight-screen-plan.md` and its mockups.
+- Stage 5, the screens: from `docs/design/fight-screen-plan.md` and its mockups, in three pull
+  requests. 5a, the plan screen's scene (groups in rings, distances from whoever is picked, this
+  round's lines), the vitals by side and the plan as technique rows: built. 5b, the rest of the
+  plan screen; 5c, watch and incoming, and the wide window.
 
 Before this, done: steps 1 and 2 of `docs/design/genin-growth-plan.md`. One of each genin's daily drills,
 and a teammate's weekly lesson, go to what they are judged on; your sensei sets your assignment

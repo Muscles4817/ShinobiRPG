@@ -56,16 +56,19 @@ interface FighterProps {
   readonly fighter: CombatantView;
   readonly pulse: HealthPulse | undefined;
   readonly sight: FighterSight;
-  readonly field: readonly CombatantView[];
+  /** Their seal, told apart from everyone else's (`shortName`). */
+  readonly mark: string;
+  /** Picked or acting: their panel glows. */
+  readonly lit: boolean;
 }
 
-function FighterGauges({ fighter: f, pulse, sight, field }: FighterProps) {
-  const down = f.health <= 0;
+function FighterGauges({ fighter: f, pulse, sight, mark, lit }: FighterProps) {
+  const state = [f.side, f.health <= 0 && 'down', lit && 'lit'].filter(Boolean).join(' ');
   return (
-    <article className={down ? `gauge-card ${f.side} down` : `gauge-card ${f.side}`}>
+    <article className={`gauge-card ${state}`}>
       <header>
-        <span className={`token-seal small ${f.side}`} aria-hidden="true">
-          {shortName(f.name, field, f.id).mark}
+        <span className={`gauge-seal ${f.side}`} aria-hidden="true">
+          {mark}
         </span>
         <b>{f.name}</b>
       </header>
@@ -105,20 +108,38 @@ interface GaugesProps {
   readonly pulses: Readonly<Record<string, HealthPulse>>;
   readonly shared: readonly CombatMeter[];
   readonly sightOf?: SightOf;
+  /** Whoever is picked or acting, whose panel glows. */
+  readonly lit?: string | null;
 }
 
-export function Gauges({ fighters, pulses, shared, sightOf = SEE_ALL }: GaugesProps) {
+const SIDES = [
+  { side: 'player', heading: 'Your side' },
+  { side: 'enemy', heading: 'Their side' },
+] as const;
+
+/** Each side's panels under its own heading: whose side someone is on is never left to guess. */
+export function Gauges({ fighters, pulses, shared, sightOf = SEE_ALL, lit = null }: GaugesProps) {
   return (
     <section className="gauges" aria-label="Every fighter’s bars">
-      {fighters.map((f) => (
-        <FighterGauges
-          key={f.id}
-          fighter={f}
-          pulse={pulses[f.id]}
-          sight={sightOf(f)}
-          field={fighters}
-        />
-      ))}
+      {SIDES.map(({ side, heading }) => {
+        const mine = fighters.filter((f) => f.side === side);
+        if (mine.length === 0) return null;
+        return (
+          <section key={side} className={`side-vitals ${side}`} aria-label={heading}>
+            <h3>{heading}</h3>
+            {mine.map((f) => (
+              <FighterGauges
+                key={f.id}
+                fighter={f}
+                pulse={pulses[f.id]}
+                sight={sightOf(f)}
+                mark={shortName(f.name, fighters, f.id).mark}
+                lit={lit === f.id}
+              />
+            ))}
+          </section>
+        );
+      })}
       {shared.length > 0 && (
         <div className="gauge-rows gauge-shared">
           {shared.map((m) => (

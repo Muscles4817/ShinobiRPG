@@ -495,7 +495,7 @@ describe('App (smoke test)', () => {
     await user.click(screen.getByRole('tab', { name: /^Close/ }));
     const order = () => within(screen.getByRole('list', { name: /^Close: first to last/ }));
     const second = order().getAllByRole('listitem')[1]!;
-    const name = within(second).getAllByRole('button')[0]!.querySelector('b')!.textContent;
+    const name = within(second).getAllByRole('button')[0]!.querySelector('.tname')!.textContent;
     await user.click(within(second).getByRole('button', { name: /^Move up/ }));
     const first = order().getAllByRole('listitem')[0]!;
     expect(first.textContent).toContain(name);

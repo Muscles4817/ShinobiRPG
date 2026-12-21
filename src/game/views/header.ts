@@ -51,6 +51,16 @@ export interface HeaderView {
   readonly hunger: HungerNote | null;
 }
 
+/** Where a fight scene happens, for its backdrop and sky. */
+export interface FightPlace {
+  readonly backdrop: BackdropId;
+  readonly slot: TimeSlot;
+}
+
+export function fightPlace(state: GameState, ctx: GameContext): FightPlace {
+  return { backdrop: currentLocation(state, ctx).backdrop, slot: slotName(state.time) };
+}
+
 export function headerView(state: GameState, ctx: GameContext): HeaderView {
   const { vitals } = state.character;
   const location = currentLocation(state, ctx);

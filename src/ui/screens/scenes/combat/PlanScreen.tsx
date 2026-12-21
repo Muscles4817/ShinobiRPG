@@ -6,6 +6,7 @@ import {
   roundAdvice,
   roundWhy,
   withoutReads,
+  type FightPlace,
   type CombatOption,
   type CombatView,
   type JutsuCard,
@@ -21,7 +22,7 @@ import { useWideScreen } from '../../../layout/useWideScreen';
 
 import { FightGuide } from './FightGuide';
 import { FighterRead, FoeMoves } from './FighterRead';
-import { Formation } from './Formation';
+import { FightScene } from './FightScene';
 import { fightMeters, Gauges, type SightOf } from './Gauges';
 import { PlanPreviewContext, type PreviewFor } from './planPreview';
 import { PlansByOwner, TeamOrders } from './TeamOrders';
@@ -41,6 +42,8 @@ interface PlanScreenProps {
   readonly techniqueOf: (techniqueId: string) => JutsuCard | null;
   /** How much of each fighter's bars you can see. */
   readonly sightOf: SightOf;
+  /** Where the fight happens, for the scene's backdrop: the land, and the time of day. */
+  readonly place: FightPlace;
 }
 
 /** Where the owner of a set of cards stands: you at your distance, a teammate at theirs. */
@@ -180,7 +183,7 @@ function BeginBar({ view, onPick }: { readonly view: CombatView; readonly onPick
  * side, so the table is in view while you set it.
  */
 export function PlanScreen(props: PlanScreenProps) {
-  const { view, reads, onPick, waiting, techniqueOf, sightOf } = props;
+  const { view, reads, onPick, waiting, techniqueOf, sightOf, place } = props;
   const foes = view.combatants.filter((c) => c.side === 'enemy');
   const [selected, setSelected] = useState<string | null>(null);
   const pulses = useHealthPulses(view.combatants);
@@ -211,6 +214,7 @@ export function PlanScreen(props: PlanScreenProps) {
   };
   const picked =
     view.combatants.find((c) => c.id === selected) ?? foes.find((f) => f.health > 0) ?? foes[0];
+  const pickedId = picked?.id ?? null;
   // The read follows the pointer on a wide screen, and comes back to the one picked.
   const shown = view.combatants.find((c) => c.id === hover.previewId) ?? picked;
   const names = Object.fromEntries(view.combatants.map((c) => [c.id, c.name]));
@@ -221,12 +225,12 @@ export function PlanScreen(props: PlanScreenProps) {
     <PlansByOwner options={plans} names={names} here={hereFor(view)} onPick={pickCard} />
   );
   const formation = (
-    <Formation
-      fighters={view.combatants}
-      range={view.range}
+    <FightScene
+      view={view}
+      backdrop={place.backdrop}
+      slot={place.slot}
       reads={reads}
-      pulses={pulses}
-      selected={picked?.id ?? null}
+      selected={pickedId}
       onSelect={setSelected}
       previewFor={hover.handlersFor}
     />
@@ -237,6 +241,7 @@ export function PlanScreen(props: PlanScreenProps) {
       pulses={pulses}
       shared={fightMeters(view)}
       sightOf={sightOf}
+      lit={pickedId}
     />
   );
   const fighterRead = <FighterRead fighter={shown} read={shown ? reads[shown.id] : undefined} />;

@@ -512,3 +512,33 @@
 .chain-builder .row-buttons {
   align-items: flex-start;
 }
+
+/* A technique as a wide row (`TechniqueCard row`): name and phrase left, the art's kanji faint
+   behind the right edge, bordered in the art's colour. */
+.tcard.row {
+  justify-content: center;
+  gap: 2px;
+  min-height: 58px;
+  aspect-ratio: auto;
+  padding: 8px 52px 8px 12px;
+  text-align: left;
+  border-width: 2px;
+  box-shadow: none;
+}
+.tcard.row .tname {
+  font-family: var(--font-ui);
+  font-size: 17px;
+  font-weight: 700;
+}
+.tcard.row .tdetail {
+  font-size: 13px;
+  color: var(--muted);
+}
+.tcard.row .tglyph {
+  position: absolute;
+  inset: 0 8px 0 auto;
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+  opacity: 0.18;
+}

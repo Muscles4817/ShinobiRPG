@@ -153,6 +153,17 @@ from the pairs standing close, capped per side.
    kept ready (dashed gold), someone circling round towards a target (dashed, with an arrow). The
    watch screen keeps the clusters and drops the distance stamps.
 
+   Built in three pull requests. **5a, the planning screen's scene** (done): the engine says every
+   pair's distance, the groups and this round's lines (`CombatView.spacing`, `plan/fieldView.ts`);
+   the game lays the field out as shares of the ground (`game/views/fightField.ts`); the plan
+   screen draws it (`FightScene`) in place of the formation strip, with the vitals grouped by side,
+   the plan's slots as wide technique rows (`TechniqueCard row`) and a lantern-gold Fight the
+   round. Decided: tapping a teammate both reads them and measures from them; a fallen teammate
+   measures from you again; the closing line has no arrowhead yet (a marker is distorted by the
+   scene's stretched drawing), its colour is its side's. **5b**: the rest of the planning screen
+   (the place phrase, what matters this round, the ready defence per distance, the read on
+   paper). **5c**: the watch and incoming screens, and both on a wide window.
+
 ## How this is built
 
 MJ wants every stage built without him, so that when the session ends he can load the game and

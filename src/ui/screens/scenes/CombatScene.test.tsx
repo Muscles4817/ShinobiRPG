@@ -175,15 +175,13 @@ describe('CombatScene (smoke test)', () => {
     expect(within(theirs!).getByText('Fresh')).toBeInTheDocument();
   });
 
-  it('shows both sides in their rows, with the distance between them', () => {
+  it('shows both sides on the field, each foe with their row and distance from you', () => {
     const state = riverFight();
     render(<CombatScene ctx={ctx} state={state} perform={() => undefined} thinking={false} />);
-    const back = screen.getByRole('group', { name: 'Their back row' });
-    expect(within(back).getByRole('button', { name: 'Bandit Archer' })).toBeInTheDocument();
-    const front = screen.getByRole('group', { name: 'Their front row' });
-    expect(within(front).queryByRole('button', { name: 'Bandit Archer' })).toBeNull();
-    expect(screen.getByRole('group', { name: 'Your back row' })).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: /^Fighting at \w+ range$/ })).toBeInTheDocument();
+    const field = screen.getByRole('region', { name: 'The field' });
+    const archer = within(field).getByRole('button', { name: /^Bandit Archer, / });
+    expect(archer.getAttribute('aria-label')).toMatch(/back row, .* range$/);
+    expect(within(field).getByText(/Distances from/)).toBeInTheDocument();
   });
 
   it('reads the foe you tap, and lists every foe’s next move', async () => {
@@ -191,7 +189,7 @@ describe('CombatScene (smoke test)', () => {
     render(
       <CombatScene ctx={ctx} state={riverFight()} perform={() => undefined} thinking={false} />,
     );
-    await user.click(screen.getByRole('button', { name: 'Bandit Archer' }));
+    await user.click(screen.getByRole('button', { name: /^Bandit Archer, / }));
     expect(screen.getByRole('region', { name: 'About Bandit Archer' })).toBeInTheDocument();
     const moves = screen.getByRole('region', { name: 'Their next moves' });
     expect(within(moves).getAllByRole('listitem').length).toBeGreaterThan(1);
@@ -212,8 +210,8 @@ describe('CombatScene (smoke test)', () => {
     const state = riverFight();
     const sensei = ctx.content.people.require(state.people.team!.senseiId!);
     render(<CombatScene ctx={ctx} state={state} perform={() => undefined} thinking={false} />);
-    const ours = screen.getByRole('group', { name: 'Your front row' });
-    expect(within(ours).getByRole('button', { name: sensei.name })).toBeInTheDocument();
+    const field = screen.getByRole('region', { name: 'The field' });
+    expect(within(field).getByRole('button', { name: sensei.name })).toBeInTheDocument();
     const orders = screen.getByRole('region', { name: 'Orders' });
     expect(within(orders).getAllByText(/leads this mission/).length).toBeGreaterThan(0);
   });

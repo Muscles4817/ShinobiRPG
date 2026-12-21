@@ -131,6 +131,7 @@ export {
   type ToldEvent,
   type ToldReaction,
 } from './storyContract';
+export type { CombatPair, CombatSpacing, FieldLine } from './fieldContract';
 export {
   foldEvent,
   foldStory,

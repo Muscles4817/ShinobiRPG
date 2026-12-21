@@ -132,8 +132,13 @@
   }
 }
 
-/* Every fighter's bars (versus): a slip each, two abreast on a phone, more on a desk. */
+/* Every fighter's bars, by side: a panel each, two abreast on a phone, more on a desk. */
 .gauges {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.side-vitals {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   gap: 8px;
@@ -180,7 +185,7 @@
 .gauge-shared {
   grid-column: 1 / -1;
 }
-.app.wide .gauges {
+.app.wide .side-vitals {
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 10px;
 }
