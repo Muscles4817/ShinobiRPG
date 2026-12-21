@@ -50,13 +50,6 @@ interface WatchScreenProps {
 
 const EARLIER_SHOWN = 2;
 
-/** The beats of the exchange that beat `at` belongs to. */
-function exchangeAround(beats: readonly FightBeat[], at: number): readonly FightBeat[] {
-  const start = beats.slice(0, at + 1).findLastIndex((b) => b.kind === 'divider');
-  const end = beats.findIndex((b, i) => i > at && b.kind === 'divider');
-  return beats.slice(start + 1, end < 0 ? undefined : end);
-}
-
 /**
  * Everyone who has stood on the field this fight: those standing now, and those gone (a clone
  * that popped within these lines) from the fight's cast, so each is named and sided.
@@ -66,32 +59,26 @@ function everyoneSeen(view: CombatView): Pick<CombatantView, 'id' | 'name' | 'si
   return [...view.combatants, ...gone];
 }
 
-/** Who acts in this exchange, in order, as side-coloured tags: struck through once done, the one acting lit. */
+/**
+ * Who acts in this exchange, in order, as side-coloured tags: struck through once done or
+ * fallen, the one acting lit. Read from the beat's turns, made only from what has been told.
+ */
 function ActingOrder({
-  beats,
-  at,
+  beat,
   fighters,
   names,
 }: {
-  readonly beats: readonly FightBeat[];
-  readonly at: number;
+  readonly beat: FightBeat | undefined;
   readonly fighters: readonly Pick<CombatantView, 'id' | 'name' | 'side'>[];
   readonly names: FightNames;
 }) {
-  const exchange = exchangeAround(beats, at);
-  const actors = [...new Set(exchange.flatMap((b) => (b.actorId ? [b.actorId] : [])))];
-  if (actors.length === 0) return null;
-  const now = beats[at]?.actorId;
-  const firstBeat = (id: string) => {
-    const first = exchange.find((b) => b.actorId === id);
-    return first ? beats.indexOf(first) : -1;
-  };
+  const turns = beat?.turns ?? [];
+  if (turns.length === 0) return null;
   return (
     <p className="acting-order">
       <span>Order</span>
-      {actors.map((id) => {
+      {turns.map(({ id, state }) => {
         const f = fighters.find((c) => c.id === id);
-        const state = id === now ? 'now' : firstBeat(id) < at ? 'done' : 'waiting';
         return (
           <span key={id} className={`order-tag ${f?.side ?? ''} ${state}`} title={f?.name}>
             {names.get(id)?.label ?? f?.name}
@@ -102,10 +89,11 @@ function ActingOrder({
   );
 }
 
-/** The beat being told, with the two before it fading above. */
-function BeatText({ beats, at }: { readonly beats: readonly FightBeat[]; readonly at: number }) {
-  const beat = beats[at];
-  const earlier = beats
+/** The beat being told (the last told), with the two before it fading above. */
+function BeatText({ told }: { readonly told: readonly FightBeat[] }) {
+  const at = told.length - 1;
+  const beat = told[at];
+  const earlier = told
     .slice(0, at)
     .filter((b) => b.kind === 'line')
     .slice(-EARLIER_SHOWN);
@@ -126,8 +114,7 @@ function BeatText({ beats, at }: { readonly beats: readonly FightBeat[]; readonl
 }
 
 /** Beside the stage on a wide screen: every line told so far, newest last. */
-function ToldSoFar({ beats, at }: { readonly beats: readonly FightBeat[]; readonly at: number }) {
-  const told = beats.slice(0, at + 1);
+function ToldSoFar({ told }: { readonly told: readonly FightBeat[] }) {
   if (told.length === 0) return null;
   return (
     <section className="told-so-far" aria-label="Told so far">
@@ -237,7 +224,7 @@ function yourId(view: CombatView): string | null {
 /** Everyone's bars as the beat leaves them, flashing what it moved, the one acting lit. */
 function Vitals(props: {
   readonly view: CombatView;
-  readonly beats: readonly FightBeat[];
+  readonly told: readonly FightBeat[];
   readonly fighters: readonly CombatantView[];
   readonly play: ReturnType<typeof usePlayback>;
   readonly before: readonly CombatantView[] | null;
@@ -247,7 +234,7 @@ function Vitals(props: {
   return (
     <Gauges
       fighters={props.fighters}
-      pulses={beatPulses(props.beats, play.at, play.arrival, props.before)}
+      pulses={beatPulses(props.told, play.at, play.arrival, props.before)}
       shared={fightMeters(view)}
       sightOf={props.sightOf}
       names={fightNames(view)}
@@ -266,7 +253,10 @@ function Vitals(props: {
 export function WatchScreen(props: WatchScreenProps) {
   const { view, beats, fresh, onWatched } = props;
   const youId = yourId(view);
+  // Only playback sees the beats ahead (to know when to stop for you); everything shown is drawn
+  // from those told so far (`play.told`), so nothing on the screen can give away what is to come.
   const play = usePlayback({ beats, youId, fresh, onDone: onWatched });
+  const { told } = play;
   const beat = play.beat;
   useWatchKeys(play, props);
   useBeatSounds(beat, youId, play.arrival);
@@ -278,12 +268,12 @@ export function WatchScreen(props: WatchScreenProps) {
     [play.done, view, beat, before],
   );
   const wide = useWideScreen();
-  const vitals = <Vitals {...{ view, beats, fighters, play, before }} sightOf={props.sightOf} />;
+  const vitals = <Vitals {...{ view, told, fighters, play, before }} sightOf={props.sightOf} />;
   const incoming = play.stoppedForYou && (
     <Incoming ready={start?.ready ?? []} range={beat?.range} onCarryOn={play.toggle} />
   );
   // The heading names the stretch you are in; a divider being told now is the beat itself.
-  const heading = beats.slice(0, play.at).findLast((b) => b.kind === 'divider')?.text;
+  const heading = told.slice(0, -1).findLast((b) => b.kind === 'divider')?.text;
   return (
     <>
       <header className="scene-head watch-head">
@@ -291,12 +281,7 @@ export function WatchScreen(props: WatchScreenProps) {
       </header>
       <main className="page watch-screen">
         <Pane name="stage">
-          <ActingOrder
-            beats={beats}
-            at={play.at}
-            fighters={everyoneSeen(view)}
-            names={fightNames(view)}
-          />
+          <ActingOrder beat={beat} fighters={everyoneSeen(view)} names={fightNames(view)} />
           <Stage
             view={view}
             beat={beat}
@@ -305,7 +290,7 @@ export function WatchScreen(props: WatchScreenProps) {
             place={props.place}
             atYou={play.stoppedForYou}
           >
-            <BeatText beats={beats} at={play.at} />
+            <BeatText told={told} />
             {!wide && incoming}
           </Stage>
           {!wide && vitals}
@@ -313,7 +298,7 @@ export function WatchScreen(props: WatchScreenProps) {
         </Pane>
         {wide && (
           <Pane name="beside">
-            {incoming || <ToldSoFar beats={beats} at={play.at} />}
+            {incoming || <ToldSoFar told={told} />}
             {vitals}
           </Pane>
         )}

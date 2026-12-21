@@ -57,3 +57,5 @@ reads facts), `event-stream-plan.md`, `range-per-foe-plan.md`, `sensei-generatio
 - One key table per screen that both binds the keys and labels the controls (`watchKeys.tsx` and the `KeyCap`s in `WatchControls`).
 - The shelved duel and deck engines still give costs in words; adopt `CombatOption.effort` if either is revived.
 - The Jutsu tab's cost ("for 12 chakra", `JutsuDetail`, `TechniqueSheet`) drawn with the fight's `EffortTag`, so a cost looks the same everywhere.
+- A told line's turn kept apart from its actor: a reaction told in someone else's turn carries the reactor as `actor`, so the acting order marks them done before their own turn comes (`views/actingOrder.ts`).
+- The watch screen's shared meters (`fightMeters(view)`, `Gauges`) drawn from the view as the exchange ends, not from the beat: check whether a shared meter shows its end value before the beats reach it, as the acting order did.

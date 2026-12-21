@@ -56,7 +56,9 @@ or hold), its kind read once from `CAUSE_KIND`; a slip's cause comes from the av
 turn's lines as its maker's (`actor`), where the fight stood and how big the turn was, and the
 statuses it changed; each exchange opens with where everyone stands, and as it ends and as an act
 hands back the story is brought level with the fight (`plan/storyLevel.ts`). The watch screen's
-beats are a fold of the events (`game/views/fightReplay.ts`) between the plan screen's rounds; the
+beats are a fold of the events (`game/views/fightReplay.ts`) between the plan screen's rounds, each
+carrying the acting order as it stands then (the order told on the exchange's divider,
+`ToldEvent.order`; `game/views/actingOrder.ts`), and only playback sees the beats ahead; the
 first exchange's divider opens a round (`opensRound`), and the plan screen says why the last round
 went as it did from that round's events (`game/views/roundWhy.ts`: turns off your plan, your
 attacks, who hurt you, your defences, what it cost, causes by kind for whom they are about); a slip

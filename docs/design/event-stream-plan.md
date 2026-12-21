@@ -91,3 +91,20 @@ The fight is told as an ordered list of `CombatEvent`s (`systems/combat/storyCon
   against the engine (health, pools, statuses, who is on the field) and that within each exchange
   no health moves after its last line. It found shadow clones made after one had left reusing a
   standing clone's id (`plan/shadows.ts` now numbers past the highest).
+
+## The acting order read ahead (21 December)
+
+The watch screen's acting order was worked out from who had a line anywhere in the exchange,
+including lines not yet played, so a fighter who would fall before their turn was missing from
+its first beat: the screen gave the death away. It had done so since the event stream was
+built; the tags with names (stage 5c) made it plain. The cause was structural: every part of the
+watch screen was handed every beat of the stretch, so "the screen never reads ahead" was a rule
+nothing held. Now:
+
+- The engine tells the order it fixed before anyone acted on each exchange's divider
+  (`ToldEvent.order`, `plan/staging.ts`), and the story check holds that it names everyone who
+  acts in the exchange (`storyCheck.ts`, `orderTold`).
+- Each beat carries the order as it stands at that beat (`FightBeat.turns`, a fold of the events
+  up to it: `game/views/actingOrder.ts`): waiting, acting now, done, or fallen once the fall is told.
+- On the watch screen only playback sees the beats ahead (to know when to stop for you);
+  everything drawn is given the beats told so far (`WatchScreen.tsx`, `told`).

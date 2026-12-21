@@ -71,7 +71,8 @@ import { recentTold } from '../../storyFold';
 import { carriedIn } from './carriedIn';
 import { closingLine } from './falls';
 import { tell } from '../../rules/telling';
-import { keepsOffField, mindsAfter, stillFighting } from './sharedMind';
+import { mindsAfter, stillFighting } from './sharedMind';
+import { readyToAct } from './turnTaking';
 import { bandOf, spacingOf } from './distance';
 import { afterTurn } from './turnMemory';
 
@@ -216,14 +217,9 @@ function offPlanOf(actor: PlanFighter, play: Play): Pick<Round, 'offPlan'> {
   return actor.isPlayer && play.offPlan ? { offPlan: play.offPlan } : {};
 }
 
-/**
- * Whether a fighter takes a turn now: up, the fight undecided, not already spent in a clash,
- * and not a mind's source or a body its mind has left (`sharedMind.ts`).
- */
+/** Whether a fighter takes a turn now: the fight undecided and they ready to act (`turnTaking.ts`). */
 function hasTurn(start: Round, before: PlanFighter): boolean {
-  if (!alive(before) || decide(start.fighters, start.toTheLast) || start.acted?.includes(before.id))
-    return false;
-  return !keepsOffField(before) && stillFighting(start.fighters, before);
+  return !decide(start.fighters, start.toTheLast) && readyToAct(start, before);
 }
 
 /**
@@ -331,7 +327,7 @@ export function resolveExchange(state: PlanState, rng: Rng): PlanState {
   const name = EXCHANGE_NAMES[state.exchange] ?? 'Another';
   const opened: Round = {
     ...start,
-    story: exchangeDivider(name, start, state.exchange === 0),
+    story: exchangeDivider(name, start, state.exchange === 0, order),
     toldPools: poolsNow(start.fighters),
   };
   // Fallen bodies of a mind are raised before summons are reckoned (`sharedMind.ts`).
