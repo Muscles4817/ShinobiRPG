@@ -96,12 +96,20 @@ export function planFor(request: PlanRequest): Planned | undefined {
   const forward = forwardFrom(view, request.selfId, request.seedBase);
   const objective: Objective | undefined = real.objective?.id;
   const mind = { selfId: request.selfId, objective };
+  const glancedAt = new Set<CardId>();
   const rank = (first: readonly CardId[]) =>
-    glanced(first, request.budget, (id) => worthOf(view, forward.leaf([id], 1, 0), mind));
+    glanced(first, request.budget, (id) => {
+      glancedAt.add(id);
+      return worthOf(view, forward.leaf([id], 1, 0), mind);
+    });
   const { candidates, all, usual } = candidatesFor(view, self, { tier, keep: request.keep, rank });
   if (candidates.length === 0) return undefined;
   // As many candidates as one seed each affords, then as many seeds as the budget allows.
-  const room = Math.max(HORIZON, request.budget - forward.played());
+  // A glanced card's first exchange on the first seed is already played, and the look reuses it.
+  const paid = new Set(
+    candidates.map((c) => c.sequence[0]).filter((id) => id !== undefined && glancedAt.has(id)),
+  ).size;
+  const room = Math.max(HORIZON, request.budget - forward.played() + paid);
   const affordable = candidates.slice(0, Math.max(1, Math.floor(room / HORIZON)));
   const rollouts = Math.max(
     1,
@@ -118,9 +126,12 @@ export function planFor(request: PlanRequest): Planned | undefined {
   const widened = tier.widthOne
     ? widen(scored, all, { score, room: request.budget - forward.played() })
     : [];
-  const ranked = [...scored, ...widened].sort((a, b) => b.value - a.value);
-  // The look decides: what it scores best is played (what they'd do anyway is one of the
-  // candidates, and keeps a tie, since the sort keeps the order they were tried in).
+  // The look decides: what it scores best is played. What they'd do anyway is one of the
+  // candidates, and keeps a tie, so a plan held isn't dropped for an equal.
+  const isUsual = (c: Scored) => (c.sequence.length === 1 && c.sequence[0] === usual ? 1 : 0);
+  const ranked = [...scored, ...widened].sort(
+    (a, b) => b.value - a.value || isUsual(b) - isUsual(a),
+  );
   const best = ranked[0];
   if (!best) return undefined;
   const anyway = ranked.find((c) => c.sequence.length === 1 && c.sequence[0] === usual);
