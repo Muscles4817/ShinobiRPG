@@ -67,7 +67,8 @@ describe('the watch screen’s flashes and sounds', () => {
         beats={beats}
         fresh
         waiting={false}
-        reads={{}}
+        beforeField={null}
+        place={{ where: 'the village', backdrop: 'leaf-village', slot: 'evening' }}
         onPick={() => undefined}
         onWatched={() => undefined}
         onPlan={null}

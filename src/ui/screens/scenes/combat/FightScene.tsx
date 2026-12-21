@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 
 import {
   fightField,
@@ -8,6 +8,7 @@ import {
   type BackdropId,
   type CombatView,
   type FieldTag,
+  type FightField,
   type TimeSlot,
 } from '@/game';
 
@@ -49,60 +50,94 @@ function tagLabel(tag: FieldTag): string {
   return parts.filter(Boolean).join(', ');
 }
 
+/** A tap on a tag, on the plan screen: picked, what tapping does, and its pointer preview. */
+interface Tappable {
+  readonly picked: boolean;
+  readonly onTap: () => void;
+  readonly hover: HoverHandlers | undefined;
+}
+
 function Tag({
   tag,
   short,
-  picked,
   pace,
-  onTap,
-  hover,
+  marks,
+  tap,
 }: {
   readonly tag: FieldTag;
   /** The word and seal that tell them apart from everyone else in the fight. */
   readonly short: ShortName;
-  readonly picked: boolean;
   readonly pace: string | null;
-  readonly onTap: () => void;
-  readonly hover: HoverHandlers | undefined;
+  /** On the watch stage: acting, or struck. */
+  readonly marks?: string | false;
+  /** On the plan screen; a stage you only watch has nothing to tap. */
+  readonly tap?: Tappable;
 }) {
-  const state = [tag.side, tag.down && 'down', tag.hidden && 'hidden', picked && 'picked']
+  const state = [
+    tag.side,
+    tag.down && 'down',
+    tag.hidden && 'hidden',
+    tap?.picked && 'picked',
+    marks,
+  ]
     .filter(Boolean)
     .join(' ');
-  return (
-    <button
-      type="button"
-      className={`scene-tag ${state}`}
-      style={{ left: `${tag.x}%`, top: `${tag.y}%` }}
-      data-fighter={tag.id}
-      aria-pressed={picked}
-      aria-label={tagLabel(tag)}
-      onClick={onTap}
-      {...hover}
-    >
+  const body = (
+    <>
       <span className="scene-seal" aria-hidden="true">
         {short.mark}
         {pace && <span className={`pace ${pace.toLowerCase()}`}>{pace}</span>}
       </span>
       <span className="scene-name">{short.label}</span>
-      {tag.distance && (
+      {tap && tag.distance && (
         <span className={`badge scene-distance ${tag.distance}`}>{tag.distanceWord}</span>
       )}
+    </>
+  );
+  const place = { left: `${tag.x}%`, top: `${tag.y}%` };
+  if (!tap) {
+    return (
+      <span
+        role="img"
+        className={`scene-tag ${state}`}
+        style={place}
+        data-fighter={tag.id}
+        aria-label={tagLabel(tag)}
+      >
+        {body}
+      </span>
+    );
+  }
+  return (
+    <button
+      type="button"
+      className={`scene-tag ${state}`}
+      style={place}
+      data-fighter={tag.id}
+      aria-pressed={tap.picked}
+      aria-label={tagLabel(tag)}
+      onClick={tap.onTap}
+      {...tap.hover}
+    >
+      {body}
     </button>
   );
 }
 
-export function FightScene({
-  view,
+/** The place, and on it the rings, the lines and the stamps every scene draws; its tags passed in. */
+function Scene({
+  field,
   backdrop,
   slot,
-  reads,
-  selected,
-  onSelect,
-  previewFor,
-}: FightSceneProps) {
-  const [from, setFrom] = useState<string | undefined>(undefined);
-  const field = useMemo(() => fightField(view, from), [view, from]);
-  const shorts = fightNames(view);
+  head,
+  children,
+}: {
+  readonly field: FightField;
+  readonly backdrop: BackdropId;
+  readonly slot: TimeSlot;
+  readonly head?: ReactNode;
+  readonly children: ReactNode;
+}) {
   return (
     <section
       className="fight-scene sky"
@@ -111,9 +146,7 @@ export function FightScene({
       aria-label="The field"
     >
       <Backdrop id={backdrop} />
-      <p className="scene-from">
-        Distances from <b>{field.fromYou ? 'you' : field.fromName}</b>
-      </p>
+      {head}
       <div className="scene-ground">
         <svg
           className="scene-marks"
@@ -144,22 +177,92 @@ export function FightScene({
             Locked
           </span>
         ))}
-        {field.tags.map((t) => (
-          <Tag
-            key={t.id}
-            tag={t}
-            short={shorts.get(t.id) ?? { label: t.name, mark: t.name.charAt(0) }}
-            picked={t.side === 'player' ? t.id === field.from : t.id === selected}
-            pace={PACE_TAG[reads[t.id]?.pace ?? 'even']}
-            hover={previewFor?.(t.id)}
-            onTap={() => {
+        {children}
+      </div>
+    </section>
+  );
+}
+
+const unnamed = (tag: FieldTag): ShortName => ({ label: tag.name, mark: tag.name.charAt(0) });
+
+/** The plan screen's scene: tap a foe to read them, a teammate to measure from them. */
+export function FightScene({
+  view,
+  backdrop,
+  slot,
+  reads,
+  selected,
+  onSelect,
+  previewFor,
+}: FightSceneProps) {
+  const [from, setFrom] = useState<string | undefined>(undefined);
+  const field = useMemo(() => fightField(view, from), [view, from]);
+  const names = fightNames(view);
+  const head = (
+    <p className="scene-from">
+      Distances from <b>{field.fromYou ? 'you' : field.fromName}</b>
+    </p>
+  );
+  return (
+    <Scene field={field} backdrop={backdrop} slot={slot} head={head}>
+      {field.tags.map((t) => (
+        <Tag
+          key={t.id}
+          tag={t}
+          short={names.get(t.id) ?? unnamed(t)}
+          pace={PACE_TAG[reads[t.id]?.pace ?? 'even']}
+          tap={{
+            picked: t.side === 'player' ? t.id === field.from : t.id === selected,
+            hover: previewFor?.(t.id),
+            onTap: () => {
               // A teammate tapped is read, and the distances are measured from them.
               if (t.side === 'player') setFrom(t.id);
               onSelect(t.id);
-            }}
-          />
-        ))}
-      </div>
-    </section>
+            },
+          }}
+        />
+      ))}
+    </Scene>
+  );
+}
+
+/** Who is acting in the beat being shown, and on whom. */
+export interface StageMarks {
+  readonly actorId: string | null;
+  readonly targetId: string | null;
+}
+
+/**
+ * The watch screen's scene: the same field as a stage, whoever acts in the beat lit and whoever
+ * they act on marked. It keeps the groups and drops the distance stamps (`docs/design/
+ * engagement-groups-plan.md`, stage 5); nothing on it is tapped.
+ */
+export function FightStage({
+  view,
+  backdrop,
+  slot,
+  stage,
+}: {
+  readonly view: CombatView;
+  readonly backdrop: BackdropId;
+  readonly slot: TimeSlot;
+  readonly stage: StageMarks;
+}) {
+  const field = useMemo(() => fightField(view), [view]);
+  const names = fightNames(view);
+  const role = (id: string): string | false =>
+    (id === stage.actorId && 'acting') || (id === stage.targetId && 'struck');
+  return (
+    <Scene field={field} backdrop={backdrop} slot={slot}>
+      {field.tags.map((t) => (
+        <Tag
+          key={t.id}
+          tag={t}
+          short={names.get(t.id) ?? unnamed(t)}
+          pace={null}
+          marks={role(t.id)}
+        />
+      ))}
+    </Scene>
   );
 }

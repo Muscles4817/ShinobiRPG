@@ -53,7 +53,7 @@ export function FighterRead({
 }) {
   if (!f) return null;
   return (
-    <section className={`fighter-read ${f.side}`} aria-label={`About ${f.name}`}>
+    <section className={`fighter-read paper-sheet ${f.side}`} aria-label={`About ${f.name}`}>
       <p className="fighter-read-name">
         <b>{f.name}</b> {f.tag && <span className="badge">{f.tag}</span>}
         <span className="num">

@@ -316,9 +316,10 @@
   margin: 6px 2px 0;
 }
 
-/* Your read on a fighter: a paper slip. The game's inks are redefined on it, so everything
-   inside, the read's notes and stamps included, reads dark on paper. */
-.plan-table .fighter-read {
+/* The fight's paper slips (`.paper-sheet`): your read, and the beat being told. The game's inks
+   are redefined on them, so everything inside, notes and stamps included, reads dark on paper. */
+.plan-table .fighter-read,
+.watch-screen .beat-text {
   --ink: var(--paper-ink);
   --story: var(--paper-ink);
   --muted: var(--paper-muted);
@@ -326,8 +327,6 @@
   --lantern: var(--paper-cost);
   --cost: var(--paper-cost);
   --gain: var(--paper-gain);
-  color: var(--ink);
-  background: var(--grain), var(--paper);
   border: 0;
   box-shadow: 0 4px 10px rgb(0 0 0 / 0.4);
 }
@@ -370,4 +369,59 @@
   color: var(--fight-ours);
   border-color: var(--fight-ours);
   rotate: -4deg;
+}
+
+/* The stage: whoever acts in the beat lit in their side's colour, whoever they act on ringed. */
+.scene-tag.acting .scene-seal {
+  outline: 3px solid var(--side);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 24px color-mix(in srgb, var(--side) 85%, transparent),
+    0 4px 8px rgb(0 0 0 / 0.6);
+}
+.scene-tag.struck .scene-seal {
+  outline: 3px solid var(--harm);
+  outline-offset: 3px;
+}
+span.scene-tag {
+  cursor: default;
+}
+
+/* The watch screen: the acting order as tags in each side's colour, struck through once done. */
+.order-tag {
+  padding: 1px 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--side);
+  border: 1.5px solid var(--side);
+  border-radius: 2px;
+}
+.order-tag.player {
+  --side: var(--fight-ours);
+}
+.order-tag.enemy {
+  --side: var(--fight-theirs);
+}
+.order-tag.now {
+  color: var(--on-lantern);
+  background: var(--side);
+}
+.order-tag.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+/* The beat told on its slip. */
+.watch-screen .beat-text {
+  padding: 10px 12px;
+  border-radius: var(--radius);
+}
+/* Play and pause: lantern gold with a pressed edge, like the plan's main button. */
+.watch-screen .playback-buttons .btn:nth-child(2) {
+  font-family: var(--font-story);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--on-lantern);
+  background: var(--fight-ours);
+  border: 0;
+  border-bottom: 4px solid color-mix(in srgb, var(--fight-ours) 60%, black);
 }

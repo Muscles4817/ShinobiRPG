@@ -1,4 +1,5 @@
-import { goneSince } from './stageCast';
+import { useMemo, type ReactNode } from 'react';
+
 import {
   fightNames,
   type FightNames,
@@ -6,13 +7,14 @@ import {
   type CombatOption,
   type CombatView,
   type FightBeat,
-  type ScoutingRead,
+  type FightPlace,
 } from '@/game';
 
 import { Chips } from '../../../components/Chips';
 import { Pane } from '../../../layout/Pane';
 import { useWideScreen } from '../../../layout/useWideScreen';
-import { Formation } from './Formation';
+import { FightStage } from './FightScene';
+import { goneSince } from './stageCast';
 import { fightMeters, Gauges, type SightOf } from './Gauges';
 import { useBeatSounds } from './useBeatSounds';
 import { usePlayback } from './usePlayback';
@@ -29,7 +31,6 @@ interface WatchScreenProps {
   readonly fresh: boolean;
   /** A step you asked for is still being played: no way on until its lines arrive. */
   readonly waiting: boolean;
-  readonly reads: Readonly<Record<string, ScoutingRead>>;
   readonly onPick: OnPick;
   /** The last beat has played (or been skipped to). */
   readonly onWatched: () => void;
@@ -39,12 +40,15 @@ interface WatchScreenProps {
   readonly onLeave: (() => void) | null;
   /** Everyone as they stood before these beats, where the beats haven't yet said. */
   readonly before: readonly CombatantView[] | null;
+  /** The field as it stood before these beats: their groups, while the beats play. */
+  readonly beforeField: CombatView['spacing'] | null;
+  /** Where the fight happens, for the stage's backdrop. */
+  readonly place: FightPlace;
   /** How much of each fighter's bars you can see. */
   readonly sightOf: SightOf;
 }
 
 const EARLIER_SHOWN = 2;
-const NO_SELECTION = () => undefined;
 
 /** The beats of the exchange that beat `at` belongs to. */
 function exchangeAround(beats: readonly FightBeat[], at: number): readonly FightBeat[] {
@@ -62,7 +66,7 @@ function everyoneSeen(view: CombatView): Pick<CombatantView, 'id' | 'name' | 'si
   return [...view.combatants, ...gone];
 }
 
-/** Who has acted in this exchange so far, in order, faded once done; the one acting is ringed. */
+/** Who acts in this exchange, in order, as side-coloured tags: struck through once done, the one acting lit. */
 function ActingOrder({
   beats,
   at,
@@ -84,13 +88,13 @@ function ActingOrder({
   };
   return (
     <p className="acting-order">
-      <span>Acting order</span>
+      <span>Order</span>
       {actors.map((id) => {
         const f = fighters.find((c) => c.id === id);
         const state = id === now ? 'now' : firstBeat(id) < at ? 'done' : 'waiting';
         return (
-          <span key={id} className={`token-seal small ${f?.side ?? ''} ${state}`} title={f?.name}>
-            {names.get(id)?.mark ?? '?'}
+          <span key={id} className={`order-tag ${f?.side ?? ''} ${state}`} title={f?.name}>
+            {names.get(id)?.label ?? f?.name}
           </span>
         );
       })}
@@ -106,7 +110,7 @@ function BeatText({ beats, at }: { readonly beats: readonly FightBeat[]; readonl
     .filter((b) => b.kind === 'line')
     .slice(-EARLIER_SHOWN);
   return (
-    <section className="beat-text" aria-live="polite">
+    <section className="beat-text paper-sheet" aria-live="polite">
       {earlier.map((b, i) => (
         <p key={`${at}-${i}`} className="earlier story">
           {b.text}
@@ -189,32 +193,39 @@ interface StageProps {
   readonly view: CombatView;
   readonly beat: FightBeat | undefined;
   readonly fighters: readonly CombatantView[];
+  /** The field the stage draws (`beforeField` while the beats play). */
+  readonly field: CombatView['spacing'];
+  readonly place: FightPlace;
   /** The bars the beat flashes. */
   readonly pulses: Readonly<Record<string, HealthPulse>>;
-  readonly reads: Readonly<Record<string, ScoutingRead>>;
   readonly sightOf: SightOf;
+  /** What is told of the beat, between the stage and the bars. */
+  readonly children: ReactNode;
 }
 
-/** Both sides as the beat leaves them, and every fighter's bars when they are shown. */
-function Stage({ view, beat, fighters, pulses, reads, sightOf }: StageProps) {
+/** Both sides as the beat leaves them, the beat told, and every fighter's bars, the one acting lit. */
+function Stage({ view, beat, fighters, field, place, pulses, sightOf, children }: StageProps) {
+  const actorId = beat?.actorId ?? null;
+  const shown = useMemo(
+    () => ({ ...view, combatants: fighters, ...(field ? { spacing: field } : {}) }),
+    [view, fighters, field],
+  );
   return (
     <>
-      <Formation
-        fighters={fighters}
-        range={beat?.range ?? view.range}
-        reads={reads}
-        pulses={pulses}
-        selected={null}
-        onSelect={NO_SELECTION}
-        names={fightNames(view)}
-        stage={{ actorId: beat?.actorId ?? null, targetId: beat?.targetId ?? null }}
+      <FightStage
+        view={shown}
+        backdrop={place.backdrop}
+        slot={place.slot}
+        stage={{ actorId, targetId: beat?.targetId ?? null }}
       />
+      {children}
       <Gauges
         fighters={fighters}
         pulses={pulses}
         shared={fightMeters(view)}
         sightOf={sightOf}
         names={fightNames(view)}
+        lit={actorId}
       />
     </>
   );
@@ -227,7 +238,7 @@ function Stage({ view, beat, fighters, pulses, reads, sightOf }: StageProps) {
  * played offers what comes next. On a wide screen what has been told so far stays beside it.
  */
 export function WatchScreen(props: WatchScreenProps) {
-  const { view, beats, fresh, reads, onWatched } = props;
+  const { view, beats, fresh, onWatched } = props;
   // Watching only, no one on the stage is you: nothing stops the play for you.
   const you = view.watched ? undefined : view.combatants.find((c) => c.side === 'player');
   const youId = you?.id ?? null;
@@ -256,14 +267,16 @@ export function WatchScreen(props: WatchScreenProps) {
             view={view}
             beat={beat}
             fighters={fighters}
+            field={play.done ? view.spacing : (props.beforeField ?? view.spacing)}
+            place={props.place}
             pulses={beatPulses(beats, play.at, play.arrival, props.before)}
-            reads={reads}
             sightOf={props.sightOf}
-          />
-          <BeatText beats={beats} at={play.at} />
-          {play.stoppedForYou && (
-            <p className="stopped-for-you">That one was aimed at you. Press play to carry on.</p>
-          )}
+          >
+            <BeatText beats={beats} at={play.at} />
+            {play.stoppedForYou && (
+              <p className="stopped-for-you">That one was aimed at you. Press play to carry on.</p>
+            )}
+          </Stage>
           <PlaybackBar play={play} watched={view.watched ?? false} />
           <KeyNote />
         </Pane>

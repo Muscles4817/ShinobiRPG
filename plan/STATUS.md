@@ -80,7 +80,8 @@ it (that plan's last section). Then back to step 3 of the genin growth plan.
   requests. 5a, the plan screen's scene (groups in rings, distances from whoever is picked, this
   round's lines), the vitals by side and the plan as technique rows: built. 5b, the rest of the
   plan screen (heading, the field's note, ready defences, the read on paper, kana seals): built.
-  5c, watch and incoming, the wide window, and costs in their resource's colour.
+  5c, the watch screen on the scene: built. 5d, the incoming stop, the wide window, and costs
+  in their resource's colour.
 
 Before this, done: steps 1 and 2 of `docs/design/genin-growth-plan.md`. One of each genin's daily drills,
 and a teammate's weekly lesson, go to what they are judged on; your sensei sets your assignment
