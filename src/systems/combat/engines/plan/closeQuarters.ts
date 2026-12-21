@@ -92,8 +92,8 @@ export function rushedIn(before: Round, after: Round, turn: Turn): Round {
   });
 }
 
-/** Whether a foe could break a caster's seals: up, steady, free, not going still, and seeing them. */
-function canCrowd(foe: PlanFighter, caster: PlanFighter): boolean {
+/** Whether a foe could strike at someone up close: up, steady, free, not going still, seeing them. */
+export function canCrowd(foe: PlanFighter, caster: PlanFighter): boolean {
   return alive(foe) && !isDazed(foe) && !isPinned(foe) && !foe.meditating && inSight(foe, caster);
 }
 

@@ -9,7 +9,7 @@ import { fitsTarget } from './fitting';
 import { canHit } from './rows';
 import { opponentsOf } from './senses';
 import { attacksFrom } from './attacking';
-import { fighterIn, say, type PlanFighter, type Round } from './state';
+import { fighterIn, say, type PlanFighter, type PlanState, type Round } from './state';
 import type { Barred } from './traceShape';
 
 /**
@@ -119,4 +119,10 @@ export function turnedBack(
   const breach = { actor: actor.id, card: cardId(card), target: target.id, barred };
   const told = say(round, tell(TURNED_BACK[barred], { a: actor, t: target }));
   return round.breach ? told : { ...told, breach };
+}
+
+/** The fight's first breach of the gate: the one kept, or this exchange's. */
+export function firstBreach(state: PlanState, end: Round): Pick<PlanState, 'breach'> {
+  const breach = state.breach ?? end.breach;
+  return breach ? { breach } : {};
 }

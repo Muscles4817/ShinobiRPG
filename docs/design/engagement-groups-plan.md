@@ -106,7 +106,14 @@ from the pairs standing close, capped per side.
    source of truth and saves need no new field; `regrouped` rebuilds an old save's as each
    exchange opens. Shadow clones take no place under the cap. The group bench
    (`src/test/bench/groupBench.test.ts`) holds the 2v2, 3v3 and 4v4 fights.
-2. **Turning your back.** Engagements, busy, the free strike, covering fire.
+2. **Turning your back** (done). Engagements, busy, the free strike, covering fire
+   (`plan/engagement.ts`). Decided while building: the foe faced while drawing back isn't
+   turned from (one on one, stepping back draws nothing); a knock, a blast, a blink or a dodge's
+   leap draws no free strike, only the fighter's own turn does; a free strike is a full plain
+   strike, met by the ready defence as any blow is. "Being attacked this beat" is read as
+   attacked earlier in the same exchange. The chance is 0.5: the benches barely move with it (0
+   to 0.75 changes no group-bench row by more than the noise), because fighters by their own
+   judgement rarely turn their backs (about once a 3v3 fight).
 3. **Distraction.**
 4. **Spread and walls.** Each technique tagged with a spread, and walls with a size. This is
    content work across the technique packs as well as engine work.

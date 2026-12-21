@@ -33,12 +33,22 @@ never kept beside them: fighters still standing joined by pairs of foes standing
 inside a group every pair of foes is close (switching targets there costs nothing); a fighter
 outside a group stands at one distance from everyone in it; a group holds at most three fighters a
 side (`GROUP_CAP`; shadow clones crowd round their maker and take no place), and one who steps in
-on a full side lands beside it, at mid, until a place opens. In each `PairMove`, `a` is the one
+on a full side lands beside it, at mid, until a place opens. In each `PairMove`, `mover` is the one
 who moves: a stepper, the one thrown or pulled, a body joining. A mover in a group leaves it (as
 far as their move takes them, else to mid); one who comes close joins the group there and stands
 from everyone outside it where the group stands. A group left with one side ends. A fight that
-opens up close with a crowd, or was saved before groups, is rebuilt from its close pairs as each
-exchange opens (`regrouped`).
+opens up close with a crowd, or was saved before groups, is rebuilt from its close pairs as it
+starts or loads (`regrouped`). Someone the cap keeps out is told as left at the edge of the press.
+
+Inside a group each fighter is **engaged** with the foes they trade blows with: whoever they went
+in on or attacked there, and whoever attacked them there (`plan/engagement.ts`, kept as
+`engaged`, let go once the pair no longer stands in one group). A fighter in a group **turns
+their back** when they leave it (a step back, a step or a move towards someone outside it) or
+attack someone outside their engagements; each foe engaged with them who isn't **busy** then gets
+a chance (`FREE_STRIKE_CHANCE`) at the basic close blow, free, told before the move. The foe they
+face as they draw back isn't turned from, so one on one nothing changes. A foe is busy while a
+teammate of the turner is engaged with them too, or once someone has attacked them this exchange
+(`harried`): covering fire.
 
 ## Holding off, entries and screens
 

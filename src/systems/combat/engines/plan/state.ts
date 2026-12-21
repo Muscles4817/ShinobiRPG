@@ -43,7 +43,7 @@ import type { OnTrial } from './trialShape';
 import type { CrowdMemory } from './crowdShape';
 import type { LostSteps } from './keepTryingShape';
 import type { PlayerPlanning } from './planningShape';
-import type { ExchangeMarks } from './exchangeShape';
+import type { Engagements, ExchangeMarks } from './exchangeShape';
 import type { UnderIllusion } from './illusionShape';
 import { ownPlanned } from './ownPlan';
 export type { AttackStyle, DefenceKind, Read, Reads } from './readShape';
@@ -206,7 +206,7 @@ export interface PlanFighter
 
 export { paying } from './paying';
 
-export interface PlanState extends RoundOpened {
+export interface PlanState extends RoundOpened, Engagements {
   /** Setting up cards between rounds, then watching the round play out. */
   readonly phase: 'loadout' | 'fight';
   /** Exchanges fought so far, plus one. */
