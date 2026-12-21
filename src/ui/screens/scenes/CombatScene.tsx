@@ -11,6 +11,7 @@ import {
   type CombatOption,
   type CombatView,
   fightTechnique,
+  headerView,
   fighterSight,
   SEEN_IN_FULL,
 } from '@/game';
@@ -221,6 +222,7 @@ export function CombatScene({ seeAll = false, thinking, state, ctx, perform }: C
         waiting={thinking}
         techniqueOf={(id) => fightTechnique(state, ctx, id)}
         sightOf={sightOf}
+        place={headerView(state, ctx)}
       />
     );
   }

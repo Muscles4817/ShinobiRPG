@@ -198,6 +198,7 @@ export { missionSoFar, type MissionSoFar } from './views/missionSoFar';
 export { sceneBeside, type SceneBeside } from './views/sceneBeside';
 export { combatLog, type CombatLogLine } from './views/combatLog';
 export { fightReplay, storyEnd, type FightBeat } from './views/fightReplay';
+export { fightField, type FieldRing, type FieldTag, type FightField } from './views/fightField';
 export { roundWhy, type WhyRow } from './views/roundWhy';
 export { roundAdvice } from './views/roundAdvice';
 export { noticed, withoutReads } from './views/noticed';

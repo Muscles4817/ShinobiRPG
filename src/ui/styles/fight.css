@@ -1,0 +1,180 @@
+/*
+ * Fight scenes' own look (docs/design/fight-screen-plan.md): brighter than the rest of the
+ * game, through tokens scoped to the fight's screens, never the global ones.
+ */
+.plan-table,
+.fight-scene {
+  --fight-ground: #14182b;
+  --fight-panel: #1e2440;
+  --fight-raised: #262d50;
+  --fight-line: #3a4170;
+  --fight-text: #fff4e6;
+  --fight-quiet: #c9c2d8;
+  --fight-ours: #ffb347;
+  --fight-theirs: #e5484d;
+  --fight-health: #7be38f;
+  --fight-chakra: #4cc9f0;
+  --fight-breath: #5eead4;
+  --fight-our-tile: #ffd9a0;
+  --fight-their-tile: #ffbcbf;
+  --fight-close: #e5484d;
+  --fight-mid: #ffc65c;
+  --fight-far: #5aa9ff;
+}
+
+/* The scene: the place, with everyone on it as a name tag. */
+.fight-scene {
+  position: relative;
+  height: 330px;
+  overflow: hidden;
+  border: 1px solid #000;
+  border-radius: var(--radius);
+  background: var(--fight-ground);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.5);
+}
+.fight-scene > .backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scene-from {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  margin: 0;
+  padding: 2px 8px;
+  font-size: 13px;
+  color: var(--fight-text);
+  background: rgb(10 12 24 / 0.75);
+  border-radius: var(--radius-sm);
+}
+.scene-from b {
+  color: var(--fight-ours);
+}
+/* The ground fighters stand on: positions and rings are shares of this box. */
+.scene-ground {
+  position: absolute;
+  inset: 14% 4% 8%;
+}
+.scene-marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.scene-marks ellipse {
+  fill: none;
+  stroke: #c0392b;
+  stroke-width: 3;
+  stroke-opacity: 0.85;
+  stroke-dasharray: 14 4 3 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.scene-tag,
+.scene-locked {
+  position: absolute;
+  translate: -50% -50%;
+  z-index: 1;
+}
+.scene-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.scene-seal {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 42px;
+  font-family: var(--font-story);
+  font-weight: 800;
+  font-size: 18px;
+  color: #2b1d10;
+  background: var(--grain-ink, none), var(--fight-our-tile);
+  border: 2px solid var(--fight-ours);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0 0 14px rgb(255 179 71 / 0.6),
+    0 4px 8px rgb(0 0 0 / 0.6);
+}
+.scene-tag.enemy .scene-seal {
+  color: #2a0d0e;
+  background: var(--grain-ink, none), var(--fight-their-tile);
+  border-color: var(--fight-theirs);
+  box-shadow:
+    0 0 14px rgb(229 72 77 / 0.6),
+    0 4px 8px rgb(0 0 0 / 0.6);
+}
+.scene-tag.picked .scene-seal {
+  outline: 2px solid var(--fight-text);
+  outline-offset: 2px;
+}
+.scene-tag.down {
+  opacity: 0.45;
+}
+.scene-tag.hidden .scene-seal {
+  opacity: 0.6;
+  border-style: dashed;
+}
+.scene-name {
+  margin-top: 3px;
+  padding: 0 7px;
+  max-width: 84px;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #1b120a;
+  background: var(--fight-ours);
+  border-radius: 2px;
+}
+.scene-tag.enemy .scene-name {
+  color: #fff;
+  background: var(--fight-theirs);
+}
+.scene-distance {
+  margin-top: 3px;
+  font-size: 11px;
+  background: rgb(10 12 24 / 0.8);
+}
+.scene-distance.close {
+  color: var(--fight-close);
+  border-color: var(--fight-close);
+}
+.scene-distance.mid {
+  color: var(--fight-mid);
+  border-color: var(--fight-mid);
+}
+.scene-distance.far {
+  color: var(--fight-far);
+  border-color: var(--fight-far);
+}
+.scene-locked {
+  z-index: 2;
+  font-family: var(--font-story);
+  font-size: 13px;
+  color: #e5484d;
+  background: rgb(30 10 12 / 0.85);
+  border-color: #e5484d;
+  rotate: -4deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-tag {
+    transition:
+      left 0.3s ease,
+      top 0.3s ease;
+  }
+}
