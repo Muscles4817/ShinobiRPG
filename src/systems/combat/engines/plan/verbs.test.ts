@@ -50,7 +50,11 @@ function technique(
   return { id, name: id, discipline, effects, chakraCost: 4 };
 }
 
-const sweep = technique('sweep', [{ verb: 'area', power: 10 }], 'ninjutsu');
+// Close too: these fights open in close, and an area lands only on a centre it reaches.
+const sweep = {
+  ...technique('sweep', [{ verb: 'area', power: 10 }], 'ninjutsu'),
+  reach: ['close', 'mid'],
+} as const satisfies CombatTechnique;
 const haze = technique('haze', [{ verb: 'confuse', power: 12 }], 'genjutsu');
 const veil = technique('veil', [{ verb: 'conceal', power: 10 }], 'genjutsu');
 const reach = technique('reach', [{ verb: 'sense', power: 10 }], 'ninjutsu');

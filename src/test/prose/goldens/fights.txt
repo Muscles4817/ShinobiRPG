@@ -9,7 +9,7 @@
   Asuka’s Shadow Feint never takes hold of you. [Missed] [Too quick for it]
   —— Second exchange ——
   Asuka’s blade flows into Lantern Cut.
-  Asuka’s Lantern Cut misses you. [Missed] [Too quick for it]
+  You are simply quicker than Asuka’s Lantern Cut. [Missed] [Too quick for it]
   You commit everything to Gale Heel.
   Your Gale Heel rips into Asuka, through an opening you learned on the training ground with them. [Guarded] [−10]
   —— Third exchange ——
@@ -21,7 +21,7 @@
   Asuka uses Lantern Cut once more.
   Asuka lands their Lantern Cut on you. [Guarded] [−18]
   You go back to Gale Heel.
-  Your Gale Heel is too slow to catch Asuka. [Missed] [Too quick for it]
+  Asuka is simply quicker than your Gale Heel. [Missed] [Too quick for it]
   You came off worse in the round.
   —— The next round begins ——
   —— First exchange ——
@@ -75,7 +75,7 @@
   Ibuki catches the eye and lets Guiding Light unfold.
   Ibuki’s Guiding Light never takes hold of you. [Missed] [Ready for it]
   You commit everything to Gale Heel.
-  Your Gale Heel misses Ibuki. [Missed] [Too quick for it]
+  Ibuki is simply quicker than your Gale Heel. [Missed] [Too quick for it]
   —— The next round begins ——
   —— First exchange ——
   The air around Ibuki wavers as Lantern Mirage takes hold.
