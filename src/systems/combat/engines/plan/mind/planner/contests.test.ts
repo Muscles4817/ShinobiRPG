@@ -2,8 +2,9 @@ import type { CombatantSetup } from '../../../../contract';
 import { initialFighters, type PlanFighter, type PlanState } from '../../state';
 import { groundGained } from './ground';
 import { knowledgeGained } from './knowledge';
+import { threatGained } from './threats';
 
-/** The ground contest (`ground.ts`) and the knowledge contest (`knowledge.ts`). */
+/** The ground (`ground.ts`), knowledge (`knowledge.ts`) and threats (`threats.ts`) terms. */
 
 const attributes = {
   strength: 20,
@@ -79,5 +80,17 @@ describe('the ground and knowledge contests', () => {
     const start = state([hero, foe]);
     const shown = { ...start, seen: { hero: ['strike'] } };
     expect(knowledgeGained(start, shown, PLAYER)).toBeLessThan(0);
+  });
+
+  it('counts a foe brought near falling as a threat held', () => {
+    const start = at(state([hero, foe]), 'close');
+    const low = at(state([hero, { ...foe, health: 8 }]), 'close');
+    expect(threatGained(start, low, PLAYER)).toBeGreaterThan(0);
+  });
+
+  it('holds no threat over a foe that can’t be seen', () => {
+    const start = at(state([hero, { ...foe, health: 8 }]), 'close');
+    const gone = at(state([hero, { ...foe, health: 8, hidden: true }]), 'close');
+    expect(threatGained(start, gone, PLAYER)).toBeLessThan(0);
   });
 });

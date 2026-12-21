@@ -7,6 +7,7 @@ import { healthLost } from './race';
 import { standingGained } from './standing';
 import { groundGained } from './ground';
 import { knowledgeGained } from './knowledge';
+import { threatGained } from './threats';
 
 /**
  * What an outcome is worth to the mind planning (`docs/design/combat-ai-plan.md` Parts 6–7): the
@@ -87,6 +88,8 @@ export function worthOf(
   // Where each side stands to hit (`ground.ts`) and what it can see and has shown (`knowledge.ts`).
   const ground = groundGained(start, end, enemy) - groundGained(start, end, !enemy);
   const known = knowledgeGained(start, end, enemy) - knowledgeGained(start, end, !enemy);
-  const contests = standing + ground + known;
+  // Who has whom one blow from falling (`threats.ts`).
+  const threats = threatGained(start, end, enemy) - threatGained(start, end, !enemy);
+  const contests = standing + ground + known + threats;
   return dealt - hurt * taken + ended + contests + aimed(objective, start, end, selfId);
 }
