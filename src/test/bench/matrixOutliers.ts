@@ -78,6 +78,10 @@
  * sensor 13 (15). All three were already past the band over 40 and inside it on the eight by one
  * fight (6, 6 and 2 of 8); they are now 7, 7 and 1 of 8. One goal, a flicker landing at the
  * model's home and the body as set up kept on load moved none of them (measured at each commit).
+ * Engagement groups (`plan/groups.ts`) keep a fight with more than one body a side true to one
+ * place, and the puppeteer's doll makes its fights two on one. Over 100 fights the puppeteer beats
+ * the counter-fighter 19 in a hundred (20 before): where it was, and inside the band; on the
+ * matrix's eight it wins 1 where it won 2.
  */
 const OUTLIERS_BY_BUILD: Readonly<Record<string, string>> = {
   rusher: 'versatile sealer sensor summoner puppeteer hive dust assassin areaCaster trapper medic',
@@ -108,7 +112,7 @@ const OUTLIERS_BY_BUILD: Readonly<Record<string, string>> = {
     'illusionist sealer cloner summoner puppeteer hive dust gates powerhouse medic assassin trapper stalker',
   summoner: 'illusionist trapper puppeteer hive dust assassin gates areaCaster rusher',
   puppeteer:
-    'rusher versatile illusionist stalker mistBlade areaCaster trapper medic sensor cloner shrouded gates assassin foresight mimic powerhouse hive sealer',
+    'rusher versatile illusionist stalker mistBlade areaCaster trapper medic sensor cloner shrouded gates assassin foresight mimic powerhouse hive sealer counterer',
   hive: 'rusher powerhouse versatile illusionist stalker mistBlade areaCaster sealer trapper medic sensor cloner counterer shrouded summoner dust gates foresight mimic assassin',
   dust: 'rusher powerhouse illusionist stalker mistBlade areaCaster sealer medic cloner counterer shrouded summoner puppeteer hive gates foresight mimic',
   gates:

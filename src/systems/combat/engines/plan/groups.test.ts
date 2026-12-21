@@ -112,6 +112,18 @@ describe('engagement groups', () => {
     expect(sorted(f)).toEqual([['a', 'b', 'd', 'x']]);
   });
 
+  it('going in on a back-row foe past the front row makes one patch of both', () => {
+    let f: Field = field(['a', 'b'], ['x', 'y']);
+    f = moved(f, [{ mover: 'a', from: 'x', to: 'close' }]);
+    // B goes for Y behind X, and comes as near X on the way (`closingIn`).
+    f = moved(f, [
+      { mover: 'b', from: 'y', to: 'close' },
+      { mover: 'b', from: 'x', to: 'close' },
+    ]);
+    expect(sorted(f)).toEqual([['a', 'b', 'x', 'y']]);
+    holdsTrue(f);
+  });
+
   it('names a move the full side kept out, so it is told as that', () => {
     let f: Field = field(['a', 'b', 'c', 'd'], ['x']);
     for (const id of ['a', 'b', 'c']) f = moved(f, [{ mover: id, from: 'x', to: 'close' }]);

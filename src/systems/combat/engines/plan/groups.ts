@@ -119,13 +119,18 @@ class Ground {
     }).length;
   }
 
+  /** Whether `id` has a place on their side of `group`. */
+  hasRoom(group: readonly string[], id: string): boolean {
+    const f = this.fighters.get(id);
+    return f === undefined || !takesPlace(f) || this.placed(group, id) < GROUP_CAP;
+  }
+
   /** `id` comes up on `group`: into it if their side has room, else beside it at mid. */
   admit(group: string[], id: string): void {
-    const f = this.fighters.get(id);
-    if (f && takesPlace(f) && this.placed(group, id) >= GROUP_CAP) {
-      for (const foe of this.foesIn(group, id)) this.put(id, foe, BESIDE);
-    } else {
+    if (this.hasRoom(group, id)) {
       this.join(group, id);
+    } else {
+      for (const foe of this.foesIn(group, id)) this.put(id, foe, BESIDE);
     }
   }
 
@@ -164,6 +169,10 @@ function closeIn(ground: Ground, mover: string, from: string): void {
   const theirs = ground.groupWith(from);
   const own = ground.groupWith(mover);
   if (theirs && theirs === own) return;
+  if (theirs && own) {
+    merge(ground, { own, theirs }, mover);
+    return;
+  }
   if (theirs) {
     ground.admit(theirs, mover);
     return;
@@ -176,6 +185,24 @@ function closeIn(ground: Ground, mover: string, from: string): void {
   }
   ground.put(mover, from, 'close');
   ground.groups.push([mover, from]);
+}
+
+/**
+ * A mover who formed a group earlier in this move (going in on a back-row foe) comes close to
+ * another, the front row in the way: the two are one patch now, as far as each side has room.
+ * With no room for the mover, they stay where they are and stand beside the other group.
+ */
+function merge(
+  ground: Ground,
+  { own, theirs }: { own: string[]; theirs: string[] },
+  mover: string,
+): void {
+  if (!ground.hasRoom(theirs, mover)) {
+    ground.admit(theirs, mover);
+    return;
+  }
+  ground.groups.splice(ground.groups.indexOf(own), 1);
+  for (const id of [mover, ...own.filter((m) => m !== mover)]) ground.admit(theirs, id);
 }
 
 /** A mover goes to `to` from `from`, and so from everyone on `from`'s side of their group. */
