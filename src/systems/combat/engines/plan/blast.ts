@@ -45,11 +45,11 @@ function dusted(round: Round, turn: Turn, t: CombatTechnique): Round {
 /** A wide blast throws back only those it caught, from its maker. */
 function thrownBack(round: Round, maker: PlanFighter, caught: readonly PlanFighter[]): Round {
   const moves = caught.map((foe) => ({
-    a: maker.id,
-    b: foe.id,
+    mover: foe.id,
+    from: maker.id,
     to: afterBlast(distanceBetween(round, maker.id, foe.id), 'wide'),
   }));
-  const moving = moves.filter((m) => m.to !== distanceBetween(round, m.a, m.b));
+  const moving = moves.filter((m) => m.to !== distanceBetween(round, m.mover, m.from));
   return moving.length === 0 ? round : pairsMoved(round, moving, THROWN_BACK);
 }
 

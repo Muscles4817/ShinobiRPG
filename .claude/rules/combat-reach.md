@@ -1,6 +1,6 @@
 ---
 paths:
-  - "src/systems/combat/engines/plan/{gate,distance,pairMoves,stepping,steps,stepContest,stepOdds,zoning,holdOffShot,farGap,blast,blink,leap,screening,closeQuarters,standing,rows,rushing,charging,field,groundPlay,footing}*.ts"
+  - "src/systems/combat/engines/plan/{gate,distance,groups,pairMoves,stepping,steps,stepContest,stepOdds,zoning,holdOffShot,farGap,blast,blink,leap,screening,closeQuarters,standing,rows,rushing,charging,field,groundPlay,footing}*.ts"
   - "src/systems/combat/rules/{rows,reach,range,zoning,ground,throws}*.ts"
   - "src/systems/combat/groundContract.ts"
 ---

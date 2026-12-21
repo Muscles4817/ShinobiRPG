@@ -57,7 +57,7 @@ export function knock(round: Round, { actor, target }: Aim, use: EffectUse<'knoc
   if (distanceBetween(round, actor.id, target.id) === to) return round;
   const where = RANGE_LABEL[to].toLowerCase();
   const line = knockLine(momentOf(round, target.id), target, where, to === 'close');
-  return pairsMoved(round, [{ a: actor.id, b: target.id, to }], line);
+  return pairsMoved(round, [{ mover: target.id, from: actor.id, to }], line);
 }
 
 /** How a hold lands, in the words of how it reaches and what it does (`rules/tags`). */

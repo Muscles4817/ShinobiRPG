@@ -1,5 +1,5 @@
 import { setHealth } from './health';
-import { joinedBeside } from './distance';
+import { joinedBeside } from './groups';
 import { alive } from '../../rules/body';
 import { drivenAttributes } from '../../rules/puppets';
 import { threadsTaken } from './puppets';
@@ -89,10 +89,11 @@ export function placed(round: Round, caller: Fighter, call: CombatCall): Round {
     f.id === caller.id ? { ...f, summonsOut: out, ...row } : f,
   );
   // A body of its caller's mind thinks as sharply as they do (`oneMind.ts`).
+  const all = call.shared ? withOneMind([...fighters, body]) : [...fighters, body];
   return {
     ...round,
-    fighters: call.shared ? withOneMind([...fighters, body]) : [...fighters, body],
-    ...joinedBeside(round, [body.id], caller),
+    fighters: all,
+    ...joinedBeside({ ...round, fighters: all }, [body.id], caller),
   };
 }
 

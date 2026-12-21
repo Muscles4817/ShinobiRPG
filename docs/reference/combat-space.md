@@ -24,6 +24,22 @@ is fighting up close is sure. Each side stands in a front and a back **row** (`r
 placed by kit or `CombatantSetup.row`): a blow up close can't reach the back row while the front
 stands; throws, longer-reach techniques and area effects can.
 
+## Engagement groups
+
+Everyone fighting in one patch of ground, from both sides, is a **group**
+(`plan/groups.ts`, `docs/design/engagement-groups-plan.md`). A group is read from the distances,
+never kept beside them: fighters still standing joined by pairs of foes standing close
+(`groupsOf`). Every move is made through `withMoves`, which keeps the distances true to the groups:
+inside a group every pair of foes is close (switching targets there costs nothing); a fighter
+outside a group stands at one distance from everyone in it; a group holds at most three fighters a
+side (`GROUP_CAP`; shadow clones crowd round their maker and take no place), and one who steps in
+on a full side lands beside it, at mid, until a place opens. In each `PairMove`, `a` is the one
+who moves: a stepper, the one thrown or pulled, a body joining. A mover in a group leaves it (as
+far as their move takes them, else to mid); one who comes close joins the group there and stands
+from everyone outside it where the group stands. A group left with one side ends. A fight that
+opens up close with a crowd, or was saved before groups, is rebuilt from its close pairs as each
+exchange opens (`regrouped`).
+
 ## Holding off, entries and screens
 
 At mid and far a plan may **hold off** with kunai, a volley of shuriken or a wounding technique
