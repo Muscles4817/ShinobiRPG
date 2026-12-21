@@ -85,4 +85,32 @@ describe('the fight scene’s field', () => {
     expect(shot).toMatchObject({ kind: 'open-shot', side: 'enemy' });
     expect([shot?.x1, shot?.x2]).toEqual([tag(field, 'archer').x, tag(field, 'haru').x]);
   });
+
+  it('measures from you again once the teammate picked has fallen', () => {
+    const fallen = {
+      ...view,
+      combatants: view.combatants.map((c) => (c.id === 'haru' ? { ...c, health: 0 } : c)),
+    };
+    const field = fightField(fallen, 'haru');
+    expect(field.fromYou).toBe(true);
+    expect(tag(field, 'archer').distance).toBe('mid');
+  });
+
+  it('keeps each ring within its own band, however many groups there are', () => {
+    const groups = [
+      ['you', 'chief'],
+      ['rin', 'archer'],
+      ['haru', 'x'],
+    ];
+    const crowded = {
+      ...view,
+      combatants: [...view.combatants, fighter('x', 'enemy')],
+      spacing: { pairs: [], groups },
+    };
+    const rings = fightField(crowded).rings;
+    rings.slice(1).forEach((r, i) => {
+      const above = rings[i]!;
+      expect(r.cy - r.ry).toBeGreaterThanOrEqual(above.cy + above.ry);
+    });
+  });
 });

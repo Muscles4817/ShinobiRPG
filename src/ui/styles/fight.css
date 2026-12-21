@@ -130,6 +130,7 @@
   cursor: pointer;
 }
 .scene-seal {
+  position: relative;
   display: grid;
   place-items: center;
   width: 36px;

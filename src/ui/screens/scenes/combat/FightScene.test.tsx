@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import type { CombatView } from '@/game';
+import type { CombatView, ScoutingRead } from '@/game';
 
 import { FightScene } from './FightScene';
 
@@ -32,6 +32,7 @@ function renderScene(onSelect: (id: string) => void = () => undefined) {
       view={view}
       backdrop="leaf-village"
       slot="evening"
+      reads={{ goro: { pace: 'faster' } as ScoutingRead }}
       selected={null}
       onSelect={onSelect}
     />,
@@ -46,13 +47,18 @@ describe('the fight scene', () => {
     expect(screen.getByRole('button', { name: /^Goro/ }).textContent).toContain('Close');
   });
 
-  it('measures from a teammate once you tap them, and reads a foe you tap', async () => {
+  it('marks a foe likely to act before you', () => {
+    renderScene();
+    expect(screen.getByRole('button', { name: /^Goro/ }).textContent).toContain('Faster');
+  });
+
+  it('measures from a teammate once you tap them, and reads whoever you tap', async () => {
     const picked: string[] = [];
     renderScene((id) => picked.push(id));
     await userEvent.click(screen.getByRole('button', { name: /^Rin/ }));
     expect(screen.getByText(/Distances from/).textContent).toBe('Distances from Rin');
     expect(screen.getByRole('button', { name: /^Goro/ }).textContent).toContain('Far');
     await userEvent.click(screen.getByRole('button', { name: /^Goro/ }));
-    expect(picked).toEqual(['goro']);
+    expect(picked).toEqual(['rin', 'goro']);
   });
 });

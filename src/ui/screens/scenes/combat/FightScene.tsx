@@ -1,6 +1,13 @@
 import { useMemo, useState } from 'react';
 
-import { fightField, type BackdropId, type CombatView, type FieldTag, type TimeSlot } from '@/game';
+import {
+  fightField,
+  type ScoutingRead,
+  type BackdropId,
+  type CombatView,
+  type FieldTag,
+  type TimeSlot,
+} from '@/game';
 
 import { Backdrop } from '../../../art/Backdrop';
 import type { HoverHandlers } from '../../../layout/useHoverPreview';
@@ -12,19 +19,23 @@ import { shortName, type ShortName } from './shortNames';
  * time of day, with every fighter on it as a name tag in their side's colours. A group pressed
  * together stands inside a dotted red ring stamped "Locked"; the rest stand apart. Under each
  * fighter on the other side, a stamp gives their distance from the fighter picked at the top
- * (you, unless you tap a teammate). Tapping a foe reads them.
+ * (you, unless you tap a teammate). Tapping anyone reads them.
  */
 
 interface FightSceneProps {
   readonly view: CombatView;
   readonly backdrop: BackdropId;
   readonly slot: TimeSlot;
-  /** The foe being read, lit. */
+  readonly reads: Readonly<Record<string, ScoutingRead>>;
+  /** The fighter being read, lit. */
   readonly selected: string | null;
   readonly onSelect: (id: string) => void;
   /** On a wide window, the handlers that read a fighter while it is pointed at. */
   readonly previewFor?: (id: string) => HoverHandlers;
 }
+
+/** A foe likely to act before you, or after, says so on their seal. */
+const PACE_TAG = { faster: 'Faster', slower: 'Slower', even: null } as const;
 
 /** What a tag says to a screen reader: who, and where they stand. */
 function tagLabel(tag: FieldTag): string {
@@ -42,6 +53,7 @@ function Tag({
   tag,
   short,
   picked,
+  pace,
   onTap,
   hover,
 }: {
@@ -49,6 +61,7 @@ function Tag({
   /** The word and seal that tell them apart from everyone else in the fight. */
   readonly short: ShortName;
   readonly picked: boolean;
+  readonly pace: string | null;
   readonly onTap: () => void;
   readonly hover: HoverHandlers | undefined;
 }) {
@@ -68,6 +81,7 @@ function Tag({
     >
       <span className="scene-seal" aria-hidden="true">
         {short.mark}
+        {pace && <span className={`pace ${pace.toLowerCase()}`}>{pace}</span>}
       </span>
       <span className="scene-name">{short.label}</span>
       {tag.distance && (
@@ -81,6 +95,7 @@ export function FightScene({
   view,
   backdrop,
   slot,
+  reads,
   selected,
   onSelect,
   previewFor,
@@ -138,10 +153,12 @@ export function FightScene({
             tag={t}
             short={shorts.get(t.id) ?? shortName(t.name)}
             picked={t.side === 'player' ? t.id === field.from : t.id === selected}
-            hover={t.side === 'enemy' ? previewFor?.(t.id) : undefined}
+            pace={PACE_TAG[reads[t.id]?.pace ?? 'even']}
+            hover={previewFor?.(t.id)}
             onTap={() => {
+              // A teammate tapped is read, and the distances are measured from them.
               if (t.side === 'player') setFrom(t.id);
-              else onSelect(t.id);
+              onSelect(t.id);
             }}
           />
         ))}

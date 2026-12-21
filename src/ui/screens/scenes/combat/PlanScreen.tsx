@@ -229,6 +229,7 @@ export function PlanScreen(props: PlanScreenProps) {
       view={view}
       backdrop={place.backdrop}
       slot={place.slot}
+      reads={reads}
       selected={pickedId}
       onSelect={setSelected}
       previewFor={hover.handlersFor}

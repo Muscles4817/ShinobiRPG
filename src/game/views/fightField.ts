@@ -22,8 +22,8 @@ const APART_X: Readonly<Record<RangeBand, number>> = { close: 30, mid: 20, far: 
 /** Those apart keep at least this far out from a group's outermost column, the far further. */
 const CLEAR_OF_GROUPS = 14;
 const FAR_BEYOND = 8;
-/** No one stands nearer the scene's edge than this. */
-const EDGE = 6;
+/** No one stands nearer the scene's edge than this, so a name plate centred there still fits. */
+const EDGE = 13;
 /** The middle, where groups stand, and how far either side of it each side's members stand. */
 const MIDDLE_X = 50;
 const GROUP_HALF_WIDTH = 8;
@@ -155,7 +155,8 @@ function placeGroups(groups: readonly (readonly string[])[], sideOf: (id: string
     const at = ids.map((id) => places.get(id) ?? { x: MIDDLE_X, y: cy });
     const wide = Math.max(...at.map((p) => Math.abs(p.x - MIDDLE_X)));
     const tall = Math.max(...at.map((p) => Math.abs(p.y - cy)));
-    const [rx, ry] = [wide + RING_SIDE, tall + RING_MARGIN];
+    // A ring stays within its own band, so rings of a crowded field never overlap.
+    const [rx, ry] = [wide + RING_SIDE, Math.min(tall + RING_MARGIN, height / 2)];
     return { ids, cx: MIDDLE_X, cy, rx, ry, stampX: MIDDLE_X - rx * STAMP_LEFT, stampY: cy - ry };
   });
   return { places, rings };
@@ -197,7 +198,8 @@ function placeApart(
 /** The field as it stands, with distances from `fromId` (you, when it names no one of yours). */
 export function fightField(view: CombatView, fromId?: string): FightField {
   const ours = view.combatants.filter((c) => c.side === 'player');
-  const from = ours.find((c) => c.id === fromId) ?? ours[0];
+  // A teammate who has fallen has no distances left to measure from: back to you.
+  const from = ours.find((c) => c.id === fromId && c.health > 0) ?? ours[0];
   const distance = distanceIn(view);
   const sides = new Map(view.combatants.map((c) => [c.id, c.side]));
   const sideOf = (id: string): CombatSide => sides.get(id) ?? 'enemy';
