@@ -114,23 +114,28 @@ function engagementsAfter(round: Round, { actor, target }: Turn, card: Card): En
 
 /**
  * The engagements after a turn: the pair it joined, if its player and target now stand in one
- * group; every pair no longer in one group let go; and whom it set out to attack, busy for the
- * exchange. Read at the end of the turn, so whatever moved anyone in it has had its say.
+ * group, and every pair no longer in one group let go. Read at the end of the turn, so whatever
+ * moved anyone in it has had its say.
  */
 export function engagedAfter(round: Round, turn: Turn, card: Card): Round {
-  const { target } = turn;
-  const attacks = isOffence(card) && target !== undefined;
-  if (!round.engaged?.length && !(target && engages(card))) return round;
+  if (!round.engaged?.length && !(turn.target && engages(card))) return round;
   const engaged = engagementsAfter(round, turn, card);
-  const harried = round.harried ?? [];
-  const marked =
-    attacks && !harried.includes(target.id) ? { harried: [...harried, target.id] } : {};
   const { engaged: _old, ...rest } = round;
-  return { ...rest, ...(engaged.length > 0 ? { engaged } : {}), ...marked };
+  return engaged.length > 0 ? { ...rest, engaged } : rest;
 }
 
-/** A turn's card, played after the free strikes it draws, unless its player fell to them. */
-export function inTheGroup(
+/** Whom a card attacks, marked busy for the rest of the exchange as it is played. */
+function harriedBy(round: Round, { target }: Turn, card: Card): Round {
+  const harried = round.harried ?? [];
+  if (!target || !isOffence(card) || harried.includes(target.id)) return round;
+  return { ...round, harried: [...harried, target.id] };
+}
+
+/**
+ * A turn's card, played past the free strikes it draws (`turningBack`), unless its player fell
+ * to them; whom it attacks is marked busy as it goes.
+ */
+export function pastFreeStrikes(
   round: Round,
   turn: Turn,
   card: Card,
@@ -138,5 +143,6 @@ export function inTheGroup(
 ): Round {
   const turned = turningBack(round, turn, card);
   const actor = fighterIn(turned, turn.actor.id);
-  return actor && turnGoesOn(turned, actor.id) ? play(turned, { ...turn, actor }) : turned;
+  if (!actor || !turnGoesOn(turned, actor.id)) return turned;
+  return play(harriedBy(turned, turn, card), { ...turn, actor });
 }

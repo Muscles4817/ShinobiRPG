@@ -25,7 +25,7 @@ import { afterEmpowers } from './empower';
 import { fieldAfter, lostInField } from './field';
 import { byIntent, intendedCard, keepsTo } from './intent';
 import { aimFitting, firstBreach, turnedBack } from './gate';
-import { engagedAfter, inTheGroup } from './engagement';
+import { engagedAfter, pastFreeStrikes } from './engagement';
 import { castAfter } from './cast';
 import { momentIn } from './moment';
 import { recovered } from './tiring';
@@ -280,7 +280,7 @@ function turn(start: Round, actorId: string, rng: Rng): Round {
   // A maker's shadow clones look like them (`shadows.ts`).
   const aimed = { actor, target: misled(aim.round, { actor, target: aim.target, rng }, card), rng };
   // In a group, turning one's back draws free strikes first (`engagement.ts`).
-  const tried = inTheGroup(aim.round, aimed, card, (r, t) =>
+  const tried = pastFreeStrikes(aim.round, aimed, card, (r, t) =>
     followThrough(r, attempt(r, t, card), t, follow),
   );
   const played = engagedAfter(afterStep(aim.round, tried, aimed, card), aimed, card);

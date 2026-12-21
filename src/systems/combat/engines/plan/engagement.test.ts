@@ -1,7 +1,13 @@
 import { createRng } from '@/core';
 
 import type { CombatantSetup } from '../../contract';
-import { engagedAfter, engagedWith, FREE_STRIKE_CHANCE, turningBack } from './engagement';
+import {
+  engagedAfter,
+  engagedWith,
+  FREE_STRIKE_CHANCE,
+  pastFreeStrikes,
+  turningBack,
+} from './engagement';
 import type { Card } from './cards';
 import type { Engagement } from './exchangeShape';
 import { initialFighters, type PlanFighter, type Round } from './state';
@@ -61,11 +67,7 @@ describe('engagements and turning your back', () => {
     const turn = { actor: who(round, 'a'), target: who(round, 'y'), rng: createRng(1) };
     const after = engagedAfter(round, turn, STRIKE);
     expect(engagedWith(after, 'a')).toEqual(['y']);
-    expect(after.harried).toEqual(['y']);
-    expect(engagedAfter(after, turn, STRIKE)).toMatchObject({
-      engaged: [['a', 'y']],
-      harried: ['y'],
-    });
+    expect(engagedAfter(after, turn, STRIKE).engaged).toEqual([['a', 'y']]);
     const apart = engagedAfter({ ...after, range: 'mid' }, turn, { kind: 'guard' });
     expect(apart.engaged).toBeUndefined();
   });
@@ -91,5 +93,15 @@ describe('engagements and turning your back', () => {
   it('attacking someone outside your engagements turns your back on them', () => {
     const round = crowd(['a'], ['x', 'y'], [['a', 'x']]);
     expect(strikesDrawn(round, 'a', 'y', STRIKE)).toBeGreaterThan(0);
+  });
+
+  it('marks whom a played attack hits busy, once, and nobody when the card never plays', () => {
+    const round = crowd(['a'], ['x', 'y'], [['a', 'x']]);
+    const turn = { actor: who(round, 'a'), target: who(round, 'y'), rng: createRng(1) };
+    const played = pastFreeStrikes({ ...round, harried: ['y'] }, turn, STRIKE, (r) => r);
+    expect(played.harried).toEqual(['y']);
+    const felled = round.fighters.map((f) => (f.id === 'a' ? { ...f, health: 0 } : f));
+    const never = pastFreeStrikes({ ...round, fighters: felled }, turn, STRIKE, (r) => r);
+    expect(never.harried).toBeUndefined();
   });
 });
