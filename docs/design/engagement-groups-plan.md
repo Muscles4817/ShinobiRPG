@@ -106,15 +106,14 @@ from the pairs standing close, capped per side.
 3. **Distraction.**
 4. **Spread and walls.** Each technique tagged with a spread, and walls with a size. This is
    content work across the technique packs as well as engine work.
-5. **The screens.** On the plan screen's scene, a group is drawn as one locked cluster: its
-   fighters' seals overlapping inside a dotted red ring, with a short "Locked" tag above it.
-   Fighters outside any group stand apart. Under each foe's seal, a chip gives their distance
-   from the fighter picked at the top of the scene (you by default; tapping a teammate's name
-   switches it), coloured red for close, gold for mid, blue for far. A few lines show only what
-   matters this round: an open shot (dotted blue), a hold-off kept ready (dashed gold), someone
-   circling round towards a target (dashed, with an arrow). A small legend in the corner names
-   the three distances. The watch screen keeps the clusters and drops the chips, as it drops the
-   distance tags today. Everything else on both screens stays as it is.
+5. **The screens.** Build the new fight screens in `fight-screen-plan.md`, whose scene draws
+   groups like this: a group is one locked cluster, its fighters' tags overlapping inside a dotted
+   red ring, with a "Locked" stamp above it. Fighters outside any group stand apart. Under each
+   foe's tag, a stamp gives their distance from the fighter picked at the top of the scene (you
+   by default; tapping a teammate's name switches it), coloured red for close, gold for mid, blue
+   for far. A few lines show only what matters this round: an open shot (dotted blue), a hold-off
+   kept ready (dashed gold), someone circling round towards a target (dashed, with an arrow). The
+   watch screen keeps the clusters and drops the distance stamps.
 
 ## How this is built
 
