@@ -110,6 +110,16 @@ export function FightScene({
           preserveAspectRatio="none"
           aria-hidden="true"
         >
+          {field.marks.map((m) => (
+            <line
+              key={`${m.kind}:${m.x1},${m.y1}:${m.x2},${m.y2}`}
+              className={`scene-line ${m.kind} ${m.side}`}
+              x1={m.x1}
+              y1={m.y1}
+              x2={m.x2}
+              y2={m.y2}
+            />
+          ))}
           {field.rings.map((r) => (
             <ellipse key={r.ids.join('|')} cx={r.cx} cy={r.cy} rx={r.rx} ry={r.ry} />
           ))}
@@ -118,7 +128,7 @@ export function FightScene({
           <span
             key={r.ids.join('|')}
             className="badge scene-locked"
-            style={{ left: `${r.cx - r.rx * 0.55}%`, top: `${r.cy - r.ry * 0.85}%` }}
+            style={{ left: `${r.cx - r.rx * 0.45}%`, top: `${r.cy - r.ry}%` }}
           >
             Locked
           </span>

@@ -74,4 +74,15 @@ describe('the fight scene’s field', () => {
     expect(field.rings).toEqual([]);
     expect(tag(field, 'chief').distance).toBe('far');
   });
+
+  it('draws the lines that matter between the tags they join', () => {
+    const spacing = {
+      ...view.spacing!,
+      lines: [{ kind: 'open-shot' as const, from: 'archer', to: 'haru' }],
+    };
+    const field = fightField({ ...view, spacing });
+    const [shot] = field.marks;
+    expect(shot).toMatchObject({ kind: 'open-shot', side: 'enemy' });
+    expect([shot?.x1, shot?.x2]).toEqual([tag(field, 'archer').x, tag(field, 'haru').x]);
+  });
 });

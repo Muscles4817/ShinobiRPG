@@ -1,4 +1,4 @@
-import type { CombatantView, CombatSide, CombatView, RangeBand } from '@/systems/combat';
+import type { CombatantView, CombatSide, CombatView, FieldLine, RangeBand } from '@/systems/combat';
 
 import { sealFor } from '../people/seal';
 
@@ -59,12 +59,24 @@ export interface FieldRing {
   readonly ry: number;
 }
 
+/** A line between two tags: an open shot, a hold-off kept ready, someone closing in. */
+export interface FieldMark {
+  readonly kind: FieldLine['kind'];
+  /** Whose: the side of the one it starts from. */
+  readonly side: CombatSide;
+  readonly x1: number;
+  readonly y1: number;
+  readonly x2: number;
+  readonly y2: number;
+}
+
 export interface FightField {
   /** Whom the distances are from. */
   readonly from: string;
   readonly fromName: string;
   readonly tags: readonly FieldTag[];
   readonly rings: readonly FieldRing[];
+  readonly marks: readonly FieldMark[];
 }
 
 type Distance = (a: string, b: string) => RangeBand | undefined;
@@ -202,5 +214,10 @@ export function fightField(view: CombatView, fromId?: string): FightField {
       ...(band ? { distance: band } : {}),
     };
   });
-  return { from: from?.id ?? '', fromName: from?.name ?? '', tags, rings };
+  const at = new Map(tags.map((t) => [t.id, t]));
+  const marks = (view.spacing?.lines ?? []).flatMap((l): FieldMark[] => {
+    const [a, b] = [at.get(l.from), at.get(l.to)];
+    return a && b ? [{ kind: l.kind, side: a.side, x1: a.x, y1: a.y, x2: b.x, y2: b.y }] : [];
+  });
+  return { from: from?.id ?? '', fromName: from?.name ?? '', tags, rings, marks };
 }

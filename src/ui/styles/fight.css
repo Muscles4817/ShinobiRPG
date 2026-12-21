@@ -74,6 +74,26 @@
   vector-effect: non-scaling-stroke;
 }
 
+.scene-line {
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.scene-line.open-shot {
+  stroke: var(--fight-far);
+  stroke-dasharray: 2 6;
+}
+.scene-line.hold-off {
+  stroke: var(--fight-mid);
+  stroke-dasharray: 5 5;
+}
+.scene-line.closing {
+  stroke: var(--fight-ours);
+  stroke-dasharray: 7 6;
+}
+.scene-line.closing.enemy {
+  stroke: var(--fight-theirs);
+}
 .scene-tag,
 .scene-locked {
   position: absolute;
@@ -164,6 +184,8 @@
 }
 .scene-locked {
   z-index: 2;
+  /* Sits on the ring's top edge, above the tags inside it. */
+  translate: -50% -85%;
   font-family: var(--font-story);
   font-size: 13px;
   color: #e5484d;
