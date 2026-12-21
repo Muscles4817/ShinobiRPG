@@ -24,7 +24,8 @@ import { cloneFollowUp } from './clones';
 import { afterEmpowers } from './empower';
 import { fieldAfter, lostInField } from './field';
 import { byIntent, intendedCard, keepsTo } from './intent';
-import { aimFitting, turnedBack } from './gate';
+import { aimFitting, firstBreach, turnedBack } from './gate';
+import { engagedAfter, pastFreeStrikes } from './engagement';
 import { castAfter } from './cast';
 import { momentIn } from './moment';
 import { recovered } from './tiring';
@@ -278,8 +279,11 @@ function turn(start: Round, actorId: string, rng: Rng): Round {
   const aim = intercept(round, planned, card);
   // A maker's shadow clones look like them (`shadows.ts`).
   const aimed = { actor, target: misled(aim.round, { actor, target: aim.target, rng }, card), rng };
-  const tried = followThrough(aim.round, attempt(aim.round, aimed, card), aimed, follow);
-  const played = afterStep(aim.round, tried, aimed, card);
+  // In a group, turning one's back draws free strikes first (`engagement.ts`).
+  const tried = pastFreeStrikes(aim.round, aimed, card, (r, t) =>
+    followThrough(r, attempt(r, t, card), t, follow),
+  );
+  const played = engagedAfter(afterStep(aim.round, tried, aimed, card), aimed, card);
   const noted = noteAttack(played, actor.id, card);
   const acted = [...(noted.acted ?? []), actor.id];
   const id = cardId(card);
@@ -293,12 +297,6 @@ function turn(start: Round, actorId: string, rng: Rng): Round {
 /** A fighter's turn, its lines tagged for the screen (`staging.ts`). */
 function stagedTurn(round: Round, id: string, rng: Rng): Round {
   return staged(round, tracedTurn(round, turn(round, id, rng), id), id);
-}
-
-/** The fight's first breach of the gate (`gate.ts`): the one kept, or this exchange's. */
-function firstBreach(state: PlanState, end: Round): Pick<PlanState, 'breach'> {
-  const breach = state.breach ?? end.breach;
-  return breach ? { breach } : {};
 }
 
 /** Resolves one exchange. */
@@ -373,6 +371,7 @@ export function resolveExchange(state: PlanState, rng: Rng): PlanState {
     fighters,
     range: end.range,
     ...spacingOf(end),
+    ...(end.engaged ? { engaged: end.engaged } : {}),
     seen: end.seen,
     ...(end.reads ? { reads: end.reads } : {}),
     // Trimmed only as an act begins, so a stretch watched is never cut short (`cast.ts`).

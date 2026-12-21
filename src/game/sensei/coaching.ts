@@ -11,8 +11,10 @@ import { underSensei } from '../mentorship';
 import { bondOf } from '../people/cast';
 import { pronounsOf } from '../people/pronouns';
 import type { Character, GameState } from '../state';
-import { readinessFocus } from '../exam/readiness';
-import { lensStat, senseiRead } from './read';
+import { readinessShortfall, readinessStandard } from '../exam/readiness';
+import { naturalLimits } from '../profile';
+import { lensPick } from './lens';
+import { lensStat, senseiRead, traineeOf } from './read';
 import { rewardFor, type Given } from './rewards';
 import { meetingPlace } from './settle';
 import { withRegard, type Assignment } from './state';
@@ -109,14 +111,21 @@ function reveal(state: GameState, ctx: GameContext, sensei: PersonDef) {
 }
 
 /**
- * The stat to set: their lens decides, except that a specialist steers a genin whose art is at
- * chūnin level towards what their kind of fighter still lacks (`exam/readiness.ts`).
+ * The stat to set: while you fall short of their standard, the stat your readiness shortfall
+ * names (`exam/readiness.ts`), as your teammates' goal drills are: a specialist's next need of
+ * your kind, the art included, or a rounded sensei's lens among the skills that would close
+ * the gap. Once you are ready, their lens over everything.
  */
 function assignedStat(state: GameState, ctx: GameContext, sensei: PersonDef): StatId {
-  const ways = waysOf(sensei);
-  const steer =
-    ways?.gatekeeping.readiness === 'specialist' ? readinessFocus(readinessLine(state, ctx)) : null;
-  return steer ?? lensStat(state, ctx, ways?.lens ?? 'weakest-stat');
+  const lens = waysOf(sensei)?.lens ?? 'weakest-stat';
+  const trainee = traineeOf(state, ctx);
+  const reading = {
+    limits: naturalLimits(state.character, ctx),
+    choose: (candidates: readonly StatId[]) => lensPick(trainee, lens, candidates),
+  };
+  const standard = readinessStandard(state, ctx);
+  const short = readinessShortfall(readinessLine(state, ctx), standard, reading);
+  return short?.stat ?? lensStat(state, ctx, lens);
 }
 
 function assign(state: GameState, ctx: GameContext, sensei: PersonDef) {

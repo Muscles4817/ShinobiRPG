@@ -84,8 +84,9 @@ describe('the ground in a fight', () => {
     expect(caught.length).toBeGreaterThan(0);
     // And the blast can't throw anyone further than the walls allow.
     for (const r of casts) expect(distanceBetween(r, 'hero', 'bandit')).not.toBe('far');
+    // In the open, only a teammate standing in the group it lands on is caught (`spread.ts`).
     const open = useJutsu(
-      on('arena', 'close'),
+      on('arena', 'mid'),
       { actor: hero!, target: bandit, rng: createRng(3) },
       wave,
     );

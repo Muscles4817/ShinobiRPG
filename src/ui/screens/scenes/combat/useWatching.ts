@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 
-import type { CombatantView } from '@/game';
+import type { CombatantView, CombatView } from '@/game';
 
 /**
  * Where watching a staged fight stands. The stage is set by what the fight's story holds, never by
@@ -19,11 +19,16 @@ export interface Watching {
   readonly holding: boolean;
   /** Everyone as they stood when you last played on, for the gauges and the first beat. */
   readonly before: readonly CombatantView[] | null;
+  /**
+   * The field as it stood then: the stage draws its groups while the beats play, since the beats
+   * say no distances, and the field as it ends only once they have played.
+   */
+  readonly beforeField: CombatView['spacing'] | null;
 }
 
 /** Watching from the end of a story of `length` events, with nothing on the stage. */
 function caughtUp(length: number): Watching {
-  return { from: length, seen: length, holding: false, before: null };
+  return { from: length, seen: length, holding: false, before: null, beforeField: null };
 }
 
 /**
@@ -47,8 +52,8 @@ export function useWatching(length: number, staged: boolean) {
   const next = nextWatching(watch, length, staged);
   if (next) setWatch(next);
   /** You play on: everyone as they stand now is how the stage begins. */
-  const playOn = useCallback((before: readonly CombatantView[]) => {
-    setWatch((w) => ({ ...w, before }));
+  const playOn = useCallback((view: Pick<CombatView, 'combatants' | 'spacing'>) => {
+    setWatch((w) => ({ ...w, before: view.combatants, beforeField: view.spacing ?? null }));
   }, []);
   /** The last beat on the stage has played (or been skipped to). */
   const watched = useCallback(() => {

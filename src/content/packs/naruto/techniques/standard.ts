@@ -12,6 +12,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     description:
       'Jab, jab, the academy’s first combination, drilled until it happens without thinking.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 12, hits: 2 }],
     chakraCost: 3,
     rank: 'E',
@@ -23,6 +24,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     name: 'Leg Sweep',
     description: 'A low sweep that takes the weight off their front foot for a moment.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 5 },
       { verb: 'pin', power: 6 },
@@ -38,6 +40,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     description: 'Duck in, load them over your shoulder, and put them down a few strides away.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 11 },
       { verb: 'knock', power: 6, to: 'mid' },
@@ -53,6 +56,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     name: 'Rising Knee',
     description: 'Pull their head down and bring the knee up to meet it.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 12 },
       { verb: 'daze', power: 6 },
@@ -67,6 +71,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     name: 'Arm Bar',
     description: 'Catch the arm, lock the elbow, and lean until they stop struggling.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 6 },
       { verb: 'pin', power: 12 },
@@ -82,6 +87,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     description: 'Cross the gap in one leap and land feet first.',
     discipline: 'taijutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'move', to: 'close', power: 6 },
       { verb: 'damage', power: 16 },
@@ -97,6 +103,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     description: 'The leg goes up past the head and comes down like an axe. If it lands.',
     discipline: 'taijutsu',
     accuracy: 'wild',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 24 }],
     chakraCost: 12,
     rank: 'B',
@@ -108,6 +115,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     name: 'Binding Illusion',
     description: 'They believe their feet are rooted. For a while, they are.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'pin', power: 10, scaling: { resist: ['willpower'] } }],
     chakraCost: 8,
     rank: 'D',
@@ -119,6 +127,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     name: 'Sapping Illusion',
     description: 'A heavy weariness that drains the chakra as the mind gives in to it.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'drain', power: 12, scaling: { resist: ['willpower'] } }],
     chakraCost: 10,
     rank: 'C',
@@ -130,6 +139,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     name: 'Illusory Body',
     description: 'They strike an illusion of you. You were a step to the left.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 14 }],
     chakraCost: 12,
     rank: 'B',
@@ -141,6 +151,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     description: 'A shallow, deliberate cut where the blood runs freely.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 9 },
       { verb: 'afflict', power: 8, harm: 'bleed' },
@@ -154,6 +165,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     name: 'Binding Tag',
     description: 'A tag slapped on a sleeve that sticks it to whatever it touches next.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'pin', power: 6 }],
     chakraCost: 5,
     rank: 'E',
@@ -165,6 +177,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     name: 'Chakra Leech Tag',
     description: 'A tag that drinks chakra from whoever wears it and sends some home.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'drain', power: 10, absorb: true }],
     chakraCost: 8,
     rank: 'D',
@@ -177,6 +190,7 @@ export const LEAF_STANDARD: readonly TechniqueDef[] = [
     description: 'Ninja wire thrown across the gap, a tag at each end, and pulled tight.',
     discipline: 'fuuinjutsu',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 14 },
       { verb: 'damage', power: 6 },

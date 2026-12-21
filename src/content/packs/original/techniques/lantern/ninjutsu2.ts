@@ -12,6 +12,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
       'A gust across the yard lifts every grain the broom missed, and you are gone inside it.',
     discipline: 'ninjutsu',
     element: 'wind',
+    spread: 'single',
     effects: [
       { verb: 'field', power: 8, field: 'dust' },
       { verb: 'conceal', power: 6 },
@@ -28,6 +29,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'fire',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 12 },
       { verb: 'afflict', power: 5, harm: 'burn' },
@@ -46,6 +48,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'wind',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 12, hits: 3 }],
     chakraCost: 0,
     rank: 'D',
@@ -59,6 +62,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
       'Fill the field with steam as thick as the bathhouse at dusk, and scalding wherever it is thickest.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [
       { verb: 'field', power: 12, field: 'mist' },
       { verb: 'afflict', power: 5, harm: 'burn' },
@@ -75,6 +79,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'lightning',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 12, channelled: true },
       { verb: 'daze', power: 5 },
@@ -91,6 +96,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
       'The blow lands on a straw figure in your coat, already burning like the ones cast on the river at summer’s end.',
     discipline: 'ninjutsu',
     element: 'fire',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 11 }],
     chakraCost: 0,
     rank: 'C',
@@ -103,6 +109,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['mid', 'far'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 16 }],
     chakraCost: 0,
     dustCost: 20,
@@ -117,6 +124,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     description:
       'The moths settle on a foe so thick that their arms are wrapped as if in wet silk.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'pin', power: 12 }],
     chakraCost: 0,
     swarmCost: 25,
@@ -132,6 +140,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
       'A thin coat of static drawn over the skin; it stands the hair on end and spits at anything that touches it.',
     discipline: 'ninjutsu',
     element: 'lightning',
+    spread: 'single',
     effects: [{ verb: 'shroud', power: 8, kind: 'lightning' }],
     chakraCost: 0,
     rank: 'C',
@@ -143,6 +152,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     description:
       'The blow lands on a mossy log lying where you stood, and the forest has you again.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'substitute', power: 11 },
       { verb: 'conceal', power: 6 },
@@ -159,6 +169,8 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
       'Breathe out over the ground and it bakes into a wall of red brick that is still too hot to touch.',
     discipline: 'ninjutsu',
     element: 'fire',
+    spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 11 }],
     chakraCost: 0,
     rank: 'C',
@@ -173,6 +185,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'fire',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 15, hits: 4 },
       { verb: 'daze', power: 5 },
@@ -188,6 +201,8 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     description: 'Air stood up in panels like a folding screen, and the blow skids off the fold.',
     discipline: 'ninjutsu',
     element: 'wind',
+    spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 11 }],
     chakraCost: 0,
     rank: 'C',
@@ -201,6 +216,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'earth',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'move', power: 6, to: 'close' },
       { verb: 'break', power: 13 },
@@ -218,6 +234,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'fire',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 14 },
       { verb: 'knock', power: 8, to: 'far' },
@@ -233,6 +250,7 @@ export const LANTERN_NINJUTSU2: readonly TechniqueDef[] = [
     description:
       'Gone in the dark between two lanterns and back in the light at their shoulder, already striking.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'move', power: 6, to: 'close' },
       { verb: 'damage', power: 12 },

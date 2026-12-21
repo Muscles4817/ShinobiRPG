@@ -73,6 +73,8 @@ const sweep: CombatTechnique = {
   name: 'Sweep',
   discipline: 'ninjutsu',
   effects: [{ verb: 'area', power: 10 }],
+  // Close too: these fights open in close, and an area lands only on a centre it reaches.
+  reach: ['close', 'mid'],
   chakraCost: 6,
 };
 

@@ -11,6 +11,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'You and your ninken roll like buzz saws and tear into the target.',
     discipline: 'taijutsu',
     clan: 'inuzuka',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 20, hits: 3 }],
     chakraCost: 11,
     rank: 'C',
@@ -24,6 +25,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     clan: 'inuzuka',
     needs: { minReserves: 12 },
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -43,6 +45,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
       'The Three-Headed Wolf curls into a ball and rolls over everything in front of it.',
     discipline: 'taijutsu',
     clan: 'inuzuka',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 22, size: 'wide' },
       { verb: 'knock', power: 8, to: 'mid' },
@@ -59,6 +62,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
       'Insects spread over the ground, each leaking chakra, until no sensor can find you.',
     discipline: 'ninjutsu',
     clan: 'aburame',
+    spread: 'single',
     effects: [{ verb: 'conceal', power: 12, scaling: { drive: ['ninjutsu'] } }],
     chakraCost: 10,
     swarmCost: 15,
@@ -71,6 +75,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Insects planted on the target burrow in and grow, eating flesh and chakra.',
     discipline: 'ninjutsu',
     clan: 'aburame',
+    spread: 'single',
     effects: [
       { verb: 'afflict', power: 8, harm: 'poison' },
       { verb: 'drain', power: 12 },
@@ -86,6 +91,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'The swarm finds the target and closes round them in a sphere that eats chakra.',
     discipline: 'ninjutsu',
     clan: 'aburame',
+    spread: 'single',
     effects: [
       { verb: 'drain', power: 14, absorb: true },
       { verb: 'pin', power: 10 },
@@ -103,6 +109,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     clan: 'nara',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'daze', power: 16 },
       { verb: 'damage', power: 14 },
@@ -119,6 +126,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     clan: 'nara',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'pin', power: 12 }],
     chakraCost: 10,
     rank: 'C',
@@ -132,6 +140,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     clan: 'nara',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [{ verb: 'daze', power: 11 }],
     chakraCost: 10,
     rank: 'C',
@@ -145,6 +154,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     clan: 'nara',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 16 },
       { verb: 'pin', power: 10 },
@@ -161,6 +171,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     moulded: true,
     clan: 'akimichi',
+    spread: 'single',
     effects: [
       { verb: 'break', power: 22 },
       { verb: 'knock', power: 8, to: 'mid' },
@@ -176,6 +187,7 @@ export const CANON_LATER_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Your mind slips into several people at once and turns them all aside.',
     discipline: 'genjutsu',
     clan: 'yamanaka',
+    spread: 'single',
     effects: [
       { verb: 'confuse', power: 14 },
       { verb: 'daze', power: 8 },

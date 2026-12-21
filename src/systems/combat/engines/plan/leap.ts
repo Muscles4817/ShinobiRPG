@@ -66,7 +66,7 @@ export function leapClear(round: Round, dodger: PlanFighter, slipped: Slipped): 
   if (kept) return say(paid, followed);
   return pairsMoved(
     paid,
-    [{ a: dodger.id, b: attacker.id, to }],
+    [{ mover: dodger.id, from: attacker.id, to }],
     tell(LEAPS_CLEAR, { a: dodger, t: attacker }),
   );
 }

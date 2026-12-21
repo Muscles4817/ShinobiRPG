@@ -13,6 +13,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
     accuracy: 'wild',
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 18 },
       { verb: 'damage', power: 16 },
@@ -33,6 +34,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     element: 'earth',
     needs: { nature: 'earth' },
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'conceal', power: 11 },
       { verb: 'damage', power: 16 },
@@ -53,6 +55,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     needs: { nature: 'earth' },
     reach: ['close', 'mid', 'far'],
     accuracy: 'wild',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 14 },
       { verb: 'knock', power: 8, to: 'far' },
@@ -69,6 +72,8 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
       'Palms slam the ground and a slab of earth flips up like a tatami mat to take the blow.',
     discipline: 'ninjutsu',
     element: 'earth',
+    spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 12 }],
     chakraCost: 0,
     rank: 'C',
@@ -83,6 +88,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     element: 'earth',
     needs: { nature: 'earth' },
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'substitute', power: 14 },
       { verb: 'move', power: 8, to: 'far' },
@@ -100,6 +106,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     element: 'earth',
     needs: { nature: 'earth' },
     reach: ['close', 'mid', 'far'],
+    spread: 'single',
     effects: [{ verb: 'knock', power: 8, to: 'mid' }],
     chakraCost: 0,
     rank: 'B',
@@ -116,6 +123,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     needs: { nature: 'earth' },
     reach: ['close', 'mid', 'far'],
     accuracy: 'wild',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 18, size: 'wide' },
       { verb: 'knock', power: 8, to: 'far' },
@@ -133,6 +141,8 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'earth',
     needs: { nature: 'earth' },
+    spread: 'single',
+    wall: 'big',
     effects: [{ verb: 'substitute', power: 14 }],
     chakraCost: 0,
     rank: 'B',
@@ -147,6 +157,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     element: 'earth',
     needs: { nature: 'earth' },
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'break', power: 18 }],
     chakraCost: 0,
     rank: 'B',
@@ -161,6 +172,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'earth',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'move', power: 6, to: 'close' },
       { verb: 'damage', power: 14 },
@@ -178,6 +190,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     element: 'earth',
     needs: { nature: 'earth' },
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 18 },
       { verb: 'damage', power: 10 },
@@ -195,6 +208,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'earth',
     needs: { nature: 'earth' },
+    spread: 'single',
     effects: [{ verb: 'empower', power: 12, boosts: ['speed', 'strength'], healthPerExchange: 4 }],
     chakraCost: 0,
     rank: 'A',
@@ -209,6 +223,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     element: 'fire',
     needs: { nature: 'fire' },
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 20 },
       { verb: 'afflict', power: 6, harm: 'burn' },
@@ -225,6 +240,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'fire',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 14, hits: 3 }],
     chakraCost: 0,
     rank: 'C',
@@ -240,6 +256,7 @@ export const WIKI_NINJUTSU2: readonly TechniqueDef[] = [
     element: 'fire',
     needs: { nature: 'fire' },
     reach: ['close', 'mid', 'far'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 20, size: 'wide' },
       { verb: 'afflict', power: 8, harm: 'burn' },

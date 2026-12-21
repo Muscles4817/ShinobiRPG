@@ -23,7 +23,7 @@ const SUPPORT_STAT: Readonly<Record<Discipline, StatId>> = {
 };
 
 /** A lesson in the sensei's specialty and the stat that supports it. */
-export function lessonGains(specialty: Discipline): StatDelta {
+function lessonGains(specialty: Discipline): StatDelta {
   return { [specialty]: LESSON_GAIN, [SUPPORT_STAT[specialty]]: LESSON_SUPPORT_GAIN };
 }
 
@@ -40,28 +40,44 @@ export function sessionGains(stat: StatId): StatDelta {
 const REST_DAY_CHANCE = 0.15;
 /** Drills a genin does on a training day, about as many as a keen player fits in. */
 const SESSIONS_PER_DAY = 4;
+/** Of those, how many go to their goal while they have one; the rest to their specialty. */
+const GOAL_SESSIONS = 1;
 const SPECIALTY_SESSION = 1.2;
 const SUPPORT_SESSION = 0.5;
 const BODY_SESSION = 0.6;
 /** One of these gets the body work on any given day. */
 const BODY_STATS: readonly StatId[] = ['strength', 'speed', 'stamina'];
 
+/** Which day of whose save, and what the genin is working towards that day. */
+export interface DrillDay {
+  readonly seed: number;
+  readonly day: number;
+  /**
+   * The stat their readiness shortfall names (`goal.ts`), or null once they are ready. Asked
+   * only on a training day: reading readiness is the dear part of a genin's day.
+   */
+  readonly goal: () => StatId | null;
+}
+
 /**
- * What a genin drills on a given day: their specialty, its support stat and one body stat,
- * or nothing on a day off. A hash of the save's seed, the day and the person, so it never
- * touches the game's dice.
+ * What a genin drills on a given day: their specialty, its support stat and one body stat, with
+ * one drill moved from the specialty to their goal while they have one; nothing on a day off.
+ * A hash of the save's seed, the day and the person, so it never touches the game's dice.
  */
-export function dailyRegimen(person: PersonDef, seed: number, day: number): StatDelta {
+export function dailyRegimen(person: PersonDef, { seed, day, goal }: DrillDay): StatDelta {
   if (hashUnit(seed, day, person.id, 'rest') < REST_DAY_CHANCE) return {};
   const body = BODY_STATS[Math.floor(hashUnit(seed, day, person.id, 'body') * BODY_STATS.length)];
   const gains: Partial<Record<StatId, number>> = {};
-  const add = (id: StatId | undefined, weight: number) => {
-    if (id) gains[id] = (gains[id] ?? 0) + weight * SESSIONS_PER_DAY;
+  const add = (id: StatId | null | undefined, weight: number, sessions: number) => {
+    if (id) gains[id] = (gains[id] ?? 0) + weight * sessions;
   };
-  add(body, BODY_SESSION);
+  const aim = goal();
+  const goalSessions = aim ? GOAL_SESSIONS : 0;
+  add(body, BODY_SESSION, SESSIONS_PER_DAY);
+  add(aim, SPECIALTY_SESSION, goalSessions);
   if (person.specialty) {
-    add(person.specialty, SPECIALTY_SESSION);
-    add(SUPPORT_STAT[person.specialty], SUPPORT_SESSION);
+    add(person.specialty, SPECIALTY_SESSION, SESSIONS_PER_DAY - goalSessions);
+    add(SUPPORT_STAT[person.specialty], SUPPORT_SESSION, SESSIONS_PER_DAY);
   }
   return gains;
 }

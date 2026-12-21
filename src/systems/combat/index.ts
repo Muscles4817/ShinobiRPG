@@ -131,6 +131,7 @@ export {
   type ToldEvent,
   type ToldReaction,
 } from './storyContract';
+export type { CombatPair, CombatSpacing, FieldLine } from './fieldContract';
 export {
   foldEvent,
   foldStory,
@@ -144,7 +145,7 @@ export {
 export { storyOfLines } from './rules/narrationLegacy';
 export { RANGE_BANDS, RANGE_LABEL, reachOf } from './rules/range';
 export { reachIn } from './rules/reach';
-export { readingOf, tagsOf, type TagReading } from './rules/tags';
+export { readingOf, readSpread, tagsOf, type TagReading } from './rules/tags';
 export { GROUND_RULES, type GroundRule } from './rules/ground';
 export { potencyOf as fieldPotencyOf } from './rules/verbs/field';
 export { AFFLICT_EXCHANGES } from './rules/verbs/lingering';
@@ -176,3 +177,4 @@ export {
 export { HARM_STATUS } from './engines/plan/lingering';
 export { stepStatus } from './engines/plan/ladderWords';
 export { SHROUD_STATUS } from './engines/plan/shrouds';
+export { REACTION_SETTING } from './engines/plan/readinessTable';

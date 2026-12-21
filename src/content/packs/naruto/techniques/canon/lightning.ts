@@ -13,6 +13,7 @@ export const CANON_LIGHTNING: readonly TechniqueDef[] = [
     element: 'lightning',
     reach: ['mid', 'far'],
     needs: { weapon: 'blade', nature: 'lightning' },
+    spread: 'area',
     effects: [
       { verb: 'area', power: 18, size: 'wide' },
       { verb: 'daze', power: 6 },
@@ -29,6 +30,7 @@ export const CANON_LIGHTNING: readonly TechniqueDef[] = [
     element: 'lightning',
     accuracy: 'sure',
     needs: { nature: 'lightning' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 20 },
       { verb: 'daze', power: 6 },
@@ -47,6 +49,7 @@ export const CANON_LIGHTNING: readonly TechniqueDef[] = [
     needs: { weapon: 'blade', nature: 'lightning' },
     // The lightning vortex rears past the blades: it catches foes at mid as well.
     reach: ['close', 'mid'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 20, size: 'wide' },
       { verb: 'knock', power: 8, to: 'mid' },
@@ -62,6 +65,7 @@ export const CANON_LIGHTNING: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'lightning',
     needs: { nature: 'lightning' },
+    spread: 'single',
     effects: [
       { verb: 'shroud', power: 10, kind: 'lightning' },
       { verb: 'counter', power: 10 },
@@ -76,6 +80,7 @@ export const CANON_LIGHTNING: readonly TechniqueDef[] = [
     description: 'Lightning driven into a cliff face brings the rocks down on everyone below.',
     discipline: 'ninjutsu',
     element: 'lightning',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 14, size: 'wide' },
       { verb: 'pin', power: 8 },
@@ -94,6 +99,7 @@ export const CANON_LIGHTNING: readonly TechniqueDef[] = [
     element: 'lightning',
     reach: ['close', 'mid'],
     needs: { nature: 'lightning', minReserves: 14 },
+    spread: 'splash',
     effects: [
       { verb: 'clone', power: 6 },
       { verb: 'area', power: 22 },

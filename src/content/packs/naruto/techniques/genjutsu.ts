@@ -7,6 +7,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Clone Jutsu',
     description: 'Illusory copies that leave the enemy swinging at nothing.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'clone', power: 6 }],
     chakraCost: 6,
     rank: 'E',
@@ -17,6 +18,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Demonic Illusion: Hell Viewing',
     description: 'Show the target the thing they fear most.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 10 }],
     chakraCost: 10,
     rank: 'E',
@@ -29,6 +31,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     description:
       'The ground tilts and the trees swap places; the target no longer trusts their eyes.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'confuse', power: 14 }],
     chakraCost: 10,
     rank: 'C',
@@ -40,6 +43,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Transformation Jutsu',
     description: 'Wear someone else’s face, or a rock’s. Nobody looks twice at a rock.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'conceal', power: 8 }],
     chakraCost: 4,
     rank: 'E',
@@ -50,6 +54,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Sly Mind Affect',
     description: 'Insects crawl under their skin, or so they believe, and every itch is a wound.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 10 },
       { verb: 'confuse', power: 8 },
@@ -64,6 +69,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Demonic Illusion: Tree Binding',
     description: 'Roots that are not there bind the target while you strike.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 12, scaling: { resist: ['willpower'] } },
       { verb: 'damage', power: 10 },
@@ -78,6 +84,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Demonic Flute: Phantom Sound Chains',
     description: 'A tune on a flute, and chains of sound wind round the listener’s chakra.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'seal', power: 13 },
       { verb: 'daze', power: 10 },
@@ -92,6 +99,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Mist Servant Technique',
     description: 'Phantom fighters step out of the haze while the real one slips away inside it.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'clone', power: 10 },
       { verb: 'conceal', power: 6 },
@@ -106,6 +114,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Flower Petal Escape',
     description: 'Come apart into a gust of petals and gather again where nobody is looking.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'conceal', power: 12 },
       { verb: 'move', power: 8, to: 'far' },
@@ -119,6 +128,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Temple of Nirvana Technique',
     description: 'White feathers drift down over the field. Whoever watches them falls asleep.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'field', field: 'mist', power: 8 },
       { verb: 'daze', power: 12 },
@@ -132,6 +142,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Bringer-of-Darkness Technique',
     description: 'The light goes out for the target alone. They fight blind until it comes back.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'confuse', power: 18 },
       { verb: 'daze', power: 10 },
@@ -146,6 +157,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Demonic Illusion: Tree Binding Death',
     description: 'The roots hold for real this time, and you step out of the bark with a kunai.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 16, scaling: { resist: ['willpower'] } },
       { verb: 'damage', power: 20 },
@@ -160,6 +172,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Demonic Illusion: Mirror Heaven and Earth Change',
     description: 'Catch the illusion they cast and turn it round. Their own chakra closes on them.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'confuse', power: 18 },
       { verb: 'seal', power: 14 },
@@ -175,6 +188,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Demonic Illusion: Shackling Stakes',
     description: 'They are pinned to a cross by iron stakes. None of it is real. All of it hurts.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'seal', power: 16 },
       { verb: 'damage', power: 22 },
@@ -190,6 +204,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     description:
       'A sage’s duet. Whoever hears it stands frozen in a cage of toads, chakra stilled and mind gone.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'daze', power: 22 },
       { verb: 'seal', power: 14 },

@@ -20,6 +20,7 @@ export const TOBI_ARTS: readonly TechniqueDef[] = [
       'Blades, fists and fire pass through him as if he weren’t there. Part of him isn’t. It is in another world.',
     discipline: 'ninjutsu',
     clan: 'uchiha',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 18, spins: true }],
     chakraCost: 14,
     rank: 'S',
@@ -32,6 +33,7 @@ export const TOBI_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     clan: 'uchiha',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 20 },
       { verb: 'damage', power: 12 },
@@ -47,6 +49,7 @@ export const TOBI_ARTS: readonly TechniqueDef[] = [
     description: 'Sharpened branches burst out of his arm and run the target through.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18, hits: 2 },
       { verb: 'pin', power: 10 },
@@ -61,6 +64,7 @@ export const TOBI_ARTS: readonly TechniqueDef[] = [
     name: 'Mayfly',
     description: 'He sinks into the ground or a tree trunk and comes up wherever he likes.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'conceal', power: 18, scaling: { drive: ['ninjutsu'] } },
       { verb: 'move', power: 6 },
@@ -75,6 +79,7 @@ export const TOBI_ARTS: readonly TechniqueDef[] = [
     description: 'Tiny white copies of him cling to the target and drink their chakra.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'drain', power: 14, absorb: true }],
     chakraCost: 10,
     rank: 'B',

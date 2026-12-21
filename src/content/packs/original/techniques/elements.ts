@@ -12,6 +12,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     description: 'A flick of the fingers and a coal-bright spark that clings where it lands.',
     discipline: 'ninjutsu',
     element: 'fire',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 8 },
       { verb: 'afflict', power: 6, harm: 'burn' },
@@ -29,6 +30,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     element: 'water',
     reach: ['far'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 10 }],
     chakraCost: 6,
     rank: 'E',
@@ -41,6 +43,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     description: 'Water wraps the legs like a current pulling at a wader, and will not let go.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 8 },
       { verb: 'pin', power: 12 },
@@ -57,6 +60,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     description: 'The ground under them turns to wet clay up to the ankle.',
     discipline: 'ninjutsu',
     element: 'earth',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 6 },
       { verb: 'pin', power: 10 },
@@ -72,6 +76,8 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     description: 'A slab of earth shoulders up between you and the blow, and takes it for you.',
     discipline: 'ninjutsu',
     element: 'earth',
+    spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 10 }],
     chakraCost: 9,
     rank: 'C',
@@ -83,6 +89,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     description: 'The slope comes down on everyone below it and buries them to the knee.',
     discipline: 'ninjutsu',
     element: 'earth',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 12, size: 'wide' },
       { verb: 'pin', power: 10 },
@@ -100,6 +107,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'wind',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 8 },
       { verb: 'knock', power: 6, to: 'mid' },
@@ -115,6 +123,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     description: 'A thin blade of air that finds the gaps in armour.',
     discipline: 'ninjutsu',
     element: 'wind',
+    spread: 'single',
     effects: [{ verb: 'break', power: 13 }],
     chakraCost: 10,
     rank: 'D',
@@ -128,6 +137,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'wind',
     reach: ['far'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 19 }],
     chakraCost: 13,
     rank: 'C',
@@ -141,6 +151,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     description: 'A wall of wind that picks up the whole fight and sets it down further away.',
     discipline: 'ninjutsu',
     element: 'wind',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 12, size: 'wide' },
       { verb: 'knock', power: 10, to: 'far' },
@@ -159,6 +170,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     element: 'lightning',
     reach: ['close', 'mid'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 6 },
       { verb: 'daze', power: 6 },
@@ -175,6 +187,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'lightning',
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 13 }],
     chakraCost: 9,
     rank: 'D',
@@ -188,6 +201,7 @@ export const ELEMENTAL_NINJUTSU: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'lightning',
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18 },
       { verb: 'daze', power: 8 },

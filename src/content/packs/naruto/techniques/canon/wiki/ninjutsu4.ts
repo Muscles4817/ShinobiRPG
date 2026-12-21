@@ -16,6 +16,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     needs: { nature: 'fire' },
     reach: ['close', 'mid', 'far'],
     accuracy: 'wild',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 20, size: 'wide' },
       { verb: 'afflict', power: 8, harm: 'burn' },
@@ -32,6 +33,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
       'A slick, caustic slime oozes from the skin and eats into anything that touches it.',
     discipline: 'ninjutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 14 },
       { verb: 'afflict', power: 6, harm: 'burn' },
@@ -50,6 +52,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     needs: { nature: 'lightning' },
     reach: ['mid', 'far'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 26 },
       { verb: 'daze', power: 8 },
@@ -68,6 +71,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     needs: { nature: 'lightning' },
     reach: ['close', 'mid'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 22 },
       { verb: 'daze', power: 6 },
@@ -86,6 +90,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     element: 'lightning',
     needs: { nature: 'lightning' },
     reach: ['close', 'mid'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 18, size: 'wide' },
       { verb: 'daze', power: 8 },
@@ -101,6 +106,8 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     description:
       'Segmented arms open and a thin pale-blue sheet of chakra spreads between them to stop the blow.',
     discipline: 'ninjutsu',
+    spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 14 }],
     chakraCost: 0,
     rank: 'B',
@@ -112,6 +119,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     description: 'Sand piles into a huge clawed arm that seizes the foe and squeezes.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 12 },
       { verb: 'damage', power: 14 },
@@ -133,6 +141,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     needs: { nature: 'fire' },
     reach: ['close', 'mid', 'far'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18, hits: 3 },
       { verb: 'afflict', power: 6, harm: 'burn' },
@@ -150,6 +159,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close', 'mid', 'far'],
     accuracy: 'sure',
+    spread: 'area',
     effects: [{ verb: 'area', power: 12, size: 'wide' }],
     chakraCost: 0,
     rank: 'C',
@@ -164,6 +174,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close'],
     accuracy: 'wild',
+    spread: 'area',
     effects: [{ verb: 'area', power: 20, size: 'wide' }],
     chakraCost: 0,
     rank: 'A',
@@ -177,6 +188,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     description:
       'Hatred and killing intent prickle on the skin, and the user turns towards where they come from.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'sense', power: 10 }],
     chakraCost: 0,
     rank: 'D',
@@ -190,6 +202,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close', 'mid', 'far'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 20 }],
     chakraCost: 0,
     rank: 'B',
@@ -202,6 +215,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     description:
       'Paper folds into a perfect copy of the user that falls back into loose sheets when struck.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'clone', power: 8, kind: 'illusion' }],
     chakraCost: 0,
     rank: 'C',
@@ -213,6 +227,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     description: 'Paper wings beat and loose a stream of razor sheets at the target.',
     discipline: 'ninjutsu',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 18, hits: 4 }],
     chakraCost: 0,
     rank: 'B',
@@ -226,6 +241,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
     accuracy: 'sure',
+    spread: 'splash',
     effects: [
       { verb: 'damage', power: 10, hits: 5 },
       { verb: 'afflict', power: 6, harm: 'poison' },
@@ -242,6 +258,7 @@ export const WIKI_NINJUTSU4: readonly TechniqueDef[] = [
       'The ground splits and sand drags the foe deep underground, then presses in from all sides.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 18 },
       { verb: 'damage', power: 14 },

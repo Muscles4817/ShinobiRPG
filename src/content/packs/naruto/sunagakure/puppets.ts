@@ -11,6 +11,7 @@ export const WORKSHOP_DOLL_ARTS: readonly TechniqueDef[] = [
     description: 'A plain wooden puppet, lacquered red, unfolds out of a scroll.',
     discipline: 'ninjutsu',
     school: 'Red Sand Puppetry',
+    spread: 'single',
     effects: [{ verb: 'summon', power: 1, call: 'workshop-doll' }],
     chakraCost: 10,
     rank: 'C',

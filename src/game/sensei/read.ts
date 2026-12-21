@@ -1,108 +1,60 @@
-import type { DefenceWarning, SenseiLens } from '@/content';
+import type { SenseiLens } from '@/content';
 import { capitalise } from '@/core';
-import { STAT_IDS, STAT_INFO, type StatId, type Stats } from '@/systems/stats';
+import { STAT_IDS, STAT_INFO, type StatId } from '@/systems/stats';
 
 import type { GameContext } from '../context';
 import { findPerson } from '../people/cast';
 import { personStats } from '../people/progress';
 import type { Character, GameState } from '../state';
+import { lensPick, weakestLayer, type DefenceLayer, type Trainee } from './lens';
 import { bestArt } from './state';
 
 /**
  * What your sensei sees when they look at you, in words (never numbers): the hole in your
  * defence that will get you killed, what beat you last, what you are good at, and the stat
- * their lens says you should work on next. The layers of defence are the fight's own
- * (`rules/defence.ts`): evasion from speed and perception, guard and counter from taijutsu and
- * strength, will against illusions, and toughness from stamina.
+ * their lens says you should work on next (the layers of defence, and a lens's pick among the
+ * skills a rounded gap wants, are in `lens.ts`).
  */
-
-export const DEFENCE_LAYERS = ['evasion', 'guard', 'will', 'toughness'] as const;
-export type DefenceLayer = (typeof DEFENCE_LAYERS)[number] & DefenceWarning;
-
-export const LAYER_STATS: Readonly<Record<DefenceLayer, readonly StatId[]>> = {
-  evasion: ['speed', 'perception'],
-  guard: ['taijutsu', 'strength'],
-  will: ['willpower'],
-  toughness: ['stamina'],
-};
-
-/** Stats a team leans on beyond fighting: who reads the trail, mends, plans and keeps up. */
-const TEAM_STATS: readonly StatId[] = [
-  'perception',
-  'chakraControl',
-  'intellect',
-  'speed',
-  'willpower',
-];
 
 /** The body and mind stats a sensei shores up (reserves grow with stamina, not drills). */
 const FOUNDATION: readonly StatId[] = STAT_IDS.filter(
   (id) => STAT_INFO[id].group !== 'discipline' && id !== 'reserves',
 );
 
-function mean(stats: Stats, ids: readonly StatId[]): number {
-  return ids.reduce((sum, id) => sum + stats[id], 0) / Math.max(1, ids.length);
-}
-
 /** A stat you know you will never grow: no sensei sets work in it. */
 function hopeless(character: Character, stat: StatId): boolean {
   return character.aptitudeKnown[stat] !== 'unknown' && character.aptitude[stat] <= 0;
 }
 
-function lowest(character: Character, ids: readonly StatId[]): StatId | null {
-  return ids
-    .filter((id) => !hopeless(character, id))
-    .reduce<StatId | null>(
-      (low, id) => (low && character.stats[low] <= character.stats[id] ? low : id),
-      null,
-    );
-}
-
-/** The layer of your defence that is thinnest. */
-export function weakestLayer(stats: Stats): DefenceLayer {
-  return DEFENCE_LAYERS.reduce((low, layer) =>
-    mean(stats, LAYER_STATS[layer]) < mean(stats, LAYER_STATS[low]) ? layer : low,
-  );
-}
-
-/** The team stat nobody on your team is good at, so the work falls to you. */
-function teamGap(state: GameState, ctx: GameContext): StatId | null {
+/** You, as a lens sees you, with your team's best in each stat (the work nobody does falls to you). */
+export function traineeOf(state: GameState, ctx: GameContext): Trainee {
+  const { character } = state;
   const mates = (state.people.team?.teammateIds ?? []).flatMap(
     (id) => findPerson(state, ctx, id) ?? [],
   );
-  const best = (id: StatId) =>
-    Math.max(state.character.stats[id], ...mates.map((p) => personStats(p, state)[id]));
-  const open = TEAM_STATS.filter((id) => !hopeless(state.character, id));
-  return open.reduce<StatId | null>((gap, id) => (gap && best(gap) <= best(id) ? gap : id), null);
+  return {
+    stats: character.stats,
+    aptitude: character.aptitude,
+    hopeless: (stat) => hopeless(character, stat),
+    teamBest: (stat) =>
+      Math.max(character.stats[stat], ...mates.map((p) => personStats(p, state)[stat])),
+  };
 }
 
-/** Your strongest talent you haven't made anything of: high aptitude, read or not, low value. */
-export function untappedTalent(character: Character): StatId | null {
-  const best = bestArt(character.stats);
-  return STAT_IDS.filter((id) => id !== best && id !== 'reserves')
-    .filter((id) => character.aptitude[id] > 1)
-    .reduce<StatId | null>(
-      (top, id) => (top && character.aptitude[top] >= character.aptitude[id] ? top : id),
-      null,
-    );
+/**
+ * What each lens looks over once you are ready: body and mind for the weakest, any talent but
+ * your best art for the hidden one, everything else for the rest (their own stats narrow it).
+ */
+function lensScope(lens: SenseiLens, best: StatId): readonly StatId[] {
+  if (lens === 'weakest-stat') return FOUNDATION;
+  if (lens === 'hidden-talent') return STAT_IDS.filter((id) => id !== best && id !== 'reserves');
+  return STAT_IDS;
 }
 
-/** The stat a sensei's lens says you should work on. */
+/** The stat a sensei's lens says you should work on; your best art when it finds nothing. */
 export function lensStat(state: GameState, ctx: GameContext, lens: SenseiLens): StatId {
-  const { character } = state;
-  const fallback = bestArt(character.stats);
-  switch (lens) {
-    case 'weakest-stat':
-      return lowest(character, FOUNDATION) ?? fallback;
-    case 'weakest-defence':
-      return lowest(character, LAYER_STATS[weakestLayer(character.stats)]) ?? fallback;
-    case 'specialty':
-      return fallback;
-    case 'team-gap':
-      return teamGap(state, ctx) ?? fallback;
-    case 'hidden-talent':
-      return untappedTalent(character) ?? fallback;
-  }
+  const best = bestArt(state.character.stats);
+  return lensPick(traineeOf(state, ctx), lens, lensScope(lens, best)) ?? best;
 }
 
 export interface SenseiRead {

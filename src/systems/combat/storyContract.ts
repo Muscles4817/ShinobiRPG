@@ -58,6 +58,7 @@ export const NARRATION_CAUSES = [
   'ready-for-it',
   'blinded',
   'small-target',
+  'at-the-edge',
   'slipped',
   // A hold, daze, seal or drain that reached but didn't take.
   'braced',
@@ -105,6 +106,7 @@ export const CAUSE_KIND: Readonly<Record<NarrationCause, CauseKind>> = {
   'ready-for-it': 'slipped',
   blinded: 'slipped',
   'small-target': 'slipped',
+  'at-the-edge': 'slipped',
   slipped: 'slipped',
   braced: 'hold-failed',
   resisted: 'hold-failed',

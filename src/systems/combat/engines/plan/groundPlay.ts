@@ -6,7 +6,8 @@ import { concealmentOf } from '../../rules/verbs';
 import { RANGE_LABEL } from '../../rules/range';
 import { say, type PlanFighter, type Round } from './state';
 import { tell } from '../../rules/telling';
-import { bandOf, distanceBetween, withMoves, type PairMove } from './distance';
+import { bandOf, distanceBetween, type PairMove } from './distance';
+import { SHUT_OUT, shutOut, withMoves } from './groups';
 
 /**
  * The ground in a planned fight (`rules/ground.ts`): the opening line that names it, and the
@@ -62,8 +63,13 @@ export function pairsMoved(
 ): Round {
   const held = moves.map((move) => ({ ...move, to: withinGround(round.ground, move.to) }));
   const short = moves.find((move, i) => held[i]?.to !== move.to);
-  const changed = held.filter((move) => distanceBetween(round, move.a, move.b) !== move.to);
+  const changed = held.filter((move) => distanceBetween(round, move.mover, move.from) !== move.to);
   if (changed.length === 0 && !short) return still === undefined ? round : say(round, still);
-  const told = say(round, short ? walls(short.to) : line);
-  return changed.length === 0 ? told : { ...told, distances: withMoves(round, changed) };
+  if (changed.length === 0) return say(round, walls(short?.to ?? round.range));
+  const distances = withMoves(round, changed);
+  // A full side of a group leaves no room to be brought in (`groups.ts`).
+  const out = shutOut(changed, { range: round.range, distances });
+  const kept = out && round.fighters.find((f) => f.id === out.mover);
+  const said = kept ? tell(SHUT_OUT, { a: kept }) : short ? walls(short.to) : line;
+  return { ...say(round, said), distances };
 }

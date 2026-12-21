@@ -295,7 +295,7 @@ view:
 >>> trainWith
   journal «Lesson with Kaname»: Kaname has you hold a stance until your legs shake, then shows you how to stop them shaking. [Strength, a little] [+6 bond] [−30 energy]
   journal «A travel pass»: Kaname signs a pass. “Safe roads, back by the next lesson. Don’t make me come and find you.” [Pass for 7 days]
-  journal «Kaname’s word»: Kaname sits down on a stump at the edge of the training ground and waves you over. “Anyone with an illusion walks straight through you,” he says. “Your chakra control is where I’d look next. Why, do you think?” [Assignment: Chakra Control]
+  journal «Kaname’s word»: Kaname sits down on a stump at the edge of the training ground and waves you over. “Anyone with an illusion walks straight through you,” he says. “Your perception is where I’d look next. Why, do you think?” [Assignment: Perception]
 
 === report card ===
 view:
@@ -406,7 +406,7 @@ view:
   todayLine: Meditation now, at the training ground.
   session:
   assignment:
-    stat: Chakra Control
+    stat: Perception
     progress: barely started
   lesson:
     title: Sparring
@@ -427,7 +427,7 @@ view:
   journal «Sparring»: Kaname stops you on your way out to talk about sparring. “What will you do if they rush you? And if they hang back? Decide both before you start, then watch which of your guesses was wrong.”
 
 >>> senseiSession
-  journal «Meditation with Kaname»: Kaname has you sit still until your chakra settles like a pond after rain. “Halfway through it got easier, and you felt it,” Kaname says. “What changed?” [Chakra Control, a little] [Kaname’s regard rises] [−10 energy]
+  journal «Meditation with Kaname»: Kaname has you sit still until your chakra settles like a pond after rain. “Halfway through it got easier, and you felt it,” Kaname says. “What changed?” [Chakra Control, a touch] [Kaname’s regard rises] [−10 energy]
 
 >>> train
   journal «Rooftop Runs»: You’ve watched others do this often enough to think it looked easy. By the end you know which parts you were getting wrong, and that’s a start. [Speed, a touch] [Chakra Reserves, a touch] [−20 energy]
@@ -582,7 +582,7 @@ view:
   days[6]:
     label: 7
   assignment:
-    stat: Chakra Control
+    stat: Perception
     progress: barely started
   lesson:
     title: The jobs board
@@ -763,7 +763,7 @@ view:
   todayLine: Drills now, at the training ground.
   session:
   assignment:
-    stat: Chakra Control
+    stat: Perception
     progress: barely started
   lesson:
     title: Cooking
@@ -949,7 +949,7 @@ view:
   days[6]:
     label: 7
   assignment:
-    stat: Chakra Control
+    stat: Perception
     progress: barely started
   lesson:
     title: Leaving the village
@@ -1129,7 +1129,7 @@ view:
   todayLine: Sparring now, at the training ground.
   session:
   assignment:
-    stat: Chakra Control
+    stat: Perception
     progress: barely started
   teamDay:
     what: Tea
@@ -1379,7 +1379,7 @@ view:
   days[6]:
     label: 7
   assignment:
-    stat: Chakra Control
+    stat: Perception
     progress: barely started
 
 === village ===
@@ -1446,7 +1446,7 @@ view:
   days[6]:
     label: 7
   assignment:
-    stat: Chakra Control
+    stat: Perception
     progress: barely started
 
 === village ===

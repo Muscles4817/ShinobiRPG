@@ -43,7 +43,7 @@ import type { OnTrial } from './trialShape';
 import type { CrowdMemory } from './crowdShape';
 import type { LostSteps } from './keepTryingShape';
 import type { PlayerPlanning } from './planningShape';
-import type { ExchangeMarks } from './exchangeShape';
+import type { Engagements, ExchangeMarks } from './exchangeShape';
 import type { UnderIllusion } from './illusionShape';
 import { ownPlanned } from './ownPlan';
 export type { AttackStyle, DefenceKind, Read, Reads } from './readShape';
@@ -176,6 +176,8 @@ export interface PlanFighter
   readonly steadyUntil?: number;
   /** Their substitution has swapped them out of a hit this round: it works once a round. */
   readonly substituteSpent?: boolean;
+  /** The teammate their small wall has sheltered this round: it shelters one (`walls.ts`). */
+  readonly sheltering?: string;
   /** A teammate's stance (see `team.ts`); the player and foes have none. */
   readonly stance?: CombatStance;
   /** What the player may change about this teammate. */
@@ -206,7 +208,7 @@ export interface PlanFighter
 
 export { paying } from './paying';
 
-export interface PlanState extends RoundOpened {
+export interface PlanState extends RoundOpened, Engagements {
   /** Setting up cards between rounds, then watching the round play out. */
   readonly phase: 'loadout' | 'fight';
   /** Exchanges fought so far, plus one. */
@@ -370,54 +372,8 @@ export function playerOf(state: Pick<PlanState, 'fighters'>): PlanFighter {
   return player;
 }
 
-export function patch(
-  fighters: readonly PlanFighter[],
-  id: string,
-  change: Partial<
-    Pick<
-      PlanFighter,
-      | 'chakra'
-      | 'stunned'
-      | 'sealed'
-      | 'loadout'
-      | 'reactions'
-      | 'keepAt'
-      | 'holdOff'
-      | 'movedAt'
-      | 'streak'
-      | 'hidden'
-      | 'confused'
-      | 'concealment'
-      | 'exposure'
-      | 'perks'
-      | 'openUntil'
-      | 'steadyUntil'
-      | 'trumpsUsed'
-      | 'substituteSpent'
-      | 'stance'
-      | 'joined'
-      | 'used'
-      | 'chakraSpent'
-      | 'clones'
-      | 'blows'
-      | 'footwork'
-      | 'secondWindSpent'
-      | 'fellAt'
-      | 'breath'
-      | 'committed'
-      | 'gathering'
-      | 'threadsSlipped'
-      | 'threadsCut'
-      | 'rethreading'
-      | 'meditating'
-      | 'veiled'
-      | 'revealed'
-      | 'crowdedOut'
-    >
-  >,
-): PlanFighter[] {
-  return fighters.map((f) => (f.id === id ? { ...f, ...change } : f));
-}
+// The one writer of a fighter's fight-long state, kept apart for its length (`patch.ts`).
+export { patch } from './patch';
 
 // The one writer of the story (`toldPools.ts`).
 export { say } from './toldPools';

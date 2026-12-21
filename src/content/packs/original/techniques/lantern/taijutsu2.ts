@@ -12,6 +12,7 @@ export const LANTERN_TAIJUTSU2: readonly TechniqueDef[] = [
       'Throw the wire twice round them and once round a post, and lean back on it like a boat on its rope.',
     discipline: 'taijutsu',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 15, channelled: true },
       { verb: 'damage', power: 6 },
@@ -29,6 +30,7 @@ export const LANTERN_TAIJUTSU2: readonly TechniqueDef[] = [
       'Let their blow pass under you like wind under a paper lantern, then come down on it heel first.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'counter', power: 17 }],
     chakraCost: 0,
     rank: 'B',
@@ -42,6 +44,7 @@ export const LANTERN_TAIJUTSU2: readonly TechniqueDef[] = [
       'Haul them up by the belt like a bucket from the well, then let the rope run and drop them a long way off.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18 },
       { verb: 'knock', power: 9, to: 'far' },
@@ -59,6 +62,7 @@ export const LANTERN_TAIJUTSU2: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     reach: ['close'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18, hits: 5 },
       { verb: 'seal', power: 17 },
@@ -77,6 +81,7 @@ export const LANTERN_TAIJUTSU2: readonly TechniqueDef[] = [
       'Blows that come down like hail on a tiled roof, too quick to count and every one of them landing.',
     discipline: 'taijutsu',
     accuracy: 'sure',
+    spread: 'splash',
     effects: [{ verb: 'damage', power: 24, hits: 4 }],
     chakraCost: 0,
     rank: 'A',
@@ -90,6 +95,7 @@ export const LANTERN_TAIJUTSU2: readonly TechniqueDef[] = [
       'A heel brought down on the guard like a falling ridgepole, and the house under it goes with it.',
     discipline: 'taijutsu',
     accuracy: 'wild',
+    spread: 'single',
     effects: [
       { verb: 'break', power: 24 },
       { verb: 'daze', power: 8 },
@@ -107,6 +113,7 @@ export const LANTERN_TAIJUTSU2: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     reach: ['close'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 16 },
       { verb: 'daze', power: 12 },
@@ -125,6 +132,7 @@ export const LANTERN_TAIJUTSU2: readonly TechniqueDef[] = [
     // A hooked line cast and hauled in.
     tags: { delivery: ['threads'] },
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'knock', power: 10, to: 'close' },
       { verb: 'damage', power: 20 },

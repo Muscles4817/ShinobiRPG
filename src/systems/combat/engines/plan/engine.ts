@@ -1,3 +1,4 @@
+import { regrouped } from './groups';
 import { roundPreview } from './roundPreview';
 import { clamp, err, ok, type Result, type Rng } from '@/core';
 
@@ -54,8 +55,9 @@ import { planOf, plannedFighters } from './planning';
 import { squareUpLine } from '../../rules/narration';
 import { fightSummary } from './summary';
 import { humanHealth } from './sizing';
-import { bandOf } from './distance';
+import { bandOf, spacingOf } from './distance';
 import { combatantView } from './combatantView';
+import { fieldView } from './fieldView';
 import { options, prompt } from './engineOptions';
 
 export { ROUND_EXCHANGES } from './roundEnd';
@@ -76,7 +78,9 @@ const FIGHT_BEGINS = '— The fight begins —';
 function read(state: CombatState): PlanState {
   // The body as set up comes before the old plan's default cards, which read the fighter's model.
   const upgraded = upgradeLegacy(withSetUps(withKits(withStory(decode(state)))));
-  return withRows(withIntents(withSlots(upgraded)));
+  const shaped = withRows(withIntents(withSlots(upgraded)));
+  // A fight saved before groups is put true to them (`groups.ts`).
+  return { ...shaped, ...regrouped(shaped) };
 }
 
 /** The fight's story brought level with the fight as it stands, as an act hands back. */
@@ -228,10 +232,13 @@ export function createPlanEngine({ instinct = false }: { instinct?: boolean } = 
       const table = asRound({ fighters: opening, range, exchange: 0, round: 1 });
       const present = presentAtStart({ ...table, toldPools: poolsNow(opening) });
       const planned = present.fighters;
+      // A crowd that opens up close stands in groups of three a side at most (`groups.ts`).
+      const spacing = regrouped({ fighters: planned, range, ...spacingOf(present) });
       const laid = {
         fighters: planned,
         ...foeMarkFor(planned),
         range,
+        ...spacing,
         exchange: 0,
         round: 1,
         ...(field ? { field } : {}),
@@ -248,6 +255,7 @@ export function createPlanEngine({ instinct = false }: { instinct?: boolean } = 
         exchange: 0,
         fighters: aimed,
         range,
+        ...spacing,
         seen: {},
         ...foeMarkFor(planned),
         intents: {},
@@ -290,6 +298,7 @@ export function createPlanEngine({ instinct = false }: { instinct?: boolean } = 
         ...previewOf(plan),
         options: options(plan),
         range: bandOf(plan, playerOf(plan)),
+        spacing: fieldView(plan),
         prompt: prompt(plan),
         ...(meters.length > 0 ? { meters } : {}),
         ...(plan.watching ? { watched: true as const } : {}),

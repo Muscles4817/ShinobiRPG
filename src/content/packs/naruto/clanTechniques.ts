@@ -8,6 +8,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'The Uchiha rite of passage: breathe out a roaring sphere of flame.',
     discipline: 'ninjutsu',
     element: 'fire',
+    spread: 'splash',
     effects: [{ verb: 'damage', power: 20 }],
     chakraCost: 13,
     rank: 'C',
@@ -21,6 +22,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Strike the chakra network, not the body. Points close; jutsu fail.',
     discipline: 'taijutsu',
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'seal', power: 8 },
       { verb: 'drain', power: 6 },
@@ -37,6 +39,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Sixty-four strikes in a heartbeat. Every chakra point, closed.',
     discipline: 'taijutsu',
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 12, hits: 4 },
       { verb: 'seal', power: 14 },
@@ -59,6 +62,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Stretch your shadow to theirs. Where you move, they move.',
     discipline: 'ninjutsu',
     // A bind held for as long as the user keeps their shadow on it.
+    spread: 'single',
     effects: [{ verb: 'pin', power: 12, channelled: true }],
     chakraCost: 10,
     rank: 'E',
@@ -77,6 +81,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     name: 'Shadow Neck Bind',
     description: 'The shadow climbs. Hands of darkness close around the throat.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 16 }],
     chakraCost: 12,
     rank: 'C',
@@ -90,6 +95,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'One fist swells to the size of a cart, and comes down on the enemy.',
     discipline: 'taijutsu',
     moulded: true,
+    spread: 'single',
     effects: [{ verb: 'break', power: 14 }],
     chakraCost: 6,
     rank: 'E',
@@ -106,6 +112,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     // A ball of body rolling in: it closes behind its own guard, and what it hits stays in reach.
     guarded: true,
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'move', power: 10, to: 'close' },
       { verb: 'break', power: 18 },
@@ -122,6 +129,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     name: 'Mind Body Switch',
     description: 'Throw your mind into theirs. For a moment their body is yours.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'daze', power: 12 }],
     chakraCost: 10,
     rank: 'E',
@@ -134,6 +142,7 @@ export const CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     name: 'Mind Destruction',
     description: 'Shatter their focus from the inside.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 20 }],
     chakraCost: 15,
     rank: 'B',

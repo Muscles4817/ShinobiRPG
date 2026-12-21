@@ -2,7 +2,8 @@ import { createRng } from '@/core';
 
 import type { CombatantSetup, CombatTechnique, RangeBand } from '../../contract';
 import { aftermath } from './blast';
-import { distanceBetween, joinedBeside, pairKey } from './distance';
+import { distanceBetween, pairKey } from './distance';
+import { joinedBeside } from './groups';
 import { knock } from './lingering';
 import { movesFor } from './pairMoves';
 import { initialFighters, type PlanFighter, type Round } from './state';
@@ -62,13 +63,13 @@ describe('movement per foe', () => {
   it('going in on a guarded back-row foe brings the front row near too', () => {
     const round = field('far');
     const moves = movesFor(round, who(round, 'hero'), who(round, 'caster'), 'mid');
-    expect(moves.map((m) => m.b).sort()).toEqual(['caster', 'sword']);
+    expect(moves.map((m) => m.from).sort()).toEqual(['caster', 'sword']);
   });
 
   it('drawing back gets clear of every foe nearer than where it goes', () => {
     const round = field('mid', { [pairKey('hero', 'sword')]: 'close' });
     const moves = movesFor(round, who(round, 'hero'), who(round, 'sword'), 'mid');
-    expect(moves.map((m) => m.b)).toEqual(['sword']);
+    expect(moves.map((m) => m.from)).toEqual(['sword']);
   });
 
   it('a step in on a foe someone is already fighting up close is sure', () => {
@@ -79,7 +80,7 @@ describe('movement per foe', () => {
     }
   });
 
-  it('a throw moves only the thrower and the one thrown', () => {
+  it('a throw moves the one thrown out of the group, and no one else', () => {
     const round = field('close');
     const shove: CombatTechnique = {
       id: 'shove',
@@ -94,7 +95,8 @@ describe('movement per foe', () => {
     const after = knock(round, aim, { technique: shove, effect });
     expect(at(after, 'hero', 'sword')).toBe('far');
     expect(at(after, 'hero', 'caster')).toBe('close');
-    expect(at(after, 'friend', 'sword')).toBe('close');
+    // Thrown out of the group, the swordsman stands at one distance from everyone in it.
+    expect(at(after, 'friend', 'sword')).toBe('far');
   });
 
   it('a wide blast throws back whom it caught; a vast one everyone', () => {
@@ -114,8 +116,27 @@ describe('movement per foe', () => {
     expect(at(vast, 'friend', 'caster')).toBe('far');
   });
 
+  it('a foe who keeps pace with a fighter drawing back out of a group stays close to them', () => {
+    const round = field('close');
+    const tries = [...Array(60).keys()].map((seed) =>
+      step(
+        round,
+        { actor: who(round, 'hero'), target: who(round, 'sword'), rng: createRng(seed + 1) },
+        'back',
+      ),
+    );
+    const kept = tries.find((r) =>
+      r.story.some((e) => e.kind === 'told' && e.text.includes('keeps pace')),
+    );
+    expect(kept).toBeDefined();
+    expect(at(kept!, 'hero', 'caster')).toBe('close');
+    expect(at(kept!, 'friend', 'caster')).not.toBe('close');
+  });
+
   it('a body that joins beside another stands where they stand', () => {
-    const round = field('mid', { [pairKey('hero', 'sword')]: 'close' });
+    const start = field('mid', { [pairKey('hero', 'sword')]: 'close' });
+    const toad = { ...who(start, 'hero'), id: 'toad' };
+    const round = { ...start, fighters: [...start.fighters, toad] };
     const joined = { ...round, ...joinedBeside(round, ['toad'], who(round, 'hero')) };
     expect(at(joined, 'toad', 'sword')).toBe('close');
     expect(at(joined, 'toad', 'caster')).toBe('mid');

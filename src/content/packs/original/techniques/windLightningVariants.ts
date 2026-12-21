@@ -12,6 +12,7 @@ export const WIND_LIGHTNING_VARIANTS: readonly TechniqueDef[] = [
       'Two thin cuts of air that sing like reeds as they pass and leave the skin open behind them.',
     discipline: 'ninjutsu',
     element: 'wind',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 10, hits: 2 },
       { verb: 'afflict', power: 5, harm: 'bleed' },
@@ -29,6 +30,7 @@ export const WIND_LIGHTNING_VARIANTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'wind',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 15, hits: 3 }],
     chakraCost: 12,
     rank: 'C',
@@ -42,6 +44,7 @@ export const WIND_LIGHTNING_VARIANTS: readonly TechniqueDef[] = [
       'A curved wind as sharp as a harvest sickle that goes through armour and leaves wounds slow to close.',
     discipline: 'ninjutsu',
     element: 'wind',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 20 },
       { verb: 'afflict', power: 8, harm: 'bleed' },
@@ -60,6 +63,7 @@ export const WIND_LIGHTNING_VARIANTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'wind',
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 26, hits: 2 }],
     chakraCost: 30,
     rank: 'A',
@@ -75,6 +79,7 @@ export const WIND_LIGHTNING_VARIANTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'lightning',
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 6 },
       { verb: 'pin', power: 9 },
@@ -93,6 +98,7 @@ export const WIND_LIGHTNING_VARIANTS: readonly TechniqueDef[] = [
     element: 'lightning',
     reach: ['mid', 'far'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 18 }],
     chakraCost: 13,
     rank: 'C',
@@ -107,6 +113,7 @@ export const WIND_LIGHTNING_VARIANTS: readonly TechniqueDef[] = [
       'One bolt let go that splits and splits again, finding everyone on the far side of the field.',
     discipline: 'ninjutsu',
     element: 'lightning',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 14, size: 'wide' },
       { verb: 'daze', power: 6 },
@@ -125,6 +132,7 @@ export const WIND_LIGHTNING_VARIANTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'lightning',
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 28 },
       { verb: 'daze', power: 8 },

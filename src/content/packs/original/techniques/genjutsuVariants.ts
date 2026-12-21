@@ -12,6 +12,7 @@ export const GENJUTSU_VARIANTS: readonly TechniqueDef[] = [
     description:
       'Your shape thrown on the air beside you like a shadow on a paper screen, close enough to draw the first blow.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'clone', power: 6, kind: 'illusion' }],
     chakraCost: 5,
     rank: 'E',
@@ -23,6 +24,7 @@ export const GENJUTSU_VARIANTS: readonly TechniqueDef[] = [
     description:
       'Your footsteps go on sounding from where you were, so they turn towards the noise while you slip off the other way.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'confuse', power: 6 },
       { verb: 'conceal', power: 6 },
@@ -38,6 +40,7 @@ export const GENJUTSU_VARIANTS: readonly TechniqueDef[] = [
     description:
       'A storm of folded paper cranes that nobody else can see, beating at the faces of everyone near enough to be caught.',
     discipline: 'genjutsu',
+    spread: 'splash',
     effects: [
       { verb: 'area', power: 10 },
       { verb: 'confuse', power: 8 },
@@ -53,6 +56,7 @@ export const GENJUTSU_VARIANTS: readonly TechniqueDef[] = [
     description:
       'A street’s worth of faces in festival masks that walk the same way you do, and you among them.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'clone', power: 9, kind: 'illusion' },
       { verb: 'conceal', power: 6 },
@@ -68,6 +72,7 @@ export const GENJUTSU_VARIANTS: readonly TechniqueDef[] = [
     description:
       'The floor gives way to black water that fills the room to the neck, and their lungs believe it while their legs will not move.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 14 },
       { verb: 'damage', power: 14 },
@@ -83,6 +88,7 @@ export const GENJUTSU_VARIANTS: readonly TechniqueDef[] = [
     description:
       'A procession of the dead in paper masks winds through the field, and everyone it passes stands still to watch it go.',
     discipline: 'genjutsu',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 16, size: 'wide' },
       { verb: 'daze', power: 12 },

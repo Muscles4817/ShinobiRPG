@@ -37,6 +37,7 @@ function renderPlan() {
       waiting={false}
       techniqueOf={() => null}
       sightOf={() => SEEN_IN_FULL}
+      place={{ where: 'the village', backdrop: 'leaf-village', slot: 'evening' }}
     />,
   );
 }

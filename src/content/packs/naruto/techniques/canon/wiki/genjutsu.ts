@@ -13,6 +13,7 @@ export const WIKI_GENJUTSU: readonly TechniqueDef[] = [
       'A raised finger, and crows burst from the caster and turn to a storm of shuriken that is not really there.',
     discipline: 'genjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'confuse', power: 14 }],
     chakraCost: 0,
     rank: 'B',

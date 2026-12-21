@@ -25,6 +25,7 @@ export const OROCHIMARU_TECHNIQUES: readonly TechniqueDef[] = [
     description:
       'Two coffins rise out of the roof. Their lids fall, and the First and Second Hokage step out with dead eyes and his tags in their skulls.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'summon', power: 1, call: FIRST },
       { verb: 'summon', power: 1, call: SECOND },
@@ -41,6 +42,7 @@ export const OROCHIMARU_TECHNIQUES: readonly TechniqueDef[] = [
       'A fistful of snakes lunges from his sleeve and bites from further off than it looks.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 16, hits: 3 }],
     chakraCost: 14,
     rank: 'B',
@@ -54,6 +56,7 @@ export const OROCHIMARU_TECHNIQUES: readonly TechniqueDef[] = [
       'Five fingertips burning with chakra driven into the belly, and the chakra in there twists shut.',
     discipline: 'fuuinjutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'seal', power: 18 },
       { verb: 'daze', power: 8 },
@@ -69,6 +72,7 @@ export const OROCHIMARU_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Trees burst up through the roof tiles and wind round everything in reach.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid', 'far'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 22, size: 'wide' },
       { verb: 'pin', power: 16 },
@@ -90,6 +94,8 @@ export const OROCHIMARU_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'A wall of water rises from nowhere, on a roof with no water on it.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
+    wall: 'big',
     effects: [{ verb: 'substitute', power: 14 }],
     chakraCost: 16,
     rank: 'A',

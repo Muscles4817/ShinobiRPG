@@ -1,4 +1,4 @@
-import { joinedBeside } from './distance';
+import { joinedBeside } from './groups';
 import type { CombatTechnique } from '../../contract';
 import type { Rng } from '@/core';
 
@@ -149,7 +149,7 @@ export function makeShadows(round: Round, actor: PlanFighter, use: EffectUse<'cl
       ? '{a} split{a.s} {a.their} chakra, and a clone of {a.them} bursts out of the smoke to fight.'
       : '{a} split{a.s} {a.their} chakra, and clones of {a.them} burst out of the smoke to fight.';
   const beside = joinedBeside(
-    round,
+    { ...round, fighters },
     clones.map((c) => c.id),
     maker,
   );

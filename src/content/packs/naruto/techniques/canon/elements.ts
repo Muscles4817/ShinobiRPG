@@ -9,6 +9,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'earth',
     needs: { nature: 'earth' },
+    spread: 'single',
     effects: [
       { verb: 'conceal', power: 12, scaling: { drive: ['ninjutsu'] } },
       { verb: 'move', power: 6 },
@@ -24,6 +25,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'water',
     needs: { nature: 'water' },
+    spread: 'single',
     effects: [{ verb: 'clone', power: 9, strikes: true }],
     chakraCost: 11,
     rank: 'C',
@@ -37,6 +39,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     element: 'water',
     reach: ['close', 'mid'],
     needs: { nature: 'water' },
+    spread: 'single',
     effects: [{ verb: 'damage', power: 23 }],
     chakraCost: 16,
     rank: 'B',
@@ -49,6 +52,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     description: 'You sink into water, even a puddle, and wait there for them to pass.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [{ verb: 'conceal', power: 11, scaling: { drive: ['ninjutsu'] } }],
     chakraCost: 7,
     rank: 'D',
@@ -62,6 +66,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     element: 'fire',
     reach: ['close', 'mid'],
     needs: { nature: 'fire' },
+    spread: 'area',
     effects: [
       { verb: 'area', power: 18, size: 'wide' },
       { verb: 'afflict', power: 6, harm: 'burn' },
@@ -79,6 +84,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     element: 'water',
     reach: ['close', 'mid'],
     needs: { nature: 'water' },
+    spread: 'single',
     effects: [{ verb: 'damage', power: 22, hits: 4 }],
     chakraCost: 16,
     rank: 'B',
@@ -92,6 +98,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'fire',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 14 },
       { verb: 'afflict', power: 5, harm: 'burn' },
@@ -108,6 +115,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'earth',
     needs: { nature: 'earth', minReserves: 12 },
+    spread: 'single',
     effects: [
       { verb: 'clone', power: 10, strikes: true },
       { verb: 'substitute', power: 8 },
@@ -125,6 +133,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     element: 'earth',
     reach: ['close'],
     needs: { nature: 'earth' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 20 },
       { verb: 'knock', power: 6, to: 'mid' },
@@ -142,6 +151,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     element: 'fire',
     reach: ['close', 'mid', 'far'],
     needs: { nature: 'fire' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 24 },
       { verb: 'afflict', power: 6, harm: 'burn' },
@@ -160,6 +170,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     element: 'lightning',
     reach: ['mid', 'far'],
     needs: { nature: 'lightning' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 16 },
       { verb: 'knock', power: 6, to: 'far' },
@@ -176,6 +187,8 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     description: 'A plain wall of earth pulled up out of the ground to hide behind.',
     discipline: 'ninjutsu',
     element: 'earth',
+    spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 9 }],
     chakraCost: 7,
     rank: 'D',
@@ -187,6 +200,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     description: 'You and four shadow clones each breathe out a different element at once.',
     discipline: 'ninjutsu',
     needs: { control: 'C', minReserves: 16 },
+    spread: 'area',
     effects: [
       { verb: 'clone', power: 6 },
       { verb: 'area', power: 20, size: 'wide' },
@@ -203,6 +217,7 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'earth',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 10 },
       { verb: 'damage', power: 8 },
@@ -219,6 +234,8 @@ export const CANON_ELEMENTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'earth',
     needs: { nature: 'earth' },
+    spread: 'single',
+    wall: 'big',
     effects: [{ verb: 'substitute', power: 15 }],
     chakraCost: 15,
     rank: 'B',

@@ -8,6 +8,7 @@ export const CANON_AKIMICHI: readonly TechniqueDef[] = [
     description: 'You swell to a giant’s size, with the weight and strength to go with it.',
     discipline: 'ninjutsu',
     clan: 'akimichi',
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -31,6 +32,7 @@ export const CANON_AKIMICHI: readonly TechniqueDef[] = [
     clan: 'akimichi',
     guarded: true,
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'move', power: 10, to: 'close' },
       { verb: 'break', power: 18 },
@@ -46,6 +48,7 @@ export const CANON_AKIMICHI: readonly TechniqueDef[] = [
     description: 'Multi-Size until you stand as tall as the hills.',
     discipline: 'ninjutsu',
     clan: 'akimichi',
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -67,6 +70,7 @@ export const CANON_AKIMICHI: readonly TechniqueDef[] = [
       'The last pill: the body’s fat burns into chakra that flares from the back as wings.',
     discipline: 'ninjutsu',
     clan: 'akimichi',
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -89,6 +93,7 @@ export const CANON_AKIMICHI: readonly TechniqueDef[] = [
     moulded: true,
     clan: 'akimichi',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'break', power: 28 },
       { verb: 'daze', power: 10 },
@@ -108,6 +113,7 @@ export const CANON_AKIMICHI: readonly TechniqueDef[] = [
     moulded: true,
     clan: 'akimichi',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'break', power: 16 },
       { verb: 'knock', power: 8, to: 'mid' },

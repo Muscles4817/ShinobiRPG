@@ -2,7 +2,7 @@ import type { Discipline, Element } from '@/systems/techniques';
 
 import type { CombatTechnique, RangeBand } from '../../contract';
 import { chakraCost, spinCost } from '../../rules/body';
-import { matchup } from '../../rules/elements';
+import { matchup, type Matchup } from '../../rules/elements';
 import { reactionLine } from '../../rules/narration';
 import { RANGE_LABEL } from '../../rules/range';
 import { hasVerb, isHarmful, isPinned, spins, substitutable } from '../../rules/verbs';
@@ -15,6 +15,7 @@ import { wallLine } from './wallVoice';
 import type { Approach } from '../../rules/tags';
 import { fighterIn, patch, paying, say, type PlanFighter, type Round } from './state';
 import { momentOf } from './voice';
+import type { Moment } from './fresh';
 import { tell, type Cast } from '../../rules/telling';
 import { claimed, withClaims, type Claimed } from './claims';
 import { bandOf } from './distance';
@@ -33,9 +34,9 @@ import { noteFared } from './reads';
  * is never spent: only its owner's chakra, and illusions, get past it.
  */
 
-/** Between rounds, every substitution is ready again. */
+/** Between rounds, every substitution is ready again, and every wall shelters afresh. */
 export function substitutionsReady(fighters: readonly PlanFighter[]): PlanFighter[] {
-  return fighters.map(({ substituteSpent: _spent, ...f }) => f);
+  return fighters.map(({ substituteSpent: _spent, sheltering: _sheltered, ...f }) => f);
 }
 
 type JutsuCard = Extract<Card, { kind: 'jutsu' }>;
@@ -114,7 +115,7 @@ export function spunAway(round: Round, touch: Swap): Spun | null {
 }
 
 /** A substitution among the defences ready to react. */
-function substitution(ready: readonly Card[]): JutsuCard | undefined {
+export function substitution(ready: readonly Card[]): JutsuCard | undefined {
   return ready.find(
     (c): c is JutsuCard => c.kind === 'jutsu' && hasVerb(c.technique, 'substitute'),
   );
@@ -165,29 +166,50 @@ export function substituted(round: Round, ready: readonly Card[], swap: Swap): S
     const spun = reactionLine(line, { by: target.id, on: attacker.id }, 'swapped');
     return { round: say(turned, spun), escaped: true };
   }
+  return raised(round, { maker: target, card, cost, swap: { ...swap, target } }, (moment, wall) => {
+    const walled = {
+      target,
+      attacker,
+      what: swap.what,
+      jutsu: card.technique.name,
+      ...(swap.came ? { came: swap.came } : {}),
+    };
+    const walls = card.technique.element;
+    return (
+      wallLine(moment, { ...walled, wall, walls, hits: swap.element }) ?? swapLine(moment, walled)
+    );
+  });
+}
+
+/** A substitution raised against a hit: whose, which, what it costs them, and the hit. */
+export interface Raising {
+  readonly maker: PlanFighter;
+  readonly card: JutsuCard;
+  readonly cost: number;
+  readonly swap: Swap;
+  /** Anything more the maker's raising it marks on them (`walls.ts`: whom it sheltered). */
+  readonly marks?: Partial<Pick<PlanFighter, 'sheltering'>>;
+}
+
+/**
+ * The one rule of a raised substitution, the maker's own or a wall over a mate: it meets the
+ * attack's element, holding unspent when it overpowers it and breaking, spent, letting the hit
+ * through when it is overpowered; its maker pays for it, and the line says how it went.
+ */
+export function raised(
+  round: Round,
+  { maker, card, cost, swap, marks }: Raising,
+  line: (moment: Moment, wall: Matchup) => string,
+): Swapped {
   const wall = matchup(card.technique.element, swap.element);
-  const fighters = patch(round.fighters, target.id, {
-    ...paying(target, cost),
+  const fighters = patch(round.fighters, maker.id, {
+    ...paying(maker, cost),
     ...(wall === 'strong' ? {} : { substituteSpent: true }),
+    ...marks,
   });
   const paid = { ...round, fighters };
-  const name = card.technique.name;
-  const moment = momentOf(paid, target.id);
-  const walled = {
-    target,
-    attacker,
-    what: swap.what,
-    jutsu: name,
-    ...(swap.came ? { came: swap.came } : {}),
-  };
-  const told = wallLine(moment, {
-    ...walled,
-    wall,
-    walls: card.technique.element,
-    hits: swap.element,
-  });
-  const line = told ?? swapLine(moment, walled);
-  if (wall === 'weak') return { round: say(paid, line), escaped: false };
-  const swapped = reactionLine(line, { by: target.id, on: attacker.id }, 'swapped');
+  const told = line(momentOf(paid, maker.id), wall);
+  if (wall === 'weak') return { round: say(paid, told), escaped: false };
+  const swapped = reactionLine(told, { by: maker.id, on: swap.attacker.id }, 'swapped');
   return { round: say(paid, swapped), escaped: true };
 }

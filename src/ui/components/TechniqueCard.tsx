@@ -26,6 +26,11 @@ interface TechniqueCardProps {
    * a deck card's tall face would only be empty space.
    */
   readonly slip?: boolean;
+  /**
+   * A wide row, for the fight's plan list (`docs/design/fight-screen-plan.md`): the name and its
+   * phrase on the left, the discipline's kanji faint behind the right edge.
+   */
+  readonly row?: boolean;
   /** A word stamped on the card in seal ink ("Chosen", "Clan art"). */
   readonly stamp?: string;
 }
@@ -44,9 +49,10 @@ export function TechniqueCard({
   unstable = false,
   inStyle = false,
   slip = false,
+  row = false,
   stamp,
 }: TechniqueCardProps) {
-  const kind = `${ghost ? ' ghost' : ''}${slip ? ' slip' : ''}`;
+  const kind = `${ghost ? ' ghost' : ''}${slip ? ' slip' : ''}${row ? ' row' : ''}`;
   return (
     <span className={`tcard t-${discipline}${kind}`}>
       <span className="tname">{name}</span>

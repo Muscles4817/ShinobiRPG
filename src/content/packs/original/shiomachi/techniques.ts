@@ -15,6 +15,7 @@ export const TIDEWIRE_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     school: 'Tidewire',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 6 },
       { verb: 'pin', power: 10 },
@@ -31,6 +32,7 @@ export const TIDEWIRE_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     school: 'Tidewire',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 12 },
       { verb: 'knock', power: 6, to: 'close' },
@@ -49,6 +51,7 @@ export const TIDEWIRE_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     school: 'Tidewire',
     reach: ['mid', 'far'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 10, size: 'wide' },
       { verb: 'pin', power: 12 },

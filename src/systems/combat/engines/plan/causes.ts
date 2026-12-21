@@ -10,7 +10,8 @@ import type { PlanFighter, Round } from './state';
  * ceilings: at a cap, taking one part away would change nothing): eyes that saw it coming, a
  * committed Evade, a ready Dodge, a move leaned on until it was read, a wild swing, a body quicker
  * than the attack (a swift one's instinct with it), a read of the attacker, a mind braced for the
- * illusion, an attacker blinded (dust, insects), a small body. (Footing only ever hurts a slip.) An illusion
+ * illusion, an attacker blinded (dust, insects), a small body, the edge of a
+ * splash. (Footing only ever hurts a slip.) An illusion
  * seen through is slipped whatever the roll. When nothing added much, it went their way.
  */
 
@@ -30,8 +31,9 @@ const WITHOUT: readonly (readonly [NarrationCause, (p: AvoidParts) => AvoidParts
   ['quicker', (p) => ({ ...p, roll: withoutQuickness(p.roll) })],
   ['read-it', (p) => ({ ...p, roll: { ...p.roll, read: p.familiar } })],
   ['ready-for-it', (p) => ({ ...p, braced: 0 })],
-  ['blinded', (p) => ({ ...p, scales: [1, 1, p.scales[2], p.scales[3]] })],
-  ['small-target', (p) => ({ ...p, scales: [p.scales[0], p.scales[1], p.scales[2], 1] })],
+  ['blinded', (p) => ({ ...p, scales: { ...p.scales, insects: 1, dust: 1 } })],
+  ['small-target', (p) => ({ ...p, scales: { ...p.scales, body: 1 } })],
+  ['at-the-edge', (p) => ({ ...p, scales: { ...p.scales, splash: 1 } })],
 ];
 
 /** The roll from a body no quicker than the attack, without a swift body's instinct. */

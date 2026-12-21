@@ -15,6 +15,7 @@ export const STONE_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['mid', 'far'],
     needs: { minReserves: 30, control: 'S' },
+    spread: 'single',
     effects: [{ verb: 'break', power: 38 }],
     chakraCost: 45,
     rank: 'S',
@@ -28,6 +29,7 @@ export const STONE_ARTS: readonly TechniqueDef[] = [
       'He makes himself weightless and takes to the air. It is lifting things afterwards that ruins his back.',
     discipline: 'ninjutsu',
     element: 'earth',
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -48,6 +50,7 @@ export const STONE_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'earth',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 22 },
       { verb: 'damage', power: 10 },
@@ -64,6 +67,7 @@ export const STONE_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'fire',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 20 },
       { verb: 'damage', power: 8 },
@@ -80,6 +84,7 @@ export const STONE_ARTS: readonly TechniqueDef[] = [
       'A golem of rock heaves itself out of the ground and swings at whatever is nearest.',
     discipline: 'ninjutsu',
     element: 'earth',
+    spread: 'single',
     effects: [{ verb: 'clone', power: 12, strikes: true, kind: 'earth' }],
     chakraCost: 16,
     rank: 'B',
@@ -93,6 +98,7 @@ export const STONE_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'fire',
     oncePerFight: true,
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -114,6 +120,7 @@ export const STONE_ARTS: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     element: 'fire',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 22 },
       { verb: 'afflict', power: 10, harm: 'burn' },
@@ -130,6 +137,7 @@ export const STONE_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'fire',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 22, hits: 3 },
       { verb: 'afflict', power: 8, harm: 'burn' },
@@ -147,6 +155,7 @@ export const STONE_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'water',
     oncePerFight: true,
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -167,6 +176,7 @@ export const STONE_ARTS: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     element: 'water',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 26 },
       { verb: 'knock', power: 10, to: 'far' },

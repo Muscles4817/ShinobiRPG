@@ -308,7 +308,7 @@ view:
 >>> trainWith
   journal «Lesson with Gōran»: Gōran has you hit the striking post until it splinters, then hands you a new one. [Strength, a little] [Taijutsu, a little] [+3 bond] [−30 energy]
   journal «A travel pass»: Gōran signs a pass. “Safe roads, back by the next lesson. Don’t make me come and find you.” [Pass for 7 days]
-  journal «Gōran’s word»: Gōran sits down on a stump at the edge of the training ground and waves you over. “Your taijutsu is the best thing you have, but anyone with an illusion walks straight through you,” he says. “I want more of it by the next lesson.” [Assignment: Taijutsu]
+  journal «Gōran’s word»: Gōran sits down on a stump at the edge of the training ground and waves you over. “Your taijutsu is the best thing you have, but anyone with an illusion walks straight through you,” he says. “By the next lesson I want your perception better than this.” [Assignment: Perception]
 
 === report card ===
 view:
@@ -426,7 +426,7 @@ view:
   todayLine: March now, at the training ground.
   session:
   assignment:
-    stat: Taijutsu
+    stat: Perception
     progress: barely started
   lesson:
     title: Sparring
@@ -616,7 +616,7 @@ view:
   todayLine: Drills now, at the training ground.
   session:
   assignment:
-    stat: Taijutsu
+    stat: Perception
     progress: barely started
   lesson:
     title: The jobs board
@@ -817,7 +817,7 @@ view:
   todayLine: Sparring now, at the training ground.
   session:
   assignment:
-    stat: Taijutsu
+    stat: Perception
     progress: barely started
   lesson:
     title: Cooking
@@ -1011,8 +1011,8 @@ view:
   todayLine: March now, at the training ground.
   session:
   assignment:
-    stat: Taijutsu
-    progress: under way
+    stat: Perception
+    progress: barely started
   lesson:
     title: Leaving the village
     text: Gōran taps the pass he signed for you. “Genin go out the gate on a job or with my pass. It lasts a week and covers the safe roads. Get yourself in trouble out there and I’ll hear about it.”
@@ -1210,8 +1210,8 @@ view:
   todayLine: Drills now, at the training ground.
   session:
   assignment:
-    stat: Taijutsu
-    progress: under way
+    stat: Perception
+    progress: barely started
 
 === village ===
 view:
@@ -1396,8 +1396,8 @@ view:
   days[6]:
     label: 7
   assignment:
-    stat: Taijutsu
-    progress: under way
+    stat: Perception
+    progress: barely started
 
 === village ===
 view:
@@ -1564,8 +1564,8 @@ view:
     label: 14
   todayLine: Your lesson now, at the training ground.
   assignment:
-    stat: Taijutsu
-    progress: under way
+    stat: Perception
+    progress: barely started
   teamDay:
     what: Team meal
     from: evening
@@ -1581,7 +1581,7 @@ view:
 >>> trainWith
   journal «Lesson with Gōran»: Gōran has you hit the striking post until it splinters, then hands you a new one. [Strength, a little] [Taijutsu, a little] [+3 bond] [−30 energy]
   journal «A travel pass»: Gōran signs a pass. “Safe roads, back by the next lesson. Don’t make me come and find you.” [Pass for 7 days]
-  journal «Gōran’s word»: Gōran looks over your taijutsu and finds it short of the mark. “That’s short. I don’t want to see short again,” he says. “It’s still the best thing you have, but anyone with an illusion walks straight through you. Keep at it. More by next time.” [Gōran’s regard falls] [Assignment: Taijutsu]
+  journal «Gōran’s word»: Gōran looks over your perception and finds it short of the mark. “That’s short. I don’t want to see short again,” he says. “Nothing you do is as good as your taijutsu, but anyone with an illusion walks straight through you. Work on your perception. I’ll be checking.” [Gōran’s regard falls] [Assignment: Perception]
 
 === report card ===
 view:

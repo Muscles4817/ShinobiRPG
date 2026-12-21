@@ -14,6 +14,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     element: 'fire',
     needs: { nature: 'fire' },
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 15, channelled: true },
       { verb: 'afflict', power: 6, harm: 'burn' },
@@ -29,6 +30,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     description:
       'Wings beat close round a foe’s face and throat, and the scales they shed burn like nettles.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 19, hits: 3 },
       { verb: 'afflict', power: 8, harm: 'poison' },
@@ -48,6 +50,8 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'earth',
     needs: { nature: 'earth' },
+    spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 14 }],
     chakraCost: 0,
     rank: 'B',
@@ -61,6 +65,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'lightning',
     needs: { nature: 'lightning' },
+    spread: 'single',
     effects: [
       { verb: 'shroud', power: 10, kind: 'lightning' },
       { verb: 'counter', power: 10 },
@@ -77,6 +82,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'wind',
     needs: { nature: 'wind' },
+    spread: 'area',
     effects: [
       { verb: 'area', power: 13, size: 'wide' },
       { verb: 'afflict', power: 6, harm: 'bleed' },
@@ -94,6 +100,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'fire',
     needs: { nature: 'fire' },
+    spread: 'single',
     effects: [
       { verb: 'empower', power: 18, boosts: ['ninjutsu', 'willpower'], healthPerExchange: 4 },
     ],
@@ -111,6 +118,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     element: 'water',
     needs: { nature: 'water' },
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 16, channelled: true },
       { verb: 'drain', power: 12, absorb: true },
@@ -126,6 +134,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     description:
       'Every hearth for a mile gives up its ash at once, and it comes down on the foe like a mountain’s fall of it.',
     discipline: 'ninjutsu',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 18, size: 'wide' },
       { verb: 'daze', power: 10 },
@@ -145,6 +154,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
       'A palm of packed chakra that cracks a guard the way frost cracks a glazed pot, ward and all.',
     discipline: 'ninjutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'break', power: 22 },
       { verb: 'daze', power: 6 },
@@ -160,6 +170,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     description:
       'Breathe out a green fog that smells of wet bark, and walk into the forest that grows inside it.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'field', power: 16, field: 'mist' },
       { verb: 'conceal', power: 14 },
@@ -177,6 +188,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'water',
     needs: { nature: 'water' },
+    spread: 'single',
     effects: [
       { verb: 'clone', power: 12, kind: 'water', strikes: true },
       { verb: 'confuse', power: 10 },
@@ -195,6 +207,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     element: 'lightning',
     needs: { nature: 'lightning' },
     reach: ['close', 'mid', 'far'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 16, size: 'wide' },
       { verb: 'pin', power: 12 },
@@ -214,6 +227,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     needs: { nature: 'wind' },
     reach: ['mid', 'far'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'break', power: 22 }],
     chakraCost: 0,
     rank: 'A',
@@ -228,6 +242,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'lightning',
     needs: { nature: 'lightning' },
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -250,6 +265,7 @@ export const LANTERN_NINJUTSU4: readonly TechniqueDef[] = [
     needs: { nature: 'earth' },
     reach: ['close', 'mid'],
     accuracy: 'wild',
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 18 },
       { verb: 'damage', power: 14 },

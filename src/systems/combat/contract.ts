@@ -1,3 +1,4 @@
+import type { CombatSpacing } from './fieldContract';
 import type { CombatInspection } from './inspectionContract';
 import type { CombatSide, RangeBand } from './sides';
 
@@ -67,6 +68,8 @@ export type CombatTechnique = Pick<
   | 'moulded'
   | 'guarded'
   | 'tags'
+  | 'spread'
+  | 'wall'
   | 'levels'
   | 'then'
   | 'clan'
@@ -502,6 +505,8 @@ export interface CombatView {
   readonly options: readonly CombatOption[];
   /** Current distance, for engines that track range. */
   readonly range?: RangeBand;
+  /** Everyone's distance from everyone across the sides, and the groups, as the fight stands. */
+  readonly spacing?: CombatSpacing;
   /** Why the round stopped early at the card table (a mid-round call), in words. */
   readonly called?: string;
   /** One line telling the player what to do now, e.g. "Pick your cards". */

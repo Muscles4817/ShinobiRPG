@@ -7,6 +7,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Ember Tag',
     description: 'A paper seal that bursts into flame on contact.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 12 }],
     chakraCost: 6,
     rank: 'E',
@@ -19,6 +20,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     description:
       'A paper tag that bursts into thick grey smoke. Half the academy’s pranks start here.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'field', field: 'smoke', power: 6 }],
     chakraCost: 5,
     rank: 'E',
@@ -29,6 +31,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Binding Ward',
     description: 'A ward slapped onto the enemy. Their chakra stops answering.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'seal', power: 10 }],
     chakraCost: 9,
     rank: 'D',
@@ -41,6 +44,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     description:
       'A ward pressed into the ground where you stand. The next foe to tread there regrets it.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'trap', power: 8, dazes: true }],
     chakraCost: 8,
     rank: 'D',
@@ -52,6 +56,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Great Seal of Ash',
     description: 'A circle of ash and ink that locks every chakra point it touches.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'seal', power: 16 }],
     chakraCost: 14,
     rank: 'C',
@@ -63,6 +68,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Kiln Mine',
     description: 'A seal fired like pottery and buried in the ash. It bites like the kiln.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'trap', power: 14 }],
     chakraCost: 11,
     rank: 'C',
@@ -75,6 +81,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     description:
       'The brush strokes run off the paper as a chain of ink and wind round the target’s chakra.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [
       { verb: 'seal', power: 12 },
       { verb: 'daze', power: 6 },
@@ -90,6 +97,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     description:
       'Paper walls fold up around the fight. Whatever is inside scorches, and moulds no chakra.',
     discipline: 'fuuinjutsu',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 10, size: 'wide' },
       { verb: 'seal', power: 12 },
@@ -104,6 +112,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Buried Lantern',
     description: 'A lit seal buried under the road, and you buried beside it in the dark.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [
       { verb: 'trap', power: 16, dazes: true },
       { verb: 'conceal', power: 8, scaling: { drive: ['fuuinjutsu', 'intellect'] } },
@@ -118,6 +127,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Stitch Seal',
     description: 'Seal a wound shut the way you would seal a letter, firmly and in ink.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'heal', power: 20, scaling: { drive: ['fuuinjutsu', 'chakraControl'] } }],
     chakraCost: 14,
     rank: 'B',
@@ -128,6 +138,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Ink Prison',
     description: 'Write the target into a sentence, and close it with a full stop.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [
       { verb: 'seal', power: 22 },
       { verb: 'daze', power: 12 },
@@ -142,6 +153,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Great Ash Mandala',
     description: 'A circle of ash written in one breath, wide enough to hold a whole fight.',
     discipline: 'fuuinjutsu',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 14, size: 'wide' },
       { verb: 'seal', power: 20 },
@@ -157,6 +169,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     description:
       'Every shrine rope in the village answers at once and ties the fight down. Your hands won’t close for a week.',
     discipline: 'fuuinjutsu',
+    spread: 'vast',
     effects: [
       { verb: 'seal', power: 24 },
       { verb: 'area', power: 16, size: 'vast' },
@@ -174,6 +187,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Sticking Tag',
     description: 'A tag slapped on a sleeve that glues it to whatever it touches next.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'pin', power: 6 }],
     chakraCost: 5,
     rank: 'E',
@@ -185,6 +199,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Leech Tag',
     description: 'A tag that drinks chakra from whoever wears it and sends some home.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'drain', power: 10, absorb: true }],
     chakraCost: 8,
     rank: 'D',
@@ -197,6 +212,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     description: 'Inked rope thrown like a net across the gap, and pulled tight.',
     discipline: 'fuuinjutsu',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 14 },
       { verb: 'damage', power: 6 },
@@ -211,6 +227,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Blast Ring',
     description: 'A ring of tags around your feet, and everyone near you thrown clear of it.',
     discipline: 'fuuinjutsu',
+    spread: 'splash',
     effects: [
       { verb: 'area', power: 13 },
       { verb: 'knock', power: 10, to: 'far' },

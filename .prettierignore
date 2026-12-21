@@ -14,3 +14,4 @@ ios
 prototypes/**/out/
 prototypes/**/*-output.md
 prototypes/controls/index.html
+docs/design/fight-screen

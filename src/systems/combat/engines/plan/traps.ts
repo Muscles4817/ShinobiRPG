@@ -69,6 +69,8 @@ function spring(start: Round, setter: PlanFighter, victim: PlanFighter, rng: Rng
     blow: {
       raw: techniqueDamage(setter, victim, use, rng.next()),
       what: 'trap',
+      // From the ground beneath them: no wall raised in front stops it (`walls.ts`).
+      came: 'ground',
       dodgeable: false,
       physical: false,
       kind: attackKindOf(use.technique),

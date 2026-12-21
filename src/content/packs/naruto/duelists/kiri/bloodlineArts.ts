@@ -13,6 +13,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'water',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 16, hits: 3 }],
     chakraCost: 13,
     rank: 'B',
@@ -26,6 +27,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
       'Frost creeps up from the ground and locks the legs in ice, and the chakra goes sluggish with the cold.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 14 },
       { verb: 'seal', power: 6 },
@@ -42,6 +44,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
       'A dome of ice mirrors closes round the foe, and the caster is in every one of them.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 12 },
       { verb: 'damage', power: 18, hits: 4 },
@@ -58,6 +61,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
       'The blow goes through. Where the body was is only water, and then the body again.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 16 }],
     chakraCost: 10,
     rank: 'B',
@@ -70,6 +74,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'water',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 22 },
       { verb: 'break', power: 6 },
@@ -86,6 +91,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
       'Five sharks of water come up out of the surface and close from every side at once.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 24, hits: 5 }],
     chakraCost: 22,
     rank: 'A',
@@ -98,6 +104,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
     description:
       'The skin goes rough and grey, and blows slide off it. Holding it scours the body raw.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -117,6 +124,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
       'A dome of sea water closes round the fight, and the one inside it swims while everyone else drowns.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 18, channelled: true },
       { verb: 'drain', power: 12, absorb: true },
@@ -133,6 +141,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
       'The hair stiffens into a thousand needles and flies, and each one drinks a little chakra.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 16, hits: 4 },
       { verb: 'drain', power: 6 },
@@ -148,6 +157,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
     description: 'The hair bristles into a coat of spines. Whatever strikes it bleeds for it.',
     discipline: 'ninjutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'counter', power: 16 }],
     chakraCost: 9,
     rank: 'C',
@@ -160,6 +170,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
       'Bones push out through the skin as blades, and the body turns into a whirl of them.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 20, hits: 3 },
       { verb: 'afflict', power: 6, harm: 'bleed' },
@@ -176,6 +187,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     moulded: true,
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'counter', power: 18 }],
     chakraCost: 10,
     rank: 'B',
@@ -190,6 +202,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
     reach: ['mid'],
     // Fired, not struck; moulded bone, so never thrown steel (`rules/throws.ts`).
     tags: { delivery: ['thrown'] },
+    spread: 'single',
     effects: [{ verb: 'damage', power: 14, hits: 2 }],
     chakraCost: 8,
     rank: 'C',
@@ -202,6 +215,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
       'One breath, and down under the surface where nobody looks, as long as the breath lasts.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [{ verb: 'conceal', power: 14, scaling: { drive: ['stamina', 'perception'] } }],
     chakraCost: 8,
     rank: 'C',
@@ -213,6 +227,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
     description:
       'A sea-whistle that carries through water and fog, and comes back changed by what it touched.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'sense', power: 12, scaling: { drive: ['perception'] } }],
     chakraCost: 6,
     rank: 'C',
@@ -224,6 +239,7 @@ export const BLOODLINE_ARTS: readonly TechniqueDef[] = [
     description: 'A grip on the ankle and a kick for the bottom, the way the sea takes a swimmer.',
     discipline: 'taijutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'knock', power: 8, to: 'close' },
       { verb: 'damage', power: 14 },

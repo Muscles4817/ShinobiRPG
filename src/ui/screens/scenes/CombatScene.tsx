@@ -11,6 +11,7 @@ import {
   type CombatOption,
   type CombatView,
   fightTechnique,
+  fightPlace,
   fighterSight,
   SEEN_IN_FULL,
 } from '@/game';
@@ -206,7 +207,7 @@ export function CombatScene({ seeAll = false, thinking, state, ctx, perform }: C
     if (thinking) return;
     // Playing on (begin, the next exchange, the round, flight) stages what follows once it
     // arrives; changing your cards or orders just changes the table.
-    if (o.kind === 'continue' || o.kind === 'escape') playOn(view.combatants);
+    if (o.kind === 'continue' || o.kind === 'escape') playOn(view);
     perform({ type: 'combatAct', optionId: o.id });
   };
   const reads = combatScouting(state, ctx);
@@ -221,6 +222,7 @@ export function CombatScene({ seeAll = false, thinking, state, ctx, perform }: C
         waiting={thinking}
         techniqueOf={(id) => fightTechnique(state, ctx, id)}
         sightOf={sightOf}
+        place={fightPlace(state, ctx)}
       />
     );
   }
@@ -232,9 +234,10 @@ export function CombatScene({ seeAll = false, thinking, state, ctx, perform }: C
       beats={beats}
       fresh={length > watch.seen}
       waiting={thinking}
-      reads={reads}
       onPick={act}
       before={watch.before}
+      beforeField={watch.beforeField}
+      place={fightPlace(state, ctx)}
       sightOf={sightOf}
       onWatched={watched}
       onPlan={planning ? plan : null}

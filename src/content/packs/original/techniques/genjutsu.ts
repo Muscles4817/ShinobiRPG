@@ -7,6 +7,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Shadow Feint',
     description: 'A twitch of false movement that leaves the target swiping at nothing.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'daze', power: 6 }],
     chakraCost: 6,
     rank: 'E',
@@ -20,6 +21,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
       'Dozens of drifting lantern-lights crowd the target’s vision until their head throbs.',
     discipline: 'genjutsu',
     // A genjutsu specialist's first art must wound: the academy's Shadow Feint already dazes.
+    spread: 'single',
     effects: [{ verb: 'damage', power: 10 }],
     chakraCost: 10,
     rank: 'E',
@@ -31,6 +33,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Moth Dance',
     description: 'Pale moths circle the target’s eyes until up and down trade places.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'confuse', power: 12 }],
     chakraCost: 8,
     rank: 'D',
@@ -43,6 +46,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     description:
       'Fold the light around you like lantern paper, and be only a faint light in the dark.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'conceal', power: 10 }],
     chakraCost: 9,
     rank: 'D',
@@ -54,6 +58,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     description:
       'Every lantern in the enemy’s eyes gutters at once. Your side was ready for the dark.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'field', field: 'smoke', power: 8 }],
     chakraCost: 8,
     rank: 'D',
@@ -65,6 +70,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     description:
       'Let the target hear what the restless dead say to each other, and let the mind wound the body.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 16 }],
     chakraCost: 11,
     rank: 'C',
@@ -76,6 +82,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Ink in the Eyes',
     description: 'Spill ink across the target’s sight until the whole world runs and pools.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'daze', power: 10 },
       { verb: 'confuse', power: 8 },
@@ -91,6 +98,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     description:
       'Fold the field into a hall of lanterns where every light is a door and none of them opens.',
     discipline: 'genjutsu',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 12, size: 'wide' },
       { verb: 'confuse', power: 12 },
@@ -106,6 +114,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     description:
       'The target forgets the hand signs halfway through, and stands there trying to remember.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'seal', power: 14 },
       { verb: 'daze', power: 6 },
@@ -120,6 +129,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Grave-Lantern Walk',
     description: 'Walk as the dead walk, unseen by the living and seeing everything they hide.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'conceal', power: 14 },
       { verb: 'sense', power: 10, scaling: { drive: ['genjutsu', 'perception'] } },
@@ -133,6 +143,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Ten Thousand Wicks',
     description: 'Every wick the target has ever seen burns behind their eyes at once.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 20 },
       { verb: 'daze', power: 14 },
@@ -147,6 +158,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'The Long Question',
     description: 'A question the target can’t stop answering, and can’t stop hearing.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'confuse', power: 18 },
       { verb: 'seal', power: 12 },
@@ -162,6 +174,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     description:
       'Put out every light in the world for everyone but you. The dark takes a little of you back.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'field', field: 'mist', power: 20 },
       { verb: 'confuse', power: 16 },
@@ -178,6 +191,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Heavy Limbs',
     description: 'They are sure their legs are made of wet sand. For now, so are their legs.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'pin', power: 10, scaling: { resist: ['willpower'] } }],
     chakraCost: 8,
     rank: 'D',
@@ -189,6 +203,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'Sap the Will',
     description: 'A long, tired breath let out in the back of the mind, and the chakra goes slack.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'drain', power: 12, scaling: { resist: ['willpower'] } }],
     chakraCost: 10,
     rank: 'C',
@@ -200,6 +215,7 @@ export const GENJUTSU: readonly TechniqueDef[] = [
     name: 'False Lantern',
     description: 'They strike the lantern you were holding. You were never holding it.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 14 }],
     chakraCost: 12,
     rank: 'B',

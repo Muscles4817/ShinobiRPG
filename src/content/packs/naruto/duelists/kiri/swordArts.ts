@@ -17,6 +17,7 @@ export const SWORD_ARTS: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     reach: ['close', 'mid'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 16, hits: 2 },
       { verb: 'pin', power: 14 },
@@ -32,6 +33,7 @@ export const SWORD_ARTS: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     moulded: true,
     needs: { weapon: 'blade' },
+    spread: 'area',
     effects: [
       { verb: 'area', power: 20, size: 'wide' },
       { verb: 'daze', power: 6 },
@@ -48,6 +50,7 @@ export const SWORD_ARTS: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     reach: ['close'],
     accuracy: 'wild',
+    spread: 'single',
     effects: [{ verb: 'break', power: 26 }],
     chakraCost: 18,
     rank: 'A',
@@ -61,6 +64,7 @@ export const SWORD_ARTS: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 22 },
       { verb: 'drain', power: 10, absorb: true },
@@ -75,6 +79,7 @@ export const SWORD_ARTS: readonly TechniqueDef[] = [
     description: 'Brushed seals uncoil off a scroll and wind round the target, ink to skin.',
     discipline: 'fuuinjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 16 },
       { verb: 'seal', power: 8 },
@@ -92,6 +97,7 @@ export const SWORD_ARTS: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     reach: ['close'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'conceal', power: 10, scaling: { drive: ['kenjutsu', 'speed'] } },
       { verb: 'damage', power: 18 },

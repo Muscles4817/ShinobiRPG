@@ -40,7 +40,8 @@ describe('the watch screen’s stage (smoke test)', () => {
         beats={fightReplay(view, 0)}
         fresh
         waiting={false}
-        reads={{}}
+        beforeField={null}
+        place={{ where: 'the village', backdrop: 'leaf-village', slot: 'evening' }}
         onPick={() => undefined}
         onWatched={() => undefined}
         onPlan={null}
@@ -49,9 +50,9 @@ describe('the watch screen’s stage (smoke test)', () => {
         sightOf={() => SEEN_IN_FULL}
       />,
     );
-    const stage = within(screen.getByRole('region', { name: 'Both sides' }));
-    expect(stage.queryByLabelText('Shadow Clone')).toBeNull();
+    const stage = within(screen.getByRole('region', { name: 'The field' }));
+    expect(stage.queryByLabelText(/^Shadow Clone/)).toBeNull();
     await user.click(screen.getByRole('button', { name: 'Skip' }));
-    expect(stage.getByLabelText('Shadow Clone')).toBeInTheDocument();
+    expect(stage.getByLabelText(/^Shadow Clone/)).toBeInTheDocument();
   });
 });

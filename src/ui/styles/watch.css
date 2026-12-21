@@ -1,41 +1,7 @@
 /*
- * The watch screen: the formation strip as a stage. Whoever acts is lit in lantern, whoever
- * they act on is ringed in harm, and a dotted line of ink runs between them. The beat is told
- * below, with the two before it fading above.
+ * The watch screen: the fight scene as a stage (its look in fight.css). The beat is told below,
+ * with the two before it fading above.
  */
-.formation {
-  position: relative;
-}
-.stage-line {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  overflow: visible;
-}
-/* The fighters and the distance sit over the line, so it never covers a name or a label. */
-.formation > :not(.stage-line) {
-  position: relative;
-}
-.stage-line line {
-  stroke: var(--gold);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 1 7;
-}
-.token.acting .token-seal {
-  box-shadow:
-    0 0 0 2px var(--surface),
-    0 0 0 4px var(--lantern),
-    0 0 16px color-mix(in srgb, var(--lantern) 60%, transparent);
-}
-.token.struck .token-seal {
-  box-shadow:
-    0 0 0 2px var(--surface),
-    0 0 0 4px var(--harm);
-}
-
 .watch-screen {
   display: flex;
   flex-direction: column;
@@ -51,15 +17,8 @@
   align-items: center;
   gap: 6px;
   font-size: 0.75rem;
+  flex-wrap: wrap;
   color: var(--muted);
-}
-.acting-order .token-seal.done {
-  opacity: 0.35;
-}
-.acting-order .token-seal.now {
-  box-shadow:
-    0 0 0 2px var(--bg),
-    0 0 0 3.5px var(--lantern);
 }
 
 .beat-text {
@@ -100,7 +59,7 @@
   min-height: 44px;
   min-width: 44px;
 }
-.playback-buttons .btn:nth-child(2) {
+.playback-buttons .btn.play {
   flex: 1;
 }
 .stop-toggle {
@@ -132,8 +91,13 @@
   }
 }
 
-/* Every fighter's bars (versus): a slip each, two abreast on a phone, more on a desk. */
+/* Every fighter's bars, by side: a panel each, two abreast on a phone, more on a desk. */
 .gauges {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.side-vitals {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
   gap: 8px;
@@ -180,7 +144,7 @@
 .gauge-shared {
   grid-column: 1 / -1;
 }
-.app.wide .gauges {
+.app.wide .side-vitals {
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 10px;
 }

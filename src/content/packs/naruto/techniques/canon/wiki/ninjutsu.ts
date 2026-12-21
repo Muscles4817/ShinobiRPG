@@ -12,6 +12,8 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     description:
       'A vast shield of hardened sand lifts from the ground and hangs in the air between the user and the blast.',
     discipline: 'ninjutsu',
+    spread: 'single',
+    wall: 'big',
     effects: [{ verb: 'substitute', power: 16 }],
     chakraCost: 0,
     dustCost: 30,
@@ -25,6 +27,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     description:
       'A thin skin of sand closes over the body and cracks away under blows that slip past the shield.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'shroud', power: 12, kind: 'sand' }],
     chakraCost: 0,
     dustCost: 20,
@@ -36,6 +39,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     name: 'Armour of Sticky Gold',
     description: 'Gold sweat seeps from every pore and sets hard as steel over the whole body.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'shroud', power: 12, kind: 'earth' }],
     chakraCost: 0,
     rank: 'B',
@@ -48,6 +52,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
       'Tags hidden in the shade wait for a foot to cross them, then a barrier snaps shut around the intruder.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'trap', power: 16 }],
     chakraCost: 0,
     rank: 'B',
@@ -60,6 +65,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     description:
       'A sphere of sensing chakra swells out from the user and feels every movement inside it.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'sense', power: 14 }],
     chakraCost: 0,
     rank: 'B',
@@ -72,6 +78,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
       'A little gourd toad flicks out its tongue, wraps the foe and hauls them into the walled dark of its stomach.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'pin', power: 16 }],
     chakraCost: 0,
     rank: 'B',
@@ -87,6 +94,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     element: 'fire',
     needs: { nature: 'fire' },
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 24 },
       { verb: 'afflict', power: 8, harm: 'burn' },
@@ -102,6 +110,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     description:
       'The body melts into a wash of chakra-laced fluid and slides out of the blow, leaving only a wet trail.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 14 }],
     chakraCost: 0,
     rank: 'B',
@@ -116,6 +125,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     element: 'fire',
     needs: { nature: 'fire' },
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 24 },
       { verb: 'afflict', power: 8, harm: 'burn' },
@@ -132,6 +142,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
       'An arm stretches far across the field, seizes the foe and flings them back to the user.',
     discipline: 'ninjutsu',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 10 },
       { verb: 'knock', power: 8, to: 'close' },
@@ -147,6 +158,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     description:
       'Nails on hands and feet lengthen and harden into claws tough enough to meet a sword.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'empower', power: 10, boosts: ['taijutsu', 'strength'], healthPerExchange: 2 },
     ],
@@ -161,6 +173,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
       'A shadow clone steps in to be struck and erupts in a roaring blast the moment the foe closes on it.',
     discipline: 'ninjutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'clone', power: 10, kind: 'shadow', strikes: true },
       { verb: 'trap', power: 16, dazes: true },
@@ -176,6 +189,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     description:
       'Chakra-laced sand drifts over the ground and through the air, feeling for every body that touches it.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'sense', power: 14 }],
     chakraCost: 0,
     dustCost: 15,
@@ -188,6 +202,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     description:
       'Dozens of crows swirl together into a copy of the user that fights and scatters back into birds.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'clone', power: 8, kind: 'illusion' }],
     chakraCost: 0,
     rank: 'C',
@@ -201,6 +216,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
     accuracy: 'wild',
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 18 },
       { verb: 'seal', power: 17 },
@@ -218,6 +234,7 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     description:
       'A platform of sand lifts the user into the air, well out of reach of blows below.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'move', power: 6, to: 'far' }],
     chakraCost: 0,
     dustCost: 15,
@@ -229,6 +246,8 @@ export const WIKI_NINJUTSU: readonly TechniqueDef[] = [
     name: 'Desert Wave',
     description: 'Sand rises into a stone-hard wall in front of the user and takes the blow.',
     discipline: 'ninjutsu',
+    spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 12 }],
     chakraCost: 0,
     dustCost: 15,

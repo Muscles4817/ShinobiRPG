@@ -9,6 +9,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     accuracy: 'sure',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [{ verb: 'damage', power: 12 }],
     chakraCost: 4,
     rank: 'E',
@@ -20,6 +21,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'Keep the flat of the blade between you and them, and the first blow slides off.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 6 }],
     chakraCost: 4,
     rank: 'E',
@@ -31,6 +33,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'Strike once without a sound, then let the quiet close over you again.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 10 },
       { verb: 'conceal', power: 10, scaling: { drive: ['kenjutsu', 'speed'] } },
@@ -46,6 +49,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     moulded: true,
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [{ verb: 'break', power: 12, scaling: { drive: ['kenjutsu', 'chakraControl'] } }],
     chakraCost: 6,
     rank: 'D',
@@ -57,6 +61,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'A full turn with the blade held out, for when they have you surrounded.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'splash',
     effects: [{ verb: 'area', power: 8 }],
     chakraCost: 7,
     rank: 'D',
@@ -70,6 +75,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     moulded: true,
     school: 'Leaf Sword',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [{ verb: 'damage', power: 26, hits: 3 }],
     chakraCost: 18,
     rank: 'A',
@@ -84,6 +90,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     // The chakra runs on past the tip: it cuts at mid as well as up close.
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 15 },
       { verb: 'move', power: 6, to: 'mid' },
@@ -98,6 +105,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'Tsubame Gaeshi. The cut comes down, and turns back up before they can recover.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 12 },
       { verb: 'break', power: 8 },
@@ -112,6 +120,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'A cut they see coming, and the pommel to the temple they don’t.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 12 },
       { verb: 'daze', power: 10 },
@@ -126,6 +135,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'A heavy blade swung flat at neck height through everyone in reach.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'splash',
     effects: [
       { verb: 'area', power: 16 },
       { verb: 'break', power: 8 },
@@ -141,6 +151,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'Two clones draw with you. Three blades, one of them real, all of them sharp.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade', minReserves: 10 },
+    spread: 'single',
     effects: [
       { verb: 'clone', power: 10, strikes: true },
       { verb: 'damage', power: 14 },
@@ -156,6 +167,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     element: 'lightning',
     needs: { weapon: 'blade', nature: 'lightning' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18 },
       { verb: 'seal', power: 8 },
@@ -173,6 +185,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     // A draw on the run: it crosses mid to cut, whatever the blade.
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'move', power: 8, to: 'close' },
       { verb: 'break', power: 26 },
@@ -187,6 +200,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'Seven blades, one in each hand, the elbows, the knees and the teeth.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'splash',
     effects: [
       { verb: 'area', power: 20 },
       { verb: 'daze', power: 8 },
@@ -205,6 +219,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     needs: { weapon: 'blade', control: 'C' },
     // The blink to the marker carries it: it reaches a foe at mid as well as up close.
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'move', power: 8, to: 'close' },
       { verb: 'damage', power: 22 },

@@ -15,6 +15,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     element: 'wind',
     needs: { nature: 'wind' },
     reach: ['mid', 'far'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 18, size: 'wide' },
       { verb: 'afflict', power: 6, harm: 'bleed' },
@@ -33,6 +34,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     element: 'wind',
     needs: { nature: 'wind' },
     reach: ['close', 'mid', 'far'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 18, size: 'wide' },
       { verb: 'knock', power: 8, to: 'far' },
@@ -52,6 +54,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     needs: { nature: 'wind' },
     reach: ['close', 'mid', 'far'],
     accuracy: 'wild',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 20, size: 'wide' },
       { verb: 'field', power: 12, field: 'dust' },
@@ -71,6 +74,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     element: 'wind',
     needs: { nature: 'wind' },
     reach: ['close', 'mid', 'far'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 34, size: 'wide' },
       { verb: 'afflict', power: 8, harm: 'bleed' },
@@ -89,6 +93,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'wind',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 14 },
       { verb: 'knock', power: 8, to: 'far' },
@@ -106,6 +111,8 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'wind',
     needs: { nature: 'wind' },
+    spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 14 }],
     chakraCost: 0,
     rank: 'B',
@@ -120,6 +127,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     element: 'wind',
     needs: { nature: 'wind' },
     reach: ['close', 'mid', 'far'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 18, hits: 3 }],
     chakraCost: 0,
     rank: 'B',
@@ -135,6 +143,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     element: 'wind',
     needs: { nature: 'wind' },
     reach: ['close', 'mid', 'far'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 18, size: 'wide' },
       { verb: 'afflict', power: 6, harm: 'bleed' },
@@ -153,6 +162,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     element: 'wind',
     needs: { nature: 'wind' },
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 16 },
       { verb: 'daze', power: 8 },
@@ -168,6 +178,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     description: 'A cloud of corrosive vapour rolls out and eats away whatever it settles on.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid', 'far'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 20, size: 'wide' },
       { verb: 'afflict', power: 8, harm: 'poison' },
@@ -186,6 +197,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     element: 'earth',
     needs: { nature: 'earth' },
     reach: ['close', 'mid', 'far'],
+    spread: 'single',
     effects: [{ verb: 'drain', power: 12, absorb: true }],
     chakraCost: 0,
     rank: 'A',
@@ -201,6 +213,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     element: 'earth',
     needs: { nature: 'earth' },
     reach: ['close', 'mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 16 },
       { verb: 'damage', power: 20 },
@@ -216,6 +229,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     description: 'Its user’s hand grows into a wooden shield just in time to take the blow.',
     discipline: 'ninjutsu',
     element: 'earth',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 10 }],
     chakraCost: 0,
     rank: 'C',
@@ -230,6 +244,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     element: 'earth',
     needs: { nature: 'earth' },
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'pin', power: 18 }],
     chakraCost: 0,
     rank: 'S',
@@ -245,6 +260,7 @@ export const WIKI_NINJUTSU8: readonly TechniqueDef[] = [
     element: 'earth',
     needs: { nature: 'earth' },
     reach: ['close', 'mid'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 16, size: 'wide' },
       { verb: 'pin', power: 14 },

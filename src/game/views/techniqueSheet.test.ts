@@ -65,6 +65,23 @@ describe('the technique sheet', () => {
     expect(read([{ verb: 'counter', power: 8 }])[0]?.text).toMatch(/^Readies a riposte/);
   });
 
+  it('says whom it reaches by its spread, and nothing for a single target', () => {
+    const palm = ctx.content.techniques.require('palm-strike');
+    const reach = (spread: TechniqueDef['spread']) =>
+      techniqueSheet(state, ctx, { ...palm, ...(spread ? { spread } : {}) }).effects[0]?.text;
+    expect(reach('single')).toBe('Strikes');
+    expect(reach('splash')).toMatch(/^Splashes onto everyone in the press/);
+    expect(reach('area')).toMatch(/your own side too$/);
+    expect(reach('vast')).toBe('Hits every foe');
+  });
+
+  it('says whom a wall shelters besides you', () => {
+    const wall = ctx.content.techniques.require('clay-wall');
+    expect(techniqueSheet(state, ctx, wall).effects.at(-1)?.text).toMatch(
+      /^Also shelters one mate/,
+    );
+  });
+
   it('says what a hit takes from an equal, in words', () => {
     expect(sheet('palm-strike').inYourHands).toMatch(/of an equal’s health$/);
     expect(sheet('paper-veil').inYourHands).toBeNull();

@@ -35,6 +35,11 @@ export function reachOf(technique: CombatTechnique): readonly RangeBand[] {
   return isHarmful(technique) ? REACH[technique.discipline] : RANGE_BANDS;
 }
 
+/** The nearest of some distances; far when there are none. */
+export function nearestBand(bands: readonly RangeBand[]): RangeBand {
+  return RANGE_BANDS.find((band) => bands.includes(band)) ?? 'far';
+}
+
 export function inReach(reach: readonly RangeBand[], band: RangeBand): boolean {
   return reach.includes(band);
 }

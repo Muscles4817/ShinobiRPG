@@ -13,6 +13,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'wind',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 8 },
       { verb: 'knock', power: 6, to: 'mid' },
@@ -31,6 +32,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     reach: ['far'],
     accuracy: 'sure',
     tags: { delivery: ['thrown'] },
+    spread: 'single',
     effects: [{ verb: 'damage', power: 10 }],
     chakraCost: 6,
     rank: 'E',
@@ -42,6 +44,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     description: 'A clot of mud spat hard enough to knock the wind out of someone.',
     discipline: 'ninjutsu',
     element: 'earth',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 10 }],
     chakraCost: 6,
     rank: 'E',
@@ -56,6 +59,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     element: 'lightning',
     reach: ['close', 'mid'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 6 },
       { verb: 'daze', power: 6 },
@@ -71,6 +75,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     description: 'Fire breathed along a line of wire, straight into whoever it is wrapped around.',
     discipline: 'ninjutsu',
     element: 'fire',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18 },
       { verb: 'afflict', power: 6, harm: 'burn' },
@@ -86,6 +91,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     description: 'The ground turns to a river of mud under their feet.',
     discipline: 'ninjutsu',
     element: 'earth',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 6 },
       { verb: 'pin', power: 10 },
@@ -102,6 +108,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'lightning',
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 13 }],
     chakraCost: 9,
     rank: 'D',
@@ -116,6 +123,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     element: 'wind',
     reach: ['far'],
     needs: { control: 'D' },
+    spread: 'single',
     effects: [{ verb: 'damage', power: 19 }],
     chakraCost: 13,
     rank: 'C',
@@ -129,6 +137,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'fire',
     needs: { control: 'D' },
+    spread: 'area',
     effects: [
       { verb: 'area', power: 15, size: 'wide' },
       { verb: 'afflict', power: 7, harm: 'burn' },
@@ -145,6 +154,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'wind',
     needs: { nature: 'wind' },
+    spread: 'single',
     effects: [{ verb: 'damage', power: 18, hits: 3 }],
     chakraCost: 16,
     rank: 'B',
@@ -158,6 +168,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'earth',
     needs: { nature: 'earth' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 20 },
       { verb: 'knock', power: 8, to: 'mid' },
@@ -174,6 +185,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'lightning',
     needs: { nature: 'lightning' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 10 },
       { verb: 'pin', power: 16 },
@@ -189,6 +201,8 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     description: 'Water spun up from the mouth into a turning wall that swallows the attack.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
+    wall: 'small',
     effects: [{ verb: 'substitute', power: 12 }],
     chakraCost: 12,
     rank: 'B',
@@ -201,6 +215,7 @@ export const LEAF_ELEMENTS: readonly TechniqueDef[] = [
     description: 'The lake stands up and comes down on the whole field.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'vast',
     effects: [
       { verb: 'area', power: 22, size: 'vast' },
       { verb: 'knock', power: 8, to: 'far' },

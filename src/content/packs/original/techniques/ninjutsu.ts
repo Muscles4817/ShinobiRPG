@@ -8,6 +8,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     description: 'Tear stones from the ground and hurl them in a stinging spray.',
     discipline: 'ninjutsu',
     element: 'earth',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 12 }],
     chakraCost: 8,
     rank: 'E',
@@ -20,6 +21,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     description:
       'The blow tears through an empty paper lantern; you stepped out of it a breath ago.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 6 }],
     chakraCost: 5,
     rank: 'E',
@@ -31,6 +33,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     description: 'Mould chakra into the lungs and exhale a gout of embers.',
     discipline: 'ninjutsu',
     element: 'fire',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 18 }],
     chakraCost: 12,
     rank: 'D',
@@ -42,6 +45,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     name: 'Mending Glow',
     description: 'A warm lantern-light chakra that knits shallow wounds.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'heal', power: 18 }],
     chakraCost: 12,
     rank: 'D',
@@ -54,6 +58,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     description: 'Burst a lantern flame into a ring of sparks that catches everyone close by.',
     discipline: 'ninjutsu',
     element: 'fire',
+    spread: 'splash',
     effects: [{ verb: 'area', power: 10 }],
     chakraCost: 13,
     rank: 'D',
@@ -67,6 +72,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
       'Breathe the river’s night fog over the field; only your side knows where anyone stands.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [{ verb: 'field', field: 'mist', power: 10 }],
     chakraCost: 9,
     rank: 'D',
@@ -77,6 +83,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     name: 'Snuffed-Wick Step',
     description: 'Gone like a pinched-out flame, and alight again exactly where you want to be.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'move', power: 8 }],
     chakraCost: 5,
     rank: 'D',
@@ -87,6 +94,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     name: 'Wick Sense',
     description: 'Feel for chakra the way a lamplighter feels for a warm wick in the dark.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'sense', power: 10 }],
     chakraCost: 7,
     rank: 'D',
@@ -97,6 +105,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     name: 'Lantern Shades',
     description: 'Cast your shadow from a dozen lanterns at once, and let each shadow fight.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'clone', power: 10, strikes: true }],
     chakraCost: 14,
     rank: 'D',
@@ -109,6 +118,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     description: 'Draw moisture from the air into a whip of pressurised water.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 22 },
       { verb: 'knock', power: 8, to: 'far' },
@@ -124,6 +134,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     name: 'Ash Screen',
     description: 'Exhale a bank of hearth ash over the fight and step back into it.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'field', field: 'smoke', power: 12 },
       { verb: 'conceal', power: 8, scaling: { drive: ['ninjutsu'] } },
@@ -139,6 +150,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     accuracy: 'sure',
     element: 'lightning',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 14 },
       { verb: 'daze', power: 6 },
@@ -154,6 +166,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     description: 'Throw a fistful of embers high. It comes down on everyone as a burning drizzle.',
     discipline: 'ninjutsu',
     element: 'fire',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 16, size: 'wide' },
       { verb: 'afflict', power: 6, harm: 'burn' },
@@ -170,6 +183,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     description: 'Pull the weight of the river falls out of the air and drop it on one head.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 22 },
       { verb: 'daze', power: 8 },
@@ -186,6 +200,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     description:
       'The medic’s lamp. Whatever it shines on starts to close, and it shows who made the wound.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'heal', power: 24 },
       { verb: 'sense', power: 8 },
@@ -201,6 +216,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     description:
       'Every lantern in the village casts your shadow, and every shadow steps down off the wall.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'clone', power: 16, strikes: true },
       { verb: 'conceal', power: 8, scaling: { drive: ['ninjutsu'] } },
@@ -218,6 +234,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
       'The gate lantern’s flame stood up as a pillar on one foe, and the heat of it on everyone near.',
     discipline: 'ninjutsu',
     element: 'fire',
+    spread: 'splash',
     effects: [
       { verb: 'damage', power: 16 },
       { verb: 'area', power: 10 },
@@ -234,6 +251,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     description:
       'The light the Old Lamp raised in the long winter, bright as morning on every foe at once. It burns its maker hollow for days.',
     discipline: 'ninjutsu',
+    spread: 'vast',
     effects: [
       { verb: 'area', power: 24, size: 'vast' },
       { verb: 'daze', power: 10 },
@@ -252,6 +270,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     description: 'A needle of raw chakra, thin and quick, that goes where you look.',
     discipline: 'ninjutsu',
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 9 }],
     chakraCost: 4,
     rank: 'E',
@@ -263,6 +282,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     name: 'Paper Body',
     description: 'The blow tears through a paper likeness of you, folded and left a breath ago.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 10 }],
     chakraCost: 8,
     rank: 'C',
