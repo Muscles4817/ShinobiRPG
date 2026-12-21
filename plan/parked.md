@@ -55,3 +55,5 @@ reads facts), `event-stream-plan.md`, `range-per-foe-plan.md`, `sensei-generatio
 - The fight view carrying your ready defences all round, not only at the card table, so the watch's stop needn't keep them from there (`useWatching`'s `stageStart`; a save loaded mid-round shows none).
 - A blow's told event saying which defence met it and from what distance, so the stop for a blow at you can show what answered rather than what was kept ready (needs MJ: combat contract).
 - One key table per screen that both binds the keys and labels the controls (`watchKeys.tsx` and the `KeyCap`s in `WatchControls`).
+- The shelved duel and deck engines still give costs in words; adopt `CombatOption.effort` if either is revived.
+- The Jutsu tab's cost ("for 12 chakra", `JutsuDetail`, `TechniqueSheet`) drawn with the fight's `EffortTag`, so a cost looks the same everywhere.

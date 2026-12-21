@@ -76,12 +76,14 @@ it (that plan's last section). Then back to step 3 of the genin growth plan.
 - Stage 3, distraction: built (`plan/engaged.ts`, `DISTRACTED_SLIPS` 0.7 from a bench sweep).
 - Stage 4, spread: built (`plan/spread.ts`, a `spread` declared on every technique).
 - Stage 4, walls: built (`plan/walls.ts`, a `wall` size declared on every wall).
-- Stage 5, the screens: from `docs/design/fight-screen-plan.md` and its mockups, in three pull
+- Stage 5, the screens: from `docs/design/fight-screen-plan.md` and its mockups, in five pull
   requests. 5a, the plan screen's scene (groups in rings, distances from whoever is picked, this
   round's lines), the vitals by side and the plan as technique rows: built. 5b, the rest of the
   plan screen (heading, the field's note, ready defences, the read on paper, kana seals): built.
   5c, the watch screen on the scene: built. 5d, the incoming stop and the watch on a wide
-  window: built. 5e, the plan screen on a wide window, and costs in their resource's colour.
+  window: built. 5e, the plan screen on a wide window, and costs in their resource's colour:
+  built. With it, every stage of the plan is built; what is left is parked (`plan/parked.md`)
+  or waits for MJ below.
 
 Before this, done: steps 1 and 2 of `docs/design/genin-growth-plan.md`. One of each genin's daily drills,
 and a teammate's weekly lesson, go to what they are judged on; your sensei sets your assignment
@@ -117,6 +119,12 @@ Next: **step 3**, fights teach the crew.
   began until its beats have played, with each beat's one distance stamped on its head. Left for
   later: the paper slip's ink tokens set on `.paper-sheet` itself rather than per slip in
   `fight.css`.
+- 21 December, Claude (stage 5e): a card's cost is a field of its own (`CombatOption.effort`,
+  `cardEffort`: a technique's chakra or breath, a dispel's chakra, the breath a defence commits),
+  and no card's words carry it any more (`cardDetail`); the plan rows, the cards you could add
+  and the defence pickers show it in its pool's colour (`EffortTag`). Numbered keys for the plan's slots
+  (the mockup's "1 to 4") were not added: the plan screen takes Enter only, and the fight-screen
+  plan asks only for the keys the screens already take.
 - 21 December, Claude (stage 5d): stage 5 grew a fifth part, 5e, for the plan screen on a wide
   window and costs as a field. The incoming stop shows your ready defence without a chance: the
   round is already fought, and its odds were never worked out for the screen.

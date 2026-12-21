@@ -117,6 +117,7 @@ function SlotRow({
           row
           name={entry.label}
           detail={entry.detail}
+          effort={entry.effort}
           discipline={entry.discipline ?? 'basic'}
         />
       </button>
