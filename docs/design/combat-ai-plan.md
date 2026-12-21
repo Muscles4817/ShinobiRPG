@@ -4,7 +4,7 @@ Design document for how fighters decide in Plan & Watch. **Nothing here is imple
 here is binding.** The objective catalogue, the planning algorithm and the player's controls are
 deliberately left open: each section says what is proposed, what the alternatives are, and what
 evidence would decide between them. Part 1 is how fighters decide today and what goes wrong.
-Part 2 sets the principles. Parts 3–9 are the design: the architecture, identities, beliefs,
+Part 2 sets the principles, and Part 2b the model of what a fight is fought over. Parts 3–9 are the design: the architecture, identities, beliefs,
 objectives, the planner, commitment and the player. Part 10 maps it onto the existing code.
 Part 11 works through examples. Part 12 covers how we'd know it works, and Part 13 is a build
 path. Part 14 lists the questions for the owner.
@@ -153,6 +153,109 @@ branch; `main` is green.
 
 ---
 
+## Part 2b: What a fight is fought over
+
+This is the model the mind works in: what a fighter is trying to achieve, what fighters contest
+on the way, and how a fighter's approach comes out of that. It was checked against how boxing and
+MMA, fencing and Japanese swordsmanship, military theory, fighting games and the canon's fights
+break strategy down (`docs/design/research/strategy-traditions.md`). None of them overturned it;
+each sharpened a part.
+
+**All of it lives in three places, never in rules** (CLAUDE.md, structural rules): the **score**
+the planner gives a position, the **weights** a fighter's temperament puts on its terms, and the
+fighter's **guess at the opponent**. The search plays the fight forward and keeps what scores
+best. An approach is never chosen by name: it is what a fighter's weights produce against this
+foe.
+
+### What the fighter is fighting for
+
+Above everything sits the **purpose**: win, survive, get away, hold them off for a while, learn
+what they can do, take them alive. It decides which terms of the score count and how much. "Get
+away" scores ground and sight and barely counts damage dealt; "take them alive" counts a killing
+blow against it. Most fights are "win", and the purpose comes from the game (a spar, an exam bout,
+a job's terms) or from the fighter (a cornered rogue running). Beside it sits the **appetite for
+risk**: a fighter ahead can afford to coast, one behind is worth a gamble, and temperament sets
+how far either way. The score judges the spread of outcomes as well as the likely one, and the
+appetite picks between a safe move and a wild one.
+
+### The five contests
+
+What fighters actually fight over. Each is a set of terms the score reads from the position after
+a look ahead.
+
+| Contest       | What it is                                                                                                                                                                                | What the score reads (already in the engine)                                                                            |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Ground**    | Where the fight happens. The gap between reaches (in my range, out of yours), not the raw distance; the space (cornered or free, cover, footing); held or free.                           | Per-pair distance against each side's reach (`distanceBetween`, `canReach`), rows, the ground's cover and footing, pins |
+| **Control**   | Who is making whom answer. It can be won back from behind, and moving first is neither needed nor enough.                                                                                 | Whose attacks the other must spend turns meeting: hold-offs, ready defences, Evade and Brace forced                     |
+| **Knowledge** | Three things: the kit (what they can do), the mind (what they tend to do, and how readable I am), sight (where they are now). Deceiving, and what my own moves give away, are part of it. | Cards seen (`reads.ts`), habits read (`familiarity.ts`), beliefs, who is hidden from whom                               |
+| **Resources** | What each side can still spend: health, chakra, breath, tools, clones, summons, a hive or dust; time, when the purpose has a clock.                                                       | All of it; bodies on the field counted fairly (a summon arriving is not healing)                                        |
+| **State**     | Body and mind right now: ready or committed (mid-step, gathering, recovering), dazed, held, sealed; composure where it changes what they do.                                              | Steps, Gather, dazes, holds, seals; composure barely exists yet                                                         |
+
+**Timing is not a sixth contest.** It is how each of the five is won: a fighter in the middle of
+something can't do anything else, so a committed foe leaves a window, and rhythm can be read and
+broken. The engine already has the windows (a step that can't set a Guard, Gather leaving its user
+open); what's missing is scoring them.
+
+**Threats in hand and set-ups banked.** What can still end the fight, for each side: a finisher
+with an open target, a killing blow, a gate left to open, a summons to call. A set-up already in
+place counts before it pays (a hold landed, a foe dazed, insects settled on them, a hide that
+hasn't been found). Without this term a search with a short horizon can't see why a set-up is
+worth a turn.
+
+**The team layer**, for a side with more than one fighter: who takes whom, where the main effort
+goes and who only holds, joint plays (one fixes, another finishes; one holds, another kills), and
+keeping whoever the side depends on most standing (the medic, the sensor, the summoner). These are
+terms of a shared score, so a shared mind or a foe team weighs them together.
+
+### Approaches come out of it
+
+Every tradition names fighter types, and each is a choice of which contests to fight and which to
+give up. They are what a good search with a fighter's weights should _find_, and how the
+explanation names what a fighter is doing; never something the code picks.
+
+| Approach         | Fights for                        | Gives up                       | In the canon        |
+| ---------------- | --------------------------------- | ------------------------------ | ------------------- |
+| **Pressure**     | control, ground (closing in)      | resources                      | Lee against Gaara   |
+| **Counter**      | timing windows, knowledge of mind | control, for now               | Neji's guard        |
+| **Out-fighting** | ground: my range, out of yours    | control up close               | Tenten at range     |
+| **Set-up**       | knowledge, threats banked         | damage now                     | Shikamaru, Temari   |
+| **Attrition**    | resources                         | speed of the result            | Kisame's draining   |
+| **Trader**       | damage exchanges, the body's edge | state: takes hits to land them | Naruto against Kiba |
+| **Shell**        | state: staying whole              | control                        | Gaara's sand        |
+| **Ambush**       | knowledge: sight                  | ground                         | Zabuza in the mist  |
+
+Two findings decide how this is built. Matchups go round in circles (Ali beat Foreman, Foreman
+beat Norton, Norton troubled Ali), and which approach pays depends on the rules (fencing's
+right-of-way makes counter-attacks weak in foil and strong in épée). So a table of "this beats
+that" would be wrong for our rules; the search finds what pays under them.
+
+### Why a fighter fights the way they do
+
+Five reasons, all of them weights or inputs, none of them branches:
+
+- **Temperament**: confidence, nerve, appetite for risk. A fighter in doubt drifts into waiting.
+- **Body**: the frame suits some approaches (a big body trades, a quick one stays out of range).
+- **Skill**: what they can do at their grades; pure reacting is a beginner's way.
+- **Matchup**: their read of the foe, what the foe is strong in, what is rising or failing.
+- **How it's going**: ahead or behind, hurt or fresh.
+
+Temperament sets where a fighter starts, and what the opponent shows moves them within the fight.
+Reactive from fear and reactive by design are different: the first is temperament, the second is
+skill and matchup, and the model keeps them apart.
+
+### What it asks of the planner
+
+1. **The score** reads the five contests, threats and set-ups and the team terms, weighted by the
+   purpose, and judges the spread as well as the average (Part 7). Today it reads health alone.
+2. **The weights** are the fighter's identity (Part 4): each dimension weights contest terms.
+3. **The guess at the opponent** predicts their reply from what the fighter fairly knows (Part 5,
+   Part 8). Feints, baiting and counters only emerge once fighters predict replies to their own
+   moves; a fencer's second intention is a move made to draw an answer.
+4. **The explanation** names the term that tipped a choice: pressing, waiting for an opening,
+   keeping out of reach, setting something up. It comes from the score, so it is always true.
+
+---
+
 ## Part 3: Architecture
 
 ```
@@ -244,6 +347,14 @@ Philosophy is categorical. It is a prior over objectives, not a script:
 - **Protect**: cover and support objectives get a bonus.
 
 A fighter may hold two philosophies, weighted.
+
+**Read against the model (Part 2b).** Each dimension is a weight on the score's contest terms, never
+a branch: preferred range weights ground, aggression weights control, resource management weights
+resources, deception weights knowledge, risk tolerance sets how the spread of outcomes is judged,
+and a philosophy is a set of those weights (overwhelm leans on control and damage, outlast on
+resources and state, outwit on knowledge and threats banked, protect on the team terms). The
+approach a fighter shows (pressure, counter, out-fighting…) is what those weights produce against
+the foe in front of them.
 
 ### Competence is separate from temperament, and it has more than one source
 
@@ -537,6 +648,11 @@ beliefs. It is a fixed set of named readings, each a small graded value:
 Every reading comes with the beliefs it used, so the explanation can name them ("they keep a
 Counter up close: fairly sure").
 
+These readings are the five contests of Part 2b seen from one fighter: position is ground, tempo
+is control, resources are resources, threat, opportunity and lethality are threats in hand and
+state, and team is the team layer. Knowledge is the beliefs themselves. They are the terms the
+planner's score reads, not inputs to rules.
+
 ---
 
 ## Part 6: Objectives
@@ -547,6 +663,13 @@ Counter up close: fairly sure").
 > Recover and Survive, `docs/design/research/objectives-choose.md`) was hand-written logic per
 > situation and is being removed. Where fighters miss a move, the fix is in the shortlist, the
 > scoring or the horizon (CLAUDE.md, structural rules).
+
+**Purpose and objectives (Part 2b).** The fight's purpose (win, survive, get away, hold them off,
+learn what they can do, take them alive) sets which terms of the score count. Most rows below are
+not purposes but what a good search does on the way to one, the approaches of Part 2b seen a few
+exchanges at a time: they name what a fighter is doing for the explanation, and they must come out
+of the score, never be handed to the planner. Survive and Disengage are purposes; Outlast is an
+approach.
 
 An objective is a state of the fight the fighter is trying to bring about within a horizon of a
 few exchanges, with a test for success and conditions for giving up. **The catalogue below is
@@ -1246,6 +1369,10 @@ slot, pinned), or switch to your own priority list.
      opponent's slots, hidden stats, the Rng's future) and checks the decision doesn't change.
      This is the strongest guard against cheating, and it is cheap.
    - **Forward model drift**: predicted against real outcomes, within tolerance.
+   - **Approaches emerge**: with no move written for any situation, fighters with different
+     weights fight differently against the same foe (a pressure weighting closes and presses, an
+     out-fighting one keeps its range), and the same fighter changes approach against different
+     foes. If an approach never appears, the score is missing a term.
 3. **The matrix narrows for the right reasons.** Fewer pairs outside the band, with the poorly
    piloted builds (hive, puppet, dust, set-up killer) improving the most.
 4. **Experience metrics.** Dominated repeats near zero for sharp minds; exploited repeats tracking
@@ -1789,3 +1916,9 @@ Still open:
    experience by kind of foe and by art?
 7. **Authored styles.** Should named characters get authored identities?
 8. **Balance timing.** Do we hold balance changes until the mind lands, so we don't tune twice?
+9. **Purposes.** Which fights get a purpose other than "win", and where it is set: by the game (a
+   spar, an exam bout, a job's terms), by the fighter (a rogue who runs when cornered), or both
+   (Part 2b).
+10. **Composure.** The engine barely has it. Should rattled, overconfident or frozen fighters be
+    modelled, and only where it changes what they do? It can wait until the rest of the score is
+    in.

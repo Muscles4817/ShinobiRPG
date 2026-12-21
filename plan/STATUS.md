@@ -108,6 +108,12 @@ Next: **step 3**, fights teach the crew.
   from outside the group, and the minds choose a ready defence for themselves, so they never keep
   one up for a mate's sake (3 to 9 shelters in 60 fights, no bench row moved). Should a mind
   standing in a group with mates value a wall more? That would be a change to the minds.
+- Combat AI direction (docs only): merge #373 (fighters decide by playing it out, a structural
+  rule), then the pull request that adds Part 2b to `docs/design/combat-ai-plan.md` (what a fight
+  is fought over: purpose, five contests, threats, the team layer; research in
+  `docs/design/research/strategy-traditions.md`). Its Part 14 adds two questions (purposes,
+  composure). Nothing is built from it yet; the review's first step, fair information, waits for
+  your go-ahead.
 - The out-of-date lines listed in #374: the roadmap in `CLAUDE.md`, README (gear adding to stats, a
   fight-style picker, Travel "coming soon", "S kage"), the two "Add a technique" recipes.
 
