@@ -1,6 +1,7 @@
 import { goneSince } from './stageCast';
 import {
-  shortName,
+  fightNames,
+  type FightNames,
   type CombatantView,
   type CombatOption,
   type CombatView,
@@ -66,10 +67,12 @@ function ActingOrder({
   beats,
   at,
   fighters,
+  names,
 }: {
   readonly beats: readonly FightBeat[];
   readonly at: number;
   readonly fighters: readonly Pick<CombatantView, 'id' | 'name' | 'side'>[];
+  readonly names: FightNames;
 }) {
   const exchange = exchangeAround(beats, at);
   const actors = [...new Set(exchange.flatMap((b) => (b.actorId ? [b.actorId] : [])))];
@@ -87,7 +90,7 @@ function ActingOrder({
         const state = id === now ? 'now' : firstBeat(id) < at ? 'done' : 'waiting';
         return (
           <span key={id} className={`token-seal small ${f?.side ?? ''} ${state}`} title={f?.name}>
-            {shortName(f?.name ?? '?', fighters, id).mark}
+            {names.get(id)?.mark ?? '?'}
           </span>
         );
       })}
@@ -203,9 +206,16 @@ function Stage({ view, beat, fighters, pulses, reads, sightOf }: StageProps) {
         pulses={pulses}
         selected={null}
         onSelect={NO_SELECTION}
+        names={fightNames(view)}
         stage={{ actorId: beat?.actorId ?? null, targetId: beat?.targetId ?? null }}
       />
-      <Gauges fighters={fighters} pulses={pulses} shared={fightMeters(view)} sightOf={sightOf} />
+      <Gauges
+        fighters={fighters}
+        pulses={pulses}
+        shared={fightMeters(view)}
+        sightOf={sightOf}
+        names={fightNames(view)}
+      />
     </>
   );
 }
@@ -236,7 +246,12 @@ export function WatchScreen(props: WatchScreenProps) {
       </header>
       <main className="page watch-screen">
         <Pane name="stage">
-          <ActingOrder beats={beats} at={play.at} fighters={everyoneSeen(view)} />
+          <ActingOrder
+            beats={beats}
+            at={play.at}
+            fighters={everyoneSeen(view)}
+            names={fightNames(view)}
+          />
           <Stage
             view={view}
             beat={beat}

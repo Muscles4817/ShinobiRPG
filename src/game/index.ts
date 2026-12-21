@@ -202,7 +202,7 @@ export { sceneBeside, type SceneBeside } from './views/sceneBeside';
 export { combatLog, type CombatLogLine } from './views/combatLog';
 export { fightReplay, storyEnd, type FightBeat } from './views/fightReplay';
 export { fightField } from './views/fightField';
-export { shortName, type ShortName } from './views/shortNames';
+export { fightNames, shortNames, type FightNames, type ShortName } from './views/shortNames';
 export type { FieldMark, FieldRing, FieldTag, FightField } from './views/fightField';
 export { roundWhy, type WhyRow } from './views/roundWhy';
 export { roundAdvice } from './views/roundAdvice';

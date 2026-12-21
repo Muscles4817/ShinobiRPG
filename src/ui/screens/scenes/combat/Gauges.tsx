@@ -1,11 +1,11 @@
 import {
   gaugeRead,
-  shortName,
   SEEN_IN_FULL,
   type CombatantView,
   type CombatMeter,
   type CombatView,
   type FighterSight,
+  type FightNames,
 } from '@/game';
 
 import { HealthBar } from './HealthBar';
@@ -56,7 +56,7 @@ interface FighterProps {
   readonly fighter: CombatantView;
   readonly pulse: HealthPulse | undefined;
   readonly sight: FighterSight;
-  /** Their seal, told apart from everyone else's (`shortName`). */
+  /** Their seal, told apart from everyone else's (`fightNames`). */
   readonly mark: string;
   /** Picked or acting: their panel glows. */
   readonly lit: boolean;
@@ -108,6 +108,8 @@ interface GaugesProps {
   readonly pulses: Readonly<Record<string, HealthPulse>>;
   readonly shared: readonly CombatMeter[];
   readonly sightOf?: SightOf;
+  /** Every fighter's short name and seal (`fightNames`). */
+  readonly names: FightNames;
   /** Whoever is picked or acting, whose panel glows. */
   readonly lit?: string | null;
 }
@@ -118,7 +120,14 @@ const SIDES = [
 ] as const;
 
 /** Each side's panels under its own heading: whose side someone is on is never left to guess. */
-export function Gauges({ fighters, pulses, shared, sightOf = SEE_ALL, lit = null }: GaugesProps) {
+export function Gauges({
+  fighters,
+  pulses,
+  shared,
+  sightOf = SEE_ALL,
+  names,
+  lit = null,
+}: GaugesProps) {
   return (
     <section className="gauges" aria-label="Every fighter’s bars">
       {SIDES.map(({ side, heading }) => {
@@ -133,7 +142,7 @@ export function Gauges({ fighters, pulses, shared, sightOf = SEE_ALL, lit = null
                 fighter={f}
                 pulse={pulses[f.id]}
                 sight={sightOf(f)}
-                mark={shortName(f.name, fighters, f.id).mark}
+                mark={names.get(f.id)?.mark ?? f.name.charAt(0)}
                 lit={lit === f.id}
               />
             ))}

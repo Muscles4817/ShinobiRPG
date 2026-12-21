@@ -8,8 +8,6 @@ import { FightGuide } from './FightGuide';
  * meets a blow at each distance, the one where you stand stamped Ready.
  */
 
-const WHERE_HIT = { close: 'Up close', mid: 'At mid range', far: 'Far off' } as const;
-
 export function PlanHead({
   view,
   place,
@@ -46,7 +44,7 @@ export function IfHit({ view }: { readonly view: CombatView }) {
       <ul>
         {ready.map((r) => (
           <li key={r.band} className={r.here ? 'ready-here' : undefined}>
-            <span className="small">{WHERE_HIT[r.band]}</span>
+            <span className="small">{r.where}</span>
             <b>{r.defence}</b>
             {r.here && <span className="badge">Ready</span>}
           </li>

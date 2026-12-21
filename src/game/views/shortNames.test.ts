@@ -1,4 +1,6 @@
-import { shortName } from './shortNames';
+import type { CombatView } from '@/systems/combat';
+
+import { fightNames, shortName } from './shortNames';
 
 const field = (...names: string[]) => names.map((name) => ({ name }));
 
@@ -53,5 +55,30 @@ describe('short names on the stage', () => {
     const all = field('Bandit Archer', 'Ronin Archer', 'Aoi', 'Hungry Ghost 1', 'Hungry Ghost 2');
     const marks = all.map((f) => shortName(f.name, all).mark);
     expect(new Set(marks).size).toBe(marks.length);
+  });
+
+  it('names everyone who has stood in the fight, so a seal holds once a clone is gone', () => {
+    const body = {
+      side: 'enemy' as const,
+      health: 9,
+      maxHealth: 9,
+      chakra: 0,
+      maxChakra: 0,
+      statuses: [],
+    };
+    const view: CombatView = {
+      round: 2,
+      combatants: [
+        { id: 'aoi', name: 'Aoi', ...body, side: 'player' },
+        { id: 'ao', name: 'Aoba', ...body },
+      ],
+      cast: [{ id: 'clone', name: 'Aoi’s clone', side: 'player' }],
+      story: [],
+      options: [],
+    };
+    const names = fightNames(view);
+    expect([...names.keys()]).toEqual(['aoi', 'ao', 'clone']);
+    expect(names.get('aoi')).toEqual(shortName('Aoi', [...view.combatants, ...view.cast!], 'aoi'));
+    expect(fightNames(view)).toBe(names);
   });
 });

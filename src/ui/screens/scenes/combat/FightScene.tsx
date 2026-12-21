@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 
 import {
   fightField,
-  shortName,
+  fightNames,
   type ShortName,
   type ScoutingRead,
   type BackdropId,
@@ -102,10 +102,7 @@ export function FightScene({
 }: FightSceneProps) {
   const [from, setFrom] = useState<string | undefined>(undefined);
   const field = useMemo(() => fightField(view, from), [view, from]);
-  const shorts = useMemo(
-    () => new Map(view.combatants.map((c) => [c.id, shortName(c.name, view.combatants, c.id)])),
-    [view.combatants],
-  );
+  const shorts = fightNames(view);
   return (
     <section
       className="fight-scene sky"
@@ -151,7 +148,7 @@ export function FightScene({
           <Tag
             key={t.id}
             tag={t}
-            short={shorts.get(t.id) ?? shortName(t.name)}
+            short={shorts.get(t.id) ?? { label: t.name, mark: t.name.charAt(0) }}
             picked={t.side === 'player' ? t.id === field.from : t.id === selected}
             pace={PACE_TAG[reads[t.id]?.pace ?? 'even']}
             hover={previewFor?.(t.id)}

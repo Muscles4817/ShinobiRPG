@@ -4,6 +4,14 @@
 export const TIME_SLOTS = ['morning', 'afternoon', 'evening', 'night'] as const;
 export type TimeSlot = (typeof TIME_SLOTS)[number];
 
+/** When in the day, as a phrase: "in the morning", "at night". */
+export const SLOT_PHRASE: Readonly<Record<TimeSlot, string>> = {
+  morning: 'in the morning',
+  afternoon: 'in the afternoon',
+  evening: 'in the evening',
+  night: 'at night',
+};
+
 export const SLOTS_PER_DAY = TIME_SLOTS.length;
 export const DAYS_PER_SEASON = 28;
 export const SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'] as const;

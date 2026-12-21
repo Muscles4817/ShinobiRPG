@@ -303,16 +303,17 @@
 }
 
 /* The heading: the round, and where it happens in a phrase. */
-.plan-place {
-  margin: 2px 0 0;
+.plan-place,
+.field-note {
   font-size: 14px;
   color: var(--fight-quiet);
+}
+.plan-place {
+  margin: 2px 0 0;
 }
 /* What matters on the field this round, under the scene. */
 .field-note {
   margin: 6px 2px 0;
-  font-size: 14px;
-  color: var(--fight-quiet);
 }
 
 /* Your read on a fighter: a paper slip. The game's inks are redefined on it, so everything

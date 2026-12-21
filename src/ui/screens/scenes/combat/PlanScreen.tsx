@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import {
   combatLog,
+  fightNames,
   noticed,
   roundAdvice,
   roundWhy,
@@ -244,6 +245,7 @@ export function PlanScreen(props: PlanScreenProps) {
       pulses={pulses}
       shared={fightMeters(view)}
       sightOf={sightOf}
+      names={fightNames(view)}
       lit={pickedId}
     />
   );
@@ -292,7 +294,7 @@ export function PlanScreen(props: PlanScreenProps) {
               ) : (
                 <>
                   {fighterRead}
-                  <FoeMoves foes={foes} field={view.combatants} />
+                  <FoeMoves foes={foes} names={fightNames(view)} />
                 </>
               )}
             </Pane>
@@ -310,7 +312,7 @@ export function PlanScreen(props: PlanScreenProps) {
           {reserves}
           {fighterRead}
           <HowItWent view={view} />
-          <FoeMoves foes={foes} field={view.combatants} />
+          <FoeMoves foes={foes} names={fightNames(view)} />
           {cards}
           <TeamPanel view={view} onPick={onPick} />
         </main>

@@ -38,7 +38,7 @@ describe('the fight’s heading', () => {
   });
 
   it('says one on one, and a round called to a stop', () => {
-    const duel = { ...view, called: true, combatants: view.combatants.slice(1, 3) };
+    const duel = { ...view, called: 'Time is called', combatants: view.combatants.slice(1, 3) };
     expect(fightHeading(duel, { ...place, slot: 'night' })).toEqual({
       title: 'Round two, stopped',
       phrase: 'Tōrōgakure at night, one on one',
@@ -83,9 +83,9 @@ describe('the defences ready', () => {
       ready('Far', 'Dodge', true, 'rin'),
     ];
     expect(readyDefences({ ...view, options })).toEqual([
-      { band: 'close', defence: 'Guard', here: false },
-      { band: 'mid', defence: 'Dodge', here: true },
-      { band: 'far', defence: 'Nothing', here: false },
+      { band: 'close', where: 'Up close', defence: 'Guard', here: false },
+      { band: 'mid', where: 'At mid range', defence: 'Dodge', here: true },
+      { band: 'far', where: 'Far off', defence: 'Nothing', here: false },
     ]);
   });
 

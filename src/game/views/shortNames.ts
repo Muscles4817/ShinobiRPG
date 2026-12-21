@@ -1,3 +1,5 @@
+import type { CombatView } from '@/systems/combat';
+
 import { sealFor } from '../people/seal';
 
 /**
@@ -55,15 +57,7 @@ function wordsNeeded(name: string, others: readonly string[]): number {
 
 /** A fighter's short name, told apart from everyone else in the fight (`id` tells twins apart). */
 export function shortName(name: string, field: readonly Named[] = [], id?: string): ShortName {
-  if (id !== undefined) {
-    const named = field.map((f) => ({ name: tallied(f.name, field, f.id) }));
-    const short = shortName(tallied(name, field, id), named);
-    const seal = sealFor(short.label);
-    const othersSeals = field
-      .filter((f) => f.id !== id)
-      .map((f) => sealFor(shortName(tallied(f.name, field, f.id), named).label));
-    return othersSeals.includes(seal) ? short : { ...short, mark: seal };
-  }
+  if (id !== undefined) return shortNames(field).get(id) ?? shortName(name, field);
   const others = [...new Set(field.map((f) => f.name))].filter((n) => n !== name);
   const words = trailing(name, wordsNeeded(name, others));
   const label = words.join(' ');
@@ -74,4 +68,38 @@ export function shortName(name: string, field: readonly Named[] = [], id?: strin
   let letters = 1;
   while (clashes(letters) && letters < label.length) letters++;
   return { label, mark: markOf(words, letters) };
+}
+
+/** Every fighter's short name and seal, the kana kept only where no one else's is the same. */
+export function shortNames(field: readonly Named[]): ReadonlyMap<string, ShortName> {
+  const named = field.map((f) => ({ name: tallied(f.name, field, f.id) }));
+  const shorts = named.map((n) => shortName(n.name, named));
+  const seals = shorts.map((s) => sealFor(s.label));
+  const unique = (seal: string): boolean => seals.filter((s) => s === seal).length === 1;
+  return new Map(
+    field.flatMap((f, i): [string, ShortName][] => {
+      const [short, seal] = [shorts[i], seals[i]];
+      if (f.id === undefined || !short || seal === undefined) return [];
+      return [[f.id, unique(seal) ? { ...short, mark: seal } : short]];
+    }),
+  );
+}
+
+/** Every fighter's short name and seal, by id. */
+export type FightNames = ReadonlyMap<string, ShortName>;
+
+/** Worked out once per view: every panel of a fight screen reads the same names. */
+const byView = new WeakMap<CombatView, FightNames>();
+
+/**
+ * The names and seals of everyone who has stood in this fight, those gone included (a clone
+ * that has popped), so a fighter keeps one seal on every panel and through a whole playback.
+ */
+export function fightNames(view: CombatView): FightNames {
+  const known = byView.get(view);
+  if (known) return known;
+  const gone = (view.cast ?? []).filter((c) => !view.combatants.some((v) => v.id === c.id));
+  const names = shortNames([...view.combatants, ...gone]);
+  byView.set(view, names);
+  return names;
 }

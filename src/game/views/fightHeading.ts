@@ -8,7 +8,7 @@ import {
   type FieldLine,
   type RangeBand,
 } from '@/systems/combat';
-import type { TimeSlot } from '@/systems/time';
+import { SLOT_PHRASE } from '@/systems/time';
 
 import type { FightPlace } from './header';
 
@@ -18,11 +18,11 @@ import type { FightPlace } from './header';
  * field this round; and the defence kept ready at each distance, the one where you stand marked.
  */
 
-const WHEN: Readonly<Record<TimeSlot, string>> = {
-  morning: 'in the morning',
-  afternoon: 'in the afternoon',
-  evening: 'in the evening',
-  night: 'at night',
+/** Where a blow lands, for the defence that meets it there. */
+const WHERE_HIT: Readonly<Record<RangeBand, string>> = {
+  close: 'Up close',
+  mid: 'At mid range',
+  far: 'Far off',
 };
 
 /** Only so many of the field's lines are told, the rest left to the scene. */
@@ -48,7 +48,7 @@ export function fightHeading(
     ours === 1 && theirs === 1 ? 'one on one' : `${numberWord(ours)} against ${numberWord(theirs)}`;
   return {
     title: view.called ? `${round}, stopped` : round,
-    phrase: `${place.where} ${WHEN[place.slot]}, ${odds}`,
+    phrase: `${place.where} ${SLOT_PHRASE[place.slot]}, ${odds}`,
   };
 }
 
@@ -62,7 +62,8 @@ const TOLD: Readonly<Record<FieldLine['kind'], Told>> = {
 
 /** What matters on the field this round, in a sentence: the shots open, the hold-offs, the closing. */
 export function fieldNote(view: CombatView): string | null {
-  const you = view.combatants.find((c) => c.side === 'player')?.id;
+  // Watching a fight, no one on it is you.
+  const you = view.watched ? undefined : view.combatants.find((c) => c.side === 'player')?.id;
   const name = (id: string): string =>
     id === you ? 'you' : (view.combatants.find((c) => c.id === id)?.name ?? 'someone');
   const lines = (view.spacing?.lines ?? []).slice(0, LINES_TOLD);
@@ -74,6 +75,8 @@ export function fieldNote(view: CombatView): string | null {
 
 export interface ReadyDefence {
   readonly band: RangeBand;
+  /** Where that is, in words: "Up close". */
+  readonly where: string;
   /** What the defence is: "Guard", or "Nothing" when none is kept there. */
   readonly defence: string;
   /** Where you stand now: this one answers the next blow. */
@@ -82,12 +85,13 @@ export interface ReadyDefence {
 
 /** The defence you keep ready at each distance (`readinessTable.ts`), as your card table sets it. */
 export function readyDefences(view: CombatView): readonly ReadyDefence[] {
+  if (!view.options.some((o) => o.setting === REACTION_SETTING)) return [];
   const yours = view.options.filter(
     (o) => o.setting === REACTION_SETTING && o.owner === undefined && o.selected,
   );
-  if (!view.options.some((o) => o.setting === REACTION_SETTING)) return [];
   return RANGE_BANDS.map((band) => ({
     band,
+    where: WHERE_HIT[band],
     defence: yours.find((o) => o.group === RANGE_LABEL[band])?.label ?? 'Nothing',
     here: band === view.range,
   }));
