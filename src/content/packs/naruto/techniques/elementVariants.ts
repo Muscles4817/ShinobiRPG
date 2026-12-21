@@ -14,6 +14,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
       'Katon. A sheet of flame breathed out along the ground between you and the blow, hot enough to turn most things aside.',
     discipline: 'ninjutsu',
     element: 'fire',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 11 }],
     chakraCost: 10,
     rank: 'C',
@@ -27,6 +28,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'fire',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 22 },
       { verb: 'afflict', power: 8, harm: 'burn' },
@@ -44,6 +46,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
       'A column of fire set spinning across the field that pulls everyone near it into the heat and leaves them reeling.',
     discipline: 'ninjutsu',
     element: 'fire',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 20, size: 'wide' },
       { verb: 'afflict', power: 8, harm: 'burn' },
@@ -62,6 +65,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'water',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 10 },
       { verb: 'knock', power: 6, to: 'close' },
@@ -78,6 +82,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
       'Suiton. A great blast of water spat from the mouth that floods the ground in front of you and shoves everyone in it back.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'splash',
     effects: [
       { verb: 'area', power: 12 },
       { verb: 'knock', power: 6, to: 'mid' },
@@ -95,6 +100,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
       'A wave called up out of nothing that breaks over the whole field and carries everyone in it far down the shore.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 20, size: 'wide' },
       { verb: 'knock', power: 10, to: 'far' },
@@ -113,6 +119,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'earth',
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'break', power: 14 }],
     chakraCost: 9,
     rank: 'D',
@@ -128,6 +135,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     element: 'earth',
     reach: ['close', 'mid'],
     accuracy: 'wild',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 21 }],
     chakraCost: 12,
     rank: 'C',
@@ -141,6 +149,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
       'Both palms to the ground and the whole field heaves up and drops again, throwing everyone standing on it off their feet.',
     discipline: 'ninjutsu',
     element: 'earth',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 18, size: 'wide' },
       { verb: 'daze', power: 10 },
@@ -158,6 +167,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
       'Futon. Two thin blades of air flicked off the fingers that sing as they pass and leave the skin open.',
     discipline: 'ninjutsu',
     element: 'wind',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 10, hits: 2 },
       { verb: 'afflict', power: 5, harm: 'bleed' },
@@ -174,6 +184,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
       'A wall of turning air thrown up in front of you that bats thrown steel aside and breaks against anything heavier.',
     discipline: 'ninjutsu',
     element: 'wind',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 11 }],
     chakraCost: 10,
     rank: 'C',
@@ -186,6 +197,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
       'A curved wind as sharp as a scythe that goes through armour and leaves wounds slow to close.',
     discipline: 'ninjutsu',
     element: 'wind',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 20 },
       { verb: 'afflict', power: 8, harm: 'bleed' },
@@ -204,6 +216,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'lightning',
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 6 },
       { verb: 'pin', power: 9 },
@@ -222,6 +235,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     element: 'lightning',
     reach: ['mid', 'far'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 18 }],
     chakraCost: 13,
     rank: 'C',
@@ -237,6 +251,7 @@ export const ELEMENT_VARIANTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'lightning',
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 28 },
       { verb: 'daze', power: 8 },

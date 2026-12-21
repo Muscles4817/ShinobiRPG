@@ -11,6 +11,7 @@ export const TAILED_ARTS: readonly TechniqueDef[] = [
     description: 'Molten rock pours from the mouth in a wave and sets wherever it lands.',
     discipline: 'ninjutsu',
     element: 'fire',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 24, size: 'wide' },
       { verb: 'afflict', power: 10, harm: 'burn' },
@@ -27,6 +28,7 @@ export const TAILED_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'fire',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18 },
       { verb: 'afflict', power: 8, harm: 'burn' },
@@ -43,6 +45,7 @@ export const TAILED_ARTS: readonly TechniqueDef[] = [
       'A warm mist that smells faintly sweet. By the time anyone notices, it is eating their skin.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [
       { verb: 'field', field: 'mist', power: 12 },
       { verb: 'afflict', power: 10, harm: 'poison' },
@@ -57,6 +60,7 @@ export const TAILED_ARTS: readonly TechniqueDef[] = [
     description: 'A drift of bubbles from a pipe, too pretty to dodge, each one a small blast.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 16, hits: 3 }],
     chakraCost: 13,
     rank: 'B',
@@ -69,6 +73,7 @@ export const TAILED_ARTS: readonly TechniqueDef[] = [
     description: 'One great bubble swallows the foe and floats them off the ground, kicking.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [{ verb: 'pin', power: 16 }],
     chakraCost: 14,
     rank: 'B',
@@ -82,6 +87,7 @@ export const TAILED_ARTS: readonly TechniqueDef[] = [
       'The beast’s bubbles, slick and corrosive. Where they burst, skin and steel blister.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18, hits: 2 },
       { verb: 'afflict', power: 8, harm: 'poison' },

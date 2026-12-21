@@ -20,6 +20,7 @@ export const TAKA_ARTS: readonly TechniqueDef[] = [
     description:
       'Natural energy drawn in through the skin, and his body changes shape to fit the killing. The skin darkens, the arms swell, and the urge takes him over.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -40,6 +41,7 @@ export const TAKA_ARTS: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     moulded: true,
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 24 },
       { verb: 'break', power: 8 },
@@ -55,6 +57,7 @@ export const TAKA_ARTS: readonly TechniqueDef[] = [
     description:
       'Eyes shut, she feels every chakra for miles round, where it is, and whose it is, hidden or not.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'sense', power: 20, scaling: { drive: ['perception', 'chakraControl'] } }],
     chakraCost: 6,
     rank: 'C',

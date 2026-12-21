@@ -29,6 +29,7 @@ export const PAIN_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
     accuracy: 'sure',
+    spread: 'area',
     effects: [
       { verb: 'damage', power: 20 },
       { verb: 'knock', power: 10, to: 'far' },
@@ -72,6 +73,7 @@ export const PAIN_ARTS: readonly TechniqueDef[] = [
         id: 'vast',
         label: 'village-wide',
         reach: ['close', 'mid', 'far'],
+        spread: 'vast',
         effects: [
           { verb: 'area', power: 26, size: 'vast' },
           { verb: 'knock', power: 12, to: 'far' },
@@ -85,6 +87,7 @@ export const PAIN_ARTS: readonly TechniqueDef[] = [
     description: 'An open hand, and the target is dragged across the ground to meet a rod.',
     discipline: 'ninjutsu',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'knock', power: 10, to: 'close' },
       { verb: 'daze', power: 8 },
@@ -100,6 +103,7 @@ export const PAIN_ARTS: readonly TechniqueDef[] = [
     description:
       'A black sphere thrown into the sky pulls the ground up after it, and whoever stands on it.',
     discipline: 'ninjutsu',
+    spread: 'vast',
     effects: [
       { verb: 'area', power: 6, size: 'vast' },
       { verb: 'pin', power: 20 },
@@ -125,6 +129,7 @@ export const PAIN_ARTS: readonly TechniqueDef[] = [
     description:
       'Five more bodies in the cloak land around him, with the same ringed eyes and the same mind behind them.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'summon', power: 1, call: ASURA },
       { verb: 'summon', power: 1, call: HUMAN },
@@ -143,6 +148,7 @@ export const PAIN_ARTS: readonly TechniqueDef[] = [
     description: 'A black rod driven in. Nagato’s chakra comes down it and the body won’t move.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 12 },
       { verb: 'pin', power: 12 },
@@ -158,6 +164,7 @@ export const PAIN_ARTS: readonly TechniqueDef[] = [
     description: 'The Asura Path’s arm opens and missiles fly out of it.',
     discipline: 'ninjutsu',
     reach: ['mid', 'far'],
+    spread: 'area',
     effects: [{ verb: 'area', power: 20, size: 'wide' }],
     chakraCost: 18,
     rank: 'A',
@@ -172,6 +179,7 @@ export const PAIN_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close'],
     needsTarget: 'open',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 30 }],
     chakraCost: 20,
     rank: 'S',
@@ -184,6 +192,7 @@ export const PAIN_ARTS: readonly TechniqueDef[] = [
     description: 'The Preta Path takes hold, and the chakra flows out of the foe into him.',
     discipline: 'ninjutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'drain', power: 16, absorb: true }],
     chakraCost: 8,
     rank: 'A',

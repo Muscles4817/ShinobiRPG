@@ -12,6 +12,7 @@ export const CANON_GATES: readonly TechniqueDef[] = [
     description: 'A braced elbow strike that smashes coral and stone.',
     discipline: 'taijutsu',
     school: 'Strong Fist',
+    spread: 'single',
     effects: [{ verb: 'break', power: 18 }],
     chakraCost: 10,
     rank: 'C',
@@ -24,6 +25,7 @@ export const CANON_GATES: readonly TechniqueDef[] = [
     description: 'A roundhouse kick thrown with the gates open; everything around you goes over.',
     discipline: 'taijutsu',
     school: 'Strong Fist',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 20, size: 'wide' },
       { verb: 'knock', power: 8, to: 'mid' },
@@ -40,6 +42,7 @@ export const CANON_GATES: readonly TechniqueDef[] = [
     description: 'A gate-powered kick down on the smallest toe. Giants fall over.',
     discipline: 'taijutsu',
     school: 'Strong Fist',
+    spread: 'single',
     effects: [
       { verb: 'break', power: 22 },
       { verb: 'daze', power: 8 },
@@ -56,6 +59,7 @@ export const CANON_GATES: readonly TechniqueDef[] = [
       'The fifth gate. Past the body’s last warning: the muscles tear as they move, and keep moving.',
     discipline: 'taijutsu',
     school: 'Strong Fist',
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -76,6 +80,7 @@ export const CANON_GATES: readonly TechniqueDef[] = [
       'The sixth gate. Green chakra steams off the skin; the water around the body is thrown back.',
     discipline: 'taijutsu',
     school: 'Strong Fist',
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -96,6 +101,7 @@ export const CANON_GATES: readonly TechniqueDef[] = [
       'The seventh gate. Blue sweat, a body moving faster than its own eyes can follow, and nothing held back.',
     discipline: 'taijutsu',
     school: 'Strong Fist',
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -119,6 +125,7 @@ export const CANON_GATES: readonly TechniqueDef[] = [
     reach: ['close', 'mid'],
     // Five blows faster than almost anyone can slip: a swap is the answer, not a dodge.
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 30, hits: 5 },
       { verb: 'knock', power: 10, to: 'far' },
@@ -137,6 +144,7 @@ export const CANON_GATES: readonly TechniqueDef[] = [
       'The Gate of Death open. More strength than any body can hold, for as long as it lasts.',
     discipline: 'taijutsu',
     school: 'Strong Fist',
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -159,6 +167,7 @@ export const CANON_GATES: readonly TechniqueDef[] = [
     needsOpen: { ladder: 'gates', step: 8 },
     school: 'Strong Fist',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'break', power: 40 },
       { verb: 'daze', power: 14 },

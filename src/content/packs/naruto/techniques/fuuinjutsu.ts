@@ -7,6 +7,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Explosive Tag',
     description: 'A paper seal on a kunai. Throw, then step back.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 12 }],
     chakraCost: 6,
     rank: 'E',
@@ -18,6 +19,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Unsealing: Weapon Rain',
     description: 'Unroll a storage scroll and every blade sealed inside it comes out flying.',
     discipline: 'fuuinjutsu',
+    spread: 'splash',
     effects: [{ verb: 'area', power: 6 }],
     chakraCost: 5,
     rank: 'E',
@@ -29,6 +31,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Chakra Suppression Seal',
     description: 'Slap a seal on the enemy and their chakra stops answering.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'seal', power: 10 }],
     chakraCost: 9,
     rank: 'D',
@@ -40,6 +43,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Explosive Tag Trap',
     description: 'Tags hidden underfoot where you stand, waiting for the next careless step.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'trap', power: 14 }],
     chakraCost: 8,
     rank: 'D',
@@ -51,6 +55,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Smoke Tag',
     description: 'A tag that bursts into thick grey smoke. Good for leaving, better for ambushes.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'field', field: 'smoke', power: 10 }],
     chakraCost: 7,
     rank: 'D',
@@ -61,6 +66,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Five Elements Seal',
     description: 'Five fingertips of fire. The enemy’s chakra twists shut.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'seal', power: 20 }],
     chakraCost: 18,
     rank: 'A',
@@ -72,6 +78,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Paralysis Tag',
     description: 'A binding seal laid on the ground. Step on it and the legs stop listening.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'trap', power: 12, dazes: true }],
     chakraCost: 10,
     rank: 'C',
@@ -83,6 +90,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Evil Sealing Method',
     description: 'A ring of script drawn in blood closes over the chakra, and the mind behind it.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [
       { verb: 'seal', power: 16, scaling: { drive: ['fuuinjutsu', 'willpower'] } },
       { verb: 'confuse', power: 10, scaling: { drive: ['fuuinjutsu'] } },
@@ -97,6 +105,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Explosive Tags: Chain Detonation',
     description: 'One tag goes off in their face; the rest are already scattered at your feet.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 12 },
       { verb: 'trap', power: 10 },
@@ -111,6 +120,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Four Violet Flames Formation',
     description: 'A burning violet barrier rises round the field. Touch the wall and it bites.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [
       { verb: 'field', field: 'smoke', power: 12 },
       { verb: 'trap', power: 16 },
@@ -124,6 +134,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Chakra Absorbing Seal',
     description: 'The seal on your palm drinks the chakra out of them and into your wounds.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [
       { verb: 'seal', power: 14 },
       { verb: 'heal', power: 10, scaling: { drive: ['fuuinjutsu', 'chakraControl'] } },
@@ -139,6 +150,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Explosive Tags: Mass Detonation',
     description: 'Hundreds of tags pasted on every tree in sight, and one word to set them off.',
     discipline: 'fuuinjutsu',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 18, size: 'wide' },
       { verb: 'knock', power: 10, to: 'far' },
@@ -153,6 +165,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     name: 'Eight Trigrams Sealing Style',
     description: 'Eight seals laid round the target. Every step they take closes another.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [
       { verb: 'seal', power: 18 },
       { verb: 'trap', power: 12 },
@@ -169,6 +182,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     description:
       'A spiral of script struck into the belly. Their chakra goes round and round, nowhere.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [
       { verb: 'seal', power: 22 },
       { verb: 'daze', power: 8 },
@@ -185,6 +199,7 @@ export const FUUINJUTSU: readonly TechniqueDef[] = [
     description:
       'From the Scroll of Seals. The Death God tears at the target’s soul, and takes a fee from yours.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [
       { verb: 'seal', power: 30 },
       { verb: 'damage', power: 26 },

@@ -11,6 +11,7 @@ export const COMBO_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'A clap that turns into a gale, carrying a partner’s thrown steel twice as fast.',
     discipline: 'ninjutsu',
     element: 'wind',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 10 },
       { verb: 'knock', power: 6, to: 'mid' },
@@ -30,6 +31,7 @@ export const COMBO_TECHNIQUES: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     // Thrown steel from the scrolls: it flies at mid and far, as thrown blades do.
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 18, hits: 3 }],
     chakraCost: 9,
     rank: 'D',

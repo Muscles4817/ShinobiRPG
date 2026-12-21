@@ -12,6 +12,7 @@ export const LANTERN_NINJUTSU5: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'wind',
     needs: { nature: 'wind' },
+    spread: 'single',
     effects: [
       { verb: 'clone', power: 14, kind: 'wind', strikes: true },
       { verb: 'damage', power: 14, hits: 3 },
@@ -31,6 +32,7 @@ export const LANTERN_NINJUTSU5: readonly TechniqueDef[] = [
     needs: { nature: 'fire' },
     reach: ['close', 'mid'],
     accuracy: 'wild',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 18, size: 'wide' },
       { verb: 'afflict', power: 7, harm: 'burn' },
@@ -46,6 +48,7 @@ export const LANTERN_NINJUTSU5: readonly TechniqueDef[] = [
     description:
       'The whole hive rises at once and the moon goes out, and in the dark every foe feels them drinking.',
     discipline: 'ninjutsu',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 18, size: 'wide' },
       { verb: 'drain', power: 14, absorb: true },
@@ -66,6 +69,7 @@ export const LANTERN_NINJUTSU5: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'earth',
     needs: { nature: 'earth' },
+    spread: 'single',
     effects: [
       { verb: 'clone', power: 12, kind: 'earth', strikes: true },
       { verb: 'counter', power: 14 },
@@ -83,6 +87,7 @@ export const LANTERN_NINJUTSU5: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'fire',
     needs: { nature: 'fire' },
+    spread: 'single',
     effects: [
       {
         verb: 'empower',

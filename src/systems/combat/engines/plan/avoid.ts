@@ -63,11 +63,16 @@ import { DODGE_BY_WEIGHT, weightOf } from './weight';
 /** A swift fighter slips this much more with a Dodge ready, half of it without. */
 export const SWIFT_INSTINCT = 0.5;
 
+/** How much more of a splash its edge slips than its centre (`spread.ts`). */
+const SPLASH_SLIPS = 1.5;
+
 /** One attack on its way to one defender. */
 export interface Incoming {
   readonly form: AttackForm;
   readonly attacker: PlanFighter;
   readonly target: PlanFighter;
+  /** Caught at the edge of a splash, not at its centre (`spread.ts`). */
+  readonly splash?: true;
   /** The attacker's skill behind it: their drive for a technique, their art for a blow. */
   readonly skill: number;
   readonly discipline?: Discipline;
@@ -131,11 +136,13 @@ export interface AvoidScales {
   readonly distraction: number;
   /** Held, big, or unable to see a killing blow. */
   readonly body: number;
+  /** Caught at the edge of a splash, not at its centre (`spread.ts`). */
+  readonly splash: number;
 }
 
 /** The scales multiplied together. */
-function scaleOf({ insects, dust, footing, distraction, body }: AvoidScales): number {
-  return insects * dust * footing * distraction * body;
+function scaleOf({ insects, dust, footing, distraction, body, splash }: AvoidScales): number {
+  return insects * dust * footing * distraction * body * splash;
 }
 
 export interface AvoidParts {
@@ -172,6 +179,7 @@ export function avoidParts(round: Round, incoming: Incoming): AvoidParts | null 
     footing: footingOf(round.ground, target),
     distraction: distraction(round, attacker, target.id),
     body: bodyScale(target, incoming),
+    splash: incoming.splash ? SPLASH_SLIPS : 1,
   };
   const foresight = roll.seesAll === true ? foresightScale(incoming) : null;
   const familiar = incoming.familiar ?? 1;

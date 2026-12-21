@@ -55,6 +55,15 @@ export type Delivery = (typeof DELIVERIES)[number];
 export const SHAPES = ['one', 'spread', 'line', 'cone', 'burst', 'zone', 'none'] as const;
 export type Shape = (typeof SHAPES)[number];
 
+/**
+ * Whom a harmful technique reaches (`docs/design/engagement-groups-plan.md`, "Big moves"):
+ * `single` the target alone; `splash` the target and everyone else in their group, who slip it
+ * more easily; `area` everyone in the group at the same odds; `vast` everyone, every pair thrown
+ * to far. Declared on every technique (a technique that harms no one is `single`).
+ */
+export const SPREADS = ['single', 'splash', 'area', 'vast'] as const;
+export type Spread = (typeof SPREADS)[number];
+
 /** What a target must be, as things stand at that moment, for the technique to work at all. */
 export const TARGET_NEEDS = [
   /** Light enough for the user to lift, by the user's strength against the target's size. */

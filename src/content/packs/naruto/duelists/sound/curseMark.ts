@@ -12,6 +12,7 @@ export const CURSE_MARK_ARTS: readonly TechniqueDef[] = [
     description:
       'The marks crawl out over the whole body, the skin goes dark and the body changes. Everything is stronger, and it eats its bearer while it lasts.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       {
         verb: 'empower',

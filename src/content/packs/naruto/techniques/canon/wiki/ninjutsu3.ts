@@ -15,6 +15,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     element: 'fire',
     needs: { nature: 'fire' },
     reach: ['close', 'mid'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 20, size: 'wide' },
       { verb: 'afflict', power: 8, harm: 'burn' },
@@ -32,6 +33,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'fire',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 14 },
       { verb: 'afflict', power: 6, harm: 'burn' },
@@ -51,6 +53,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     needs: { nature: 'fire' },
     reach: ['close', 'mid', 'far'],
     accuracy: 'wild',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 24, size: 'wide' },
       { verb: 'afflict', power: 8, harm: 'burn' },
@@ -69,6 +72,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     element: 'fire',
     needs: { nature: 'fire' },
     reach: ['close', 'mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'field', power: 14, field: 'smoke' },
       { verb: 'afflict', power: 6, harm: 'burn' },
@@ -86,6 +90,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     element: 'fire',
     needs: { nature: 'fire' },
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18, hits: 3 },
       { verb: 'afflict', power: 6, harm: 'burn' },
@@ -104,6 +109,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     element: 'fire',
     needs: { nature: 'fire' },
     reach: ['close', 'mid', 'far'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 20, size: 'wide' },
       { verb: 'afflict', power: 8, harm: 'burn' },
@@ -120,6 +126,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
       'A tide of snakes pours from the mouth and buries the target under fangs and hidden blades.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid', 'far'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 18, size: 'wide' },
       { verb: 'afflict', power: 6, harm: 'poison' },
@@ -136,6 +143,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
       'Hair hardens into needles and fires in a hail that turns the target into a pincushion.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'splash',
     effects: [{ verb: 'damage', power: 14, hits: 4 }],
     chakraCost: 0,
     rank: 'C',
@@ -149,6 +157,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
       'Explosive tags wrapped round the chest go off as the user throws themselves at the enemy.',
     discipline: 'ninjutsu',
     reach: ['close'],
+    spread: 'splash',
     effects: [{ verb: 'area', power: 20, size: 'small' }],
     chakraCost: 0,
     rank: 'B',
@@ -165,6 +174,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     element: 'earth',
     needs: { nature: 'earth' },
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'seal', power: 17 }],
     chakraCost: 0,
     rank: 'A',
@@ -177,6 +187,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     description:
       'Ink drawn up with chakra stands as copies of the user, and spills back to ink when struck.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'clone', power: 8, kind: 'water', strikes: true }],
     chakraCost: 0,
     rank: 'C',
@@ -188,6 +199,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     description:
       'Chakra-laced ink billows off the body in a black cloud, and the user is gone inside it.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'field', power: 12, field: 'smoke' },
       { verb: 'conceal', power: 10 },
@@ -204,6 +216,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close', 'mid', 'far'],
     accuracy: 'wild',
+    spread: 'area',
     effects: [{ verb: 'area', power: 28, size: 'wide' }],
     chakraCost: 0,
     dustCost: 40,
@@ -217,6 +230,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     description:
       'Jet-like growths burst from the back and blast the body through the air in a sudden bound.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'move', power: 6, to: 'close' }],
     chakraCost: 0,
     rank: 'C',
@@ -232,6 +246,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     needs: { nature: 'lightning' },
     reach: ['close'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18 },
       { verb: 'daze', power: 8 },
@@ -250,6 +265,7 @@ export const WIKI_NINJUTSU3: readonly TechniqueDef[] = [
     element: 'fire',
     needs: { nature: 'fire' },
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'pin', power: 14, channelled: true }],
     chakraCost: 0,
     rank: 'B',

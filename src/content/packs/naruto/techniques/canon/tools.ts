@@ -8,6 +8,7 @@ export const CANON_TOOL_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'A flaming dragon let out of a scroll, which explodes when it reaches them.',
     discipline: 'fuuinjutsu',
     reach: ['mid', 'far'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 18, size: 'wide' },
       { verb: 'afflict', power: 6, harm: 'burn' },
@@ -26,6 +27,7 @@ export const CANON_TOOL_TECHNIQUES: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     // Thrown steel from the scrolls: it flies at mid and far, as thrown blades do.
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 22, hits: 4 }],
     chakraCost: 15,
     rank: 'B',
@@ -36,6 +38,7 @@ export const CANON_TOOL_TECHNIQUES: readonly TechniqueDef[] = [
     name: 'Unsealing Technique: Segmented Iron Dome',
     description: 'An iron dome unsealed from a scroll, closing over you before the blow lands.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 12 }],
     chakraCost: 10,
     rank: 'C',
@@ -47,6 +50,7 @@ export const CANON_TOOL_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Shuriken unsealed from a scroll and sent straight at the target.',
     discipline: 'fuuinjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 12, hits: 3 }],
     chakraCost: 6,
     rank: 'D',

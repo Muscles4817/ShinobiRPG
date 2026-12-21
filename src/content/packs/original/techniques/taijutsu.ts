@@ -7,6 +7,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     name: 'Palm Strike',
     description: 'A chakra-backed open palm, the first technique every academy student learns.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 8 }],
     chakraCost: 3,
     rank: 'E',
@@ -20,6 +21,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     element: 'wind',
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 13 }],
     chakraCost: 5,
     rank: 'E',
@@ -31,6 +33,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     name: 'Temple-Bell Palm',
     description: 'A palm that rings through a guard the way a beam rings through a temple bell.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [{ verb: 'break', power: 14 }],
     chakraCost: 6,
     rank: 'D',
@@ -43,6 +46,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     description: 'Leap, flip, and bring the heel down like a falling moon.',
     discipline: 'taijutsu',
     accuracy: 'wild',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 18 }],
     chakraCost: 7,
     rank: 'C',
@@ -56,6 +60,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
       'Light the body’s inner lanterns one by one, up to the third wick. Every muscle burns brighter, and so does the bill.',
     discipline: 'taijutsu',
     school: 'Lantern Wind',
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -75,6 +80,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     description:
       'Climb the guard like a lamplighter climbs a pole, with three quick steps in and a knee at the top.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [
       { verb: 'move', to: 'close', power: 6 },
       { verb: 'damage', power: 15 },
@@ -89,6 +95,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     name: 'Bellows Fist',
     description: 'A fist to the middle that empties the lungs the way a kiln bellows empties.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [
       { verb: 'break', power: 12 },
       { verb: 'daze', power: 6 },
@@ -104,6 +111,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     description:
       'Spin low through the fight like a gust through a cold hearth, and sweep everyone in reach.',
     discipline: 'taijutsu',
+    spread: 'splash',
     effects: [{ verb: 'area', power: 16 }],
     chakraCost: 14,
     rank: 'B',
@@ -116,6 +124,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     description:
       'The kick that slams a kiln door shut, aimed at a guard. The guard stays shut less.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [{ verb: 'break', power: 22 }],
     chakraCost: 12,
     rank: 'B',
@@ -128,6 +137,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     description:
       'Too many blows from too many angles, the way the masked watch end a brawl before anyone sees it.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 16, hits: 3, scaling: { drive: ['speed', 'art'] } },
       { verb: 'daze', power: 8 },
@@ -144,6 +154,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
       'Breathe slow and hot, like coals banked for the night. Wounds close and the body hardens, and tomorrow you sleep like a stone.',
     discipline: 'taijutsu',
     school: 'Lantern Wind',
+    spread: 'single',
     effects: [
       { verb: 'heal', power: 14, scaling: { drive: ['stamina', 'willpower'] } },
       {
@@ -164,6 +175,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
       'The palm that held the east bridge. It goes through the guard, the armour and the nerve behind them.',
     discipline: 'taijutsu',
     school: 'Iron Gate',
+    spread: 'single',
     effects: [
       { verb: 'break', power: 20 },
       { verb: 'daze', power: 12 },
@@ -180,6 +192,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
       'Light the seventh wick, and every inner lantern with it, and burn as one bright thing. The hospital keeps a bed for those who learn it.',
     discipline: 'taijutsu',
     school: 'Lantern Wind',
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -201,6 +214,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     name: 'Post Sweep',
     description: 'A low sweep that takes the weight off their front foot for a moment.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 5 },
       { verb: 'pin', power: 6 },
@@ -215,6 +229,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     name: 'Ferryman’s Shove',
     description: 'Both palms to the chest, the way a ferryman pushes off the bank.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 6 },
       { verb: 'knock', power: 6, to: 'mid' },
@@ -230,6 +245,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     description: 'Duck in, load them on your back, and drop them hard a few strides away.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 11 },
       { verb: 'knock', power: 6, to: 'mid' },
@@ -246,6 +262,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     description: 'The night watch’s charge, crossing the gap at a run to arrive shoulder first.',
     discipline: 'taijutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'move', to: 'close', power: 6 },
       { verb: 'damage', power: 11 },
@@ -260,6 +277,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     name: 'Arm Lock',
     description: 'Catch the wrist, turn the elbow the wrong way, and lean.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 6 },
       { verb: 'pin', power: 12 },

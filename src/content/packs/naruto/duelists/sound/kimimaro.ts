@@ -20,6 +20,7 @@ export const KIMIMARO_ARTS: readonly TechniqueDef[] = [
       'A bone drawn out of the arm like a sword from a sheath, and thrust faster than the eye follows.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18, hits: 2 },
       { verb: 'afflict', power: 5, harm: 'bleed' },
@@ -36,6 +37,7 @@ export const KIMIMARO_ARTS: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     moulded: true,
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 14 },
       { verb: 'damage', power: 8 },
@@ -53,6 +55,7 @@ export const KIMIMARO_ARTS: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     moulded: true,
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 26 },
       { verb: 'break', power: 10 },
@@ -70,6 +73,7 @@ export const KIMIMARO_ARTS: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     moulded: true,
     reach: ['close', 'mid', 'far'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 26, size: 'wide' },
       { verb: 'pin', power: 12 },

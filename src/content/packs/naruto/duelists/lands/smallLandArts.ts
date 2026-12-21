@@ -11,6 +11,7 @@ export const SMALL_LAND_ARTS: readonly TechniqueDef[] = [
     description:
       'A cloud of glittering scales from the Seven-Tails’ wings. It catches the light, and the eyes.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'field', field: 'dust', power: 14 },
       { verb: 'confuse', power: 10 },
@@ -25,6 +26,7 @@ export const SMALL_LAND_ARTS: readonly TechniqueDef[] = [
     description: 'Insect wings open on her back, and she is in the air and on them at once.',
     discipline: 'ninjutsu',
     oncePerFight: true,
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -48,6 +50,7 @@ export const SMALL_LAND_ARTS: readonly TechniqueDef[] = [
     // A draw on the run: it crosses mid to cut, whatever the blade.
     reach: ['close', 'mid'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'move', power: 8, to: 'close' },
       { verb: 'break', power: 30, scaling: { drive: ['kenjutsu', 'chakraControl'] } },
@@ -63,6 +66,7 @@ export const SMALL_LAND_ARTS: readonly TechniqueDef[] = [
       'Poison breathed out from the sac in his chest, a mist that kills whoever breathes it slowly.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 12, size: 'wide' },
       { verb: 'afflict', power: 14, harm: 'poison' },
@@ -80,6 +84,7 @@ export const SMALL_LAND_ARTS: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18, hits: 2 },
       { verb: 'afflict', power: 6, harm: 'bleed' },

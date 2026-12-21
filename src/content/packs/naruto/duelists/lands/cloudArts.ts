@@ -14,6 +14,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'lightning',
     needs: { nature: 'lightning', minReserves: 20 },
+    spread: 'single',
     effects: [
       { verb: 'shroud', power: 18, kind: 'lightning' },
       { verb: 'counter', power: 12 },
@@ -28,6 +29,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     description: 'A charge and a straight arm across the throat, thrown with the whole body.',
     discipline: 'taijutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'move', power: 8, to: 'close' },
       { verb: 'damage', power: 26 },
@@ -45,6 +47,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
       'The foe is caught and lifted overhead, then driven into the ground hard enough to crater it.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 28 },
       { verb: 'daze', power: 10 },
@@ -63,6 +66,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     element: 'lightning',
     reach: ['close'],
     needs: { nature: 'lightning' },
+    spread: 'single',
     effects: [{ verb: 'damage', power: 30 }],
     chakraCost: 18,
     rank: 'S',
@@ -76,6 +80,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
       'The Eight-Tails lends its chakra, and its horns and tails rise over its partner in a red-black shroud.',
     discipline: 'ninjutsu',
     oncePerFight: true,
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -97,6 +102,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     oncePerFight: true,
     reach: ['mid', 'far'],
+    spread: 'vast',
     effects: [{ verb: 'area', power: 40, size: 'vast' }],
     chakraCost: 45,
     rank: 'S',
@@ -109,6 +115,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     name: 'Eight-Tails: Ink Creation',
     description: 'A gout of the octopus’s ink blots out the field, and him in it.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'field', field: 'smoke', power: 14 },
       { verb: 'conceal', power: 10 },
@@ -122,6 +129,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     name: 'Octopus Clone',
     description: 'What they caught was a severed tentacle. He was never there.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 16 }],
     chakraCost: 14,
     rank: 'A',
@@ -133,6 +141,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     description: 'Blue flame wraps her like a cat’s pelt, and she moves like one.',
     discipline: 'ninjutsu',
     oncePerFight: true,
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -153,6 +162,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     element: 'fire',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18, hits: 2 },
       { verb: 'afflict', power: 8, harm: 'burn' },
@@ -170,6 +180,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'fire',
     reach: ['mid', 'far'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 22, size: 'wide' },
       { verb: 'afflict', power: 8, harm: 'burn' },
@@ -188,6 +199,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     element: 'lightning',
     accuracy: 'sure',
     needs: { nature: 'lightning' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 26 },
       { verb: 'daze', power: 10 },
@@ -206,6 +218,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     element: 'lightning',
     accuracy: 'sure',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 28, hits: 5 }],
     chakraCost: 24,
     rank: 'A',
@@ -219,6 +232,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
       'A burst of light from the hands, bright enough to leave everyone facing it blind.',
     discipline: 'ninjutsu',
     element: 'lightning',
+    spread: 'area',
     effects: [
       { verb: 'daze', power: 12 },
       { verb: 'confuse', power: 8 },
@@ -236,6 +250,7 @@ export const CLOUD_ARTS: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     // The leap carries it, as Moonfall Slash's does: it falls on a foe at mid as well.
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 18 }],
     chakraCost: 8,
     rank: 'C',

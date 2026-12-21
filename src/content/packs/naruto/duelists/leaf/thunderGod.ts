@@ -16,6 +16,7 @@ export const THUNDER_GOD_ARTS: readonly TechniqueDef[] = [
       'The blow lands where they stood an instant before. They are already beside the marked kunai across the field.',
     discipline: 'ninjutsu',
     needs: { control: 'A' },
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 20 }],
     chakraCost: 12,
     rank: 'S',
@@ -29,6 +30,7 @@ export const THUNDER_GOD_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     accuracy: 'sure',
     needs: { control: 'A' },
+    spread: 'single',
     effects: [
       { verb: 'move', power: 10, to: 'close' },
       { verb: 'damage', power: 20 },

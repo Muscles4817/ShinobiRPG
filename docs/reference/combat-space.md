@@ -53,6 +53,13 @@ their engagements (a shot from beyond the group, a blow from someone in it they 
 with) they keep only `DISTRACTED_SLIPS` of their slips (`plan/engaged.ts`, in the avoid roll). A
 shadow clone's blow counts as its maker's.
 
+Every technique declares a **spread** (`TechniqueDef.spread`), read in `plan/spread.ts`: a
+`single` one reaches its target; a `splash` or an `area` the patch its centre stands on (the
+target, else the foe the maker faces): their group, both sides but the maker, or out of any group
+the centre and the foes standing as far from the maker as they do; a `vast` one every foe. The edge
+of a splash slips it more easily (`SPLASH_SLIPS`, a scale of the avoid roll). In close quarters
+any spread but a single one also catches the maker's whole side, softened.
+
 ## Holding off, entries and screens
 
 At mid and far a plan may **hold off** with kunai, a volley of shuriken or a wounding technique

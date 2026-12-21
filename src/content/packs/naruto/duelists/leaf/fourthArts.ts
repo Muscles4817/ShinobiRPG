@@ -16,6 +16,7 @@ export const FOURTH_ARTS: readonly TechniqueDef[] = [
     discipline: 'fuuinjutsu',
     reach: ['close'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'seal', power: 24 },
       { verb: 'damage', power: 10 },
@@ -32,6 +33,7 @@ export const FOURTH_ARTS: readonly TechniqueDef[] = [
       'The chains drive into the ground round her and lock into a wall that held the Nine-Tails.',
     discipline: 'fuuinjutsu',
     clan: 'uzumaki',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 18 }],
     chakraCost: 18,
     rank: 'S',
@@ -45,6 +47,7 @@ export const FOURTH_ARTS: readonly TechniqueDef[] = [
     discipline: 'fuuinjutsu',
     clan: 'uzumaki',
     reach: ['close', 'mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 22 },
       { verb: 'seal', power: 12 },
@@ -63,6 +66,7 @@ export const FOURTH_ARTS: readonly TechniqueDef[] = [
     moulded: true,
     accuracy: 'sure',
     needs: { weapon: 'blade', control: 'B' },
+    spread: 'single',
     effects: [
       { verb: 'break', power: 26, scaling: { drive: ['kenjutsu', 'chakraControl'] } },
       { verb: 'afflict', power: 7, harm: 'bleed' },

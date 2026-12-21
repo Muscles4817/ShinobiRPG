@@ -7,6 +7,7 @@ import {
   RANGE_BANDS,
   RANGE_LABEL,
   reachIn,
+  readSpread,
 } from '@/systems/combat';
 import type { CombatantSetup, Effort } from '@/systems/combat';
 import { STAT_INFO } from '@/systems/stats';
@@ -16,6 +17,7 @@ import {
   type AfflictionKind,
   type AreaSize,
   type FieldId,
+  type Spread,
   type Accuracy,
   type TechniqueDef,
   type TechniqueEffect,
@@ -124,9 +126,17 @@ const PLAIN_WORDS: Readonly<Record<PlainSheetVerb, string>> = {
 
 /** How an area reads by the ground it covers (`rules/verbs/area.ts`). */
 const AREA_WORDS: Readonly<Record<AreaSize, string>> = {
-  small: 'Hits every foe',
-  wide: 'Hits every foe: hard to slip, no plain Guard stops it, and it throws everyone apart',
-  vast: 'Hits every foe: no outrunning or guarding it, and it throws everyone far apart under dust that blinds both sides',
+  small: 'Covers a patch of ground',
+  wide: 'Covers wide ground: hard to slip, no plain Guard stops it, and it throws everyone apart',
+  vast: 'Covers the whole field: no outrunning or guarding it, and it throws everyone far apart under dust that blinds both sides',
+};
+
+/** Whom it reaches, by its spread (`readSpread`); a single target goes without saying. */
+const SPREAD_WORDS: Readonly<Record<Spread, string | null>> = {
+  single: null,
+  splash: 'Splashes onto everyone in the press around its target, who slip it more easily',
+  area: 'Lands on everyone in the press around its target, your own side too',
+  vast: 'Hits every foe',
 };
 
 const FIELD_WORDS: Readonly<Record<FieldId, string>> = {
@@ -288,6 +298,7 @@ export function sheetFor({ ctx, def, you, unstable }: SheetReading): TechniqueSh
       wounding.length > 0 && def.discipline !== 'genjutsu' ? LANDS[def.accuracy ?? 'steady'] : null,
     strikes: strikesOf(def),
     effects: [
+      ...spreadLines(def),
       ...def.effects.map(effectLine),
       ...(def.lethal
         ? [{ text: 'Kills in one strike a foe who can’t see it coming or can’t move', chip: null }]
@@ -303,6 +314,11 @@ export function sheetFor({ ctx, def, you, unstable }: SheetReading): TechniqueSh
     school: schoolOf(def, ctx),
     inYourHands: share === null ? null : `${capital(shareRead(share))} of an equal’s health`,
   };
+}
+
+function spreadLines(def: TechniqueDef): SheetLine[] {
+  const text = SPREAD_WORDS[def.spread ?? readSpread(def)];
+  return text ? [{ text, chip: null }] : [];
 }
 
 function capital(text: string): string {

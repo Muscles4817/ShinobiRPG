@@ -14,6 +14,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     school: 'Leaf Sword',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [{ verb: 'counter', power: 12 }],
     chakraCost: 6,
     rank: 'D',
@@ -28,6 +29,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     element: 'wind',
     reach: ['close', 'mid'],
     needs: { weapon: 'knuckles' },
+    spread: 'single',
     effects: [
       { verb: 'move', to: 'close', power: 6 },
       { verb: 'damage', power: 12 },
@@ -45,6 +47,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     school: 'Wind Blade',
     element: 'wind',
     needs: { weapon: 'knuckles' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18, hits: 3 },
       { verb: 'afflict', power: 6, harm: 'bleed' },

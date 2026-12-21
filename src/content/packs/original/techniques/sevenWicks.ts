@@ -21,6 +21,7 @@ export const SEVEN_WICKS: readonly TechniqueDef[] = [
     school: 'Lantern Wind',
     needsOpen: THIRD_WICK,
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 22, hits: 2 },
       { verb: 'knock', power: 8, to: 'mid' },
@@ -38,6 +39,7 @@ export const SEVEN_WICKS: readonly TechniqueDef[] = [
       'Light the sixth wick, down in the marrow. The bones run hot, the blood runs thin, and the body is something else until it gutters.',
     discipline: 'taijutsu',
     school: 'Lantern Wind',
+    spread: 'single',
     effects: [
       {
         verb: 'empower',

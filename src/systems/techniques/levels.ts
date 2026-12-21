@@ -1,5 +1,5 @@
 import type { MoveDistance, TechniqueEffect } from './effects';
-import type { WrittenTags } from './tags';
+import type { Spread, WrittenTags } from './tags';
 
 /**
  * A technique cast at more than one size (`docs/design/technique-tags.md`, levels): Almighty Push
@@ -19,6 +19,8 @@ export interface TechniqueLevel {
   readonly chakraCost?: number;
   /** Tags of this level, over the technique's own. */
   readonly tags?: WrittenTags;
+  /** Whom this level reaches, over the technique's own (`tags.ts`): a wider level reaches more. */
+  readonly spread?: Spread;
 }
 
 interface Levelled {
@@ -50,6 +52,7 @@ export function atEachLevel<T extends Levelled>(t: T): T[] {
       chakraCost: level.chakraCost ?? t.chakraCost,
       ...(reach ? { reach } : {}),
       ...(level.tags || t.tags ? { tags: { ...t.tags, ...level.tags } } : {}),
+      ...(level.spread ? { spread: level.spread } : {}),
     } as T; // the same technique with one level's fields laid over it
   });
 }

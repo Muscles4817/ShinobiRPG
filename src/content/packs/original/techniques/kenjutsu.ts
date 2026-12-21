@@ -8,6 +8,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'A rising cut that snuffs a lantern flame without touching the paper.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [{ verb: 'damage', power: 12 }],
     chakraCost: 4,
     rank: 'E',
@@ -19,6 +20,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'Never draw at all. The lacquered scabbard to the temple does the job.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [{ verb: 'daze', power: 6 }],
     chakraCost: 4,
     rank: 'E',
@@ -30,6 +32,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'A low, wide cut that clears the space around you like a broom through a hearth.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'splash',
     effects: [{ verb: 'area', power: 9 }],
     chakraCost: 8,
     rank: 'D',
@@ -41,6 +44,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'Find the old notch in a guard and cut straight through it.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [{ verb: 'break', power: 12 }],
     chakraCost: 7,
     rank: 'D',
@@ -54,6 +58,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     // The leap carries it: it falls on a foe at mid as well as up close, whatever the blade.
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 20 }],
     chakraCost: 10,
     rank: 'C',
@@ -67,6 +72,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     // The long stride carries it: it closes from mid as well as cutting up close.
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'move', to: 'close', power: 6 },
       { verb: 'damage', power: 17 },
@@ -82,6 +88,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
       'A cut along the target’s chakra lines, the way you trim a wick to kill the flame.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 12 },
       { verb: 'seal', power: 8 },
@@ -98,6 +105,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     // Gone in the flash and out of it beside them: it reaches a foe at mid as well.
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'conceal', power: 10, scaling: { drive: ['kenjutsu', 'speed'] } },
       { verb: 'damage', power: 20 },
@@ -113,6 +121,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
       'The back of the blade, swung like the forge hammer. Armour folds the way hot iron does.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [
       { verb: 'break', power: 20 },
       { verb: 'daze', power: 6 },
@@ -127,6 +136,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'Two cuts in the time of one, the way the forge folds its best steel twice.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 15 },
       { verb: 'damage', power: 12 },
@@ -142,6 +152,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     school: 'River Draw',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 26 },
       { verb: 'daze', power: 10 },
@@ -158,6 +169,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     school: 'Twin Cut',
     needs: { weapon: 'blade' },
+    spread: 'area',
     effects: [
       { verb: 'area', power: 20, size: 'wide' },
       { verb: 'break', power: 10 },
@@ -173,6 +185,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
       'Pour everything into one cut, the way a forge pours its last heat into the quench. The arm pays.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 36 },
       { verb: 'break', power: 14 },
@@ -190,6 +203,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     accuracy: 'sure',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [{ verb: 'damage', power: 10 }],
     chakraCost: 4,
     rank: 'E',
@@ -201,6 +215,7 @@ export const KENJUTSU: readonly TechniqueDef[] = [
     description: 'A shallow, deliberate cut where the blood runs freely.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 9 },
       { verb: 'afflict', power: 8, harm: 'bleed' },

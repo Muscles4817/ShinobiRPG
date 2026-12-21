@@ -16,6 +16,7 @@ export const WIKI_KENJUTSU2: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     reach: ['close', 'mid'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 14 }],
     chakraCost: 0,
     rank: 'C',

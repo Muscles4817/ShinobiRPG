@@ -9,6 +9,7 @@ import { coverChance } from '../../rules/team';
 import { isHindering, isWounding } from '../../rules/verbs';
 import type { CombatStance } from '../../teamContract';
 import { findCard, isOffence, needsAim, type Card } from './cards';
+import { centred } from './spread';
 import { withoutLoneCombos } from './combo';
 import { defaultLoadout, defaultReadiness } from './defaults';
 import { setsOthersUp } from './roles';
@@ -54,7 +55,9 @@ function cardOf(f: PlanFighter, slot: Slot): Card | null {
 function aimed(f: PlanFighter, slots: readonly Slot[], target: Slot['target']): Slot[] {
   return slots.map((s) => {
     const card = cardOf(f, s);
-    return card && needsAim(card) ? { ...s, ...(target ? { target } : {}) } : s;
+    // A splash or an area is aimed too: at the patch it lands on (`spread.ts`).
+    const aims = card && (needsAim(card) || (card.kind === 'jutsu' && centred(card.technique)));
+    return aims ? { ...s, ...(target ? { target } : {}) } : s;
   });
 }
 

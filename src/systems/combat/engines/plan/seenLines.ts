@@ -36,6 +36,7 @@ export const SEEN: Bank = {
     because('{a.poss} {what} goes wide of {t}.', 'wild'),
     because('{a} can’t see well enough to aim, and {a.poss} {what} misses {t}.', 'blinded'),
     because('{a.poss} {what} finds too little of {t} to hit.', 'small-target'),
+    because('{t} {t.is} only at the edge of {a.poss} {what}, and it washes past.', 'at-the-edge'),
     because('{a.poss} {what} misses {t} by a hair.', 'slipped'),
   ],
 };

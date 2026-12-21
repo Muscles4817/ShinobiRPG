@@ -13,6 +13,7 @@ export const LANTERN_KENJUTSU2: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
     reach: ['close'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 13, size: 'wide' },
       { verb: 'knock', power: 8, to: 'mid' },
@@ -29,6 +30,7 @@ export const LANTERN_KENJUTSU2: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 19, hits: 3 }],
     chakraCost: 0,
     rank: 'B',
@@ -46,6 +48,7 @@ export const LANTERN_KENJUTSU2: readonly TechniqueDef[] = [
     // The rush carries it: it closes from mid as well as cutting up close.
     reach: ['close', 'mid'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'move', power: 8, to: 'close' },
       { verb: 'damage', power: 19 },
@@ -64,6 +67,7 @@ export const LANTERN_KENJUTSU2: readonly TechniqueDef[] = [
     element: 'wind',
     needs: { weapon: 'blade', nature: 'wind' },
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 19, hits: 3 }],
     chakraCost: 0,
     rank: 'B',
@@ -80,6 +84,7 @@ export const LANTERN_KENJUTSU2: readonly TechniqueDef[] = [
     // Crossing the gap carries it: it closes from mid as well as cutting up close.
     reach: ['close', 'mid'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'move', power: 8, to: 'close' },
       { verb: 'damage', power: 22 },
@@ -95,6 +100,7 @@ export const LANTERN_KENJUTSU2: readonly TechniqueDef[] = [
       'Cut through the whole field as the old company was cut, and those left standing stand stunned.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'area',
     effects: [
       { verb: 'area', power: 18, size: 'wide' },
       { verb: 'daze', power: 8 },
@@ -114,6 +120,7 @@ export const LANTERN_KENJUTSU2: readonly TechniqueDef[] = [
     // The step carries it: it closes from mid as well as cutting up close.
     reach: ['close', 'mid'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'move', power: 8, to: 'close' },
       { verb: 'break', power: 22 },
@@ -134,6 +141,7 @@ export const LANTERN_KENJUTSU2: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     reach: ['close'],
     accuracy: 'wild',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 24, hits: 4 },
       { verb: 'daze', power: 6 },

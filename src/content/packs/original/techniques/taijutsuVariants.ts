@@ -15,6 +15,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     // Two punches thrown on one breath: blows, never a breath.
     tags: { delivery: ['strike'] },
+    spread: 'single',
     effects: [{ verb: 'damage', power: 11, hits: 2 }],
     chakraCost: 3,
     rank: 'E',
@@ -27,6 +28,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
       'A straight jab from a standing start, the kind a doorman throws before the drunk has finished talking.',
     discipline: 'taijutsu',
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 9 }],
     chakraCost: 2,
     rank: 'E',
@@ -41,6 +43,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
       'Pull their head down by the collar and bring a knee up to meet it, as the canal boys settle things under the bridges.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 12 },
       { verb: 'daze', power: 6 },
@@ -57,6 +60,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
       'Wait with open hands for their blow, catch the wrist as it comes and turn its weight back into them.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'counter', power: 12 }],
     chakraCost: 5,
     rank: 'D',
@@ -68,6 +72,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     description:
       'Three quick blows thrown while moving, the way the night runners fight on a ridge where nobody can stand still.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 14, hits: 3 }],
     chakraCost: 6,
     rank: 'D',
@@ -82,6 +87,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
       'Turn them over your hip like a sack off the miller’s cart and let go at the top, so they land well out of reach.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 14 },
       { verb: 'knock', power: 8, to: 'far' },
@@ -98,6 +104,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
       'Stand planted like the gatepost at the lantern bridge and answer the next blow with a harder one of your own.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'counter', power: 16 }],
     chakraCost: 8,
     rank: 'C',
@@ -110,6 +117,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
       'Hook a hand behind their neck from half a stride off and haul them in onto a short punch, the way a boatman lands a heavy catch.',
     discipline: 'taijutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'knock', power: 8, to: 'close' },
       { verb: 'damage', power: 12 },
@@ -127,6 +135,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     accuracy: 'sure',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 10 },
       { verb: 'daze', power: 14 },
@@ -143,6 +152,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
       'A turning kick that comes round twice like the mill wheel at the river gate and sends them back a few strides.',
     discipline: 'taijutsu',
     accuracy: 'wild',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 22, hits: 2 },
       { verb: 'knock', power: 8, to: 'mid' },
@@ -161,6 +171,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     // A drum-roll of blows nobody standing ready would take: it waits for an opening.
     needsTarget: 'open',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 30, hits: 5 },
       { verb: 'daze', power: 8 },
@@ -177,6 +188,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
       'Take their charge as the bend takes the river, turn it all the way round, and throw them clear across the field.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 22 },
       { verb: 'knock', power: 10, to: 'far' },

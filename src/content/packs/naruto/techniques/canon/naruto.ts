@@ -8,6 +8,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     description:
       'A transformation into an alluring woman. The target forgets to fight for a moment.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'daze', power: 7 }],
     chakraCost: 4,
     rank: 'E',
@@ -21,6 +22,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close'],
     needs: { minReserves: 10 },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 20, hits: 4 },
       { verb: 'daze', power: 6 },
@@ -37,6 +39,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close'],
     needs: { minReserves: 18 },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 26, hits: 5 },
       { verb: 'daze', power: 8 },
@@ -54,6 +57,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     reach: ['close', 'mid'],
     accuracy: 'sure',
     needs: { minReserves: 16 },
+    spread: 'area',
     effects: [{ verb: 'area', power: 22, size: 'wide' }],
     chakraCost: 22,
     rank: 'A',
@@ -67,6 +71,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
     needs: { minReserves: 14 },
+    spread: 'single',
     effects: [
       { verb: 'clone', power: 8, strikes: true },
       { verb: 'damage', power: 22 },
@@ -82,6 +87,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'A crowd of shadow clones, every one of them a Sexy Technique, swarms the target.',
     discipline: 'ninjutsu',
     needs: { minReserves: 16 },
+    spread: 'single',
     effects: [
       { verb: 'daze', power: 14 },
       { verb: 'confuse', power: 12, scaling: { drive: ['ninjutsu'] } },
@@ -98,6 +104,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
     needs: { minReserves: 14 },
+    spread: 'area',
     effects: [{ verb: 'area', power: 20, size: 'wide' }],
     chakraCost: 20,
     rank: 'A',
@@ -111,6 +118,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close'],
     needs: { control: 'B', minReserves: 16 },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 30, hits: 2, scaling: { drive: ['ninjutsu', 'chakraControl'] } },
       { verb: 'daze', power: 8 },
@@ -126,6 +134,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'A toad summoned in mid-air drops onto the targets and flattens them.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid', 'far'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 16, size: 'wide' },
       { verb: 'pin', power: 10 },
@@ -142,6 +151,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close'],
     needs: { minReserves: 10 },
+    spread: 'single',
     effects: [
       { verb: 'clone', power: 6, strikes: true },
       { verb: 'break', power: 16 },
@@ -157,6 +167,7 @@ export const CANON_NARUTO_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'A summoned toad sprays oil and you set it alight: a torrent of fire.',
     discipline: 'ninjutsu',
     element: 'fire',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 20, size: 'wide' },
       { verb: 'afflict', power: 6, harm: 'burn' },

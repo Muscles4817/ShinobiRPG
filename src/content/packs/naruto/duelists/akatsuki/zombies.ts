@@ -27,6 +27,7 @@ export const ZOMBIE_ARTS: readonly TechniqueDef[] = [
       'Black threads pour out of the stitches in his arms and wind round whatever they reach.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 14, hits: 2 },
       { verb: 'pin', power: 14 },
@@ -42,6 +43,7 @@ export const ZOMBIE_ARTS: readonly TechniqueDef[] = [
     description:
       'His back splits and three masked bodies of thread step out, each with a stolen heart and its own element.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'summon', power: 1, call: FIRE_MASK },
       { verb: 'summon', power: 1, call: WIND_MASK },
@@ -58,6 +60,7 @@ export const ZOMBIE_ARTS: readonly TechniqueDef[] = [
     description: 'The fire mask’s mouth opens and pours out a blast of flame.',
     discipline: 'ninjutsu',
     element: 'fire',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 22, size: 'wide' },
       { verb: 'afflict', power: 8, harm: 'burn' },
@@ -76,6 +79,7 @@ export const ZOMBIE_ARTS: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     reach: ['close', 'mid'],
     accuracy: 'wild',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18, hits: 2 },
       { verb: 'afflict', power: 8, harm: 'bleed' },
@@ -92,6 +96,7 @@ export const ZOMBIE_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close', 'mid', 'far'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 26, scaling: { resist: ['willpower'] } }],
     chakraCost: 18,
     rank: 'S',

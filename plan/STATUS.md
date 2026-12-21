@@ -74,7 +74,8 @@ it (that plan's last section). Then back to step 3 of the genin growth plan.
   Group bench rows within noise of stage 1; three matrix pairs with clones, summons or a doll
   flip on the eight seeds only (unmoved over 100 fights), listed in `matrixOutliers.ts`.
 - Stage 3, distraction: built (`plan/engaged.ts`, `DISTRACTED_SLIPS` 0.7 from a bench sweep).
-- Stage 4: next.
+- Stage 4, spread: built (`plan/spread.ts`, a `spread` declared on every technique). Walls
+  (stage 4's second half) next, then stage 5.
 - Stage 5, the screens: from `docs/design/fight-screen-plan.md` and its mockups.
 
 Before this, done: steps 1 and 2 of `docs/design/genin-growth-plan.md`. One of each genin's daily drills,
@@ -91,6 +92,11 @@ Next: **step 3**, fights teach the crew.
 - Decide on the three recommendations given on 17 December: benches nightly, no save migrations
   until real players, removing the Classic and Deck engines.
 - Decide on item 2 under "missing or at risk".
+- Engagement groups, spread: each technique's spread was set by one rule from what it does
+  (see the plan's stage 4) and spot-read, not judged one by one; worth a skim of the techniques
+  you know best. Instinct still reckons a splash or an area against one foe, so it doesn't see
+  the teammates standing in the group it lands on (they take it softened). A bench team built on
+  sweeps wins 0 in a hundred where it won 15, mostly because its sweeps no longer reach every foe.
 - The out-of-date lines listed in #374: the roadmap in `CLAUDE.md`, README (gear adding to stats, a
   fight-style picker, Travel "coming soon", "S kage"), the two "Add a technique" recipes.
 

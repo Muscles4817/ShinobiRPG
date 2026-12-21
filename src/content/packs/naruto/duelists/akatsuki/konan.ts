@@ -17,6 +17,7 @@ export const KONAN_ARTS: readonly TechniqueDef[] = [
     description: 'Sheets of paper folded hard as steel, thrown by the handful.',
     discipline: 'ninjutsu',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 14, hits: 4 }],
     chakraCost: 10,
     rank: 'B',
@@ -28,6 +29,7 @@ export const KONAN_ARTS: readonly TechniqueDef[] = [
     name: 'Dance of the Shikigami',
     description: 'She comes apart into a storm of paper and settles somewhere else, whole again.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'conceal', power: 16, scaling: { drive: ['ninjutsu'] } },
       { verb: 'move', power: 8 },
@@ -42,6 +44,7 @@ export const KONAN_ARTS: readonly TechniqueDef[] = [
     description: 'Paper wraps round the target sheet over sheet until they can’t move.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'pin', power: 16 }],
     chakraCost: 14,
     rank: 'B',
@@ -54,6 +57,7 @@ export const KONAN_ARTS: readonly TechniqueDef[] = [
     description:
       'A lake parts and it is paper underneath. Six hundred billion explosive tags go off for ten minutes.',
     discipline: 'ninjutsu',
+    spread: 'vast',
     effects: [{ verb: 'area', power: 34, size: 'vast' }],
     chakraCost: 40,
     rank: 'S',

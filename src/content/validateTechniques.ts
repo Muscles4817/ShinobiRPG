@@ -4,6 +4,8 @@ import {
   DISCIPLINES,
   ELEMENTS,
   NEEDED_WEAPONS,
+  SPREADS,
+  atEachLevel,
   type TechniqueDef,
 } from '@/systems/techniques';
 
@@ -18,6 +20,7 @@ export function validateTechniques(pack: ContentPack): string[] {
   return [
     ...pack.techniques.flatMap(rankProblems),
     ...pack.techniques.flatMap(shapeProblems),
+    ...pack.techniques.flatMap(atEachLevel).flatMap(spreadProblems),
     ...starterProblems(pack),
     ...beginnerProblems(pack),
     ...renameProblems(pack),
@@ -53,6 +56,23 @@ function shapeProblems(t: TechniqueDef): string[] {
       ? [`technique "${t.id}" has unknown accuracy "${t.accuracy}"`]
       : []),
   ];
+}
+
+const spreads: readonly string[] = SPREADS;
+
+/**
+ * A declared spread (`Spread`) that agrees with the technique's area: one that covers ground
+ * reaches more than its target, and only a vast one reaches everyone.
+ */
+function spreadProblems(t: TechniqueDef): string[] {
+  const { spread } = t;
+  if (spread === undefined) return [`technique "${t.id}" declares no spread`];
+  if (!spreads.includes(spread)) return [`technique "${t.id}" has unknown spread "${spread}"`];
+  const area = t.effects.find((e) => e.verb === 'area');
+  if ((spread === 'vast') !== (area?.size === 'vast')) {
+    return [`technique "${t.id}" is vast only in its area or spread`];
+  }
+  return area && spread === 'single' ? [`technique "${t.id}" covers an area but reaches one`] : [];
 }
 
 function rankProblems(t: TechniqueDef): string[] {

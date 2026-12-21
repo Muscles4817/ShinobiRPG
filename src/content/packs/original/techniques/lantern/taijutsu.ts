@@ -11,6 +11,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     description: 'Both cupped palms over the ears at once, and the world rings like the noon bell.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 5 },
       { verb: 'daze', power: 6 },
@@ -26,6 +27,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     description: 'Plant both feet like a bar across the door and let them try it.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'counter', power: 12 }],
     chakraCost: 0,
     rank: 'D',
@@ -39,6 +41,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
       'Hook their ankle like a root across the forest path and keep your foot on it while they find the ground.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 6 },
       { verb: 'pin', power: 10 },
@@ -55,6 +58,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
       'Two quick kicks like a draught under the door, and every lantern in the street flickers.',
     discipline: 'taijutsu',
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 12, hits: 2 }],
     chakraCost: 0,
     rank: 'D',
@@ -70,6 +74,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     element: 'fire',
     reach: ['close'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 12 },
       { verb: 'afflict', power: 5, harm: 'burn' },
@@ -88,6 +93,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     reach: ['close'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'seal', power: 10 }],
     chakraCost: 0,
     rank: 'D',
@@ -102,6 +108,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
       'One stride and the shoulder goes in like the bolt shot home on the east bridge gate.',
     discipline: 'taijutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'move', power: 6, to: 'close' },
       { verb: 'break', power: 14 },
@@ -118,6 +125,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     description:
       'Blows passed hand to hand like buckets down a fire line, four along the chain before anyone can break it.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 16, hits: 4 }],
     chakraCost: 0,
     rank: 'C',
@@ -131,6 +139,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
       'Three strikes round them the way moths circle a lamp, each one closing a point the last one found.',
     discipline: 'taijutsu',
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 12, hits: 3 },
       { verb: 'seal', power: 9 },
@@ -148,6 +157,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     description:
       'A low spinning kick that runs round you like wind along the gutters and sends everyone a step back.',
     discipline: 'taijutsu',
+    spread: 'splash',
     effects: [
       { verb: 'area', power: 10 },
       { verb: 'knock', power: 6, to: 'mid' },
@@ -166,6 +176,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     element: 'wind',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 14 },
       { verb: 'knock', power: 8, to: 'mid' },
@@ -183,6 +194,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
       'Come in low behind the shoulder and keep coming, the way a loaded cart goes through a market gate.',
     discipline: 'taijutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'move', power: 6, to: 'close' },
       { verb: 'break', power: 14 },
@@ -199,6 +211,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
       'Let the wire hang loose between your hands, and snap it tight round whoever steps into the slack.',
     discipline: 'taijutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'counter', power: 15 }],
     chakraCost: 0,
     rank: 'C',
@@ -211,6 +224,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
     description:
       'Breathe in hard and hold it like a fired kiln holds its heat. The body hardens, and the heat eats it from inside.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -230,6 +244,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
       'Catch a sleeve from half a stride off and haul them in like the drawbridge chain, into a hold that does not let go.',
     discipline: 'taijutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'knock', power: 9, to: 'close' },
       { verb: 'damage', power: 8 },
@@ -248,6 +263,7 @@ export const LANTERN_TAIJUTSU: readonly TechniqueDef[] = [
       'Lean into their blow as a ferryman leans on the pole, then push off it and send it all back.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'counter', power: 17 }],
     chakraCost: 0,
     rank: 'B',

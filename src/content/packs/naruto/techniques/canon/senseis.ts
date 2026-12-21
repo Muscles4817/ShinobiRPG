@@ -8,6 +8,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Konoha Reppū. A spinning low kick from behind that knocks them off their feet.',
     discipline: 'taijutsu',
     school: 'Strong Fist',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 11 },
       { verb: 'daze', power: 5 },
@@ -23,6 +24,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Snakes shoot from the sleeve to bite the target and coil round them.',
     discipline: 'ninjutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 10 },
       { verb: 'pin', power: 12 },
@@ -38,6 +40,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'A forbidden seal made with the victim’s own hand. The snakes take both of you.',
     discipline: 'ninjutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 32 }],
     chakraCost: 20,
     rank: 'A',
@@ -52,6 +55,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Konoha Daraku. A falling kick hard enough to bring down what is around them.',
     discipline: 'taijutsu',
     school: 'Strong Fist',
+    spread: 'single',
     effects: [{ verb: 'break', power: 15 }],
     chakraCost: 7,
     rank: 'D',
@@ -63,6 +67,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     name: 'Intersection Method',
     description: 'Catch the incoming limb between a rising knee and a falling elbow.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [{ verb: 'counter', power: 12 }],
     chakraCost: 6,
     rank: 'D',
@@ -73,6 +78,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     name: 'Hiding in Surface Technique',
     description: 'You sink into a wall or a tree trunk and step out of it somewhere else.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'conceal', power: 12, scaling: { drive: ['ninjutsu'] } },
       { verb: 'move', power: 6 },
@@ -87,6 +93,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     description:
       'Bean vines that are not there wind round the target and lift them off their feet.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 13, scaling: { resist: ['willpower'] } },
       { verb: 'daze', power: 6 },
@@ -101,6 +108,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     name: 'Sealed Binding Formation',
     description: 'A sealing formation thrown round the target that holds them where they stand.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 11 },
       { verb: 'seal', power: 6 },
@@ -118,6 +126,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     element: 'wind',
     reach: ['close', 'mid', 'far'],
     needs: { nature: 'wind' },
+    spread: 'area',
     effects: [
       { verb: 'area', power: 16, size: 'wide' },
       { verb: 'afflict', power: 5, harm: 'bleed' },
@@ -133,6 +142,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'A mass of larger snakes from both sleeves, to bind, to distract or to bite.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 16, hits: 2 },
       { verb: 'pin', power: 14 },
@@ -147,6 +157,7 @@ export const CANON_SENSEI_TECHNIQUES: readonly TechniqueDef[] = [
     name: 'String Light Formation',
     description: 'A barrier drawn on the ground; whoever steps inside can’t step out again.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'trap', power: 12 }],
     chakraCost: 10,
     rank: 'C',

@@ -124,7 +124,18 @@ from the pairs standing close, capped per side.
    against a powerhouse and a rusher, stays near 20 until 0.55 (30), because the rusher dives the
    caster before the pair can work together.
 4. **Spread and walls.** Each technique tagged with a spread, and walls with a size. This is
-   content work across the technique packs as well as engine work.
+   content work across the technique packs as well as engine work. Built in two pull requests.
+   **Spread** (done): every technique in both packs declares `spread` (`TechniqueDef.spread`,
+   checked by `validateTechniques`), and `plan/spread.ts` reads it for whom a technique reaches.
+   Decided while building: each spread was judged by one rule from what the technique does, then
+   spot-read: a vast area is vast, a wide one an area, a small one a splash; a burst out from the
+   user with no area is an area; a volley or a scatter (shape `spread`) or a zone with no area
+   is a splash; everything else, and anything that harms no one, single. A splash or an area
+   lands on its centre's group (the target, else the foe the maker faces); out of any group, on
+   the centre and the foes standing as far from the maker as they do, so one on one nothing
+   changes. Its edge slips a splash `SPLASH_SLIPS` (1.5) times as easily; no bench fighter picks
+   a splash by its own choice, so 1.5 is set by design (the sweeper row moves not at all from 1
+   to 2.5). Close quarters still catch the maker's whole side, as before. **Walls**: next.
 5. **The screens.** Build the new fight screens in `fight-screen-plan.md`, whose scene draws
    groups like this: a group is one locked cluster, its fighters' tags overlapping inside a dotted
    red ring, with a "Locked" stamp above it. Fighters outside any group stand apart. Under each

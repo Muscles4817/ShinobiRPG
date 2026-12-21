@@ -11,6 +11,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     description:
       'Lay a palm on the boards and feel every footstep in the building, the light ones most of all.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'sense', power: 14 }],
     chakraCost: 0,
     rank: 'C',
@@ -24,6 +25,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'water',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 16, hits: 3 }],
     chakraCost: 0,
     rank: 'C',
@@ -38,6 +40,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'earth',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 12 },
       { verb: 'daze', power: 4 },
@@ -55,6 +58,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'wind',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'pin', power: 12 }],
     chakraCost: 0,
     rank: 'C',
@@ -68,6 +72,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
       'Beat the ground like grain on a threshing floor until the chaff hangs in the air and no one can tell which shape is which.',
     discipline: 'ninjutsu',
     element: 'earth',
+    spread: 'single',
     effects: [
       { verb: 'field', power: 12, field: 'dust' },
       { verb: 'confuse', power: 6 },
@@ -83,6 +88,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
       'A white flash and a bang, and by the time their eyes clear you are somewhere else entirely.',
     discipline: 'ninjutsu',
     element: 'lightning',
+    spread: 'single',
     effects: [
       { verb: 'conceal', power: 12 },
       { verb: 'move', power: 6, to: 'far' },
@@ -99,6 +105,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'water',
     reach: ['close', 'mid'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 10, size: 'wide' },
       { verb: 'knock', power: 6, to: 'mid' },
@@ -116,6 +123,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'fire',
     needs: { nature: 'fire' },
+    spread: 'area',
     effects: [
       { verb: 'area', power: 13, size: 'wide' },
       { verb: 'afflict', power: 8, harm: 'burn' },
@@ -132,6 +140,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     description:
       'Ash settles over your skin and sets like a glaze, and blows skid off it with a puff of grey.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'shroud', power: 12, kind: 'sand' }],
     chakraCost: 0,
     dustCost: 30,
@@ -148,6 +157,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     element: 'water',
     needs: { nature: 'water' },
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 14 },
       { verb: 'knock', power: 6, to: 'close' },
@@ -167,6 +177,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     needs: { nature: 'water' },
     reach: ['mid', 'far'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 19 }],
     chakraCost: 0,
     rank: 'B',
@@ -179,6 +190,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     description:
       'Chakra laid over the skin in coat after coat, like lacquer on a bowl, until blows skid off it.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'shroud', power: 12, kind: 'chakra' }],
     chakraCost: 0,
     rank: 'B',
@@ -194,6 +206,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     needs: { nature: 'lightning' },
     reach: ['close'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 16 },
       { verb: 'break', power: 10 },
@@ -209,6 +222,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     description:
       'The moss stands up behind them as a person, and the first they know of it is the blow.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'move', power: 8, to: 'close' },
       { verb: 'damage', power: 19 },
@@ -228,6 +242,7 @@ export const LANTERN_NINJUTSU3: readonly TechniqueDef[] = [
     element: 'earth',
     needs: { nature: 'earth' },
     reach: ['close', 'mid'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 13, size: 'wide' },
       { verb: 'knock', power: 8, to: 'mid' },

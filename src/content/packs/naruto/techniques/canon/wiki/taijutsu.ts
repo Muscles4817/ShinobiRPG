@@ -15,6 +15,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     element: 'fire',
     needs: { nature: 'fire' },
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18 },
       { verb: 'knock', power: 8, to: 'far' },
@@ -33,6 +34,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     element: 'fire',
     needs: { nature: 'fire' },
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18 },
       { verb: 'knock', power: 8, to: 'mid' },
@@ -50,6 +52,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     reach: ['close'],
     accuracy: 'wild',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 18 }],
     chakraCost: 0,
     rank: 'B',
@@ -62,6 +65,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     description: 'A glancing kick lashes in so hard it seems to take a bite out of the foe.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 14 }],
     chakraCost: 0,
     rank: 'C',
@@ -75,6 +79,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
       'Long nails rake across the foe in a swipe too quick to follow, leaving deep cuts.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18 },
       { verb: 'afflict', power: 6, harm: 'bleed' },
@@ -90,6 +95,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     description: 'A wild dance of blows rains in from angles no one expects, too erratic to read.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 22, hits: 4 },
       { verb: 'confuse', power: 8 },
@@ -106,6 +112,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
       'A vault over the foe’s shoulder slips their blow, and on landing the user hurls them to the ground.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'counter', power: 14 }],
     chakraCost: 0,
     rank: 'C',
@@ -119,6 +126,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     reach: ['close', 'mid'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18 },
       { verb: 'knock', power: 8, to: 'mid' },
@@ -135,6 +143,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     description: 'The user springs after a foe in the air and rakes them with a crossing slash.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 14, hits: 2 }],
     chakraCost: 0,
     rank: 'C',
@@ -148,6 +157,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
       'An open palm lands and ripples of natural energy roll through the body from inside.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'break', power: 16 }],
     chakraCost: 0,
     rank: 'C',
@@ -162,6 +172,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     reach: ['close'],
     accuracy: 'wild',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18 },
       { verb: 'knock', power: 8, to: 'far' },
@@ -179,6 +190,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     reach: ['close'],
     accuracy: 'wild',
+    spread: 'single',
     effects: [
       { verb: 'move', power: 8, to: 'close' },
       { verb: 'damage', power: 16 },
@@ -195,6 +207,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
       'A crowd of clones falls on the foe from every side at once, shouting with each blow.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 18, hits: 4 }],
     chakraCost: 0,
     rank: 'B',
@@ -208,6 +221,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     reach: ['close'],
     accuracy: 'wild',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 18 }],
     chakraCost: 0,
     rank: 'B',
@@ -222,6 +236,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     reach: ['close'],
     accuracy: 'wild',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 20 },
       { verb: 'knock', power: 8, to: 'far' },
@@ -239,6 +254,7 @@ export const WIKI_TAIJUTSU: readonly TechniqueDef[] = [
       'Heavy, bone-breaking blows driven from the hips smash into the foe to break them from the outside.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18 },
       { verb: 'daze', power: 8 },

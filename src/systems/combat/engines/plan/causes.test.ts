@@ -123,6 +123,11 @@ describe('why the surest slips were slipped', () => {
     const small = round({ size: 'small' });
     expect(slipCause(small, blow(small))).toBe('small-target');
   });
+
+  it('the edge of a splash washes past', () => {
+    const r = round();
+    expect(slipCause(r, { ...blow(r), splash: true })).toBe('at-the-edge');
+  });
 });
 
 describe('holds and steps', () => {

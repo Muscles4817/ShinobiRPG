@@ -11,6 +11,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     description:
       'A lantern flame jumps in the corner of their eye, and for a breath they forget what they were doing.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'daze', power: 6 }],
     chakraCost: 0,
     rank: 'E',
@@ -22,6 +23,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     name: 'The Wrong Bank',
     description: 'They cross the bridge and are sure they are still on the near side of the river.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'confuse', power: 5 }],
     chakraCost: 0,
     rank: 'E',
@@ -34,6 +36,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     description:
       'Every step feels uphill and every breath a chore, and the fight starts to seem like someone else’s.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'drain', power: 6, will: true }],
     chakraCost: 0,
     rank: 'D',
@@ -45,6 +48,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     name: 'Moth in the Ear',
     description: 'A wingbeat inside the head, loud as a drum, and then nowhere to be found.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'daze', power: 6 },
       { verb: 'confuse', power: 4 },
@@ -60,6 +64,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     description:
       'Voices at a wake, just behind the foe’s ear, all saying a name that might be theirs.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'confuse', power: 8 }],
     chakraCost: 0,
     rank: 'D',
@@ -73,6 +78,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     description:
       'They see you step into a doorway and look into it for a long while. You left by the window.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'conceal', power: 8 },
       { verb: 'move', power: 6, to: 'far' },
@@ -87,6 +93,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     description:
       'Look the way the dead look, and every living warmth in the night stands out like a lantern.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'sense', power: 14 }],
     chakraCost: 0,
     rank: 'C',
@@ -98,6 +105,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     name: 'Kneeling Mind',
     description: 'The mind is told to kneel, and the body hears it a moment too late to argue.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 12 },
       { verb: 'daze', power: 5 },
@@ -112,6 +120,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     name: 'The Lantern That Follows',
     description: 'A lantern bobs after them wherever they turn, closer every time, and it is hot.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 10 },
       { verb: 'confuse', power: 8 },
@@ -127,6 +136,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     description:
       'They dream of a hearth gone out in winter, and wake still shivering, with less in them than before.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'drain', power: 13, will: true },
       { verb: 'daze', power: 6 },
@@ -142,6 +152,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     description:
       'River fog rolls over the field that only they can see, and the ferry bell rings somewhere they can’t find.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'field', power: 8, field: 'mist' },
       { verb: 'daze', power: 8 },
@@ -156,6 +167,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     description:
       'Cold wet hands close round the foe’s ankles and pull, and the pulling hurts as if it were real.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 15 },
       { verb: 'damage', power: 12 },
@@ -172,6 +184,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     description:
       'The temple bell tolls inside their skull and will not stop, and every thought falls between the strokes.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'confuse', power: 17 },
       { verb: 'daze', power: 10 },
@@ -187,6 +200,7 @@ export const LANTERN_GENJUTSU: readonly TechniqueDef[] = [
     description:
       'On the night the dead come home, the foe’s own dead come home to them, and will not let them look away.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'confuse', power: 17 },
       { verb: 'daze', power: 10 },
