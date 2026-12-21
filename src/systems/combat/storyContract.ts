@@ -207,6 +207,11 @@ export interface ToldEvent {
   readonly divider?: true;
   /** The divider opens a round: what follows is that round's story. */
   readonly opensRound?: true;
+  /**
+   * An exchange's divider: who is to act in it (by id), in the order they will act, fixed before
+   * anyone does. The screen shows the order from this, so it never has to read the lines ahead.
+   */
+  readonly order?: readonly string[];
   /** What the player's fighter noticed: a read of a foe, in their own terms. */
   readonly read?: true;
   /** What its words claim (`ToldClaims`), declared on the template they came from. */

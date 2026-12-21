@@ -29,6 +29,7 @@ function beat(overrides: Partial<FightBeat>): FightBeat {
     pools: {},
     statuses: {},
     present: [],
+    turns: [],
     ...overrides,
   };
 }

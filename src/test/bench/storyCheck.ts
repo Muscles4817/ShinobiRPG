@@ -17,6 +17,7 @@ import { invariantBroken } from './invariant';
  * - nothing hurts untold: within each exchange, every change of health is followed by a line
  *   that tells it, so the watch screen never moves a bar after the story has moved on, and each
  *   was recorded by the writer that made it, never only found by the levelling;
+ * - the order is told up front: each exchange's divider names everyone who acts in it, so the screen's acting order never reads ahead (`views/actingOrder.ts`);
  * - the fight ends on its closing line: nothing moves after it;
  * - nothing lands that the gate refused (`plan/gate.ts`): every attack played was one its
  *   fighter could use on its target at that moment, so resolution turned none back;
@@ -96,6 +97,37 @@ function healthRecorded(events: readonly CombatEvent[]): void {
   if (unseen) fail('health changed out of its writer’s sight', unseen);
 }
 
+/** Whom an exchange's events show acting, coming on, or going down or off. */
+function seenIn(run: readonly CombatEvent[]) {
+  const ids = (kind: CombatEvent['kind']) =>
+    run.flatMap((e) => (e.kind === kind && 'who' in e ? [e.who] : []));
+  const actors = run.flatMap((e) => (e.kind === 'told' && e.actor ? [e.actor] : []));
+  return { actors, joined: ids('join'), gone: [...ids('fall'), ...ids('leave')] };
+}
+
+/**
+ * The order told on each exchange's divider is the exchange's turns, no more and no less: every
+ * exchange opened in full has one, anyone acting is on it or came onto the field during it (a
+ * clone, a summons), and in an exchange played to its end everyone on it acts or goes down.
+ */
+function orderTold(events: readonly CombatEvent[]): void {
+  const runs = exchanges(events);
+  runs.forEach((run, i) => {
+    const divider = run.find((e) => e.kind === 'told' && e.divider);
+    const order = divider?.kind === 'told' ? divider.order : undefined;
+    if (!order) {
+      if (run[0]?.kind === 'stand') fail('an exchange opened with no order', divider);
+      return;
+    }
+    const { actors, joined, gone } = seenIn(run);
+    const outside = actors.find((id) => !order.includes(id) && !joined.includes(id));
+    if (outside) fail('an actor missing from the order', { outside, order });
+    const ended = i < runs.length - 1;
+    const idle = order.find((id) => !actors.includes(id) && !gone.includes(id));
+    if (ended && idle) fail('someone on the order never took their turn', { idle, order });
+  });
+}
+
 /** As the fight ends, the closing line is told last: nothing moves after it. */
 function closedLast(plan: PlanState): void {
   const last = plan.story.map((e) => e.kind).lastIndexOf('told');
@@ -120,6 +152,7 @@ export function checkStory(state: CombatState, before?: CombatState): void {
   const fresh = plan.story.slice(freshFrom);
   healthTold(fresh);
   healthRecorded(fresh);
+  orderTold(fresh);
   closedLast(plan);
   gateHeld(plan);
   checkHonesty(plan, freshFrom);

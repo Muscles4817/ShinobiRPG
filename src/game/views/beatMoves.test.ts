@@ -16,6 +16,7 @@ function beat(health: Readonly<Record<string, number>>): FightBeat {
     pools: {},
     statuses: {},
     present: [],
+    turns: [],
   };
 }
 

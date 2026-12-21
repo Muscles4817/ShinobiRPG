@@ -10,6 +10,7 @@ import {
 } from '@/systems/combat';
 import type { JournalChip } from '@/systems/journal';
 
+import { foldOrder, NO_ORDER, turnsOf, type ActingOrder, type ActingTurn } from './actingOrder';
 import { shownLine } from './combatLog';
 
 /**
@@ -38,6 +39,8 @@ export interface FightBeat {
   readonly statuses: Readonly<Record<string, readonly string[]>>;
   /** Who is on the field once this beat has played, in the order they came onto it. */
   readonly present: readonly string[];
+  /** The exchange's acting order as this beat leaves it, from what has been told up to it. */
+  readonly turns: readonly ActingTurn[];
 }
 
 /** Health as the story has said it, by fighter. */
@@ -57,7 +60,12 @@ export function lineTarget(told: ToldEvent): string | null {
   return told.named?.find((id) => id !== told.actor) ?? null;
 }
 
-function beatOf(told: ToldEvent, standing: StoryStanding, range: RangeBand | null): FightBeat {
+function beatOf(
+  told: ToldEvent,
+  standing: StoryStanding,
+  order: ActingOrder,
+  range: RangeBand | null,
+): FightBeat {
   const shown = shownLine(told);
   return {
     kind: shown.kind === 'round' ? 'divider' : 'line',
@@ -71,6 +79,7 @@ function beatOf(told: ToldEvent, standing: StoryStanding, range: RangeBand | nul
     pools: standing.pools,
     statuses: standing.statuses,
     present: standing.present,
+    turns: turnsOf(order),
   };
 }
 
@@ -78,16 +87,19 @@ function beatOf(told: ToldEvent, standing: StoryStanding, range: RangeBand | nul
 export function fightReplay(view: CombatView, from: number): FightBeat[] {
   const start = Math.max(0, from - (view.storyOffset ?? 0));
   const ahead = view.story.slice(start);
-  let standing = foldStory(view.story.slice(0, start));
+  const before = view.story.slice(0, start);
+  let standing = foldStory(before);
+  let order = before.reduce(foldOrder, NO_ORDER);
   // Until a line says where the fight stands, it stands where the first such line says.
   const said = ahead.find((e): e is ToldEvent => e.kind === 'told' && e.range !== undefined);
   let range = said?.range ?? view.range ?? null;
   const beats: FightBeat[] = [];
   for (const event of ahead) {
     standing = foldEvent(standing, event);
+    order = foldOrder(order, event);
     if (event.kind !== 'told') continue;
     range = event.range ?? range;
-    beats.push(beatOf(event, standing, range));
+    beats.push(beatOf(event, standing, order, range));
   }
   return beats;
 }

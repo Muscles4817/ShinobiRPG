@@ -21,6 +21,11 @@ export function divider(text = '— First exchange —', opensRound = true): Tol
   };
 }
 
+/** An exchange's divider naming who acts in it, in order, opening its round. */
+export function orderedDivider(order: readonly string[]): ToldEvent {
+  return { ...divider(), order };
+}
+
 /** A line of the story, told in `actor`'s turn. */
 export function said(text: string, actor?: string, more: Partial<ToldEvent> = {}): ToldEvent {
   return { kind: 'told', text, ...(actor ? { actor } : {}), ...more };
