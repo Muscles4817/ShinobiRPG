@@ -1,30 +1,22 @@
-import type { CombatTechnique } from '../../contract';
+import type { WallSize } from '@/systems/techniques';
+
 import { alive, chakraCost } from '../../rules/body';
-import { matchup } from '../../rules/elements';
-import { reactionLine } from '../../rules/narration';
 import { substitutable } from '../../rules/verbs';
-import type { Card } from './cards';
-import { groupsIn, within } from './engaged';
+import { groupsIn } from './engaged';
 import { told, type Bank } from './fresh';
-import type { Swap, Swapped } from './footwork';
+import { raised, substitution, type Raising, type Swap, type Swapped } from './footwork';
 import { readyDefences } from './readiness';
-import { fighterIn, patch, paying, say, type PlanFighter, type Round } from './state';
-import { momentOf } from './voice';
+import { fighterIn, type PlanFighter, type Round } from './state';
 
 /**
- * Walls raised over a teammate (`docs/design/engagement-groups-plan.md`, "Walls"). A wall is a
- * substitution that stands as a barrier (`TechniqueDef.wall`); its maker keeps it ready as any
- * substitution, for their own sake as before. It also shelters their side of their group against
- * an attack from outside it, never against a foe in it (a foe already engaged is always in it): a
- * small wall one teammate a round besides its maker, a big wall all of them. It meets the attack's
- * element as the maker's own wall would (`footwork.ts`): it holds against what it overpowers, is
- * spent taking an even hit, and breaks against what overpowers it, letting the hit through.
- * Without a teammate in a group nothing changes, so one on one it is only a substitution.
+ * Walls raised over a teammate (`docs/design/engagement-groups-plan.md`, "Walls"). A wall here is
+ * a substitution declared as a barrier (`TechniqueDef.wall`), not every elemental one; its maker
+ * keeps it ready as any substitution, for their own sake as before. It also shelters their side
+ * of their group against an attack from outside it, never against a foe in it (a foe already
+ * engaged is always in it): a small wall one teammate a round besides its maker, a big wall all of
+ * them. It is raised by the one rule of every substitution (`raised`, `footwork.ts`). Without a
+ * teammate in a group nothing changes, so one on one it is only a substitution.
  */
-
-type WallCard = Extract<Card, { kind: 'jutsu' }> & {
-  readonly technique: CombatTechnique & Required<Pick<CombatTechnique, 'wall'>>;
-};
 
 const SHELTERS: Bank = {
   id: 'wall-shelters',
@@ -43,35 +35,34 @@ const BREAKS: Bank = {
   ],
 };
 
-/** The wall a fighter keeps ready, if the defence they keep up is one. */
-function wallReady(round: Round, maker: PlanFighter): WallCard | undefined {
-  const [kept] = readyDefences(maker, round);
-  return kept?.kind === 'jutsu' && kept.technique.wall ? (kept as WallCard) : undefined;
-}
-
 /** Whether a wall still has room for this teammate this round: a small one shelters one. */
-function hasRoom(maker: PlanFighter, card: WallCard, teammate: string): boolean {
-  if (card.technique.wall === 'big') return true;
-  return maker.sheltering === undefined || maker.sheltering === teammate;
+function hasRoom(maker: PlanFighter, size: WallSize, teammate: string): boolean {
+  return size === 'big' || maker.sheltering === undefined || maker.sheltering === teammate;
 }
 
-interface Shelter {
-  readonly maker: PlanFighter;
-  readonly card: WallCard;
+/** The wall a mate raises over this teammate, if they keep one ready and can still raise it. */
+function raisedBy(round: Round, maker: PlanFighter, swap: Swap): Raising | undefined {
+  if (maker.substituteSpent === true || !alive(maker)) return undefined;
+  const card = substitution(readyDefences(maker, round));
+  const size = card?.technique.wall;
+  if (!card || !size || !hasRoom(maker, size, swap.target.id)) return undefined;
+  const cost = chakraCost(maker, card.technique);
+  if (maker.chakra < cost) return undefined;
+  const marks = size === 'small' ? { sheltering: swap.target.id } : {};
+  return { maker, card, cost, swap, marks };
 }
 
-/** The first teammate in the target's group with a wall up that can still shelter them. */
-function shelterFor(round: Round, swap: Swap): Shelter | undefined {
+/** The first mate in the target's group with a wall up that can still shelter them. */
+function wallOver(round: Round, swap: Swap): Raising | undefined {
   const { target, attacker } = swap;
-  const groups = groupsIn(round);
+  if (!substitutable(swap.discipline)) return undefined;
+  const group = groupsIn(round).find((g) => g.includes(target.id));
   // Only an attack from outside the group: a wall never stands between engaged foes.
-  if (within(groups, target.id, attacker.id) || !substitutable(swap.discipline)) return undefined;
-  for (const maker of round.fighters) {
-    const beside = maker.side === target.side && maker.id !== target.id;
-    if (!beside || !alive(maker) || !within(groups, maker.id, target.id)) continue;
-    const card = wallReady(round, maker);
-    if (!card || maker.substituteSpent === true || !hasRoom(maker, card, target.id)) continue;
-    if (maker.chakra >= chakraCost(maker, card.technique)) return { maker, card };
+  if (!group || group.includes(attacker.id)) return undefined;
+  for (const id of group) {
+    const mate = id === target.id ? undefined : fighterIn(round, id);
+    const raising = mate?.side === target.side ? raisedBy(round, mate, swap) : undefined;
+    if (raising) return raising;
   }
   return undefined;
 }
@@ -82,16 +73,9 @@ function shelterFor(round: Round, swap: Swap): Shelter | undefined {
  */
 export function walledOff(round: Round, swap: Swap): Swapped | null {
   const target = fighterIn(round, swap.target.id) ?? swap.target;
-  const shelter = shelterFor(round, { ...swap, target });
-  if (!shelter) return null;
-  const { maker, card } = shelter;
-  const wall = matchup(card.technique.element, swap.element);
-  const fighters = patch(round.fighters, maker.id, {
-    ...paying(maker, chakraCost(maker, card.technique)),
-    ...(wall === 'strong' ? {} : { substituteSpent: true }),
-    ...(card.technique.wall === 'small' ? { sheltering: target.id } : {}),
-  });
-  const paid = { ...round, fighters };
+  const raising = wallOver(round, { ...swap, target });
+  if (!raising) return null;
+  const { maker, card } = raising;
   const cast = {
     m: maker,
     t: target,
@@ -99,8 +83,7 @@ export function walledOff(round: Round, swap: Swap): Swapped | null {
     what: swap.what,
     wall: card.technique.name,
   };
-  const line = told(momentOf(paid, maker.id), wall === 'weak' ? BREAKS : SHELTERS, cast);
-  if (wall === 'weak') return { round: say(paid, line), escaped: false };
-  const sheltered = reactionLine(line, { by: maker.id, on: swap.attacker.id }, 'swapped');
-  return { round: say(paid, sheltered), escaped: true };
+  return raised(round, raising, (moment, wall) =>
+    told(moment, wall === 'weak' ? BREAKS : SHELTERS, cast),
+  );
 }

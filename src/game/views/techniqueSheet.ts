@@ -141,10 +141,7 @@ const SPREAD_WORDS: Readonly<Record<Spread, string | null>> = {
 };
 
 /** Whom a wall shelters besides you (`walls.ts`), after its own line says it takes the blow. */
-const WALL_WORDS: Readonly<Record<WallSize, string>> = {
-  small: 'Also shelters one mate beside you in the press from attacks from outside it',
-  big: 'Also shelters every mate beside you in the press from attacks from outside it',
-};
+const WALL_MATES: Readonly<Record<WallSize, string>> = { small: 'one mate', big: 'every mate' };
 
 const FIELD_WORDS: Readonly<Record<FieldId, string>> = {
   mist: 'a mist',
@@ -307,7 +304,7 @@ export function sheetFor({ ctx, def, you, unstable }: SheetReading): TechniqueSh
     effects: [
       ...spreadLines(def),
       ...def.effects.map(effectLine),
-      ...(def.wall ? [{ text: WALL_WORDS[def.wall], chip: null }] : []),
+      ...(def.wall ? [{ text: wallWords(def.wall), chip: null }] : []),
       ...(def.lethal
         ? [{ text: 'Kills in one strike a foe who can’t see it coming or can’t move', chip: null }]
         : []),
@@ -322,6 +319,10 @@ export function sheetFor({ ctx, def, you, unstable }: SheetReading): TechniqueSh
     school: schoolOf(def, ctx),
     inYourHands: share === null ? null : `${capital(shareRead(share))} of an equal’s health`,
   };
+}
+
+function wallWords(size: WallSize): string {
+  return `Also shelters ${WALL_MATES[size]} beside you in the press from attacks from outside it`;
 }
 
 function spreadLines(def: TechniqueDef): SheetLine[] {
