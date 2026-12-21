@@ -10,6 +10,12 @@
 > every move, a score that values chakra, breath and being able to see a foe for what they allow
 > later, and an estimate at the horizon of how the race ends. `proposals.ts` goes once the
 > shortlist matches what Recover gained.
+>
+> **Gone (21 December 2026).** With the shortlist ordered by a glance in the engine
+> (`planner/search.ts`, `glanced`), removing the proposals left the planner bench where it was
+> (one seed, 484 fights: foes win 46.9% with them, 46.7% without), and the two kits Recover had
+> helped kept it: the illusionist 73% both ways, the sensor 59% and 55%, inside one kit's noise of
+> about ten points. The thinking-foes findings (`thinking-foes-findings.md`) have the rest.
 
 Step 5 of the objective-driven combat AI (`docs/design/combat-ai-plan.md` Parts 6, 7 and 10). Until
 now the objective a fighter held only weighed how the planner scored outcomes, and only four of the
