@@ -159,7 +159,7 @@ describe('CombatScene (smoke test)', () => {
     expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Skip' }));
     expect(screen.getByRole('button', { name: 'Next exchange' })).toBeInTheDocument();
-    expect(screen.getByRole('group', { name: 'Their front row' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'The field' })).toBeInTheDocument();
   });
 
   it('shows your bars exactly and a foe’s as your eyes read them', () => {

@@ -25,14 +25,16 @@
 /* A side's colours, set once wherever something belongs to a side. */
 .scene-tag.player,
 .side-vitals.player,
-.gauge-seal.player {
+.gauge-seal.player,
+.order-tag.player {
   --side: var(--fight-ours);
   --side-tile: var(--fight-our-tile);
   --side-ink: var(--on-lantern);
 }
 .scene-tag.enemy,
 .side-vitals.enemy,
-.gauge-seal.enemy {
+.gauge-seal.enemy,
+.order-tag.enemy {
   --side: var(--fight-theirs);
   --side-tile: var(--fight-their-tile);
   --side-ink: #2a0d0e;
@@ -290,8 +292,9 @@
   color: var(--fight-quiet);
 }
 
-/* The main button: lantern gold with a pressed edge. */
-.plan-table .choice.primary {
+/* The main button, on the plan and on the watch screen: lantern gold with a pressed edge. */
+.plan-table .choice.primary,
+.watch-screen .btn.play {
   font-family: var(--font-story);
   font-size: 20px;
   font-weight: 800;
@@ -316,9 +319,10 @@
   margin: 6px 2px 0;
 }
 
-/* Your read on a fighter: a paper slip. The game's inks are redefined on it, so everything
-   inside, the read's notes and stamps included, reads dark on paper. */
-.plan-table .fighter-read {
+/* The fight's paper slips (`.paper-sheet`): your read, and the beat being told. The game's inks
+   are redefined on them, so everything inside, notes and stamps included, reads dark on paper. */
+.plan-table .fighter-read,
+.watch-screen .beat-text {
   --ink: var(--paper-ink);
   --story: var(--paper-ink);
   --muted: var(--paper-muted);
@@ -326,8 +330,6 @@
   --lantern: var(--paper-cost);
   --cost: var(--paper-cost);
   --gain: var(--paper-gain);
-  color: var(--ink);
-  background: var(--grain), var(--paper);
   border: 0;
   box-shadow: 0 4px 10px rgb(0 0 0 / 0.4);
 }
@@ -370,4 +372,43 @@
   color: var(--fight-ours);
   border-color: var(--fight-ours);
   rotate: -4deg;
+}
+
+/* The stage: whoever acts in the beat lit in their side's colour, whoever they act on ringed. */
+.scene-tag.acting .scene-seal {
+  outline: 3px solid var(--side);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 24px color-mix(in srgb, var(--side) 85%, transparent),
+    0 4px 8px rgb(0 0 0 / 0.6);
+}
+.scene-tag.struck .scene-seal {
+  outline: 3px solid var(--harm);
+  outline-offset: 3px;
+}
+span.scene-tag {
+  cursor: default;
+}
+
+/* The watch screen: the acting order as tags in each side's colour, struck through once done. */
+.order-tag {
+  padding: 1px 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--side);
+  border: 1.5px solid var(--side);
+  border-radius: 2px;
+}
+.order-tag.now {
+  color: var(--side-ink);
+  background: var(--side);
+}
+.order-tag.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+/* The beat told on its slip. */
+.watch-screen .beat-text {
+  padding: 10px 12px;
+  border-radius: var(--radius);
 }

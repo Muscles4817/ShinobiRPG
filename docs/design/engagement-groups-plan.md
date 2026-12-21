@@ -168,8 +168,15 @@ from the pairs standing close, capped per side.
    (`people/seal.ts`), or its letters when another's sound is the same, worked out once in the
    game (`views/shortNames.ts`, moved from the UI) for every screen. Costs on the right in their
    resource's colour wait for 5c: options carry their cost only in words, and taking it out of
-   the words touches every list that shows them. **5c**: the watch and incoming screens, both
-   on a wide window, and costs as their own field.
+   the words touches every list that shows them. **5c, the watch screen** (done): the same
+   scene as a stage (`FightStage`), whoever acts lit and whoever they act on ringed, the groups
+   kept and the distance stamps dropped; the acting order as side-coloured name tags, struck
+   through once done; the beat told on a paper slip under the scene, then everyone's vitals,
+   the one acting lit; Play in lantern gold. The formation strip it replaced is gone. Decided:
+   while the beats play the stage draws the field as the round began, and as it ends once they
+   have played, because a beat carries one distance (stamped on the stage's head), not every
+   pair; drawing the end state early would read ahead. **5d**: the incoming stop, both screens on a wide window, and costs as their own
+   field.
 
 ## How this is built
 

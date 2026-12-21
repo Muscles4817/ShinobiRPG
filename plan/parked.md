@@ -51,3 +51,4 @@ reads facts), `event-stream-plan.md`, `range-per-foe-plan.md`, `sensei-generatio
   funerals and memorials (MJ, 18 December 2026). Ties to the rival's fates and a fallen sensei's
   replacement, above.
 - Choosing a response when the watch stops for a blow coming at you (the fight-screen mockup's "How do you meet it?" list): the round is resolved before the watch plays, so this is a new combat system and needs MJ's say-so (`docs/design/fight-screen-plan.md`).
+- The watch stage's groups beat by beat: the beats carry one distance, not every pair, so the stage draws the field as the round began until the beats have played. Carrying pair changes on the events that make them would let it move as they happen (`docs/design/engagement-groups-plan.md`, stage 5c).

@@ -2,9 +2,9 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import type { CombatView, ScoutingRead } from '@/game';
+import { fightNames, type CombatView, type ScoutingRead } from '@/game';
 
-import { FightScene } from './FightScene';
+import { FightScene, FightStage } from './FightScene';
 
 const body = { health: 100, maxHealth: 100, chakra: 50, maxChakra: 50, statuses: [] };
 const view: CombatView = {
@@ -60,5 +60,24 @@ describe('the fight scene', () => {
     expect(screen.getByRole('button', { name: /^Goro/ }).textContent).toContain('Far');
     await userEvent.click(screen.getByRole('button', { name: /^Goro/ }));
     expect(picked).toEqual(['rin', 'goro']);
+  });
+
+  it('as the watch stage, lights whoever acts, marks whom they act on, and stamps no distances', () => {
+    render(
+      <FightStage
+        view={view}
+        backdrop="leaf-village"
+        slot="evening"
+        names={fightNames(view)}
+        actorId="aoi"
+        targetId="goro"
+        range="mid"
+      />,
+    );
+    expect(screen.getByRole('img', { name: /^Aoi/ }).className).toContain('acting');
+    expect(screen.getByRole('img', { name: /^Goro/ }).className).toContain('struck');
+    expect(screen.queryByText('Close')).toBeNull();
+    expect(screen.getByText('mid').closest('p')?.textContent).toBe('Fighting at mid range');
+    expect(screen.queryByRole('button')).toBeNull();
   });
 });

@@ -1,6 +1,6 @@
 /*
- * The plan screen: the card table between rounds of a planned fight. Both sides stand in a
- * formation strip (rows and the distance between them), your side in lantern, foes in crimson.
+ * The plan screen: the card table between rounds of a planned fight. The scene the sides stand
+ * in is drawn in fight.css; fighters' seals here mark your side in lantern, foes in crimson.
  */
 /* The table's controls, closed together while a step is still being played; no box of its own. */
 .plan-table {
@@ -16,73 +16,6 @@
   font-size: 1.3rem;
 }
 
-.formation {
-  display: flex;
-  align-items: stretch;
-  gap: 4px;
-  padding: 10px 4px 8px;
-  background: var(--grain), var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-.formation-col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-width: 54px;
-}
-.formation-row {
-  font-family: var(--font-story);
-  font-size: 0.7rem;
-  color: var(--muted);
-}
-.formation-gap {
-  flex: 1;
-  min-width: 56px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 0 4px;
-}
-.gap-label {
-  font-family: var(--font-story);
-  font-size: 0.95rem;
-  color: var(--story);
-  text-align: center;
-}
-.gap-ruler {
-  display: flex;
-  gap: 3px;
-  width: 100%;
-}
-.gap-ruler i {
-  flex: 1;
-  height: 2px;
-  background: var(--line);
-}
-.gap-ruler i.on {
-  background: var(--story);
-}
-
-.token {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  min-height: 44px;
-  padding: 2px;
-  font-size: 0.7rem;
-  color: var(--ink);
-  background: none;
-  border: 0;
-}
-.token .hp {
-  width: 40px;
-}
 .token-seal {
   position: relative;
   display: grid;
@@ -97,28 +30,10 @@
   border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--lantern) 12%, var(--bg));
 }
-.token.enemy .token-seal,
 .token-seal.enemy {
   color: var(--foe);
   border-color: var(--foe);
   background: color-mix(in srgb, var(--foe) 12%, var(--bg));
-}
-.token[aria-pressed='true'] .token-seal {
-  box-shadow:
-    0 0 0 2px var(--surface),
-    0 0 0 3.5px var(--gold);
-}
-.token.hidden .token-seal {
-  border-style: dashed;
-}
-.token.down {
-  opacity: 0.4;
-}
-.token-distance {
-  font-family: var(--font-ui);
-  font-size: 0.65rem;
-  color: var(--muted);
-  border-bottom: 1px solid var(--line);
 }
 .token-seal.small {
   display: inline-grid;
@@ -305,18 +220,6 @@
   min-height: 40px;
   font-size: 0.9rem;
   color: var(--muted);
-}
-
-/* Four or more on one side's row: two tokens abreast, the row's name across the top. */
-.formation-col.paired {
-  display: grid;
-  grid-template-columns: repeat(2, auto);
-  align-content: center;
-  gap: 8px 2px;
-}
-.formation-col.paired .formation-row {
-  grid-column: 1 / -1;
-  text-align: center;
 }
 
 /* A distance's own settings (its defence, where you fight), above its slots. */
