@@ -58,7 +58,11 @@ that added this page):
 
 ## Current task
 
-Done: steps 1 and 2 of `docs/design/genin-growth-plan.md`. One of each genin's daily drills,
+**Engagement groups**, all five stages of `docs/design/engagement-groups-plan.md`, approved by
+MJ on 20 December 2026 to be built in one unattended session. One stacked pull request per
+stage; the plan's last section says how. After it, back to step 3 of the genin growth plan.
+
+Before this, done: steps 1 and 2 of `docs/design/genin-growth-plan.md`. One of each genin's daily drills,
 and a teammate's weekly lesson, go to what they are judged on; your sensei sets your assignment
 from the same answer, a rounded sensei's lens choosing among the skills that close the gap.
 Next: **step 3**, fights teach the crew.
@@ -77,6 +81,11 @@ Next: **step 3**, fights teach the crew.
 
 ## Decided
 
+- 20 December, MJ: fights with more than one a side get engagement groups
+  (`docs/design/engagement-groups-plan.md`): a hard cap of three a side, turning your back
+  draws a free strike unless the foe is busy, engaged fighters defend worse against attacks from
+  outside, techniques get a spread, walls a size. The free strike, distraction and splash
+  numbers are set from benches, not guessed.
 - 19 December, left to Claude by MJ: a teammate's weekly lesson goes to their goal (step 1;
   without it genin stall just short of C). A specialist sets your work from what you are
   missing until you are ready, as decision 2 says; their own lens (Gōran's best art, Akari's
