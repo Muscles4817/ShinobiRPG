@@ -6,7 +6,7 @@ import {
   roundAdvice,
   roundWhy,
   withoutReads,
-  type BackdropId,
+  type FightPlace,
   type CombatOption,
   type CombatView,
   type JutsuCard,
@@ -43,7 +43,7 @@ interface PlanScreenProps {
   /** How much of each fighter's bars you can see. */
   readonly sightOf: SightOf;
   /** Where the fight happens, for the scene's backdrop: the land, and the time of day. */
-  readonly place: { readonly backdrop: BackdropId; readonly slot: string };
+  readonly place: FightPlace;
 }
 
 /** Where the owner of a set of cards stands: you at your distance, a teammate at theirs. */
@@ -214,6 +214,7 @@ export function PlanScreen(props: PlanScreenProps) {
   };
   const picked =
     view.combatants.find((c) => c.id === selected) ?? foes.find((f) => f.health > 0) ?? foes[0];
+  const pickedId = picked?.id ?? null;
   // The read follows the pointer on a wide screen, and comes back to the one picked.
   const shown = view.combatants.find((c) => c.id === hover.previewId) ?? picked;
   const names = Object.fromEntries(view.combatants.map((c) => [c.id, c.name]));
@@ -228,7 +229,7 @@ export function PlanScreen(props: PlanScreenProps) {
       view={view}
       backdrop={place.backdrop}
       slot={place.slot}
-      selected={picked?.id ?? null}
+      selected={pickedId}
       onSelect={setSelected}
       previewFor={hover.handlersFor}
     />
@@ -239,7 +240,7 @@ export function PlanScreen(props: PlanScreenProps) {
       pulses={pulses}
       shared={fightMeters(view)}
       sightOf={sightOf}
-      lit={picked ? [picked.id] : []}
+      lit={pickedId}
     />
   );
   const fighterRead = <FighterRead fighter={shown} read={shown ? reads[shown.id] : undefined} />;

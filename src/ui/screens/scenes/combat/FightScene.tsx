@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
-import { fightField, type BackdropId, type CombatView, type FieldTag } from '@/game';
+import { fightField, type BackdropId, type CombatView, type FieldTag, type TimeSlot } from '@/game';
 
 import { Backdrop } from '../../../art/Backdrop';
 import type { HoverHandlers } from '../../../layout/useHoverPreview';
 
-import { shortName } from './shortNames';
+import { shortName, type ShortName } from './shortNames';
 
 /**
  * The fight scene (`docs/design/fight-screen-plan.md`): the place the fight happens, by land and
@@ -15,12 +15,10 @@ import { shortName } from './shortNames';
  * (you, unless you tap a teammate). Tapping a foe reads them.
  */
 
-const DISTANCE_WORD = { close: 'Close', mid: 'Mid', far: 'Far' } as const;
-
 interface FightSceneProps {
   readonly view: CombatView;
   readonly backdrop: BackdropId;
-  readonly slot: string;
+  readonly slot: TimeSlot;
   /** The foe being read, lit. */
   readonly selected: string | null;
   readonly onSelect: (id: string) => void;
@@ -42,14 +40,14 @@ function tagLabel(tag: FieldTag): string {
 
 function Tag({
   tag,
-  label,
+  short,
   picked,
   onTap,
   hover,
 }: {
   readonly tag: FieldTag;
-  /** The word that tells them apart from everyone else in the fight (`shortName`). */
-  readonly label: string;
+  /** The word and seal that tell them apart from everyone else in the fight. */
+  readonly short: ShortName;
   readonly picked: boolean;
   readonly onTap: () => void;
   readonly hover: HoverHandlers | undefined;
@@ -69,13 +67,11 @@ function Tag({
       {...hover}
     >
       <span className="scene-seal" aria-hidden="true">
-        {tag.seal}
+        {short.mark}
       </span>
-      <span className="scene-name">{label}</span>
+      <span className="scene-name">{short.label}</span>
       {tag.distance && (
-        <span className={`badge scene-distance ${tag.distance}`}>
-          {DISTANCE_WORD[tag.distance]}
-        </span>
+        <span className={`badge scene-distance ${tag.distance}`}>{tag.distanceWord}</span>
       )}
     </button>
   );
@@ -90,8 +86,11 @@ export function FightScene({
   previewFor,
 }: FightSceneProps) {
   const [from, setFrom] = useState<string | undefined>(undefined);
-  const field = fightField(view, from);
-  const you = view.combatants.find((c) => c.side === 'player')?.id;
+  const field = useMemo(() => fightField(view, from), [view, from]);
+  const shorts = useMemo(
+    () => new Map(view.combatants.map((c) => [c.id, shortName(c.name, view.combatants, c.id)])),
+    [view.combatants],
+  );
   return (
     <section
       className="fight-scene sky"
@@ -101,7 +100,7 @@ export function FightScene({
     >
       <Backdrop id={backdrop} />
       <p className="scene-from">
-        Distances from <b>{field.from === you ? 'you' : field.fromName}</b>
+        Distances from <b>{field.fromYou ? 'you' : field.fromName}</b>
       </p>
       <div className="scene-ground">
         <svg
@@ -128,7 +127,7 @@ export function FightScene({
           <span
             key={r.ids.join('|')}
             className="badge scene-locked"
-            style={{ left: `${r.cx - r.rx * 0.45}%`, top: `${r.cy - r.ry}%` }}
+            style={{ left: `${r.stampX}%`, top: `${r.stampY}%` }}
           >
             Locked
           </span>
@@ -137,7 +136,7 @@ export function FightScene({
           <Tag
             key={t.id}
             tag={t}
-            label={shortName(t.name, view.combatants, t.id).label}
+            short={shorts.get(t.id) ?? shortName(t.name)}
             picked={t.side === 'player' ? t.id === field.from : t.id === selected}
             hover={t.side === 'enemy' ? previewFor?.(t.id) : undefined}
             onTap={() => {

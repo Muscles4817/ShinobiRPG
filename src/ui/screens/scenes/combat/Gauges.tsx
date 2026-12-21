@@ -1,6 +1,5 @@
 import {
   gaugeRead,
-  sealFor,
   SEEN_IN_FULL,
   type CombatantView,
   type CombatMeter,
@@ -9,6 +8,7 @@ import {
 } from '@/game';
 
 import { HealthBar } from './HealthBar';
+import { shortName } from './shortNames';
 import { StatusWords } from './StatusWords';
 import type { HealthPulse } from './useHealthPulses';
 
@@ -56,17 +56,19 @@ interface FighterProps {
   readonly fighter: CombatantView;
   readonly pulse: HealthPulse | undefined;
   readonly sight: FighterSight;
+  /** Their seal, told apart from everyone else's (`shortName`). */
+  readonly mark: string;
   /** Picked or acting: their panel glows. */
   readonly lit: boolean;
 }
 
-function FighterGauges({ fighter: f, pulse, sight, lit }: FighterProps) {
+function FighterGauges({ fighter: f, pulse, sight, mark, lit }: FighterProps) {
   const state = [f.side, f.health <= 0 && 'down', lit && 'lit'].filter(Boolean).join(' ');
   return (
     <article className={`gauge-card ${state}`}>
       <header>
         <span className={`gauge-seal ${f.side}`} aria-hidden="true">
-          {sealFor(f.name)}
+          {mark}
         </span>
         <b>{f.name}</b>
       </header>
@@ -107,7 +109,7 @@ interface GaugesProps {
   readonly shared: readonly CombatMeter[];
   readonly sightOf?: SightOf;
   /** Whoever is picked or acting, whose panel glows. */
-  readonly lit?: readonly string[];
+  readonly lit?: string | null;
 }
 
 const SIDES = [
@@ -116,7 +118,7 @@ const SIDES = [
 ] as const;
 
 /** Each side's panels under its own heading: whose side someone is on is never left to guess. */
-export function Gauges({ fighters, pulses, shared, sightOf = SEE_ALL, lit = [] }: GaugesProps) {
+export function Gauges({ fighters, pulses, shared, sightOf = SEE_ALL, lit = null }: GaugesProps) {
   return (
     <section className="gauges" aria-label="Every fighter’s bars">
       {SIDES.map(({ side, heading }) => {
@@ -131,7 +133,8 @@ export function Gauges({ fighters, pulses, shared, sightOf = SEE_ALL, lit = [] }
                 fighter={f}
                 pulse={pulses[f.id]}
                 sight={sightOf(f)}
-                lit={lit.includes(f.id)}
+                mark={shortName(f.name, fighters, f.id).mark}
+                lit={lit === f.id}
               />
             ))}
           </section>

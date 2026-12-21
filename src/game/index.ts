@@ -53,6 +53,7 @@ export { chakraPaperScene, type ChakraPaperScene } from './views/chakraPaper';
 export * from './persistence';
 export type { Choice, Discipline } from './views/common';
 export { headerView, type HeaderView, type HungerNote, type Meter } from './views/header';
+export { fightPlace, type FightPlace } from './views/header';
 export { hubView, isRestKind, type HubView, type PlaceCard, type RestKind } from './views/hub';
 export { senseiWeekView, type SenseiWeekDay, type SenseiWeekView } from './views/senseiWeek';
 export { examFinalsView, type ExamFinalsView } from './views/examFinals';
@@ -205,8 +206,6 @@ export {
   type FieldTag,
   type FightField,
 } from './views/fightField';
-/** The character on a fighter's name tag: the first sound of their name (`people/seal.ts`). */
-export { sealFor } from './people/seal';
 export { roundWhy, type WhyRow } from './views/roundWhy';
 export { roundAdvice } from './views/roundAdvice';
 export { noticed, withoutReads } from './views/noticed';

@@ -1,6 +1,12 @@
-import type { CombatantView, CombatSide, CombatView, FieldLine, RangeBand } from '@/systems/combat';
-
-import { sealFor } from '../people/seal';
+import {
+  RANGE_BANDS,
+  RANGE_LABEL,
+  type CombatantView,
+  type CombatSide,
+  type CombatView,
+  type FieldLine,
+  type RangeBand,
+} from '@/systems/combat';
 
 /**
  * The fight scene's field (`docs/design/fight-screen-plan.md`, "The parts"; engagement groups
@@ -33,11 +39,12 @@ const RING_MARGIN = 14;
 /** The ground's band from top to bottom where fighters stand. */
 const TOP = 14;
 const BOTTOM = 86;
+/** The ring's "Locked" stamp sits on its top edge, this share of the ring's width left of middle. */
+const STAMP_LEFT = 0.45;
 
 export interface FieldTag {
   readonly id: string;
   readonly name: string;
-  readonly seal: string;
   readonly side: CombatSide;
   readonly x: number;
   readonly y: number;
@@ -49,6 +56,8 @@ export interface FieldTag {
   readonly backRow: boolean;
   /** Their distance from the fighter picked, for those on the other side still standing. */
   readonly distance?: RangeBand;
+  /** That distance in a word ("Close"), for the stamp. */
+  readonly distanceWord?: string;
 }
 
 export interface FieldRing {
@@ -57,6 +66,9 @@ export interface FieldRing {
   readonly cy: number;
   readonly rx: number;
   readonly ry: number;
+  /** Where its "Locked" stamp sits. */
+  readonly stampX: number;
+  readonly stampY: number;
 }
 
 /** A line between two tags: an open shot, a hold-off kept ready, someone closing in. */
@@ -74,6 +86,8 @@ export interface FightField {
   /** Whom the distances are from. */
   readonly from: string;
   readonly fromName: string;
+  /** Whether that is you, the first on your side. */
+  readonly fromYou: boolean;
   readonly tags: readonly FieldTag[];
   readonly rings: readonly FieldRing[];
   readonly marks: readonly FieldMark[];
@@ -117,13 +131,12 @@ function placeSide(
   rows: number,
 ): [string, Placed][] {
   const outward = side === 'player' ? -1 : 1;
-  const columns = Math.ceil(ids.length / rows);
   return ids.map((id, i) => {
     const column = Math.floor(i / rows);
     const inColumn = Math.min(rows, ids.length - column * rows);
     const row = i % rows;
     const y = inColumn > 1 ? cy + (row === 0 ? -ROW_OFFSET : ROW_OFFSET) : cy;
-    const x = MIDDLE_X + outward * (GROUP_HALF_WIDTH + COLUMN_STEP * Math.min(column, columns - 1));
+    const x = MIDDLE_X + outward * (GROUP_HALF_WIDTH + COLUMN_STEP * column);
     return [id, { x, y }];
   });
 }
@@ -142,18 +155,18 @@ function placeGroups(groups: readonly (readonly string[])[], sideOf: (id: string
     const at = ids.map((id) => places.get(id) ?? { x: MIDDLE_X, y: cy });
     const wide = Math.max(...at.map((p) => Math.abs(p.x - MIDDLE_X)));
     const tall = Math.max(...at.map((p) => Math.abs(p.y - cy)));
-    return { ids, cx: MIDDLE_X, cy, rx: wide + RING_SIDE, ry: tall + RING_MARGIN };
+    const [rx, ry] = [wide + RING_SIDE, tall + RING_MARGIN];
+    return { ids, cx: MIDDLE_X, cy, rx, ry, stampX: MIDDLE_X - rx * STAMP_LEFT, stampY: cy - ry };
   });
   return { places, rings };
 }
 
 /** The nearest any foe stands to this fighter. */
 function nearestFoe(c: CombatantView, view: CombatView, distance: Distance): RangeBand {
-  const order: readonly RangeBand[] = ['close', 'mid', 'far'];
   const bands = view.combatants
     .filter((o) => o.side !== c.side && o.health > 0)
     .map((o) => distance(c.id, o.id) ?? 'mid');
-  return order.find((b) => bands.includes(b)) ?? view.range ?? 'mid';
+  return RANGE_BANDS.find((b) => bands.includes(b)) ?? view.range ?? 'mid';
 }
 
 /** Those standing apart, down their own side, nearer the middle the closer they stand. */
@@ -186,7 +199,8 @@ export function fightField(view: CombatView, fromId?: string): FightField {
   const ours = view.combatants.filter((c) => c.side === 'player');
   const from = ours.find((c) => c.id === fromId) ?? ours[0];
   const distance = distanceIn(view);
-  const sideOf = (id: string) => view.combatants.find((c) => c.id === id)?.side ?? 'enemy';
+  const sides = new Map(view.combatants.map((c) => [c.id, c.side]));
+  const sideOf = (id: string): CombatSide => sides.get(id) ?? 'enemy';
   const groups = (view.spacing?.groups ?? []).filter((g) => g.length > 1);
   const grouped = new Set(groups.flat());
   const { places, rings } = placeGroups(groups, sideOf);
@@ -204,14 +218,13 @@ export function fightField(view: CombatView, fromId?: string): FightField {
     return {
       id: c.id,
       name: c.name,
-      seal: sealFor(c.name),
       side: c.side,
       ...at,
       down: c.health <= 0,
       hidden: c.targetable === false,
       locked: grouped.has(c.id),
       backRow: c.row === 'back',
-      ...(band ? { distance: band } : {}),
+      ...(band ? { distance: band, distanceWord: RANGE_LABEL[band] } : {}),
     };
   });
   const at = new Map(tags.map((t) => [t.id, t]));
@@ -219,5 +232,12 @@ export function fightField(view: CombatView, fromId?: string): FightField {
     const [a, b] = [at.get(l.from), at.get(l.to)];
     return a && b ? [{ kind: l.kind, side: a.side, x1: a.x, y1: a.y, x2: b.x, y2: b.y }] : [];
   });
-  return { from: from?.id ?? '', fromName: from?.name ?? '', tags, rings, marks };
+  return {
+    from: from?.id ?? '',
+    fromName: from?.name ?? '',
+    fromYou: from !== undefined && from === ours[0],
+    tags,
+    rings,
+    marks,
+  };
 }

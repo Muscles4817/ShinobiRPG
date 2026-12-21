@@ -14,11 +14,12 @@ import { holdOffAt, holdOffChoices } from './zoning';
  */
 export function fieldView(plan: FieldSpacing): CombatSpacing {
   const standing = plan.fighters.filter(alive);
-  const pairs: CombatPair[] = standing.flatMap((a) =>
-    standing
-      .filter((b) => a.side === 'player' && b.side !== a.side)
-      .map((b) => ({ a: a.id, b: b.id, band: distanceBetween(plan, a.id, b.id) })),
-  );
+  const foes = standing.filter((f) => f.side !== 'player');
+  const pairs: CombatPair[] = standing
+    .filter((f) => f.side === 'player')
+    .flatMap((a) =>
+      foes.map((b) => ({ a: a.id, b: b.id, band: distanceBetween(plan, a.id, b.id) })),
+    );
   const groups = groupsOf(plan);
   const grouped = new Set(groups.flat());
   const apart = standing.filter((f) => !grouped.has(f.id));

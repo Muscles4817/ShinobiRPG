@@ -106,8 +106,7 @@ function SlotRow({
       <button
         {...preview}
         type="button"
-        className="plan-card on"
-        data-discipline={entry.discipline ?? 'basic'}
+        className="plan-slot-card"
         aria-pressed={true}
         title="Take this card out"
         onClick={() => {

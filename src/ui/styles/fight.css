@@ -22,6 +22,21 @@
   --fight-mid: #ffc65c;
   --fight-far: #5aa9ff;
 }
+/* A side's colours, set once wherever something belongs to a side. */
+.scene-tag.player,
+.side-vitals.player,
+.gauge-seal.player {
+  --side: var(--fight-ours);
+  --side-tile: var(--fight-our-tile);
+  --side-ink: var(--on-lantern);
+}
+.scene-tag.enemy,
+.side-vitals.enemy,
+.gauge-seal.enemy {
+  --side: var(--fight-theirs);
+  --side-tile: var(--fight-their-tile);
+  --side-ink: #2a0d0e;
+}
 
 /* The scene: the place, with everyone on it as a name tag. */
 .fight-scene {
@@ -68,7 +83,7 @@
 }
 .scene-marks ellipse {
   fill: none;
-  stroke: #c0392b;
+  stroke: var(--seal);
   stroke-width: 3;
   stroke-opacity: 0.85;
   stroke-dasharray: 14 4 3 4;
@@ -122,20 +137,12 @@
   font-family: var(--font-story);
   font-weight: 800;
   font-size: 18px;
-  color: #2b1d10;
-  background: var(--grain-ink, none), var(--fight-our-tile);
-  border: 2px solid var(--fight-ours);
+  color: var(--side-ink);
+  background: var(--grain-ink, none), var(--side-tile);
+  border: 2px solid var(--side);
   border-radius: var(--radius-sm);
   box-shadow:
-    0 0 14px rgb(255 179 71 / 0.6),
-    0 4px 8px rgb(0 0 0 / 0.6);
-}
-.scene-tag.enemy .scene-seal {
-  color: #2a0d0e;
-  background: var(--grain-ink, none), var(--fight-their-tile);
-  border-color: var(--fight-theirs);
-  box-shadow:
-    0 0 14px rgb(229 72 77 / 0.6),
+    0 0 14px color-mix(in srgb, var(--side) 60%, transparent),
     0 4px 8px rgb(0 0 0 / 0.6);
 }
 .scene-tag.picked .scene-seal {
@@ -158,13 +165,9 @@
   font-weight: 700;
   white-space: nowrap;
   text-overflow: ellipsis;
-  color: #1b120a;
-  background: var(--fight-ours);
+  color: var(--side-ink);
+  background: var(--side);
   border-radius: 2px;
-}
-.scene-tag.enemy .scene-name {
-  color: #fff;
-  background: var(--fight-theirs);
 }
 .scene-distance {
   margin-top: 3px;
@@ -172,16 +175,17 @@
   background: rgb(10 12 24 / 0.8);
 }
 .scene-distance.close {
-  color: var(--fight-close);
-  border-color: var(--fight-close);
+  --band: var(--fight-close);
 }
 .scene-distance.mid {
-  color: var(--fight-mid);
-  border-color: var(--fight-mid);
+  --band: var(--fight-mid);
 }
 .scene-distance.far {
-  color: var(--fight-far);
-  border-color: var(--fight-far);
+  --band: var(--fight-far);
+}
+.scene-distance {
+  color: var(--band);
+  border-color: var(--band);
 }
 .scene-locked {
   z-index: 2;
@@ -189,9 +193,9 @@
   translate: -50% -85%;
   font-family: var(--font-story);
   font-size: 13px;
-  color: #e5484d;
+  color: var(--fight-theirs);
   background: rgb(30 10 12 / 0.85);
-  border-color: #e5484d;
+  border-color: var(--fight-theirs);
   rotate: -4deg;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -211,7 +215,7 @@
   margin: 0;
   font-family: var(--font-story);
   font-size: 15px;
-  color: var(--fight-ours);
+  color: var(--side);
 }
 .side-vitals h3::after {
   content: '';
@@ -220,21 +224,12 @@
   background: currentColor;
   opacity: 0.5;
 }
-.side-vitals.enemy h3 {
-  color: var(--fight-theirs);
-}
 .side-vitals .gauge-card {
   background: var(--fight-panel);
-  border: 2px solid var(--fight-ours);
-}
-.side-vitals.enemy .gauge-card {
-  border-color: var(--fight-theirs);
+  border: 2px solid var(--side);
 }
 .side-vitals .gauge-card.lit {
-  box-shadow: 0 0 14px rgb(255 179 71 / 0.55);
-}
-.side-vitals.enemy .gauge-card.lit {
-  box-shadow: 0 0 14px rgb(229 72 77 / 0.55);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--side) 55%, transparent);
 }
 .gauge-card header b {
   color: var(--fight-text);
@@ -248,15 +243,10 @@
   font-family: var(--font-story);
   font-weight: 800;
   font-size: 13px;
-  color: #2b1d10;
-  background: var(--fight-our-tile);
-  border: 1px solid var(--fight-ours);
+  color: var(--side-ink);
+  background: var(--side-tile);
+  border: 1px solid var(--side);
   border-radius: 2px;
-}
-.gauge-seal.enemy {
-  color: #2a0d0e;
-  background: var(--fight-their-tile);
-  border-color: var(--fight-theirs);
 }
 .side-vitals .gauge-rows {
   color: var(--fight-quiet);
@@ -277,71 +267,20 @@
   background: var(--fight-breath);
 }
 
-/* The plan: a wide row per slot, its number and line in its kind's colour, the kanji faint. */
+/* The plan: a wide row per slot (`TechniqueCard row`), each art in the fight's brighter shade. */
 .plan-table {
-  --fight-taijutsu: #ff8a5c;
-  --fight-ninjutsu: #5aa9ff;
-  --fight-genjutsu: #c59bff;
-  --fight-kenjutsu: #b8d4ff;
-  --fight-fuuinjutsu: #f2c94c;
-  --fight-basic: #5fd4c4;
+  --taijutsu: #ff8a5c;
+  --ninjutsu: #5aa9ff;
+  --genjutsu: #c59bff;
+  --kenjutsu: #b8d4ff;
+  --fuuinjutsu: #f2c94c;
 }
-.plan-table .plan-slot .plan-card.on {
-  padding: 0;
-  background: none;
-  border: 0;
+.plan-table .tcard.row {
+  color: var(--fight-text);
+  background: var(--fight-panel);
 }
-.tcard.row {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 2px;
-  width: 100%;
-  min-height: 58px;
-  aspect-ratio: auto;
-  padding: 8px 52px 8px 12px;
-  overflow: hidden;
-  text-align: left;
-  color: var(--fight-text, var(--ink));
-  background: var(--fight-panel, var(--surface));
-  border: 2px solid var(--line-color, var(--line));
-  border-radius: var(--radius);
-}
-.tcard.row .tname {
-  font-family: var(--font-ui);
-  font-size: 17px;
-  font-weight: 700;
-}
-.tcard.row .tdetail {
-  font-size: 13px;
-  color: var(--fight-quiet, var(--muted));
-}
-.tcard.row .tglyph {
-  position: absolute;
-  inset: 0 8px 0 auto;
-  display: grid;
-  place-items: center;
-  font-size: 34px;
-  opacity: 0.18;
-}
-.tcard.row.t-taijutsu {
-  --line-color: var(--fight-taijutsu);
-}
-.tcard.row.t-ninjutsu {
-  --line-color: var(--fight-ninjutsu);
-}
-.tcard.row.t-genjutsu {
-  --line-color: var(--fight-genjutsu);
-}
-.tcard.row.t-kenjutsu {
-  --line-color: var(--fight-kenjutsu);
-}
-.tcard.row.t-fuuinjutsu {
-  --line-color: var(--fight-fuuinjutsu);
-}
-.tcard.row.t-basic {
-  --line-color: var(--fight-basic);
+.plan-table .tcard.row .tdetail {
+  color: var(--fight-quiet);
 }
 .plan-table .plan-rank {
   font-family: var(--font-story);
@@ -354,9 +293,9 @@
   font-family: var(--font-story);
   font-size: 20px;
   font-weight: 800;
-  color: #2b1d10;
+  color: var(--on-lantern);
   background: var(--fight-ours);
   border: 0;
-  border-bottom: 4px solid #b06d12;
-  box-shadow: 0 0 18px rgb(255 179 71 / 0.35);
+  border-bottom: 4px solid color-mix(in srgb, var(--fight-ours) 60%, black);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--fight-ours) 35%, transparent);
 }

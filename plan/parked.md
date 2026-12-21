@@ -51,3 +51,4 @@ reads facts), `event-stream-plan.md`, `range-per-foe-plan.md`, `sensei-generatio
   funerals and memorials (MJ, 18 December 2026). Ties to the rival's fates and a fallen sensei's
   replacement, above.
 - Choosing a response when the watch stops for a blow coming at you (the fight-screen mockup's "How do you meet it?" list): the round is resolved before the watch plays, so this is a new combat system and needs MJ's say-so (`docs/design/fight-screen-plan.md`).
+- Fighter seals: `shortName` gives two names with the same opening letters one seal (Kaito and Kaen are both "Ka"); its rival marks are read at one letter only.
