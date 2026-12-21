@@ -1,26 +1,20 @@
-import { MAX_HEALTH } from '@/systems/vitals';
-
 import { maxBreath } from '../../../../rules/breath';
 import { bandOf } from '../../distance';
 import { goalOf } from '../../goal';
 import type { PlanFighter, PlanState } from '../../state';
 import type { Objective } from '../shape';
+import { healthLost } from './race';
 
 /**
  * What an outcome is worth to the mind planning (`docs/design/combat-ai-plan.md` Parts 6–7): the
  * race (health dealt to the other side against health taken, a win or a fall weighed heavily),
- * as the objective it holds weighs it. The objective never names a move; it only says what an
+ * body by body (`race.ts`), as the objective it holds weighs it. The objective never names a move; it only says what an
  * outcome is worth, and the search finds the moves. Surviving minds their own hurt more;
  * recovering values chakra and breath come back (the experiment that found a dry caster does
  * better to gather, `prototypes/objectives/RESULTS.md`); keeping distance values ending at home;
  * finding values no foe left hidden.
  */
 
-/**
- * A body's health in the race is on a human's scale (`MAX_HEALTH`). A bigger body's points
- * (`rules/size.ts`) count as a share of its own, or a huge beast's heals and hurts would weigh
- * nearly twice what they mean; a smaller one's count point for point, never as a whole person.
- */
 /** A win or a fall, against health (`MAX_HEALTH` a body). */
 const ENDED = 150;
 /** How much more a surviving mind minds its own hurt. */
@@ -33,15 +27,6 @@ const HOME_WORTH = 15;
 const FOUND_WORTH = 25;
 
 const isEnemy = (f: PlanFighter) => f.side === 'enemy';
-
-function healthOf(state: PlanState, enemy: boolean): number {
-  return state.fighters
-    .filter((f) => isEnemy(f) === enemy && f.shadowOf === undefined)
-    .reduce(
-      (sum, f) => sum + (MAX_HEALTH * Math.max(0, f.health)) / Math.max(MAX_HEALTH, f.maxHealth),
-      0,
-    );
-}
 
 function pools(f: PlanFighter): number {
   const chakra = f.maxChakra > 0 ? f.chakra / f.maxChakra : 1;
@@ -89,8 +74,8 @@ export function worthOf(
 ): number {
   const self = start.fighters.find((f) => f.id === selfId);
   const enemy = self ? isEnemy(self) : true;
-  const dealt = healthOf(start, !enemy) - healthOf(end, !enemy);
-  const taken = healthOf(start, enemy) - healthOf(end, enemy);
+  const dealt = healthLost(start, end, !enemy);
+  const taken = healthLost(start, end, enemy);
   const ended = endedWorth(end.result, enemy);
   const hurt = objective === 'survive' ? SURVIVING_HURT : 1;
   return dealt - hurt * taken + ended + aimed(objective, start, end, selfId);

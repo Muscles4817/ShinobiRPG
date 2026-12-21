@@ -170,6 +170,8 @@ describe('summons', () => {
         enemies: [setup('foe', { health: 300, maxHealth: 300 })],
         canFlee: false,
         watch: true,
+        // The default plan's call is what's tested: a watched fighter would otherwise think ahead.
+        instinct: true,
       },
       createRng(4),
     );
