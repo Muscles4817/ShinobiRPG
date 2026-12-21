@@ -51,6 +51,19 @@ function mirrorRow(team: readonly ArchetypeId[]): Row {
   return skirmishRow(label, { player, allies, foes: side, watch: true });
 }
 
+/** One team of archetypes against another. */
+function teamsRow(ours: readonly ArchetypeId[], theirs: readonly ArchetypeId[]): Row {
+  const [player, ...allies] = ours.map((id) => archetype(id, 'genin'));
+  if (!player) throw new Error('a team of one or more');
+  const foes = theirs.map((id) => archetype(id, 'genin'));
+  return skirmishRow(`${ours.join('+')} v ${theirs.join('+')}`, {
+    player,
+    allies,
+    foes,
+    watch: true,
+  });
+}
+
 function contentRow(label: string, setup: CombatSetup): Row {
   const report = contentBench(setup, SEEDS);
   return print({ label, stalemateRate: 0, ...report });
@@ -111,6 +124,18 @@ describe('the group bench', () => {
         expect(row.winRate, row.label).toBeGreaterThan(0);
         expect(row.winRate, row.label).toBeLessThan(1);
       }
+    },
+    TIMEOUT_MS,
+  );
+
+  it(
+    'a brawler up close with a caster at range against two brawlers ends, and either side can win',
+    () => {
+      // Distraction (stage 3) is what makes this pair a combination.
+      const row = teamsRow(['powerhouse', 'versatile'], ['powerhouse', 'rusher']);
+      expect(row.stalemateRate, row.label).toBeLessThanOrEqual(STALEMATE_CEILING);
+      expect(row.winRate, row.label).toBeGreaterThan(0);
+      expect(row.winRate, row.label).toBeLessThan(1);
     },
     TIMEOUT_MS,
   );

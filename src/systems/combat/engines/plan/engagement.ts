@@ -5,6 +5,7 @@ import { strike } from './arms';
 import { canCrowd } from './closeQuarters';
 import { isFootwork, isOffence, type Card } from './cards';
 import { facing, pairKey } from './distance';
+import { engagedIn, within } from './engaged';
 import { groupsOf, type Group } from './groups';
 import type { Turn } from './senses';
 import type { Engagement } from './exchangeShape';
@@ -25,30 +26,6 @@ import { turnGoesOn } from './turnGoesOn';
 export const FREE_STRIKE_CHANCE = 0.5;
 
 const TURNS_BACK = '{a} turn{a.s} {a.their} back on {b}, who strike{b.s} at the opening.';
-
-/** Whether two fighters stand in one group. */
-function within(groups: readonly Group[], a: string, b: string): boolean {
-  return groups.some((g) => g.includes(a) && g.includes(b));
-}
-
-/** The one a pair names besides `id`, if it names `id` at all. */
-function partnerOf([a, b]: Engagement, id: string): string | undefined {
-  if (a === id) return b;
-  return b === id ? a : undefined;
-}
-
-/** The foes a fighter is engaged with: in their group, and trading blows with them. */
-function engagedIn(round: Round, groups: readonly Group[], id: string): string[] {
-  return (round.engaged ?? []).flatMap((pair) => {
-    const other = partnerOf(pair, id);
-    return other !== undefined && within(groups, id, other) ? [other] : [];
-  });
-}
-
-/** The foes a fighter is engaged with (`engagedIn`, the groups read from the round). */
-export function engagedWith(round: Round, id: string): string[] {
-  return round.engaged?.length ? engagedIn(round, groupsOf(round), id) : [];
-}
 
 /** A turn read for turning its back: the round, its groups, and whom its player is engaged with. */
 interface Reading {

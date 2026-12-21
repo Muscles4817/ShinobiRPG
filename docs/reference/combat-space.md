@@ -48,7 +48,10 @@ attack someone outside their engagements; each foe engaged with them who isn't *
 a chance (`FREE_STRIKE_CHANCE`) at the basic close blow, free, told before the move. The foe they
 face as they draw back isn't turned from, so one on one nothing changes. A foe is busy while a
 teammate of the turner is engaged with them too, or once someone has attacked them this exchange
-(`harried`): covering fire.
+(`harried`): covering fire. An engaged fighter is **distracted**: against an attack from outside
+their engagements (a shot from beyond the group, a blow from someone in it they aren't trading
+with) they keep only `DISTRACTED_SLIPS` of their slips (`plan/engaged.ts`, in the avoid roll). A
+shadow clone's blow counts as its maker's.
 
 ## Holding off, entries and screens
 

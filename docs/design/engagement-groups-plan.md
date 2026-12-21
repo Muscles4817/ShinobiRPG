@@ -114,7 +114,15 @@ from the pairs standing close, capped per side.
    attacked earlier in the same exchange. The chance is 0.5: the benches barely move with it (0
    to 0.75 changes no group-bench row by more than the noise), because fighters by their own
    judgement rarely turn their backs (about once a 3v3 fight).
-3. **Distraction.**
+3. **Distraction** (done). An engaged fighter keeps `DISTRACTED_SLIPS` (0.7) of their slips
+   against an attack from outside their engagements (`plan/engaged.ts`, read in the avoid roll
+   beside footing). Decided while building: it lowers the slip, not a guard or a counter; a shadow
+   clone's blow counts as its maker's, so one on one with clones nothing changes; a summon's or a
+   doll's does not, since those fights are two on one; it isn't told as a cause. Over 60 fights a
+   row at 1, 0.85, 0.7 and 0.55, the team of three against the raid wins 32, 35, 38 and 42 in a
+   hundred and the rest stay within noise; the new row, a powerhouse with a versatile caster
+   against a powerhouse and a rusher, stays near 20 until 0.55 (30), because the rusher dives the
+   caster before the pair can work together.
 4. **Spread and walls.** Each technique tagged with a spread, and walls with a size. This is
    content work across the technique packs as well as engine work.
 5. **The screens.** Build the new fight screens in `fight-screen-plan.md`, whose scene draws

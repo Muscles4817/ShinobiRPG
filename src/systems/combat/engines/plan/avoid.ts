@@ -49,6 +49,7 @@ import { isOpen } from './finishers';
 import { seesThroughIllusions } from '../../rules/eyes';
 import { watched } from './sharedMind';
 import { distanceBetween } from './distance';
+import { distraction } from './engaged';
 import { DODGE_BY_WEIGHT, weightOf } from './weight';
 
 /**
@@ -121,7 +122,7 @@ export function avoidOdds(round: Round, incoming: Incoming): number {
  */
 export interface AvoidParts {
   readonly roll: AvoidRoll;
-  /** What scales the roll here, multiplied in this order: insects, dust, footing, the body. */
+  /** What scales the roll here, multiplied in this order: insects, dust, footing (and distraction), the body. */
   readonly scales: readonly [number, number, number, number];
   readonly target: PlanFighter;
   /** Their eyes see it coming (`foresight`): the slip is lifted by this much. */
@@ -150,7 +151,8 @@ export function avoidParts(round: Round, incoming: Incoming): AvoidParts | null 
   const scales = [
     insects,
     dust,
-    footingOf(round.ground, target),
+    // An engaged fighter slips less of what comes from outside their engagements (`engaged.ts`).
+    footingOf(round.ground, target) * distraction(round, attacker, incoming.target.id),
     bodyScale(target, incoming),
   ] as const;
   const foresight = roll.seesAll === true ? foresightScale(incoming) : null;
