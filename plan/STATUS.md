@@ -73,7 +73,8 @@ it (that plan's last section). Then back to step 3 of the genin growth plan.
 - Stage 2, turning your back: built (`plan/engagement.ts`); see the plan for what was decided.
   Group bench rows within noise of stage 1; three matrix pairs with clones, summons or a doll
   flip on the eight seeds only (unmoved over 100 fights), listed in `matrixOutliers.ts`.
-- Stages 3 and 4: next, in order.
+- Stage 3, distraction: built (`plan/engaged.ts`, `DISTRACTED_SLIPS` 0.7 from a bench sweep).
+- Stage 4: next.
 - Stage 5, the screens: from `docs/design/fight-screen-plan.md` and its mockups.
 
 Before this, done: steps 1 and 2 of `docs/design/genin-growth-plan.md`. One of each genin's daily drills,

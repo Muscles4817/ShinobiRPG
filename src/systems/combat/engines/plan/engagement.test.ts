@@ -1,13 +1,8 @@
 import { createRng } from '@/core';
 
 import type { CombatantSetup } from '../../contract';
-import {
-  engagedAfter,
-  engagedWith,
-  FREE_STRIKE_CHANCE,
-  pastFreeStrikes,
-  turningBack,
-} from './engagement';
+import { distraction, DISTRACTED_SLIPS, engagedWith } from './engaged';
+import { engagedAfter, FREE_STRIKE_CHANCE, pastFreeStrikes, turningBack } from './engagement';
 import type { Card } from './cards';
 import type { Engagement } from './exchangeShape';
 import { initialFighters, type PlanFighter, type Round } from './state';
@@ -103,5 +98,18 @@ describe('engagements and turning your back', () => {
     const felled = round.fighters.map((f) => (f.id === 'a' ? { ...f, health: 0 } : f));
     const never = pastFreeStrikes({ ...round, fighters: felled }, turn, STRIKE, (r) => r);
     expect(never.harried).toBeUndefined();
+  });
+
+  it('an engaged fighter slips less of an attack from outside their engagements', () => {
+    const round = crowd(['a', 'b'], ['x', 'y'], [['a', 'x']]);
+    const x = who(round, 'x');
+    expect(distraction(round, x, 'a')).toBe(1);
+    expect(distraction(round, { ...x, id: 'x-shadow', shadowOf: 'x' }, 'a')).toBe(1);
+    expect(distraction(round, who(round, 'y'), 'a')).toBe(DISTRACTED_SLIPS);
+    expect(distraction(round, who(round, 'y'), 'b')).toBe(1);
+    const shadow = { ...x, id: 'x-shadow', shadowOf: 'x' };
+    const struckByShadow = { ...round, fighters: [...round.fighters, shadow] };
+    const engaged: Engagement[] = [['x-shadow', 'a']];
+    expect(distraction({ ...struckByShadow, engaged }, x, 'a')).toBe(1);
   });
 });

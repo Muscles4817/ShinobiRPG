@@ -49,6 +49,7 @@ import { isOpen } from './finishers';
 import { seesThroughIllusions } from '../../rules/eyes';
 import { watched } from './sharedMind';
 import { distanceBetween } from './distance';
+import { distraction } from './engaged';
 import { DODGE_BY_WEIGHT, weightOf } from './weight';
 
 /**
@@ -119,10 +120,28 @@ export function avoidOdds(round: Round, incoming: Incoming): number {
  * dust, footing, the body), and the defender as they meet it. `causes.ts` reads why a slip
  * happened from the same parts the odds came from.
  */
+/** What scales one avoid roll here, each a factor on the slip. */
+export interface AvoidScales {
+  /** Insects settled on the defender, a swarm's own slip, gathering chakra in the open. */
+  readonly insects: number;
+  /** An attacker blinded by dust. */
+  readonly dust: number;
+  readonly footing: number;
+  /** An engaged defender slips less of an attack from outside their engagements (`engaged.ts`). */
+  readonly distraction: number;
+  /** Held, big, or unable to see a killing blow. */
+  readonly body: number;
+}
+
+/** The scales multiplied together. */
+function scaleOf({ insects, dust, footing, distraction, body }: AvoidScales): number {
+  return insects * dust * footing * distraction * body;
+}
+
 export interface AvoidParts {
   readonly roll: AvoidRoll;
-  /** What scales the roll here, multiplied in this order: insects, dust, footing, the body. */
-  readonly scales: readonly [number, number, number, number];
+  /** What scales the roll here (multiplied together, `scaleOf`). */
+  readonly scales: AvoidScales;
   readonly target: PlanFighter;
   /** Their eyes see it coming (`foresight`): the slip is lifted by this much. */
   readonly foresight: number | null;
@@ -136,7 +155,7 @@ export interface AvoidParts {
 export function avoidParts(round: Round, incoming: Incoming): AvoidParts | null {
   // A still rider is carried clear by their mount, or not at all (`riding.ts`).
   const mount = carrierOf(round, incoming.target);
-  if (mount) return avoidParts(round, { ...incoming, target: leapingClear(mount) });
+  if (mount) return carried(round, incoming, mount);
   const { attacker } = incoming;
   const target = dulled(round.field, incoming.target);
   if (isDazed(target) || incoming.killing === 0) return null;
@@ -147,15 +166,24 @@ export function avoidParts(round: Round, incoming: Incoming): AvoidParts | null 
     (isGathering(target) ? GATHER_OPEN : 1);
   const dust = blindedSlips(attacker);
   // A big body is a big target (`size.ts`).
-  const scales = [
+  const scales = {
     insects,
     dust,
-    footingOf(round.ground, target),
-    bodyScale(target, incoming),
-  ] as const;
+    footing: footingOf(round.ground, target),
+    distraction: distraction(round, attacker, target.id),
+    body: bodyScale(target, incoming),
+  };
   const foresight = roll.seesAll === true ? foresightScale(incoming) : null;
   const familiar = incoming.familiar ?? 1;
   return { roll, scales, target, foresight, familiar, braced: bracing(round, incoming) };
+}
+
+/** The mount's roll in its rider's place, distracted as the rider is (`engaged.ts`). */
+function carried(round: Round, incoming: Incoming, mount: PlanFighter): AvoidParts | null {
+  const parts = avoidParts(round, { ...incoming, target: leapingClear(mount) });
+  if (!parts) return null;
+  const distracted = distraction(round, incoming.attacker, incoming.target.id);
+  return { ...parts, scales: { ...parts.scales, distraction: distracted } };
 }
 
 /** What bracing adds against an illusion (`braced.ts`), as `avoidOdds` lays it on. */
@@ -169,8 +197,7 @@ function bracing(round: Round, { discipline, target, attacker }: Incoming): numb
  * `causes.ts` weighs, since at a cap taking one part away would change nothing.
  */
 export function partsStrength({ roll, scales, foresight, braced }: AvoidParts): number {
-  const [insects, dust, footing, body] = scales;
-  return avoidStrength(roll) * insects * dust * footing * body * (foresight ?? 1) + braced;
+  return avoidStrength(roll) * scaleOf(scales) * (foresight ?? 1) + braced;
 }
 
 /** The rules' roll for one attack on a defender as they meet it. */
@@ -198,8 +225,7 @@ function rollOf(round: Round, incoming: Incoming, target: PlanFighter): AvoidRol
 
 /** The chance an attack is slipped, from the roll's parts. */
 export function partsOdds({ roll, scales, target, foresight }: AvoidParts): number {
-  const [insects, dust, footing, body] = scales;
-  const held = avoidChance(roll) * insects * dust * footing * body;
+  const held = avoidChance(roll) * scaleOf(scales);
   const ceiling = avoidCeiling(roll.evading === true, roll.seesAll === true);
   return foreseen(held, target, { scale: foresight ?? 1, ceiling });
 }

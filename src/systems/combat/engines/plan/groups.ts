@@ -29,6 +29,11 @@ const BESIDE: RangeBand = 'mid';
 /** The ids in one group, both sides, in the order the fight names them. */
 export type Group = readonly string[];
 
+/** Whom a fighter stands for: a shadow clone, its maker (`shadows.ts`); anyone else, themself. */
+export function standsFor(f: Pick<PlanFighter, 'id' | 'shadowOf'>): string {
+  return f.shadowOf ?? f.id;
+}
+
 /** Shadow clones crowd round their maker and take no place of their own (`shadows.ts`). */
 function takesPlace(f: PlanFighter): boolean {
   return f.shadowOf === undefined;

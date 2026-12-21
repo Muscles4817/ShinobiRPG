@@ -5,7 +5,8 @@ import { strike } from './arms';
 import { canCrowd } from './closeQuarters';
 import { isFootwork, isOffence, type Card } from './cards';
 import { facing, pairKey } from './distance';
-import { groupsOf, type Group } from './groups';
+import { engagedIn, groupsIn, within } from './engaged';
+import type { Group } from './groups';
 import type { Turn } from './senses';
 import type { Engagement } from './exchangeShape';
 import { fighterIn, say, type PlanFighter, type Round } from './state';
@@ -25,30 +26,6 @@ import { turnGoesOn } from './turnGoesOn';
 export const FREE_STRIKE_CHANCE = 0.5;
 
 const TURNS_BACK = '{a} turn{a.s} {a.their} back on {b}, who strike{b.s} at the opening.';
-
-/** Whether two fighters stand in one group. */
-function within(groups: readonly Group[], a: string, b: string): boolean {
-  return groups.some((g) => g.includes(a) && g.includes(b));
-}
-
-/** The one a pair names besides `id`, if it names `id` at all. */
-function partnerOf([a, b]: Engagement, id: string): string | undefined {
-  if (a === id) return b;
-  return b === id ? a : undefined;
-}
-
-/** The foes a fighter is engaged with: in their group, and trading blows with them. */
-function engagedIn(round: Round, groups: readonly Group[], id: string): string[] {
-  return (round.engaged ?? []).flatMap((pair) => {
-    const other = partnerOf(pair, id);
-    return other !== undefined && within(groups, id, other) ? [other] : [];
-  });
-}
-
-/** The foes a fighter is engaged with (`engagedIn`, the groups read from the round). */
-export function engagedWith(round: Round, id: string): string[] {
-  return round.engaged?.length ? engagedIn(round, groupsOf(round), id) : [];
-}
 
 /** A turn read for turning its back: the round, its groups, and whom its player is engaged with. */
 interface Reading {
@@ -87,7 +64,7 @@ function freeStrike(round: Round, striker: PlanFighter, turnerId: string, rng: R
 export function turningBack(round: Round, turn: Turn, card: Card): Round {
   if (!round.engaged?.length) return round;
   const { actor } = turn;
-  const groups = groupsOf(round);
+  const groups = groupsIn(round);
   const reading = { round, groups, engaged: engagedIn(round, groups, actor.id) };
   if (reading.engaged.length === 0 || !turnsBack(reading, turn, card)) return round;
   const faced = (turn.target ?? facing(round, actor))?.id;
@@ -105,7 +82,7 @@ function engages(card: Card): boolean {
 
 /** The pairs still standing in one group, and the one a turn joins if it does. */
 function engagementsAfter(round: Round, { actor, target }: Turn, card: Card): Engagement[] {
-  const groups = groupsOf(round);
+  const groups = groupsIn(round);
   const kept = (round.engaged ?? []).filter(([a, b]) => within(groups, a, b));
   if (!target || !engages(card) || !within(groups, actor.id, target.id)) return kept;
   const key = pairKey(actor.id, target.id);
