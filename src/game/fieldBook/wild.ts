@@ -1,5 +1,5 @@
 import type { Find } from '@/systems/cooking';
-import type { TimeSlot } from '@/systems/time';
+import { SLOT_PHRASE } from '@/systems/time';
 
 import type { GameContext } from '../context';
 import { placeInText } from '../placeName';
@@ -18,13 +18,6 @@ export interface WildWhere {
 
 /** A weight this low among the others makes a find rare. */
 const RARE_WEIGHT = 1;
-
-const SLOT_WORDS: Readonly<Record<TimeSlot, string>> = {
-  morning: 'in the morning',
-  afternoon: 'in the afternoon',
-  evening: 'in the evening',
-  night: 'at night',
-};
 
 function add(map: Map<string, WildWhere[]>, entry: WildWhere): void {
   map.set(entry.find.ingredientId, [...(map.get(entry.find.ingredientId) ?? []), entry]);
@@ -76,7 +69,7 @@ function either(words: readonly string[]): string {
 /** "at night, in autumn or winter, once your cooking reaches grade C". */
 export function whenWords(find: Find): string {
   const parts = [
-    ...(find.slots ? [either(find.slots.map((s) => SLOT_WORDS[s]))] : []),
+    ...(find.slots ? [either(find.slots.map((s) => SLOT_PHRASE[s]))] : []),
     ...(find.seasons ? [`in ${either(find.seasons.map((s) => s.toLowerCase()))}`] : []),
     ...(find.minGrade ? [`once your cooking reaches grade ${find.minGrade}`] : []),
   ];

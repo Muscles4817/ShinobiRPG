@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen } from '@testing-library/react';
 
-import type { CombatantView } from '@/game';
+import { shortNames, type CombatantView } from '@/game';
 
 import { Formation } from './Formation';
 
@@ -17,7 +17,7 @@ const ignore: string[] = [];
 const onSelect = (id: string) => {
   ignore.push(id);
 };
-const shared = { reads: {}, pulses: {}, selected: null, onSelect };
+const shared = { reads: {}, pulses: {}, names: shortNames(fighters), selected: null, onSelect };
 
 describe('the formation', () => {
   it('tags each foe with its own distance when they stand apart', () => {

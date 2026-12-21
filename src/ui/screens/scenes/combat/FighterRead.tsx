@@ -1,7 +1,6 @@
-import type { CombatantView, ScoutingRead } from '@/game';
+import type { CombatantView, FightNames, ScoutingRead } from '@/game';
 
 import { Read } from './Foes';
-import { shortName } from './shortNames';
 import { StatusWords } from './StatusWords';
 
 const DISTANCE_LINE = {
@@ -71,11 +70,11 @@ export function FighterRead({
 /** Every foe's telegraphed move at a glance, decided again after each exchange. */
 export function FoeMoves({
   foes,
-  field = foes,
+  names,
 }: {
   readonly foes: readonly CombatantView[];
-  /** Everyone in the fight, so the seals match the formation's. */
-  readonly field?: readonly CombatantView[];
+  /** Every fighter's short name and seal (`fightNames`), so the seals match the scene's. */
+  readonly names: FightNames;
 }) {
   const moving = foes.filter((f) => f.health > 0 && f.intent);
   if (moving.length === 0) return null;
@@ -86,7 +85,7 @@ export function FoeMoves({
         {moving.map((f) => (
           <li key={f.id}>
             <span className="token-seal small enemy" aria-hidden="true">
-              {shortName(f.name, field, f.id).mark}
+              {names.get(f.id)?.mark ?? f.name.charAt(0)}
             </span>
             <b>{f.name}</b> <span>{f.intent}</span>
           </li>

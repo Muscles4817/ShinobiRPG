@@ -1,5 +1,6 @@
 export {
   TIME_SLOTS,
+  SLOT_PHRASE,
   SLOTS_PER_DAY,
   START_TIME,
   advanceSlots,

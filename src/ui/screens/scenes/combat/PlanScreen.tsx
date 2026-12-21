@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import {
   combatLog,
+  fightNames,
   noticed,
   roundAdvice,
   roundWhy,
@@ -20,7 +21,7 @@ import { useHoverPreview } from '../../../layout/useHoverPreview';
 import { useKeys } from '../../../layout/useKeys';
 import { useWideScreen } from '../../../layout/useWideScreen';
 
-import { FightGuide } from './FightGuide';
+import { FieldNote, IfHit, PlanHead } from './FightNotes';
 import { FighterRead, FoeMoves } from './FighterRead';
 import { FightScene } from './FightScene';
 import { fightMeters, Gauges, type SightOf } from './Gauges';
@@ -225,15 +226,18 @@ export function PlanScreen(props: PlanScreenProps) {
     <PlansByOwner options={plans} names={names} here={hereFor(view)} onPick={pickCard} />
   );
   const formation = (
-    <FightScene
-      view={view}
-      backdrop={place.backdrop}
-      slot={place.slot}
-      reads={reads}
-      selected={pickedId}
-      onSelect={setSelected}
-      previewFor={hover.handlersFor}
-    />
+    <>
+      <FightScene
+        view={view}
+        backdrop={place.backdrop}
+        slot={place.slot}
+        reads={reads}
+        selected={pickedId}
+        onSelect={setSelected}
+        previewFor={hover.handlersFor}
+      />
+      <FieldNote view={view} />
+    </>
   );
   const reserves = (
     <Gauges
@@ -241,6 +245,7 @@ export function PlanScreen(props: PlanScreenProps) {
       pulses={pulses}
       shared={fightMeters(view)}
       sightOf={sightOf}
+      names={fightNames(view)}
       lit={pickedId}
     />
   );
@@ -260,17 +265,10 @@ export function PlanScreen(props: PlanScreenProps) {
           {table}
         </>
       )}
+      <IfHit view={view} />
     </section>
   );
-  const head = (
-    <header className="scene-head plan-head">
-      <div className="plan-title">
-        <h1>{view.called ? `Round ${view.round}, stopped` : `Plan round ${view.round}`}</h1>
-        <FightGuide />
-      </div>
-      {view.prompt && <p className="muted small">{view.prompt}</p>}
-    </header>
-  );
+  const head = <PlanHead view={view} place={place} />;
   if (wide) {
     return (
       <>
@@ -296,7 +294,7 @@ export function PlanScreen(props: PlanScreenProps) {
               ) : (
                 <>
                   {fighterRead}
-                  <FoeMoves foes={foes} field={view.combatants} />
+                  <FoeMoves foes={foes} names={fightNames(view)} />
                 </>
               )}
             </Pane>
@@ -314,7 +312,7 @@ export function PlanScreen(props: PlanScreenProps) {
           {reserves}
           {fighterRead}
           <HowItWent view={view} />
-          <FoeMoves foes={foes} field={view.combatants} />
+          <FoeMoves foes={foes} names={fightNames(view)} />
           {cards}
           <TeamPanel view={view} onPick={onPick} />
         </main>

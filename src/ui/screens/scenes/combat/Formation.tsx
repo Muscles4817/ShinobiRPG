@@ -1,11 +1,10 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 
-import type { CombatantView, RangeBand, ScoutingRead } from '@/game';
+import type { CombatantView, FightNames, RangeBand, ScoutingRead } from '@/game';
 
 import type { HoverHandlers } from '../../../layout/useHoverPreview';
 
 import { HealthBar } from './HealthBar';
-import { shortName } from './shortNames';
 import type { HealthPulse } from './useHealthPulses';
 
 /**
@@ -28,6 +27,8 @@ interface FormationProps {
   readonly range: RangeBand | undefined;
   readonly reads: Readonly<Record<string, ScoutingRead>>;
   readonly pulses: Readonly<Record<string, HealthPulse>>;
+  /** Every fighter's short name and seal (`fightNames`). */
+  readonly names: FightNames;
   readonly selected: string | null;
   readonly onSelect: (id: string) => void;
   /** On the desktop layout, the handlers that preview a fighter while it is pointed at. */
@@ -43,8 +44,6 @@ export interface StageMarks {
 
 type TokenProps = Omit<FormationProps, 'fighters' | 'range'> & {
   readonly fighter: CombatantView;
-  /** Everyone in the fight, so each seal is told apart from the rest. */
-  readonly field: readonly CombatantView[];
   /** Say how far this fighter stands, because the foes stand at distances of their own. */
   readonly spread?: boolean;
 };
@@ -67,10 +66,10 @@ function stageRole(id: string, stage: StageMarks | undefined): string | false {
   return stage?.targetId === id && 'struck';
 }
 
-function Token({ fighter: f, field, spread, ...rest }: TokenProps) {
+function Token({ fighter: f, spread, ...rest }: TokenProps) {
   const { reads, pulses, selected, onSelect, previewFor, stage } = rest;
   const pace = PACE_TAG[reads[f.id]?.pace ?? 'even'];
-  const short = shortName(f.name, field, f.id);
+  const short = rest.names.get(f.id) ?? { label: f.name, mark: f.name.charAt(0) };
   const state = [
     f.health <= 0 && 'down',
     f.targetable === false && 'hidden',
@@ -182,7 +181,6 @@ export function Formation({ fighters, range, ...rest }: FormationProps) {
   const { strip, line } = useStageLine(rest.stage);
   // On the stage the gap says the distance of the beat; tags would say the round's end.
   const spread = !rest.stage && foesSpread(fighters, range);
-  const shared = { ...rest, field: fighters };
   return (
     <section ref={strip} className="formation" aria-label="Both sides">
       {line && (
@@ -190,22 +188,22 @@ export function Formation({ fighters, range, ...rest }: FormationProps) {
           <line {...line} />
         </svg>
       )}
-      <Column label="Your back row" row="Back" fighters={inRow('player', true)} {...shared} />
-      <Column label="Your front row" row="Front" fighters={inRow('player', false)} {...shared} />
+      <Column label="Your back row" row="Back" fighters={inRow('player', true)} {...rest} />
+      <Column label="Your front row" row="Front" fighters={inRow('player', false)} {...rest} />
       <Gap range={range} />
       <Column
         label="Their front row"
         row="Front"
         fighters={inRow('enemy', false)}
         spread={spread}
-        {...shared}
+        {...rest}
       />
       <Column
         label="Their back row"
         row="Back"
         fighters={inRow('enemy', true)}
         spread={spread}
-        {...shared}
+        {...rest}
       />
     </section>
   );
