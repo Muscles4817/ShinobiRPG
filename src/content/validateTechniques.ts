@@ -5,6 +5,7 @@ import {
   ELEMENTS,
   NEEDED_WEAPONS,
   SPREADS,
+  atEachLevel,
   type TechniqueDef,
 } from '@/systems/techniques';
 
@@ -19,7 +20,7 @@ export function validateTechniques(pack: ContentPack): string[] {
   return [
     ...pack.techniques.flatMap(rankProblems),
     ...pack.techniques.flatMap(shapeProblems),
-    ...pack.techniques.flatMap(spreadProblems),
+    ...pack.techniques.flatMap(atEachLevel).flatMap(spreadProblems),
     ...starterProblems(pack),
     ...beginnerProblems(pack),
     ...renameProblems(pack),

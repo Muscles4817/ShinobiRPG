@@ -144,7 +144,7 @@ export {
 export { storyOfLines } from './rules/narrationLegacy';
 export { RANGE_BANDS, RANGE_LABEL, reachOf } from './rules/range';
 export { reachIn } from './rules/reach';
-export { readingOf, tagsOf, type TagReading } from './rules/tags';
+export { readingOf, readSpread, tagsOf, type TagReading } from './rules/tags';
 export { GROUND_RULES, type GroundRule } from './rules/ground';
 export { potencyOf as fieldPotencyOf } from './rules/verbs/field';
 export { AFFLICT_EXCHANGES } from './rules/verbs/lingering';

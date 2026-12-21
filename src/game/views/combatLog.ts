@@ -55,6 +55,7 @@ export const CAUSE_LABEL: Readonly<Record<NarrationCause, string>> = {
   'ready-for-it': 'Ready for it',
   blinded: 'Couldn’t see to aim',
   'small-target': 'Too small to hit',
+  'at-the-edge': 'Only at the edge',
   slipped: 'Got lucky',
   braced: 'Braced',
   resisted: 'Resisted',

@@ -73,6 +73,7 @@ export const PAIN_ARTS: readonly TechniqueDef[] = [
         id: 'vast',
         label: 'village-wide',
         reach: ['close', 'mid', 'far'],
+        spread: 'vast',
         effects: [
           { verb: 'area', power: 26, size: 'vast' },
           { verb: 'knock', power: 12, to: 'far' },

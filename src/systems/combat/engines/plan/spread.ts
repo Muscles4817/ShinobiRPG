@@ -7,6 +7,7 @@ import { readSpread } from '../../rules/tags';
 import { isHarmful } from '../../rules/verbs';
 import { distanceBetween, facing } from './distance';
 import { groupsIn, within } from './engaged';
+import { reachesAcross } from './gate';
 import { opponentsOf, type Turn } from './senses';
 import type { PlanFighter, Round } from './state';
 
@@ -20,13 +21,25 @@ import type { PlanFighter, Round } from './state';
  */
 
 /** A technique's spread: its declared one, else as it reads (`readSpread`). */
-function spreadOf(t: CombatTechnique): Spread {
+export function spreadOf(t: CombatTechnique): Spread {
   return t.spread ?? readSpread(t);
 }
 
-/** Where a splash or an area is aimed: its target, else the foe its maker faces. */
-function centreOf(round: Round, turn: Turn): PlanFighter | undefined {
-  return turn.target ?? facing(round, turn.actor);
+/** Whether a technique lands on a patch of ground, aimed at a centre on it. */
+export function centred(t: CombatTechnique): boolean {
+  const spread = spreadOf(t);
+  return spread === 'splash' || spread === 'area';
+}
+
+/**
+ * Where a splash or an area is aimed: its target, else the foe its maker faces, whichever it
+ * reaches across the gap to them (`reachesAcross`).
+ */
+function centreOf(round: Round, turn: Turn, t: CombatTechnique): PlanFighter | undefined {
+  const card = { kind: 'jutsu', technique: t } as const;
+  const reaches = (f: PlanFighter) =>
+    reachesAcross(turn.actor, card, distanceBetween(round, turn.actor.id, f.id));
+  return [turn.target, facing(round, turn.actor)].find((f) => f !== undefined && reaches(f));
 }
 
 /** In close quarters, a spread also catches its maker's own side (never the maker). */
@@ -67,7 +80,7 @@ export function reachedBy(round: Round, turn: Turn, t: CombatTechnique): Reach {
   const caught = caughtBy(round, turn);
   if (spread === 'vast')
     return { reached: [...opponentsOf(round.fighters, turn.actor), ...caught] };
-  const centre = centreOf(round, turn);
+  const centre = centreOf(round, turn, t);
   if (!centre) return { reached: [] };
   const patch = patchOf(round, turn.actor, centre);
   const ids = new Set(patch.map((f) => f.id));
