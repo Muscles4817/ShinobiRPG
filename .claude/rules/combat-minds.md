@@ -36,9 +36,10 @@ their finishers.
 **Decision 16, continued: thinking ahead.**
 
 **Foes think ahead** in every fight (`mind/planner/`, `withThinking`; in a bout only watched, your
-side too, and anyone thinking plays what they announce, `byIntent`): once a round they play their
-options out in the engine and keep the move they'd make anyway unless a plan clearly beats it
-(`docs/design/research/planner-foes.md`). A fight's steps are played in a Web Worker off the page's
+side too, and anyone thinking plays what they announce, `byIntent`): before every exchange they play
+their options out in the engine and keep the move they'd make anyway unless a plan clearly beats it
+(`docs/design/research/planner-foes.md`). How a thinking fighter chooses is the search, never a rule
+for a situation (see the structural rules in `CLAUDE.md`). A fight's steps are played in a Web Worker off the page's
 thread (`ui/fight/useThinking.ts`, `dispatchAlone` rebuilding the context from the state). Tests and
 the pipeline play every fight by instinct (the test runner's engines, `defaultEngines`; a bench's
 own setups, `CombatSetup.instinct` through `src/test/bench/minds.ts`): thinking is run locally with
