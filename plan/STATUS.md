@@ -65,12 +65,14 @@ Stage 5 builds the new fight screens (`docs/design/fight-screen-plan.md`). Next,
 slice: an app-wide review of the UI and UX that sets a visual language and hierarchy and applies
 it (that plan's last section). Then back to step 3 of the genin growth plan.
 
-- Stage 1, state and coherence: done (`plan/groups.ts`, the group bench). One-on-one
+- Stage 1, state and coherence: done and merged (`plan/groups.ts`, the group bench). One-on-one
   goldens unchanged; a 4v2 mission golden moved (the fourth teammate is left at the edge of
   the press), read and right. The rows bench now reads the back row (the archer as player);
   the matrix pair puppeteer>counterer is listed in `matrixOutliers.ts` (19 in 100 over 100
   fights, 20 before; 1 of 8 on the matrix's eight).
 - Stage 2, turning your back: built (`plan/engagement.ts`); see the plan for what was decided.
+  Group bench rows within noise of stage 1; three matrix pairs with clones, summons or a doll
+  flip on the eight seeds only (unmoved over 100 fights), listed in `matrixOutliers.ts`.
 - Stages 3 and 4: next, in order.
 - Stage 5, the screens: from `docs/design/fight-screen-plan.md` and its mockups.
 

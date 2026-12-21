@@ -82,6 +82,11 @@
  * place, and the puppeteer's doll makes its fights two on one. Over 100 fights the puppeteer beats
  * the counter-fighter 19 in a hundred (20 before): where it was, and inside the band; on the
  * matrix's eight it wins 1 where it won 2.
+ * Turning your back draws free strikes (`plan/engagement.ts`), and a fight with clones, summons or
+ * a doll has groups where they are drawn, so the matrix's eight seeds play differently. Over 100
+ * fights (before, then after) the cloner beats the shrouded fighter 73 in a hundred (74), the
+ * summoner the cloner 61 (63) and the puppeteer the summoner 32 (31): unmoved, and past the band
+ * only on the eight.
  */
 const OUTLIERS_BY_BUILD: Readonly<Record<string, string>> = {
   rusher: 'versatile sealer sensor summoner puppeteer hive dust assassin areaCaster trapper medic',
@@ -106,13 +111,13 @@ const OUTLIERS_BY_BUILD: Readonly<Record<string, string>> = {
   sensor:
     'mistBlade areaCaster sealer trapper cloner counterer summoner puppeteer hive assassin rusher gates',
   cloner:
-    'versatile stalker sealer trapper medic sensor puppeteer hive dust assassin foresight mimic',
+    'versatile stalker sealer trapper medic sensor puppeteer hive dust assassin foresight mimic shrouded',
   counterer: 'illusionist sealer trapper medic summoner puppeteer hive dust assassin',
   shrouded:
     'illusionist sealer cloner summoner puppeteer hive dust gates powerhouse medic assassin trapper stalker',
-  summoner: 'illusionist trapper puppeteer hive dust assassin gates areaCaster rusher',
+  summoner: 'illusionist trapper puppeteer hive dust assassin gates areaCaster rusher cloner',
   puppeteer:
-    'rusher versatile illusionist stalker mistBlade areaCaster trapper medic sensor cloner shrouded gates assassin foresight mimic powerhouse hive sealer counterer',
+    'rusher versatile illusionist stalker mistBlade areaCaster trapper medic sensor cloner shrouded gates assassin foresight mimic powerhouse hive sealer counterer summoner',
   hive: 'rusher powerhouse versatile illusionist stalker mistBlade areaCaster sealer trapper medic sensor cloner counterer shrouded summoner dust gates foresight mimic assassin',
   dust: 'rusher powerhouse illusionist stalker mistBlade areaCaster sealer medic cloner counterer shrouded summoner puppeteer hive gates foresight mimic',
   gates:
