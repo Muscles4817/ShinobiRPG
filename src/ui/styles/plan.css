@@ -68,8 +68,6 @@
   flex-direction: column;
   gap: 6px;
   padding: 10px 12px;
-  background: var(--grain), var(--surface);
-  border: 1px solid var(--line);
   border-radius: var(--radius);
 }
 .fighter-read-name {

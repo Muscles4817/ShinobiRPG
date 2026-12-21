@@ -72,12 +72,14 @@ describe('the fight scene', () => {
         actorId="aoi"
         targetId="goro"
         range="mid"
+        banner="Coming at you"
       />,
     );
     expect(screen.getByRole('img', { name: /^Aoi/ }).className).toContain('acting');
     expect(screen.getByRole('img', { name: /^Goro/ }).className).toContain('struck');
     expect(screen.queryByText('Close')).toBeNull();
     expect(screen.getByText('mid').closest('p')?.textContent).toBe('Fighting at mid range');
+    expect(screen.getByText('Coming at you')).toBeInTheDocument();
     expect(screen.queryByRole('button')).toBeNull();
   });
 });

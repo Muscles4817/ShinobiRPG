@@ -1,4 +1,11 @@
-import { fieldNote, fightHeading, readyDefences, type CombatView, type FightPlace } from '@/game';
+import {
+  fieldNote,
+  fightHeading,
+  readyDefences,
+  type CombatView,
+  type FightPlace,
+  type ReadyDefence,
+} from '@/game';
 
 import { FightGuide } from './FightGuide';
 
@@ -41,15 +48,28 @@ export function IfHit({ view }: { readonly view: CombatView }) {
   return (
     <section className="if-hit" aria-label="If you are hit">
       <h3 className="plan-heading">If you are hit</h3>
-      <ul>
+      <ul className="ready-list">
         {ready.map((r) => (
-          <li key={r.band} className={r.here ? 'ready-here' : undefined}>
-            <span className="small">{r.where}</span>
-            <b>{r.defence}</b>
-            {r.here && <span className="badge">Ready</span>}
-          </li>
+          <ReadyRow key={r.band} ready={r} stamped={r.here} />
         ))}
       </ul>
     </section>
+  );
+}
+
+/** One distance's ready defence, stamped Ready when it is the one that answers. */
+export function ReadyRow({
+  ready,
+  stamped,
+}: {
+  readonly ready: ReadyDefence;
+  readonly stamped: boolean;
+}) {
+  return (
+    <li className={stamped ? 'ready-here' : undefined}>
+      <span className="small">{ready.where}</span>
+      <b>{ready.defence}</b>
+      {stamped && <span className="badge">Ready</span>}
+    </li>
   );
 }

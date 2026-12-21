@@ -3,8 +3,9 @@
  * scene's panes side by side instead of one column. A mission sets the road on the left, the
  * story at a reading width in the middle, and the job as it stands on the right. A fight's plan
  * screen sets your cards, the field and a fighter's read side by side; its watch screen keeps
- * what has been told beside the stage. Every other scene is a story scene: one reading column,
- * wider than a phone's, with its choices numbered for the keys (`ChoiceBarKeys`).
+ * what has been told, and everyone's bars, beside the stage. Every other scene is a story scene:
+ * one reading column, wider than a phone's, with its choices numbered for the keys
+ * (`ChoiceBarKeys`).
  */
 .app.wide.scene-mission .wide-scene {
   display: grid;
@@ -250,14 +251,15 @@
   border: 0;
 }
 
-/* The watch: the stage in the middle, what has been told beside it. */
+/* The watch: the stage on the left; beside it what has been told (or what meets the blow that
+   stopped it) over everyone's bars. */
 .app.wide.scene-combat .watch-screen {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 480px);
   gap: 24px;
   align-items: start;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 20px 24px 28px;
   box-sizing: border-box;
@@ -268,24 +270,27 @@
 .app.wide.scene-combat .pane-stage .beat-text .story {
   font-size: 1.1rem;
 }
-.app.wide.scene-combat .pane-told {
+.app.wide.scene-combat .pane-beside {
   position: sticky;
   top: 20px;
-  max-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.app.wide.scene-combat .told-so-far {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 50vh;
   overflow-y: auto;
   padding: 14px 16px;
   background: var(--grain), var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
-.app.wide.scene-combat .told-so-far {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
 .app.wide.scene-combat .watch-next {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1440px;
   margin: 0 auto;
   padding-left: 24px;
   padding-right: 24px;

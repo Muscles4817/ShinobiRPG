@@ -354,7 +354,7 @@ describe('the desktop layout (smoke test)', () => {
       const user = await openGame(inFight());
       expect(screen.getByRole('region', { name: 'Your cards' })).toBeInTheDocument();
       await user.click(screen.getByRole('button', { name: 'Begin the fight' }));
-      expect(await screen.findByRole('region', { name: 'So far' })).toBeInTheDocument();
+      expect(await screen.findByRole('region', { name: 'Told so far' })).toBeInTheDocument();
     });
 
     it('keeps Enter from beginning the round under the fight guide', async () => {
@@ -364,7 +364,7 @@ describe('the desktop layout (smoke test)', () => {
       // Off the guide's Close button, so Enter is the page's to take.
       await user.click(screen.getByRole('heading', { name: 'How fighting works' }));
       await user.keyboard('{Enter}');
-      expect(screen.queryByRole('region', { name: 'So far' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('region', { name: 'Told so far' })).not.toBeInTheDocument();
       expect(screen.getByRole('dialog', { name: 'How fighting works' })).toBeInTheDocument();
     });
 
@@ -372,7 +372,7 @@ describe('the desktop layout (smoke test)', () => {
       windowWide(true);
       const user = await openGame(inFight());
       await user.keyboard('{Enter}');
-      expect(await screen.findByRole('region', { name: 'So far' })).toBeInTheDocument();
+      expect(await screen.findByRole('region', { name: 'Told so far' })).toBeInTheDocument();
     });
 
     it('shows the read of a fighter while it is pointed at', async () => {
@@ -416,7 +416,7 @@ describe('the desktop layout (smoke test)', () => {
       windowWide(false);
       const user = await openGame(inFight());
       await user.click(screen.getByRole('button', { name: 'Begin the fight' }));
-      expect(screen.queryByRole('region', { name: 'So far' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('region', { name: 'Told so far' })).not.toBeInTheDocument();
     });
   });
 

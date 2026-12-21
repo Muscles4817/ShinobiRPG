@@ -40,13 +40,12 @@ describe('the watch screen’s stage (smoke test)', () => {
         beats={fightReplay(view, 0)}
         fresh
         waiting={false}
-        beforeField={null}
         place={{ where: 'the village', backdrop: 'leaf-village', slot: 'evening' }}
         onPick={() => undefined}
         onWatched={() => undefined}
         onPlan={null}
         onLeave={null}
-        before={base.combatants}
+        before={{ combatants: base.combatants, spacing: null, ready: [] }}
         sightOf={() => SEEN_IN_FULL}
       />,
     );

@@ -67,13 +67,12 @@ describe('the watch screen’s flashes and sounds', () => {
         beats={beats}
         fresh
         waiting={false}
-        beforeField={null}
         place={{ where: 'the village', backdrop: 'leaf-village', slot: 'evening' }}
         onPick={() => undefined}
         onWatched={() => undefined}
         onPlan={null}
         onLeave={null}
-        before={view.combatants}
+        before={{ combatants: view.combatants, spacing: null, ready: [] }}
         sightOf={() => SEEN_IN_FULL}
       />,
     );
