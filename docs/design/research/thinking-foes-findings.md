@@ -167,3 +167,21 @@ overall rate and rows that move by far more than that are read.
   instinct). Over four seeds it doesn't: 53 of 88 fights won with fair information, 54 of 88 with
   proposals removed. What changed is its style: it waits in Still Water half as often (92 times
   to 46) and wins as much.
+- **The estimate where the look stops** (`outlook.ts`): 47.1%. It isn't expected to move the bench
+  on its own; it lets the look see past its two exchanges.
+- **The search decides.** The look used to keep the move a fighter would make anyway unless a plan
+  beat it by 1.5 standard errors over the seeds (the anchor, from `planner-foes.md`: the look
+  couldn't see the long run). With the score and the estimate above, the anchor was measured at
+  three strengths:
+
+  | Margin a plan must win by | Foe wins thinking | Margin of health |
+  | ------------------------- | ----------------- | ---------------- |
+  | 1.5 (as it was)           | 47.1%             | -0.034           |
+  | 0.75                      | 49.8%             | +0.012           |
+  | none                      | 49.2%             | +0.029           |
+
+  Both looser margins beat the old one by about the same; between them it's noise. Adopted: none,
+  the plain version of "fighters decide by playing it out", and no hand-set number. What the
+  fighter would do anyway is still one of the moves tried. The rows that moved most with no margin
+  against 1.5: the assassin 36% to 55%, the summoner 27% to 55%, the stalker 68% to 77% up; the
+  sensor 64% to 45%, the gates 77% to 55% down.

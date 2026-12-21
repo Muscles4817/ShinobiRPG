@@ -120,3 +120,14 @@ describe('the fight as a thinking fighter could know it', () => {
     expect(b?.value).toBeCloseTo(a?.value ?? Number.NaN, 6);
   });
 });
+
+describe('the look decides', () => {
+  it('plays what it scored best, whatever the fighter would have done anyway', () => {
+    for (const kit of [[jab], [jab, stun]]) {
+      for (let seedBase = 0; seedBase < 12; seedBase++) {
+        const plan = planFor({ state: opening(kit), selfId: 'foe', budget: 40, seedBase });
+        expect(plan?.weighed.best.card).toBe(plan?.sequence.join('>'));
+      }
+    }
+  });
+});
