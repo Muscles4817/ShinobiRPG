@@ -1,0 +1,2066 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Who plans this round</title>
+    <!-- Design prototype, not part of the build: see README.md beside it. No external assets. -->
+    <style>
+      :root {
+        /* The game's tokens (src/ui/theme/tokens.css), and the fight scene's brighter set
+     (docs/design/fight-screen-plan.md), scoped as the game scopes them. */
+        --font-story: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+        --font-ui: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --radius: 4px;
+        --radius-sm: 3px;
+        --fight-ground: #14182b;
+        --fight-panel: #1e2440;
+        --fight-raise: #262d50;
+        --fight-line: #3a4170;
+        --fight-text: #fff4e6;
+        --fight-quiet: #c9c2d8;
+        --fight-you: #ffb347;
+        --fight-foe: #e5484d;
+        --fight-health: #7be38f;
+        --fight-chakra: #4cc9f0;
+        --fight-breath: #5eead4;
+        --fight-you-tile: #ffd9a0;
+        --fight-foe-tile: #ffbcbf;
+        --row-taijutsu: #ff8a5c;
+        --row-ninjutsu: #5aa9ff;
+        --row-genjutsu: #c39bff;
+        --row-kenjutsu: #b8d4ff;
+        --row-fuuinjutsu: #f2c25a;
+        --row-move: #5fd4c4;
+        --row-defence: #ffd23f;
+        --paper: #f3ead6;
+        --paper-ink: #2a2218;
+        --paper-quiet: #6d604c;
+        --stamp: #b8322f;
+        --lantern: #ffb347;
+        --lantern-edge: #c77b1e;
+        --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+        --grain-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.15 0 0 0 0 0.1 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        background: var(--fight-ground);
+        color: var(--fight-text);
+        font-family: var(--font-ui);
+      }
+      body {
+        background-image: var(--grain);
+        min-height: 100vh;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-story);
+        font-weight: 700;
+        margin: 0;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+
+      .page {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 24px 32px 40px;
+      }
+      .head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .head h1 {
+        font-size: 34px;
+      }
+      .head p {
+        margin: 4px 0 0;
+        color: var(--fight-quiet);
+      }
+      .head .tools {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .btn {
+        white-space: nowrap;
+        background: var(--fight-raise);
+        border: 1px solid var(--fight-line);
+        border-radius: var(--radius);
+        padding: 10px 16px;
+        min-height: 40px;
+        font-weight: 700;
+      }
+      .btn:hover {
+        border-color: var(--fight-quiet);
+      }
+      .key {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        border: 1px solid currentColor;
+        border-radius: 3px;
+        padding: 0 5px;
+        margin-left: 8px;
+        opacity: 0.75;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+        gap: 32px;
+        align-items: start;
+      }
+      .left,
+      .right {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        min-width: 0;
+      }
+
+      /* The scene */
+      .scene {
+        position: relative;
+        border: 1px solid var(--fight-line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        aspect-ratio: 16 / 10;
+      }
+      .scene svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .scene .from {
+        position: absolute;
+        left: 12px;
+        top: 12px;
+        background: rgba(20, 24, 43, 0.85);
+        padding: 4px 10px;
+        border-radius: var(--radius-sm);
+        font-size: 14px;
+      }
+      .scene .from b {
+        color: var(--fight-you);
+      }
+      .tag {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+      }
+      .tile {
+        font-family: var(--font-story);
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+        border-radius: var(--radius-sm);
+        color: #2a1a10;
+      }
+      .tag .tile {
+        width: 64px;
+        height: 64px;
+        font-size: 34px;
+        border: 3px solid;
+      }
+      .tag.you .tile {
+        background: var(--fight-you-tile);
+        border-color: var(--fight-you);
+        box-shadow: 0 0 18px rgba(255, 179, 71, 0.55);
+      }
+      .tag.foe .tile {
+        background: var(--fight-foe-tile);
+        border-color: var(--fight-foe);
+        box-shadow: 0 0 14px rgba(229, 72, 77, 0.45);
+      }
+      .tag .plate {
+        font-size: 13px;
+        font-weight: 700;
+        padding: 1px 8px;
+        border-radius: 2px;
+        color: #1a1010;
+      }
+      .tag.you .plate {
+        background: var(--fight-you);
+      }
+      .tag.foe .plate {
+        background: var(--fight-foe);
+        color: #fff;
+      }
+      .tag.gone .tile {
+        opacity: 0.25;
+        box-shadow: none;
+        border-style: dashed;
+      }
+      .stamp-d {
+        font-family: var(--font-story);
+        font-size: 12px;
+        border: 1px solid;
+        padding: 0 6px;
+        border-radius: 2px;
+        background: rgba(20, 24, 43, 0.85);
+      }
+      .matters {
+        color: var(--fight-quiet);
+        margin: 0;
+        line-height: 1.5;
+      }
+
+      /* Vitals */
+      .side-h {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-story);
+        font-weight: 700;
+        font-size: 15px;
+        margin: 4px 0 8px;
+      }
+      .side-h::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: currentColor;
+        opacity: 0.4;
+      }
+      .side-h.you {
+        color: var(--fight-you);
+      }
+      .side-h.foe {
+        color: var(--fight-foe);
+      }
+      .vitals {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .vital {
+        background: var(--fight-panel);
+        border: 2px solid;
+        border-radius: var(--radius);
+        padding: 10px 12px;
+      }
+      .vital.you {
+        border-color: var(--fight-you);
+      }
+      .vital.foe {
+        border-color: var(--fight-foe);
+      }
+      .vital .top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .vital .tile {
+        width: 22px;
+        height: 22px;
+        font-size: 13px;
+      }
+      .vital.you .tile {
+        background: var(--fight-you-tile);
+      }
+      .vital.foe .tile {
+        background: var(--fight-foe-tile);
+      }
+      .vital .top .badge {
+        margin-left: auto;
+      }
+      .meter {
+        height: 10px;
+        background: #0d1020;
+        border-radius: 2px;
+        overflow: hidden;
+        margin-top: 4px;
+      }
+      .meter.thin {
+        height: 5px;
+      }
+      .meter i {
+        display: block;
+        height: 100%;
+      }
+      .meter.h i {
+        background: var(--fight-health);
+      }
+      .meter.c i {
+        background: var(--fight-chakra);
+      }
+      .meter.b i {
+        background: var(--fight-breath);
+      }
+      .badge {
+        font-family: var(--font-story);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--fight-you);
+        border: 1px solid currentColor;
+        padding: 0 6px;
+        border-radius: 2px;
+        transform: rotate(-2deg);
+      }
+      .badge.foe {
+        color: var(--fight-foe);
+      }
+
+      /* Paper */
+      .paper {
+        background: var(--paper);
+        background-image: var(--grain-ink);
+        color: var(--paper-ink);
+        border-radius: var(--radius);
+        padding: 14px 16px;
+        box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+      }
+      .paper h2 {
+        font-size: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .paper p {
+        font-family: var(--font-story);
+        line-height: 1.55;
+        margin: 8px 0;
+      }
+      .paper .quiet {
+        color: var(--paper-quiet);
+        font-size: 13px;
+        font-family: var(--font-ui);
+      }
+      .seal {
+        font-family: var(--font-story);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--stamp);
+        border: 1.5px solid currentColor;
+        padding: 0 6px;
+        border-radius: 2px;
+        transform: rotate(-3deg);
+        white-space: nowrap;
+      }
+      .odds {
+        display: flex;
+        height: 12px;
+        border-radius: 2px;
+        overflow: hidden;
+        margin: 6px 0;
+      }
+      .odds-words {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      /* Who plans */
+      .who h2,
+      .sec h2 {
+        font-size: 20px;
+      }
+      .sec-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .sec-head .hint {
+        color: var(--fight-quiet);
+        font-size: 13px;
+      }
+      .stops {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border: 1px solid var(--fight-line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--fight-panel);
+      }
+      .stops button {
+        background: none;
+        border: 0;
+        padding: 10px 6px;
+        min-height: 44px;
+        font-weight: 700;
+        border-right: 1px solid var(--fight-line);
+      }
+      .stops button:last-child {
+        border-right: 0;
+      }
+      .stops button[aria-pressed='true'] {
+        background: var(--lantern);
+        color: #2a1a08;
+      }
+      .who .says {
+        color: var(--fight-quiet);
+        font-size: 14px;
+        margin: 8px 0 0;
+        line-height: 1.45;
+      }
+
+      /* Bands */
+      .bands {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .bands button {
+        background: var(--fight-panel);
+        border: 1px solid var(--fight-line);
+        border-radius: var(--radius-sm);
+        padding: 6px 12px;
+        min-height: 40px;
+        font-weight: 700;
+        color: var(--fight-quiet);
+      }
+      .bands button[aria-pressed='true'] {
+        color: var(--fight-text);
+        border-color: var(--fight-you);
+      }
+
+      /* Plan rows */
+      .rows {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .row {
+        position: relative;
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr) auto;
+        gap: 4px 12px;
+        align-items: center;
+        text-align: left;
+        width: 100%;
+        background: var(--fight-panel);
+        border: 2px solid var(--row, var(--fight-line));
+        border-radius: var(--radius);
+        padding: 10px 14px;
+        min-height: 60px;
+        overflow: hidden;
+      }
+      .row:hover {
+        background: var(--fight-raise);
+      }
+      .row .n {
+        font-family: var(--font-story);
+        font-size: 20px;
+        color: var(--row);
+      }
+      .row .name {
+        font-weight: 700;
+        font-size: 16px;
+      }
+      .row .what {
+        font-size: 13px;
+        color: var(--fight-quiet);
+      }
+      .row .cost {
+        font-weight: 700;
+        font-size: 14px;
+        white-space: nowrap;
+        position: relative;
+        z-index: 1;
+      }
+      .row .ghost {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-family: var(--font-story);
+        font-size: 40px;
+        font-weight: 800;
+        color: var(--row);
+        opacity: 0.16;
+        pointer-events: none;
+      }
+      .row.empty {
+        border-style: dashed;
+        --row: var(--fight-line);
+      }
+      .row.empty .name {
+        color: var(--fight-quiet);
+        font-weight: 400;
+      }
+      .row .why {
+        grid-column: 2 / 4;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--fight-text);
+      }
+      .row .why .contest {
+        font-family: var(--font-story);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--fight-you-tile);
+        border: 1px solid currentColor;
+        padding: 0 5px;
+        border-radius: 2px;
+        white-space: nowrap;
+      }
+      .row .why.forecast {
+        color: var(--fight-you-tile);
+      }
+      .row .marks {
+        grid-column: 2 / 4;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .mark {
+        font-family: var(--font-story);
+        font-size: 12px;
+        font-weight: 700;
+        border: 1px solid currentColor;
+        padding: 0 6px;
+        border-radius: 2px;
+      }
+      .mark.yours {
+        color: var(--fight-you);
+        transform: rotate(-2deg);
+      }
+      .mark.drafted {
+        color: var(--fight-quiet);
+      }
+      .mark.redrafted {
+        color: var(--fight-breath);
+      }
+      .linkish {
+        background: none;
+        border: 0;
+        color: var(--fight-you);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        padding: 4px 0;
+        font-size: 13px;
+        min-height: 32px;
+      }
+      .c-chakra {
+        color: var(--fight-chakra);
+      }
+      .c-breath {
+        color: var(--fight-breath);
+      }
+
+      /* Ready defences */
+      .defs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .def {
+        background: var(--fight-panel);
+        border: 1px solid var(--fight-line);
+        border-radius: var(--radius);
+        padding: 8px 10px;
+        text-align: left;
+        min-height: 52px;
+      }
+      .def small {
+        display: block;
+        color: var(--fight-quiet);
+        font-size: 12px;
+      }
+      .def b {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+      }
+      .def.here {
+        border: 2px solid var(--fight-you);
+      }
+
+      /* Orders */
+      .orders {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .order {
+        background: var(--fight-panel);
+        border: 1px solid var(--fight-line);
+        border-radius: var(--radius);
+        padding: 10px 12px;
+        text-align: left;
+        min-height: 56px;
+      }
+      .order b {
+        display: block;
+      }
+      .order small {
+        color: var(--fight-quiet);
+        font-size: 13px;
+      }
+      .order[aria-pressed='true'] {
+        border: 2px solid var(--fight-you);
+        background: var(--fight-raise);
+      }
+      .pins {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .pin {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--fight-panel);
+        border: 1px solid var(--fight-line);
+        border-radius: var(--radius);
+        padding: 8px 12px;
+        min-height: 44px;
+      }
+      .pin .seal-k {
+        font-family: var(--font-story);
+        font-weight: 800;
+        color: var(--fight-you);
+      }
+      .pin.forbid .seal-k {
+        color: var(--fight-foe);
+      }
+      .pin span.t {
+        flex: 1;
+      }
+      .fold {
+        background: var(--fight-panel);
+        border: 1px solid var(--fight-line);
+        border-radius: var(--radius);
+      }
+      .fold > summary {
+        cursor: pointer;
+        padding: 10px 12px;
+        font-weight: 700;
+        min-height: 44px;
+        list-style-position: inside;
+      }
+      .fold .inner {
+        padding: 0 12px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .adds {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .fight {
+        width: 100%;
+        background: var(--lantern);
+        color: #2a1a08;
+        border: 0;
+        border-bottom: 5px solid var(--lantern-edge);
+        border-radius: var(--radius);
+        font-family: var(--font-story);
+        font-size: 24px;
+        font-weight: 800;
+        padding: 14px;
+        box-shadow: 0 0 24px rgba(255, 179, 71, 0.35);
+      }
+      .fight .key {
+        font-family: var(--font-ui);
+      }
+
+      /* Drawers */
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 7, 15, 0.6);
+        display: none;
+        z-index: 10;
+      }
+      .backdrop.open {
+        display: block;
+      }
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(460px, 100%);
+        background: var(--fight-ground);
+        background-image: var(--grain);
+        border-left: 1px solid var(--fight-line);
+        padding: 20px;
+        overflow-y: auto;
+        z-index: 11;
+        transform: translateX(105%);
+        transition: transform 0.18s ease-out;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .drawer.open {
+        transform: none;
+      }
+      .drawer .dh {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .drawer h2 {
+        font-size: 22px;
+      }
+      .drawer .q {
+        color: var(--fight-quiet);
+        font-size: 14px;
+        line-height: 1.45;
+        margin: 0;
+      }
+      .choice3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border: 1px solid var(--fight-line);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .choice3 button {
+        background: var(--fight-panel);
+        border: 0;
+        border-right: 1px solid var(--fight-line);
+        padding: 8px 4px;
+        min-height: 44px;
+        font-size: 14px;
+      }
+      .choice3 button:last-child {
+        border-right: 0;
+      }
+      .choice3 button[aria-pressed='true'] {
+        background: var(--fight-raise);
+        color: var(--fight-you);
+        font-weight: 700;
+        box-shadow: inset 0 -3px 0 var(--fight-you);
+      }
+      .drawer h3 {
+        font-size: 16px;
+        margin-top: 4px;
+      }
+
+      .ticker {
+        position: fixed;
+        left: 50%;
+        bottom: 20px;
+        transform: translateX(-50%);
+        background: var(--paper);
+        color: var(--paper-ink);
+        font-family: var(--font-story);
+        padding: 10px 16px;
+        border-radius: var(--radius);
+        max-width: min(560px, calc(100% - 32px));
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+        z-index: 20;
+        display: none;
+      }
+      .ticker.show {
+        display: block;
+      }
+
+      .watch {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .watch .paper p:first-of-type {
+        margin-top: 0;
+      }
+
+      /* The phone arrangement: one column, same actions. */
+      @media (max-width: 900px) {
+        .page {
+          padding: 14px 16px 120px;
+        }
+        .head {
+          flex-wrap: wrap;
+        }
+        .head h1 {
+          font-size: 26px;
+        }
+        .head p {
+          font-size: 14px;
+        }
+        .head .tools .wide-only {
+          display: none;
+        }
+        .cols {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 16px;
+        }
+        .scene {
+          aspect-ratio: 4 / 3;
+        }
+        .tag .tile {
+          width: 48px;
+          height: 48px;
+          font-size: 26px;
+        }
+        .tag .plate {
+          font-size: 12px;
+        }
+        .key,
+        .hint-key {
+          display: none;
+        }
+        .orders {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .fight-bar {
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          padding: 10px 16px 14px;
+          background: linear-gradient(transparent, var(--fight-ground) 30%);
+          z-index: 5;
+        }
+        .fight {
+          font-size: 21px;
+        }
+        .vitals .vital:nth-child(n + 3) {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="app"></div>
+    <div class="backdrop" id="backdrop"></div>
+    <aside
+      class="drawer"
+      id="drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+    ></aside>
+    <div class="ticker" id="ticker" role="status"></div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        /* ---------- The example fight: a job on the ferry road, from the original pack's world. ---------- */
+
+        var BANDS = ['close', 'mid', 'far'];
+        var BAND_WORD = { close: 'up close', mid: 'at mid range', far: 'far off' };
+        var BAND_TITLE = { close: 'Up close', mid: 'At mid range', far: 'Far off' };
+
+        // Each card: its art (the row's colour), its kanji, what it costs, where it fits, and the
+        // terms of the score it serves (Part 2b's contests). The mind's reason names the one that tipped it.
+        var CARDS = {
+          'lantern-cut': {
+            name: 'Lantern Cut',
+            art: 'kenjutsu',
+            k: '剣',
+            what: 'A quick cut that opens a chain',
+            cost: ['breath', 4],
+            bands: ['close'],
+            terms: { press: 2, risk: 0 },
+            why: {
+              press: ['Control', 'Keeps her answering you, not her swarm'],
+              fit: ['Resources', 'Cheap, and it lands while she gathers'],
+            },
+          },
+          'draw-cut': {
+            name: 'Draw Cut',
+            art: 'kenjutsu',
+            k: '剣',
+            what: 'A cut from the sheath, before she can step away',
+            cost: ['breath', 6],
+            bands: ['close'],
+            terms: { press: 2, risk: 1 },
+            why: {
+              press: ['State', 'She is gathering, and open to a blade'],
+              fit: ['Ground', 'Lands before she can step back out of reach'],
+            },
+          },
+          'doorstep-jab': {
+            name: 'Doorstep Jab',
+            art: 'taijutsu',
+            k: '体',
+            what: 'A short jab that never leaves you open',
+            cost: ['breath', 3],
+            bands: ['close'],
+            terms: { safe: 2 },
+            why: {
+              safe: ['State', 'Never leaves you open to her hound'],
+              fit: ['Resources', 'Costs almost nothing while you are close'],
+            },
+          },
+          'ember-breath': {
+            name: 'Ember Breath',
+            art: 'ninjutsu',
+            k: '忍',
+            what: 'Fire that reaches her where she stands',
+            cost: ['chakra', 10],
+            bands: ['mid', 'far'],
+            terms: { distance: 2, chakra: 1 },
+            why: {
+              distance: ['Ground', 'Hits her from out of her swarm’s reach'],
+              fit: ['Resources', 'Fire burns the moths off before they settle'],
+            },
+          },
+          'binding-ward': {
+            name: 'Binding Ward',
+            art: 'fuuinjutsu',
+            k: '封',
+            what: 'A seal that holds her where she is',
+            cost: ['chakra', 14],
+            bands: ['close', 'mid'],
+            terms: { setup: 2, chakra: 1, alive: 2 },
+            why: {
+              setup: ['Threats', 'A hold landed is banked before it pays'],
+              alive: ['Purpose', 'Takes her without a killing blow, as the job asks'],
+              fit: ['Control', 'Held, she can only answer you'],
+            },
+          },
+          'snare-ward': {
+            name: 'Snare Ward',
+            art: 'fuuinjutsu',
+            k: '封',
+            what: 'A ward laid on the ground she will cross',
+            cost: ['chakra', 8],
+            bands: ['mid', 'far'],
+            terms: { setup: 2, distance: 1, chakra: 1 },
+            why: {
+              setup: ['Knowledge', 'Laid before she knows you carry wards'],
+              distance: ['Ground', 'Makes the ground between you hers to pay for'],
+              fit: ['Threats', 'Waits for her when she comes in'],
+            },
+          },
+          'close-in': {
+            name: 'Close in',
+            art: 'move',
+            k: '歩',
+            what: 'A step in, with no guard while you move',
+            cost: null,
+            bands: ['mid', 'far'],
+            terms: { press: 2, risk: 1 },
+            why: {
+              press: ['Ground', 'Her reach is short up close, and yours is not'],
+              fit: ['Ground', 'Up close is where your blade is'],
+            },
+          },
+          'step-back': {
+            name: 'Step back',
+            art: 'move',
+            k: '歩',
+            what: 'Out of the hound’s reach, guard kept',
+            cost: null,
+            bands: ['close', 'mid'],
+            terms: { distance: 2, safe: 1 },
+            why: {
+              distance: ['Ground', 'Out of the hound’s reach, into yours'],
+              safe: ['State', 'Keeps you whole while the hound is on you'],
+              fit: ['Ground', 'Back to where your fire reaches'],
+            },
+          },
+          gather: {
+            name: 'Gather',
+            art: 'move',
+            k: '気',
+            what: 'Draw chakra and breath back, open while you do',
+            cost: null,
+            bands: ['close', 'mid', 'far'],
+            terms: { spare: 2, risk: 1 },
+            why: {
+              spare: ['Resources', 'Your chakra is running low for the wards'],
+              fit: ['Resources', 'She is far enough off to spare a turn'],
+            },
+          },
+          look: {
+            name: 'Look for her',
+            art: 'move',
+            k: '目',
+            what: 'Search the smoke for where she went',
+            cost: null,
+            bands: ['close', 'mid', 'far'],
+            terms: { hidden: 4 },
+            why: {
+              hidden: ['Knowledge', 'She is out of sight, and hits harder from there'],
+              fit: ['Knowledge', 'You cannot plan against what you cannot see'],
+            },
+          },
+        };
+        var DEFENCES = {
+          close: ['Guard', 'Brace', 'Dodge'],
+          mid: ['Dodge', 'Guard', 'Brace'],
+          far: ['Dodge clear', 'Dodge', 'Brace'],
+        };
+        var ART_ROW = {
+          taijutsu: '--row-taijutsu',
+          ninjutsu: '--row-ninjutsu',
+          kenjutsu: '--row-kenjutsu',
+          fuuinjutsu: '--row-fuuinjutsu',
+          move: '--row-move',
+        };
+
+        // An order bends the draft: it weighs the terms, never names a move.
+        var ORDERS = {
+          fit: { name: 'As the mind sees fit', small: 'The plan it would fight with', weigh: {} },
+          press: {
+            name: 'Press in close',
+            small: 'Close the gap and keep her answering',
+            weigh: { press: 2 },
+          },
+          distance: {
+            name: 'Keep your distance',
+            small: 'Fight from where her swarm can’t reach',
+            weigh: { distance: 2 },
+          },
+          safe: {
+            name: 'Play it safe',
+            small: 'Stay whole, give nothing away',
+            weigh: { safe: 2, risk: -2 },
+          },
+          setup: {
+            name: 'Set her up',
+            small: 'Bank a hold before you strike',
+            weigh: { setup: 2 },
+          },
+        };
+        var ORDER_IDS = ['fit', 'press', 'distance', 'safe', 'setup'];
+
+        // How you fight: a standing preference, set once, read by every draft.
+        var DOCTRINE = [
+          {
+            id: 'pace',
+            h: 'Your pace',
+            opts: ['Wait for openings', 'As it comes', 'Press them'],
+            weigh: function (v) {
+              return { press: v - 1, safe: 1 - v };
+            },
+          },
+          {
+            id: 'risk',
+            h: 'Your appetite for risk',
+            opts: ['Safe', 'Even', 'Take chances'],
+            weigh: function (v) {
+              return { risk: v - 1, safe: 1 - v };
+            },
+          },
+          {
+            id: 'chakra',
+            h: 'Your chakra',
+            opts: ['Spare it', 'As needed', 'Spend freely'],
+            weigh: function (v) {
+              return { chakra: v - 1, spare: 1 - v };
+            },
+          },
+        ];
+
+        var LEVELS = [
+          {
+            id: 'list',
+            name: 'Your list',
+            says: 'You set every slot. The mind tells you what each will do, and offers one suggestion.',
+          },
+          {
+            id: 'edit',
+            name: 'Plan, then edit',
+            says: 'The mind drafts the slots you haven’t set, each with its reason. Change one and it is yours; the mind drafts around it.',
+          },
+          {
+            id: 'orders',
+            name: 'Orders',
+            says: 'Give an order and pin what you insist on. The mind plans the rest around your pins.',
+          },
+        ];
+
+        /* ---------- State ---------- */
+
+        var S = {
+          round: 2,
+          called: false,
+          hidden: false,
+          level: 'edit',
+          band: 'mid',
+          order: 'fit',
+          doctrine: { pace: 1, risk: 1, chakra: 1 },
+          forbid: [],
+          // A slot: { card, by: 'you' | 'mind' | null, re: true when re-drafted around your edit }.
+          slots: { close: [], mid: [], far: [] },
+          defence: { close: 'Guard', mid: 'Dodge', far: 'Dodge clear' },
+          foldedList: false,
+          suggestionTaken: false,
+        };
+        var SLOT_COUNT = 4;
+        var ORDINAL = ['first', 'second', 'third', 'fourth'];
+
+        function blank() {
+          return { card: null, by: null, re: false };
+        }
+        BANDS.forEach(function (b) {
+          for (var i = 0; i < SLOT_COUNT; i++) S.slots[b].push(blank());
+        });
+
+        /* ---------- The draft: a hand-written stand-in for the planner ---------- */
+
+        // What the mind weighs this round: the order, how you fight, the job's purpose, what it sees.
+        function weights() {
+          var w = { alive: 1 };
+          var add = function (o) {
+            Object.keys(o).forEach(function (k) {
+              w[k] = (w[k] || 0) + o[k];
+            });
+          };
+          add(ORDERS[S.order].weigh);
+          DOCTRINE.forEach(function (d) {
+            add(d.weigh(S.doctrine[d.id]));
+          });
+          if (S.hidden) add({ hidden: 1 });
+          return w;
+        }
+        function worth(id, w) {
+          var t = CARDS[id].terms,
+            v = 1;
+          Object.keys(t).forEach(function (k) {
+            v += t[k] * (w[k] || 0);
+          });
+          return v;
+        }
+        // The term that tipped it: the biggest of the card's terms as weighed now.
+        function reasonFor(id, w) {
+          var c = CARDS[id],
+            best = 'fit',
+            top = 0.5;
+          Object.keys(c.why).forEach(function (k) {
+            if (k === 'fit') return;
+            var v = (c.terms[k] || 0) * (w[k] || 0);
+            if (v > top) {
+              top = v;
+              best = k;
+            }
+          });
+          return c.why[best];
+        }
+        function fits(id, band) {
+          if (id === 'look' && !S.hidden) return false;
+          return CARDS[id].bands.indexOf(band) >= 0;
+        }
+        function usable(id, band) {
+          return fits(id, band) && S.forbid.indexOf(id) < 0;
+        }
+
+        function redraft() {
+          var w = weights();
+          BANDS.forEach(function (b) {
+            var slots = S.slots[b];
+            var taken = slots
+              .filter(function (s) {
+                return s.by === 'you';
+              })
+              .map(function (s) {
+                return s.card;
+              });
+            var ranked = Object.keys(CARDS)
+              .filter(function (id) {
+                return usable(id, b) && taken.indexOf(id) < 0;
+              })
+              .sort(function (x, y) {
+                return worth(y, w) - worth(x, w);
+              });
+            slots.forEach(function (s, i) {
+              if (s.by === 'you' || S.level === 'list') return;
+              var next = ranked.shift() || null;
+              slots[i] = { card: next, by: next ? 'mind' : null, re: s.re && s.card === next };
+            });
+          });
+        }
+
+        /* ---------- What the mind says at your list: forecasts, one suggestion ---------- */
+
+        function forecast(id, band) {
+          if (!id) return null;
+          if (band === 'close' && S.round <= 2)
+            return 'Will rarely fire: she keeps to mid range behind her swarm';
+          if (id === 'gather') return 'Plays only when nobody is close enough to punish it';
+          if (id === 'ember-breath')
+            return 'Fires most turns at mid range; the moths thin as it burns';
+          if (id === 'snare-ward') return 'Laid once, then waits; it pays when she comes in';
+          if (id === 'binding-ward')
+            return 'Holds her about one try in three; costs the most chakra here';
+          if (id === 'close-in') return 'Takes you through the hound to reach her';
+          if (id === 'look') return 'Plays while she is out of sight';
+          return 'Plays when the slots above can’t';
+        }
+        function suggestion() {
+          if (S.suggestionTaken) return null;
+          var mid = S.slots.mid;
+          if (mid[0] && mid[0].card === 'snare-ward') return null;
+          return {
+            band: 'mid',
+            slot: 0,
+            card: 'snare-ward',
+            text: 'Put Snare Ward first at mid range. She comes in once her swarm has settled on you, and a ward laid now catches her on the way.',
+          };
+        }
+
+        /* ---------- Moving between levels never loses anything ---------- */
+
+        function setLevel(next) {
+          var from = S.level;
+          if (from === next) return;
+          if (next === 'list') {
+            // Your list adopts everything as yours: no stamps.
+            BANDS.forEach(function (b) {
+              S.slots[b] = S.slots[b].map(function (s) {
+                return s.card ? { card: s.card, by: 'you', re: false } : blank();
+              });
+            });
+            S.foldedList = false;
+            tick('Every slot is yours now. The mind forecasts instead of drafting.');
+          } else if (from === 'list') {
+            S.foldedList = true;
+            tick(
+              next === 'orders'
+                ? 'Your list comes across as pins. Hand it back to let the mind plan it all.'
+                : 'Your slots stay yours. Hand the list back to let the mind draft it all.',
+            );
+          } else if (next === 'orders') {
+            tick('The slots you set are pins now, worded as orders.');
+          } else {
+            tick('The draft opens as a list, your pins already in it.');
+          }
+          S.level = next;
+          redraft();
+          render();
+        }
+
+        function handListBack() {
+          BANDS.forEach(function (b) {
+            S.slots[b] = S.slots[b].map(function () {
+              return blank();
+            });
+          });
+          S.foldedList = false;
+          redraft();
+          tick('The mind drafts the whole plan.');
+          render();
+        }
+
+        function setSlot(band, i, card) {
+          var slots = S.slots[band];
+          if (card === null) {
+            slots[i] = blank();
+            if (S.level !== 'list') tick('Handed back: the mind fills it.');
+          } else {
+            // A card you place is yours; if it sat in another slot of yours there, that slot empties.
+            slots.forEach(function (s, j) {
+              if (j !== i && s.card === card && s.by === 'you') slots[j] = blank();
+            });
+            slots[i] = { card: card, by: 'you', re: false };
+          }
+          if (S.level !== 'list') {
+            // The mind drafts around your edit; a slot whose card it changed is marked re-drafted.
+            var before = slots.map(function (s) {
+              return s.card;
+            });
+            redraft();
+            slots.forEach(function (s, j) {
+              if (s.by === 'mind' && j !== i && before[j] !== s.card) s.re = true;
+            });
+          }
+          render();
+        }
+
+        function askForPlan() {
+          var w = weights();
+          BANDS.forEach(function (b) {
+            var have = S.slots[b].map(function (s) {
+              return s.card;
+            });
+            var ranked = Object.keys(CARDS)
+              .filter(function (id) {
+                return usable(id, b) && have.indexOf(id) < 0;
+              })
+              .sort(function (x, y) {
+                return worth(y, w) - worth(x, w);
+              });
+            S.slots[b] = S.slots[b].map(function (s) {
+              return s.card
+                ? s
+                : (function () {
+                    var c = ranked.shift();
+                    return c ? { card: c, by: 'you', re: false } : s;
+                  })();
+            });
+          });
+          tick('Only your empty slots were filled. They are yours to change.');
+          render();
+        }
+
+        /* ---------- Rendering ---------- */
+
+        var app = document.getElementById('app');
+        var drawer = document.getElementById('drawer');
+        var backdrop = document.getElementById('backdrop');
+        var wide = window.matchMedia('(min-width: 901px)');
+
+        function esc(s) {
+          return String(s).replace(/[&<>"]/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+          });
+        }
+
+        function costChip(c) {
+          if (!c.cost) return '';
+          return (
+            '<span class="cost c-' + c.cost[0] + '">' + c.cost[1] + ' ' + c.cost[0] + '</span>'
+          );
+        }
+
+        function sceneHtml() {
+          var gone = S.hidden ? ' gone' : '';
+          return (
+            '<div class="scene" aria-label="The ferry landing at dusk">' +
+            '<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+            '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2d5c"/><stop offset="0.6" stop-color="#b8605a"/><stop offset="1" stop-color="#f0a060"/></linearGradient>' +
+            '<radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity="0.9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>' +
+            '<rect width="800" height="230" fill="url(#sky)"/>' +
+            '<circle cx="560" cy="210" r="60" fill="#f6b27a" opacity="0.7"/>' +
+            '<path d="M0 230 L80 150 L150 230 Z M120 230 L200 120 L280 230 Z M600 230 L690 140 L780 230 Z" fill="#2a2140"/>' +
+            '<rect y="230" width="800" height="270" fill="#4a3428"/>' +
+            '<path d="M0 400 C200 370 420 430 800 390 L800 500 L0 500 Z" fill="#2c4a5c" opacity="0.85"/>' +
+            '<path d="M0 410 C200 380 420 440 800 400" stroke="#8fb8c8" stroke-width="2" fill="none" opacity="0.5"/>' +
+            '<path d="M40 60 Q400 120 760 60" stroke="#1b1426" stroke-width="2" fill="none"/>' +
+            [160, 400, 640]
+              .map(function (x) {
+                return (
+                  '<circle cx="' +
+                  x +
+                  '" cy="' +
+                  (x === 400 ? 90 : 78) +
+                  '" r="34" fill="url(#glow)"/><rect x="' +
+                  (x - 9) +
+                  '" y="' +
+                  (x === 400 ? 78 : 66) +
+                  '" width="18" height="24" rx="3" fill="#ffb347"/>'
+                );
+              })
+              .join('') +
+            '<rect x="560" y="360" width="200" height="16" fill="#6b4a32"/><rect x="580" y="376" width="8" height="40" fill="#4a3020"/><rect x="730" y="376" width="8" height="40" fill="#4a3020"/>' +
+            (S.hidden
+              ? '<ellipse cx="560" cy="250" rx="140" ry="60" fill="#c9c2d8" opacity="0.28"/>'
+              : '<g fill="#e8dcc0" opacity="0.7">' +
+                [
+                  [520, 230],
+                  [545, 250],
+                  [500, 262],
+                  [575, 228],
+                  [530, 280],
+                ]
+                  .map(function (p) {
+                    return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3"/>';
+                  })
+                  .join('') +
+                '</g>') +
+            '<line x1="250" y1="310" x2="540" y2="250" stroke="#ffb347" stroke-width="2" stroke-dasharray="6 6" opacity="0.8"/>' +
+            '</svg>' +
+            '<div class="from">Distances from <b>you</b></div>' +
+            '<div class="tag you" style="left:30%;top:62%"><div class="tile">火</div><div class="plate">You</div></div>' +
+            '<div class="tag foe" style="left:47%;top:56%"><div class="tile">犬</div><div class="plate">Hound</div><span class="stamp-d" style="color:var(--fight-foe)">Close</span></div>' +
+            '<div class="tag foe' +
+            gone +
+            '" style="left:76%;top:40%"><div class="tile">蛾</div><div class="plate">Moth-keeper</div><span class="stamp-d" style="color:var(--fight-foe)">' +
+            (S.hidden ? 'Out of sight' : 'Mid') +
+            '</span></div>' +
+            '</div>'
+          );
+        }
+
+        function vital(side, k, name, h, c, b, badge) {
+          return (
+            '<div class="vital ' +
+            side +
+            '"><div class="top"><span class="tile">' +
+            k +
+            '</span>' +
+            esc(name) +
+            (badge
+              ? '<span class="badge' + (side === 'foe' ? ' foe' : '') + '">' + badge + '</span>'
+              : '') +
+            '</div>' +
+            '<div class="meter h"><i style="width:' +
+            h +
+            '%"></i></div>' +
+            '<div class="meter thin c"><i style="width:' +
+            c +
+            '%"></i></div>' +
+            '<div class="meter thin b"><i style="width:' +
+            b +
+            '%"></i></div></div>'
+          );
+        }
+
+        function vitalsHtml() {
+          return (
+            '<div class="vitals-wrap"><div class="side-h you">Your side</div><div class="vitals">' +
+            vital('you', '火', 'You', 78, 62, 70, '') +
+            '</div>' +
+            '<div class="side-h foe" style="margin-top:10px">Their side</div><div class="vitals">' +
+            vital('foe', '蛾', 'The moth-keeper', 92, 70, 85, S.hidden ? 'Hidden' : '') +
+            vital('foe', '犬', 'The hound', 64, 0, 80, 'Hurt') +
+            '</div></div>'
+          );
+        }
+
+        function readHtml() {
+          if (S.hidden) {
+            return (
+              '<section class="paper"><h2>Your read on the moth-keeper <span class="seal">Unsure</span></h2>' +
+              '<p>The smoke closed over her and the moths went quiet. She is somewhere on the landing, waiting for you to turn your back.</p>' +
+              '<div class="quiet">You can’t read what she means to do while you can’t see her.</div></section>'
+            );
+          }
+          return (
+            '<section class="paper"><h2>Your read on the moth-keeper <span class="seal">Fairly sure</span></h2>' +
+            '<p>She keeps the hound between you and lets the moths drift ahead of her. She means to settle them on you before she comes in.</p>' +
+            '<div class="odds"><i style="width:60%;background:#c39bff"></i><i style="width:25%;background:#5fd4c4"></i><i style="width:15%;background:#ffd23f"></i></div>' +
+            '<div class="odds-words"><span style="color:#7a4fc4">Sends the swarm, 60 in 100</span><span style="color:#2f8f84">holds back, 25</span><span style="color:#9a7a10">a guard, 15</span></div></section>'
+          );
+        }
+
+        function whoHtml() {
+          var lvl = LEVELS.filter(function (l) {
+            return l.id === S.level;
+          })[0];
+          return (
+            '<section class="who"><div class="sec-head"><h2>Who plans this round</h2><span class="hint hint-key">Keys Q, W, E</span></div>' +
+            '<div class="stops" role="group" aria-label="Who plans this round">' +
+            LEVELS.map(function (l) {
+              return (
+                '<button data-act="level" data-id="' +
+                l.id +
+                '" aria-pressed="' +
+                (l.id === S.level) +
+                '">' +
+                l.name +
+                '</button>'
+              );
+            }).join('') +
+            '</div><p class="says">' +
+            lvl.says +
+            '</p></section>'
+          );
+        }
+
+        function bandsHtml() {
+          return (
+            '<div class="bands" role="group" aria-label="Distance">' +
+            BANDS.map(function (b) {
+              return (
+                '<button data-act="band" data-id="' +
+                b +
+                '" aria-pressed="' +
+                (b === S.band) +
+                '">' +
+                BAND_TITLE[b] +
+                '</button>'
+              );
+            }).join('') +
+            '</div>'
+          );
+        }
+
+        function rowHtml(s, i) {
+          var w = weights();
+          if (!s.card) {
+            var emptyWord = S.level === 'list' ? 'Empty: nothing plays here' : 'Empty';
+            return (
+              '<button class="row empty" data-act="slot" data-i="' +
+              i +
+              '"><span class="n">' +
+              (i + 1) +
+              '</span><span><span class="name">' +
+              emptyWord +
+              '</span></span><span></span></button>'
+            );
+          }
+          var c = CARDS[s.card];
+          var line = '';
+          if (S.level === 'list') {
+            line = '<span class="why forecast">' + esc(forecast(s.card, S.band)) + '</span>';
+          } else if (s.by === 'mind') {
+            var r = reasonFor(s.card, w);
+            line =
+              '<span class="why"><span class="contest">' + r[0] + '</span>' + esc(r[1]) + '</span>';
+          }
+          var marks = '';
+          if (S.level !== 'list') {
+            if (s.by === 'you')
+              marks =
+                '<span class="marks"><span class="mark yours">' +
+                (S.level === 'orders' ? 'Pinned' : 'Yours') +
+                '</span><span class="linkish" data-act="handback" data-i="' +
+                i +
+                '" role="button" tabindex="0">Hand it back</span></span>';
+            else if (s.re)
+              marks =
+                '<span class="marks"><span class="mark redrafted">Re-drafted around yours</span></span>';
+            else marks = '<span class="marks"><span class="mark drafted">Drafted</span></span>';
+          }
+          return (
+            '<button class="row" style="--row:var(' +
+            ART_ROW[c.art] +
+            ')" data-act="slot" data-i="' +
+            i +
+            '">' +
+            '<span class="n">' +
+            (i + 1) +
+            '</span>' +
+            '<span><span class="name">' +
+            esc(c.name) +
+            '</span><br><span class="what">' +
+            esc(c.what) +
+            '</span></span>' +
+            costChip(c) +
+            '<span class="ghost" aria-hidden="true">' +
+            c.k +
+            '</span>' +
+            line +
+            marks +
+            '</button>'
+          );
+        }
+
+        function defencesHtml() {
+          return (
+            '<section class="sec"><div class="sec-head"><h2>If you are hit</h2></div><div class="defs">' +
+            BANDS.map(function (b) {
+              return (
+                '<button class="def' +
+                (b === S.band ? ' here' : '') +
+                '" data-act="defence" data-id="' +
+                b +
+                '"><small>' +
+                BAND_TITLE[b] +
+                '</small><b>' +
+                S.defence[b] +
+                (b === 'mid' ? '<span class="badge">Ready</span>' : '') +
+                '</b></button>'
+              );
+            }).join('') +
+            '</div></section>'
+          );
+        }
+
+        function planHtml() {
+          var title =
+            S.level === 'orders' ? 'What the mind will play' : 'Your plan ' + BAND_WORD[S.band];
+          var rows = S.slots[S.band].map(rowHtml).join('');
+          var extra = '';
+          if (S.level === 'list') {
+            var sg = suggestion();
+            extra =
+              (sg
+                ? '<div class="paper"><h2>One suggestion <span class="seal">From the mind</span></h2><p>' +
+                  esc(sg.text) +
+                  '</p><button class="btn" data-act="take-suggestion" style="color:var(--fight-text)">Take it</button></div>'
+                : '') +
+              '<div class="adds"><button class="btn" data-act="ask">Ask for a plan</button></div>';
+          } else if (S.foldedList) {
+            extra =
+              '<div class="adds"><button class="btn" data-act="handback-all">Hand the list back</button></div>';
+          }
+          var hint =
+            S.level === 'orders'
+              ? 'Press a card to pin it'
+              : wide.matches
+                ? 'Keys 1 to 4 pick a slot'
+                : 'Press a slot to change it';
+          var body =
+            '<div class="sec-head"><h2>' +
+            title +
+            '</h2><span class="hint">' +
+            hint +
+            '</span></div>' +
+            bandsHtml() +
+            '<div class="rows">' +
+            rows +
+            '</div>';
+          if (S.level === 'orders')
+            body =
+              '<details class="fold"' +
+              (S.openFold ? ' open' : '') +
+              ' id="fold"><summary>What the mind will play ' +
+              BAND_WORD[S.band] +
+              '</summary><div class="inner">' +
+              bandsHtml() +
+              '<div class="rows">' +
+              rows +
+              '</div></div></details>';
+          return (
+            '<section class="sec">' +
+            body +
+            (extra
+              ? '<div style="margin-top:10px;display:flex;flex-direction:column;gap:10px">' +
+                extra +
+                '</div>'
+              : '') +
+            '</section>'
+          );
+        }
+
+        function pinsWorded() {
+          var out = [];
+          BANDS.forEach(function (b) {
+            S.slots[b].forEach(function (s, i) {
+              if (s.by !== 'you') return;
+              var name = CARDS[s.card].name;
+              var word =
+                i === 0
+                  ? 'Open with ' + name + ' ' + BAND_WORD[b]
+                  : name + ' ' + ORDINAL[i] + ' ' + BAND_WORD[b];
+              out.push({ band: b, i: i, text: word });
+            });
+          });
+          return out;
+        }
+
+        function ordersHtml() {
+          var h =
+            '<section class="sec"><div class="sec-head"><h2>Your order for the round</h2></div><div class="orders">' +
+            ORDER_IDS.map(function (id) {
+              var o = ORDERS[id];
+              return (
+                '<button class="order" data-act="order" data-id="' +
+                id +
+                '" aria-pressed="' +
+                (S.order === id) +
+                '"><b>' +
+                o.name +
+                '</b><small>' +
+                o.small +
+                '</small></button>'
+              );
+            }).join('') +
+            '</div></section>';
+          var pins = pinsWorded();
+          h +=
+            '<section class="sec"><div class="sec-head"><h2>Pins</h2><span class="hint">Hard rules the mind plans around</span></div><div class="pins">';
+          if (S.foldedList && pins.length > 0) {
+            h +=
+              '<div class="pin"><span class="seal-k">印</span><span class="t">Your list, kept as pins</span><button class="linkish" data-act="handback-all">Hand the list back</button></div>';
+          } else {
+            pins.forEach(function (p) {
+              h +=
+                '<div class="pin"><span class="seal-k">印</span><span class="t">' +
+                esc(p.text) +
+                '</span><button class="linkish" data-act="unpin" data-band="' +
+                p.band +
+                '" data-i="' +
+                p.i +
+                '">Unpin</button></div>';
+            });
+            if (pins.length === 0)
+              h +=
+                '<p class="says" style="margin:0;color:var(--fight-quiet)">No pins: the mind plans every slot.</p>';
+          }
+          S.forbid.forEach(function (id) {
+            h +=
+              '<div class="pin forbid"><span class="seal-k">禁</span><span class="t">Never use ' +
+              esc(CARDS[id].name) +
+              '</span><button class="linkish" data-act="unforbid" data-id="' +
+              id +
+              '">Allow it</button></div>';
+          });
+          h +=
+            '<div class="adds"><button class="btn" data-act="forbid-open">Never use…</button></div></div></section>';
+          return h;
+        }
+
+        function render() {
+          var head =
+            '<header class="head"><div><h1>' +
+            (S.called ? 'Round ' + words(S.round) + ', called back' : 'Round ' + words(S.round)) +
+            '</h1>' +
+            '<p>' +
+            (S.called
+              ? 'Stopped after the second exchange: the moth-keeper is out of sight'
+              : 'The ferry landing at dusk, a job to bring the moth-keeper in alive') +
+            '</p></div>' +
+            '<div class="tools"><button class="btn" data-act="doctrine">How you fight</button><button class="btn wide-only">Fight log<span class="key">L</span></button></div></header>';
+          var matters = S.hidden
+            ? 'She is gone into the smoke. The hound is still on you, and anything you plan against her has to find her first.'
+            : 'The hound is on you up close, and the moth-keeper hangs back at mid range letting her swarm drift in.';
+          var left =
+            '<div class="left">' +
+            sceneHtml() +
+            '<p class="matters">' +
+            matters +
+            '</p>' +
+            vitalsHtml() +
+            '</div>';
+          var right =
+            '<div class="right">' +
+            readHtml() +
+            whoHtml() +
+            (S.level === 'orders' ? ordersHtml() : '') +
+            planHtml() +
+            defencesHtml() +
+            '<div class="fight-bar"><button class="fight" data-act="fight">Fight the round<span class="key">Enter</span></button></div></div>';
+          app.innerHTML = head + '<div class="cols">' + left + right + '</div>';
+          var fold = document.getElementById('fold');
+          if (fold)
+            fold.addEventListener('toggle', function () {
+              S.openFold = fold.open;
+            });
+        }
+
+        function words(n) {
+          return ['one', 'two', 'three', 'four', 'five'][n - 1] || String(n);
+        }
+
+        /* ---------- Drawers ---------- */
+
+        var drawerOpen = false;
+        function openDrawer(html) {
+          drawer.innerHTML = html;
+          drawer.classList.add('open');
+          backdrop.classList.add('open');
+          drawerOpen = true;
+          var first = drawer.querySelector('button');
+          if (first) first.focus();
+        }
+        function closeDrawer() {
+          drawer.classList.remove('open');
+          backdrop.classList.remove('open');
+          drawerOpen = false;
+        }
+
+        function slotPicker(i) {
+          var s = S.slots[S.band][i];
+          var cards = Object.keys(CARDS).filter(function (id) {
+            return usable(id, S.band);
+          });
+          var h =
+            '<div class="dh"><h2 id="drawer-title">Slot ' +
+            (i + 1) +
+            ' ' +
+            BAND_WORD[S.band] +
+            '</h2><button class="btn" data-act="close">Close<span class="key">Esc</span></button></div>';
+          h +=
+            '<p class="q">' +
+            (S.level === 'list'
+              ? 'Pick what plays here.'
+              : 'Pick a card and it is yours: the mind drafts the other slots around it.') +
+            '</p><div class="rows">';
+          cards.forEach(function (id) {
+            var c = CARDS[id];
+            h +=
+              '<button class="row" style="--row:var(' +
+              ART_ROW[c.art] +
+              ')" data-act="pick" data-i="' +
+              i +
+              '" data-id="' +
+              id +
+              '"><span class="n"></span><span><span class="name">' +
+              esc(c.name) +
+              '</span><br><span class="what">' +
+              esc(c.what) +
+              '</span></span>' +
+              costChip(c) +
+              '<span class="ghost" aria-hidden="true">' +
+              c.k +
+              '</span></button>';
+          });
+          h += '</div>';
+          if (s.card)
+            h +=
+              '<button class="btn" data-act="pick" data-i="' +
+              i +
+              '" data-id="">' +
+              (S.level === 'list' ? 'Empty this slot' : 'Leave it to the mind') +
+              '</button>';
+          openDrawer(h);
+        }
+
+        function forbidPicker() {
+          var h =
+            '<div class="dh"><h2 id="drawer-title">Never use</h2><button class="btn" data-act="close">Close<span class="key">Esc</span></button></div>' +
+            '<p class="q">A forbidden card is never reached for, even when things go badly.</p><div class="rows">';
+          Object.keys(CARDS)
+            .filter(function (id) {
+              return id !== 'look' && S.forbid.indexOf(id) < 0;
+            })
+            .forEach(function (id) {
+              var c = CARDS[id];
+              h +=
+                '<button class="row" style="--row:var(' +
+                ART_ROW[c.art] +
+                ')" data-act="forbid" data-id="' +
+                id +
+                '"><span class="n"></span><span><span class="name">' +
+                esc(c.name) +
+                '</span><br><span class="what">' +
+                esc(c.what) +
+                '</span></span>' +
+                costChip(c) +
+                '</button>';
+            });
+          openDrawer(h + '</div>');
+        }
+
+        function defencePicker(band) {
+          var h =
+            '<div class="dh"><h2 id="drawer-title">If you are hit ' +
+            BAND_WORD[band] +
+            '</h2><button class="btn" data-act="close">Close<span class="key">Esc</span></button></div><div class="rows">';
+          DEFENCES[band].forEach(function (d) {
+            h +=
+              '<button class="row" style="--row:var(--row-defence)" data-act="set-defence" data-band="' +
+              band +
+              '" data-id="' +
+              d +
+              '"><span class="n"></span><span class="name">' +
+              d +
+              '</span><span></span></button>';
+          });
+          openDrawer(h + '</div>');
+        }
+
+        function doctrineDrawer() {
+          var h =
+            '<div class="dh"><h2 id="drawer-title">How you fight</h2><button class="btn" data-act="close">Close<span class="key">Esc</span></button></div>' +
+            '<p class="q">A standing preference: it holds for every round until you change it. The mind drafts by it; slots you set are never touched.</p>' +
+            '<div class="paper"><h2>What this fight is for <span class="seal">The job’s terms</span></h2><p>Bring her in alive. A killing blow counts against you, so the mind leans on holds.</p></div>';
+          DOCTRINE.forEach(function (d) {
+            h +=
+              '<h3>' +
+              d.h +
+              '</h3><div class="choice3" role="group" aria-label="' +
+              d.h +
+              '">' +
+              d.opts
+                .map(function (o, v) {
+                  return (
+                    '<button data-act="doctrine-set" data-id="' +
+                    d.id +
+                    '" data-v="' +
+                    v +
+                    '" aria-pressed="' +
+                    (S.doctrine[d.id] === v) +
+                    '">' +
+                    o +
+                    '</button>'
+                  );
+                })
+                .join('') +
+              '</div>';
+          });
+          openDrawer(h);
+        }
+
+        function fightRound() {
+          if (S.called) {
+            S.called = false;
+            S.hidden = false;
+            S.round += 1;
+            redraft();
+            render();
+            tick(
+              'Round ' +
+                words(S.round) +
+                '. You found her by the ferry posts; the hound is limping.',
+            );
+            return;
+          }
+          var level = LEVELS.filter(function (l) {
+            return l.id === S.level;
+          })[0].name;
+          var h =
+            '<div class="dh"><h2 id="drawer-title">Round ' +
+            words(S.round) +
+            ', second exchange</h2></div>' +
+            '<div class="watch"><div class="paper"><p>Your fire tears through the front of the swarm and the moths scatter like sparks. The moth-keeper laughs, folds her sleeves, and the smoke closes over the landing.</p><p>When it thins she is gone.</p></div>' +
+            '<p class="q">Something you would want to answer: a call stops the round. It opens on the level you were on (' +
+            esc(level) +
+            '), with your order and pins kept.</p>' +
+            '<button class="fight" data-act="replan">Stop and re-plan</button><button class="btn" data-act="playon">Let the round play on</button></div>';
+          openDrawer(h);
+        }
+
+        /* ---------- Input ---------- */
+
+        var timer = null;
+        function tick(text) {
+          var t = document.getElementById('ticker');
+          t.textContent = text;
+          t.classList.add('show');
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            t.classList.remove('show');
+          }, 3200);
+        }
+
+        function act(el) {
+          var a = el.getAttribute('data-act');
+          var id = el.getAttribute('data-id');
+          var i = Number(el.getAttribute('data-i'));
+          switch (a) {
+            case 'level':
+              setLevel(id);
+              break;
+            case 'band':
+              S.band = id;
+              render();
+              break;
+            case 'slot':
+              slotPicker(i);
+              break;
+            case 'pick':
+              closeDrawer();
+              setSlot(S.band, i, id || null);
+              break;
+            case 'handback':
+              setSlot(S.band, i, null);
+              break;
+            case 'handback-all':
+              handListBack();
+              break;
+            case 'unpin':
+              setSlot(el.getAttribute('data-band'), i, null);
+              break;
+            case 'ask':
+              askForPlan();
+              break;
+            case 'take-suggestion':
+              S.suggestionTaken = true;
+              setSlot('mid', 0, 'snare-ward');
+              tick('Snare Ward is first at mid range.');
+              break;
+            case 'order':
+              S.order = id;
+              redraft();
+              render();
+              tick('The draft bends: ' + ORDERS[id].name.toLowerCase() + '.');
+              break;
+            case 'forbid-open':
+              forbidPicker();
+              break;
+            case 'forbid':
+              S.forbid.push(id);
+              BANDS.forEach(function (b) {
+                S.slots[b] = S.slots[b].map(function (s) {
+                  return s.card === id ? blank() : s;
+                });
+              });
+              closeDrawer();
+              redraft();
+              render();
+              break;
+            case 'unforbid':
+              S.forbid = S.forbid.filter(function (x) {
+                return x !== id;
+              });
+              redraft();
+              render();
+              break;
+            case 'defence':
+              defencePicker(id);
+              break;
+            case 'set-defence':
+              S.defence[el.getAttribute('data-band')] = id;
+              closeDrawer();
+              render();
+              break;
+            case 'doctrine':
+              doctrineDrawer();
+              break;
+            case 'doctrine-set':
+              S.doctrine[id] = Number(el.getAttribute('data-v'));
+              redraft();
+              render();
+              doctrineDrawer();
+              break;
+            case 'fight':
+              fightRound();
+              break;
+            case 'replan':
+              closeDrawer();
+              S.called = true;
+              S.hidden = true;
+              redraft();
+              render();
+              tick(
+                'Called back. Same level, same order: the mind has re-drafted around the smoke.',
+              );
+              break;
+            case 'playon':
+              closeDrawer();
+              S.round += 1;
+              redraft();
+              render();
+              tick('The round played out blind. Round ' + words(S.round) + '.');
+              break;
+            case 'close':
+              closeDrawer();
+              break;
+          }
+        }
+
+        document.addEventListener('click', function (e) {
+          var el = e.target.closest('[data-act]');
+          if (el) {
+            e.stopPropagation();
+            act(el);
+          }
+        });
+        backdrop.addEventListener('click', closeDrawer);
+        document.addEventListener('keydown', function (e) {
+          if (e.metaKey || e.ctrlKey || e.altKey) return;
+          if (e.key === 'Escape' && drawerOpen) {
+            closeDrawer();
+            return;
+          }
+          if (drawerOpen) return;
+          var lv = { q: 'list', w: 'edit', e: 'orders' }[e.key.toLowerCase()];
+          if (lv) {
+            setLevel(lv);
+            return;
+          }
+          if (/^[1-4]$/.test(e.key) && S.level !== 'orders') {
+            slotPicker(Number(e.key) - 1);
+            return;
+          }
+          if (e.key === 'Enter' && document.activeElement === document.body) {
+            fightRound();
+          }
+        });
+        wide.addEventListener('change', render);
+
+        redraft();
+        render();
+      })();
+    </script>
+  </body>
+</html>
