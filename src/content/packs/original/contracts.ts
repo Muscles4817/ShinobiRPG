@@ -16,6 +16,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     description:
       'A palm to the ground and a puff of hot smoke, and out comes a newt no bigger than a dog.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'summon', power: 1, call: 'kiln-newt' }],
     chakraCost: 8,
     rank: 'D',
@@ -26,6 +27,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     name: 'Summoning: Ember Salamander',
     description: 'Blood on the seal, and a salamander the size of an ox crawls out of the smoke.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'summon', power: 1, call: 'ember-salamander' }],
     chakraCost: 16,
     rank: 'C',
@@ -37,6 +39,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     description:
       'An offering in the coals, and the oldest of them heaves up, red-hot to the gills.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'summon', power: 1, call: 'kiln-mother' }],
     chakraCost: 30,
     rank: 'B',
@@ -47,6 +50,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     name: 'Summoning: Undercroft Rat',
     description: 'A smear of blood on a cellar stone, and a thing with yellow teeth comes up.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'summon', power: 1, call: 'undercroft-rat' }],
     chakraCost: 8,
     rank: 'D',
@@ -57,6 +61,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     name: 'Gnawing Bite',
     description: 'A rat as big as a dog, going for the ankles.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 9 }],
     chakraCost: 2,
     rank: 'E',
@@ -70,6 +75,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'fire',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 10 }],
     chakraCost: 3,
     rank: 'E',
@@ -81,6 +87,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     name: 'Coal Crush',
     description: 'A heavy, hot body brought down on whoever is underneath.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 16 }],
     chakraCost: 4,
     rank: 'D',
@@ -93,6 +100,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'The heat of a whole kiln opened at once, across everyone in front of her.',
     discipline: 'ninjutsu',
     element: 'fire',
+    spread: 'area',
     effects: [{ verb: 'area', power: 18, size: 'wide' }],
     chakraCost: 12,
     rank: 'B',
@@ -107,6 +115,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     // The salamanders' heat, drawn in through the smallest of them, out beside you.
     needsCalls: ['kiln-newt'],
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -129,6 +138,7 @@ export const CONTRACT_TECHNIQUES: readonly TechniqueDef[] = [
     element: 'fire',
     needsOpen: { ladder: 'kiln', step: 1 },
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 24 },
       { verb: 'afflict', power: 8, harm: 'burn' },

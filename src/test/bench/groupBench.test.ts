@@ -2,6 +2,8 @@ import type { CombatSetup } from '@/systems/combat';
 import type { Discipline } from '@/systems/techniques';
 
 import { archetype, type ArchetypeId } from './archetypes';
+import { castMember, type CastId } from './matrixCast';
+import { techniques, type FighterSpec } from './fighters';
 import { benchTimeout } from './minds';
 import { against, classmate, classmateIds, contentBench, foe, freshCharacter } from './content';
 import { benchSkirmish, BENCH_REPORT, type BenchReport, type Skirmish } from './runner';
@@ -53,6 +55,20 @@ function teamsRow(
   const foes = theirs.map((id) => archetype(id, 'genin'));
   const named = label ?? `${ours.join('+')} v ${theirs.join('+')}`;
   return skirmishRow(named, { player, allies, foes, watch: true });
+}
+
+/** A team of the matrix cast at chūnin against another: builds the archetypes don't hold. */
+function castRow(ours: readonly FighterSpec[], theirs: readonly CastId[], label: string): Row {
+  const [player, ...allies] = ours;
+  if (!player) throw new Error('a team of one or more');
+  const foes = theirs.map((id) => castMember(id, 'chunin'));
+  return skirmishRow(label, { player, allies, foes, watch: true });
+}
+
+/** A brawler who fights with sweeps: every move a splash (`ash-whirlwind` and its kind). */
+function sweeper(): FighterSpec {
+  const brawler = castMember('powerhouse', 'chunin');
+  return { ...brawler, techniques: techniques(['ash-whirlwind', 'ash-sweep', 'gutter-sweep']) };
 }
 
 /** A team of archetypes against the same team: either side should win about half. */
@@ -132,6 +148,28 @@ describe('the group bench', () => {
       expect(row.stalemateRate, row.label).toBeLessThanOrEqual(STALEMATE_CEILING);
       expect(row.winRate, row.label).toBeGreaterThan(0);
       expect(row.winRate, row.label).toBeLessThan(1);
+    },
+    TIMEOUT_MS,
+  );
+
+  it(
+    'teams whose big moves reach a group end, and either side can win',
+    () => {
+      // Spread (stage 4): an area or a splash lands on the group its centre stands in.
+      const crowd: CastId[] = ['powerhouse', 'rusher', 'stalker'];
+      const mates = (ids: readonly CastId[]) => ids.map((id) => castMember(id, 'chunin'));
+      const rows = [
+        castRow(
+          mates(['areaCaster', 'powerhouse', 'versatile']),
+          crowd,
+          'Area caster team v crowd',
+        ),
+        castRow([sweeper(), ...mates(['versatile', 'rusher'])], crowd, 'Sweeper team v crowd'),
+      ];
+      for (const row of rows) {
+        expect(row.stalemateRate, row.label).toBeLessThanOrEqual(STALEMATE_CEILING);
+        expect(row.winRate, row.label).toBeLessThan(1);
+      }
     },
     TIMEOUT_MS,
   );

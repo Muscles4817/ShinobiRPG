@@ -14,6 +14,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
       'A short elbow from inside the guard, too close and too quick for an arm to come up in time.',
     discipline: 'taijutsu',
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 9 }],
     chakraCost: 2,
     rank: 'E',
@@ -27,6 +28,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
       'Turn your back on them for half a heartbeat and come round with the back of the fist, a gamble that hits hard when it lands.',
     discipline: 'taijutsu',
     accuracy: 'wild',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 17 }],
     chakraCost: 5,
     rank: 'D',
@@ -40,6 +42,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
       'Hook a foot behind their knee from a stride off and pull, so they stumble in onto your fist.',
     discipline: 'taijutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'knock', power: 6, to: 'close' },
       { verb: 'damage', power: 10 },
@@ -56,6 +59,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
       'Load them onto your hip, turn, and let go at the top of the arc so they land well across the field.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 14 },
       { verb: 'knock', power: 8, to: 'far' },
@@ -72,6 +76,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
       'A low spinning kick that sweeps round in a full circle and takes out the legs of anyone standing in it.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'splash',
     effects: [{ verb: 'area', power: 12 }],
     chakraCost: 8,
     rank: 'C',
@@ -86,6 +91,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     accuracy: 'sure',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 10 },
       { verb: 'daze', power: 14 },
@@ -101,6 +107,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     description:
       'Three kicks that roll into one another and end with a heel brought down on the crown of the head.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 22, hits: 3 },
       { verb: 'daze', power: 6 },
@@ -119,6 +126,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
     // Nobody standing ready takes a hundred blows: it waits for an opening.
     needsTarget: 'open',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 30, hits: 5 },
       { verb: 'daze', power: 8 },
@@ -135,6 +143,7 @@ export const TAIJUTSU_VARIANTS: readonly TechniqueDef[] = [
       'Lift them clean off their feet and drive them into the ground hard enough to crack it, then let the rebound throw them clear.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 22 },
       { verb: 'knock', power: 10, to: 'far' },

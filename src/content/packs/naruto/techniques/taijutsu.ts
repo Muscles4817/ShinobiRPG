@@ -8,6 +8,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     description: 'A practised flick of the wrist. Every academy student learns it first.',
     discipline: 'taijutsu',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 8 }],
     chakraCost: 3,
     rank: 'E',
@@ -23,6 +24,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     school: 'Strong Fist',
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 15 }],
     chakraCost: 6,
     rank: 'D',
@@ -36,6 +38,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     school: 'Strong Fist',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'move', to: 'close', power: 6 },
       { verb: 'break', power: 14 },
@@ -52,6 +55,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     description:
       'Konoha Kage Buyō. Dart in and stay at their back like a shadow, matching every move.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [
       { verb: 'move', power: 8, to: 'close' },
       { verb: 'empower', power: 8, boosts: ['speed'], healthPerExchange: 1 },
@@ -66,6 +70,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     description:
       'A secret finger technique of the Leaf, delivered from behind. Mostly it ruins their dignity.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [
       { verb: 'daze', power: 5 },
       { verb: 'confuse', power: 5, scaling: { drive: ['taijutsu', 'intellect'] } },
@@ -81,6 +86,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     description: 'Konoha Shōfū. A rising kick that launches the enemy into the air.',
     discipline: 'taijutsu',
     school: 'Strong Fist',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 15 },
       { verb: 'knock', power: 8, to: 'mid' },
@@ -98,6 +104,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
       'Force open the first of the body’s chakra gates. Strength floods in; the muscles pay for it.',
     discipline: 'taijutsu',
     school: 'Strong Fist',
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -117,6 +124,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     description: 'Konoha Gōriki Senpū. A full-power spinning kick that clears a ring around you.',
     discipline: 'taijutsu',
     school: 'Strong Fist',
+    spread: 'splash',
     effects: [{ verb: 'area', power: 18 }],
     chakraCost: 13,
     rank: 'B',
@@ -129,6 +137,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     description: 'Suiken. Sway, stumble, and strike from angles no sober fighter would try.',
     discipline: 'taijutsu',
     accuracy: 'wild',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 14 },
       { verb: 'confuse', power: 8, scaling: { drive: ['taijutsu', 'speed'] } },
@@ -143,6 +152,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     name: 'Lion Combo',
     description: 'Shishi Rendan. Kick them up, follow them into the air and drive a heel down.',
     discipline: 'taijutsu',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 16, hits: 3 },
       { verb: 'break', power: 8 },
@@ -159,6 +169,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
       'Through the second gate to the third. The skin flushes red, the wounds stop mattering, for now.',
     discipline: 'taijutsu',
     school: 'Strong Fist',
+    spread: 'single',
     effects: [
       { verb: 'heal', power: 10, scaling: { drive: ['willpower', 'stamina'] } },
       {
@@ -180,6 +191,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
       'Chakra gathered to a point in the fist and released on contact. The ground splits too.',
     discipline: 'taijutsu',
     moulded: true,
+    spread: 'splash',
     effects: [
       { verb: 'break', power: 17, scaling: { drive: ['strength', 'chakraControl'] } },
       { verb: 'area', power: 6 },
@@ -198,6 +210,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     needsOpen: { ladder: 'gates', step: 5 },
     school: 'Strong Fist',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 30 },
       { verb: 'daze', power: 12 },
@@ -220,6 +233,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     needsTarget: 'open',
     school: 'Strong Fist',
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 30, hits: 5 }],
     chakraCost: 22,
     rank: 'A',
@@ -236,6 +250,7 @@ export const TAIJUTSU: readonly TechniqueDef[] = [
     needsOpen: { ladder: 'gates', step: 7 },
     school: 'Strong Fist',
     reach: ['close', 'mid', 'far'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 32, size: 'wide' },
       { verb: 'daze', power: 10 },

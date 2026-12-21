@@ -26,6 +26,7 @@ export const TENGEN_TECHNIQUES: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     // The bound carries it: it falls on a foe at mid as well as up close.
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'move', power: 8, to: 'close' },
       { verb: 'damage', power: 18 },
@@ -45,6 +46,7 @@ export const TENGEN_TECHNIQUES: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     reach: ['close'],
     accuracy: 'wild',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 24, hits: 4 },
       { verb: 'daze', power: 6 },
@@ -62,6 +64,7 @@ export const TENGEN_TECHNIQUES: readonly TechniqueDef[] = [
     school: SCHOOL,
     needs: { weapon: 'blade' },
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'counter', power: 20 }],
     chakraCost: 10,
     rank: 'B',

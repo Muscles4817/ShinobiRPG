@@ -33,6 +33,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'A kick from a crouch that lifts them off their feet and drops them out of reach.',
     discipline: 'taijutsu',
     school: 'Lantern Wind',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 11 },
       { verb: 'knock', power: 6, to: 'mid' },
@@ -50,6 +51,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     school: 'Lantern Wind',
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 16, hits: 4 }],
     chakraCost: 9,
     rank: 'C',
@@ -64,6 +66,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     school: 'Lantern Wind',
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 19, hits: 5 },
       { verb: 'daze', power: 8 },
@@ -79,6 +82,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Take the arm, turn the hip, and send them out through the gate they came in by.',
     discipline: 'taijutsu',
     school: 'Iron Gate',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 16 },
       { verb: 'knock', power: 8, to: 'far' },
@@ -96,6 +100,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
       'A hold the bridge watch teaches for smugglers, which tightens every time they move.',
     discipline: 'taijutsu',
     school: 'Iron Gate',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 8 },
       { verb: 'pin', power: 16 },
@@ -112,6 +117,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     school: 'Moth Needle',
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 8 },
       { verb: 'drain', power: 10 },
@@ -129,6 +135,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     school: 'Moth Needle',
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 12, hits: 5 },
       { verb: 'drain', power: 12 },
@@ -145,6 +152,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Hand on the hilt and nothing else moving, until the other one moves.',
     discipline: 'kenjutsu',
     school: 'River Draw',
+    spread: 'single',
     effects: [{ verb: 'counter', power: 12 }],
     chakraCost: 6,
     rank: 'D',
@@ -158,6 +166,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     school: 'River Draw',
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 17 }],
     chakraCost: 10,
     rank: 'C',
@@ -170,6 +179,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Wait for the river to push, then cut along the way it came back.',
     discipline: 'kenjutsu',
     school: 'River Draw',
+    spread: 'single',
     effects: [
       { verb: 'counter', power: 16 },
       { verb: 'damage', power: 15 },
@@ -185,6 +195,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Two cuts so close together they sound like one.',
     discipline: 'kenjutsu',
     school: 'Twin Cut',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 14, hits: 2 }],
     chakraCost: 7,
     rank: 'D',
@@ -197,6 +208,7 @@ export const SCHOOL_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Not a thousand. Four, shallow and quick, and every one of them keeps bleeding.',
     discipline: 'kenjutsu',
     school: 'Twin Cut',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 15, hits: 4 },
       { verb: 'afflict', power: 6, harm: 'bleed' },

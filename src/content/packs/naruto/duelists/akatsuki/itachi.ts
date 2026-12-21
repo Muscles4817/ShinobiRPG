@@ -21,6 +21,7 @@ export const ITACHI_ARTS: readonly TechniqueDef[] = [
     discipline: 'genjutsu',
     clan: 'uchiha',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'daze', power: 22 },
       { verb: 'drain', power: 40, will: true },
@@ -45,6 +46,7 @@ export const ITACHI_ARTS: readonly TechniqueDef[] = [
       'A ribcage, then a warrior of chakra rises round its user, the Yata Mirror on one arm. Every moment of it costs the body.',
     discipline: 'ninjutsu',
     clan: 'uchiha',
+    spread: 'single',
     effects: [{ verb: 'shroud', power: 20, kind: 'chakra' }],
     chakraCost: 30,
     rank: 'S',
@@ -61,6 +63,7 @@ export const ITACHI_ARTS: readonly TechniqueDef[] = [
     clan: 'uchiha',
     reach: ['close', 'mid'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18 },
       { verb: 'seal', power: 24 },

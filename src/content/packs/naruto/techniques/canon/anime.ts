@@ -12,6 +12,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'A flip into the target and a flurry of punches and kicks as you land.',
     discipline: 'taijutsu',
     school: 'Strong Fist',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 18, hits: 4 }],
     chakraCost: 10,
     rank: 'C',
@@ -24,6 +25,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'A handstand spin with the legs out, fast enough to blow the mist away.',
     discipline: 'taijutsu',
     school: 'Strong Fist',
+    spread: 'splash',
     effects: [{ verb: 'area', power: 12 }],
     chakraCost: 9,
     rank: 'C',
@@ -37,6 +39,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     school: 'Strong Fist',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'move', power: 6, to: 'close' },
       { verb: 'damage', power: 18 },
@@ -53,6 +56,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'A quick spin that rises into a high, turning kick.',
     discipline: 'taijutsu',
     school: 'Strong Fist',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 15 },
       { verb: 'daze', power: 4 },
@@ -69,6 +73,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['mid', 'far'],
     needs: { minReserves: 18 },
+    spread: 'area',
     effects: [
       { verb: 'area', power: 22, size: 'wide' },
       { verb: 'daze', power: 8 },
@@ -83,6 +88,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     name: 'Snake Clone Technique',
     description: 'A clone made of snakes; hurt it and it falls apart into them.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'clone', power: 9, strikes: true },
       { verb: 'substitute', power: 6 },
@@ -98,6 +104,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Kunai on strings; chakra sent down the string locks up whoever they hit.',
     discipline: 'ninjutsu',
     reach: ['mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 10 },
       { verb: 'daze', power: 10 },
@@ -113,6 +120,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'A sphere of water in which every chakra nearby shows as a bubble.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [{ verb: 'sense', power: 14 }],
     chakraCost: 9,
     rank: 'C',
@@ -124,6 +132,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'A whirlwind spun alone, and a dive onto the foe from the top of it.',
     discipline: 'taijutsu',
     school: 'Strong Fist',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 25 },
       { verb: 'daze', power: 8 },
@@ -139,6 +148,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Like the Drunken Fist, but the stagger comes from the swell of the sea.',
     discipline: 'taijutsu',
     accuracy: 'wild',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 14 },
       { verb: 'confuse', power: 8, scaling: { drive: ['taijutsu', 'speed'] } },
@@ -154,6 +164,7 @@ export const CANON_ANIME_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Kick them up, kick them in the face, then drop kick them back down.',
     discipline: 'taijutsu',
     school: 'Strong Fist',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 18, hits: 3 }],
     chakraCost: 10,
     rank: 'C',

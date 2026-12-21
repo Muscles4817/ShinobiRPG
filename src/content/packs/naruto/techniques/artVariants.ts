@@ -13,6 +13,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     description:
       'A bell only they can hear, rung so close to the ear that the ground tilts and the next step goes the wrong way.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'daze', power: 8 },
       { verb: 'confuse', power: 4 },
@@ -28,6 +29,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     description:
       'A dozen of you standing where only one was, and the real one already walking off among them.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'clone', power: 9, kind: 'illusion' },
       { verb: 'conceal', power: 6 },
@@ -43,6 +45,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     description:
       'The ground turns soft and opens under them, and their body believes it is sinking even as the blow they imagine lands.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 14 },
       { verb: 'damage', power: 14 },
@@ -58,6 +61,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     description:
       'Every foe on the field sees their worst fear walk out of the trees at once, and stands frozen to watch it come.',
     discipline: 'genjutsu',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 16, size: 'wide' },
       { verb: 'daze', power: 12 },
@@ -75,6 +79,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
       'Down and back up again in the time of one stroke, the second cut finding whatever the first one opened.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [{ verb: 'damage', power: 12, hits: 2 }],
     chakraCost: 4,
     rank: 'E',
@@ -88,6 +93,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'counter', power: 13 }],
     chakraCost: 6,
     rank: 'D',
@@ -102,6 +108,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     reach: ['mid'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 17 }],
     chakraCost: 9,
     rank: 'C',
@@ -115,6 +122,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
     reach: ['close'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 14, size: 'wide' },
       { verb: 'afflict', power: 6, harm: 'bleed' },
@@ -130,6 +138,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
       'Cuts so fine and so many that the foe feels them only afterwards, when the blood starts and will not stop.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 28, hits: 4 },
       { verb: 'afflict', power: 8, harm: 'bleed' },
@@ -144,6 +153,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     description:
       'A tag inked to burst into white light at arm’s length, which leaves whoever was looking at it blind for a breath.',
     discipline: 'fuuinjutsu',
+    spread: 'area',
     effects: [{ verb: 'daze', power: 7 }],
     chakraCost: 5,
     rank: 'E',
@@ -156,6 +166,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     description:
       'A kunai with a tag wound round the grip, thrown to burst at the chest and throw its target back across the ground.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 16 },
       { verb: 'knock', power: 6, to: 'mid' },
@@ -171,6 +182,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
     description:
       'Kekkai. A pane of sealing script stands up between you and the attack, and whatever comes through it comes through to nothing.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 15 }],
     chakraCost: 18,
     rank: 'B',
@@ -184,6 +196,7 @@ export const ART_VARIANTS: readonly TechniqueDef[] = [
       'Four tags thrown to the corners of where they stand, and a box of sealing script closes on them that chakra cannot get out of.',
     discipline: 'fuuinjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 20 },
       { verb: 'seal', power: 12 },

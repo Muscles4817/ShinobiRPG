@@ -14,6 +14,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'water',
     needs: { nature: 'water' },
+    spread: 'single',
     effects: [
       { verb: 'clone', power: 12, strikes: true, kind: 'water' },
       { verb: 'confuse', power: 10 },
@@ -31,6 +32,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'water',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 18 },
       { verb: 'damage', power: 14 },
@@ -46,6 +48,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     description:
       'The beast’s mist rolls out, and everyone in it sees what they fear most walking towards them.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'field', field: 'mist', power: 14 },
       { verb: 'confuse', power: 16 },
@@ -61,6 +64,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
       'A shell of coral and water closes round him for one blow, and opens again somewhere else.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 14 }],
     chakraCost: 12,
     rank: 'B',
@@ -72,6 +76,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     description: 'The hook on the end of the staff catches an ankle or a collar and drags it in.',
     discipline: 'taijutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 16 },
       { verb: 'knock', power: 6, to: 'close' },
@@ -88,6 +93,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
       'The beast’s chakra boils up over him like a second skin. It lifts him and eats at him.',
     discipline: 'ninjutsu',
     oncePerFight: true,
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -106,6 +112,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     name: 'Veil of the Keepers',
     description: 'The Kasumi pull the village’s fog down over the fight, and step inside it.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'field', field: 'mist', power: 16 },
       { verb: 'conceal', power: 12 },
@@ -120,6 +127,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     description: 'The fog fills the lungs, or seems to. The body believes it and forgets to fight.',
     discipline: 'genjutsu',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'confuse', power: 14 },
       { verb: 'daze', power: 8 },
@@ -134,6 +142,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     name: 'Fog Lure',
     description: 'A lantern glimmers in the mist where nobody is standing, and the eye follows it.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [{ verb: 'confuse', power: 10 }],
     chakraCost: 9,
     rank: 'C',
@@ -146,6 +155,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     description: 'A net woven with seals in every knot. It holds the body, and the chakra with it.',
     discipline: 'fuuinjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 16 },
       { verb: 'seal', power: 10 },
@@ -162,6 +172,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
       'A seal pressed into the skin, the same mark the Register uses. While it burns, no jutsu comes.',
     discipline: 'fuuinjutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'seal', power: 16 }],
     chakraCost: 14,
     rank: 'B',
@@ -173,6 +184,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     name: 'Weighted Net Cast',
     description: 'A fisherman’s throw, a lead-weighted net, laid where the foe will step.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [{ verb: 'trap', power: 12, dazes: true }],
     chakraCost: 9,
     rank: 'C',
@@ -188,6 +200,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     tags: { delivery: ['thrown'] },
     reach: ['close', 'mid'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 12, hits: 3 },
       { verb: 'afflict', power: 8, harm: 'poison' },
@@ -204,6 +217,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     reach: ['close', 'mid'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'daze', power: 16 }],
     chakraCost: 10,
     rank: 'B',
@@ -218,6 +232,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
       'A whaler’s iron on a rope, thrown from the shoulder and hauled back in with whoever it hit.',
     discipline: 'taijutsu',
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18 },
       { verb: 'knock', power: 8, to: 'close' },
@@ -235,6 +250,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
       'The blow the Isana use to stun a whale at the side of the boat. A guard doesn’t help.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 14 },
       { verb: 'break', power: 8 },
@@ -250,6 +266,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     description: 'A cut from a blade quenched in brine. The wound won’t close.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 16 },
       { verb: 'afflict', power: 8, harm: 'bleed' },
@@ -266,6 +283,7 @@ export const REGIME_ARTS: readonly TechniqueDef[] = [
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'counter', power: 18 }],
     chakraCost: 9,
     rank: 'B',

@@ -9,6 +9,7 @@ export const CANON_ANIME_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     clan: 'hyuga',
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 12, hits: 3 },
       { verb: 'seal', power: 10 },
@@ -26,6 +27,7 @@ export const CANON_ANIME_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     moulded: true,
     clan: 'hyuga',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18 },
       { verb: 'knock', power: 10, to: 'far' },
@@ -44,6 +46,7 @@ export const CANON_ANIME_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     tags: { delivery: ['touch'] },
     clan: 'hyuga',
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'seal', power: 12 }],
     chakraCost: 6,
     rank: 'D',
@@ -58,6 +61,7 @@ export const CANON_ANIME_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     reach: ['mid', 'far'],
     // A body spinning in, never something thrown.
     tags: { delivery: ['charge'] },
+    spread: 'single',
     effects: [{ verb: 'damage', power: 26, hits: 3 }],
     chakraCost: 20,
     rank: 'A',
@@ -69,6 +73,7 @@ export const CANON_ANIME_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'The insects spin a cocoon round you to shelter in, hide in or watch from.',
     discipline: 'ninjutsu',
     clan: 'aburame',
+    spread: 'single',
     effects: [{ verb: 'conceal', power: 12, scaling: { drive: ['ninjutsu'] } }],
     chakraCost: 9,
     rank: 'C',
@@ -80,6 +85,7 @@ export const CANON_ANIME_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'You and an insect clone throw your shoulders into the target together.',
     discipline: 'taijutsu',
     clan: 'aburame',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 16 },
       { verb: 'knock', power: 6, to: 'mid' },
@@ -96,6 +102,7 @@ export const CANON_ANIME_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Insects swarm the target from every side and smother them, drinking chakra.',
     discipline: 'ninjutsu',
     clan: 'aburame',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 14, size: 'wide' },
       { verb: 'drain', power: 10, absorb: true },
@@ -112,6 +119,7 @@ export const CANON_ANIME_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Insects spiral round the target so close that they can’t strike back.',
     discipline: 'ninjutsu',
     clan: 'aburame',
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 12 },
       { verb: 'daze', power: 6 },

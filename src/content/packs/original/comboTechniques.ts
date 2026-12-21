@@ -11,6 +11,7 @@ export const COMBO_TECHNIQUES: readonly TechniqueDef[] = [
     description:
       'A shrine rope thrown low and tied in one breath, so a partner’s blade has a held target to fall on.',
     discipline: 'fuuinjutsu',
+    spread: 'single',
     effects: [
       { verb: 'seal', power: 8 },
       { verb: 'damage', power: 8 },
@@ -27,6 +28,7 @@ export const COMBO_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'The whole blade comes down on whatever the rope is holding, like a hammer.',
     discipline: 'kenjutsu',
     needs: { weapon: 'blade' },
+    spread: 'single',
     effects: [{ verb: 'damage', power: 18 }],
     chakraCost: 9,
     rank: 'D',

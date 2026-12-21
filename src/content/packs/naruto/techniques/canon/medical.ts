@@ -8,6 +8,7 @@ export const CANON_MEDICAL: readonly TechniqueDef[] = [
     description: 'Chakra held back and let go at the instant of impact, for monstrous strength.',
     discipline: 'taijutsu',
     needs: { control: 'B' },
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -28,6 +29,7 @@ export const CANON_MEDICAL: readonly TechniqueDef[] = [
     reach: ['close'],
     accuracy: 'sure',
     needs: { control: 'C' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 12, scaling: { drive: ['ninjutsu', 'chakraControl'] } },
       { verb: 'afflict', power: 7, harm: 'bleed' },
@@ -43,6 +45,7 @@ export const CANON_MEDICAL: readonly TechniqueDef[] = [
     description: 'A forbidden burst of chakra that forces the body to rebuild itself at once.',
     discipline: 'ninjutsu',
     needs: { control: 'A', minReserves: 20 },
+    spread: 'single',
     effects: [{ verb: 'heal', power: 40 }],
     chakraCost: 30,
     rank: 'S',
@@ -56,6 +59,7 @@ export const CANON_MEDICAL: readonly TechniqueDef[] = [
     description: 'Water and chakra drawn through the body pull poison and sickness out with them.',
     discipline: 'ninjutsu',
     needs: { control: 'B' },
+    spread: 'single',
     effects: [{ verb: 'heal', power: 18 }],
     chakraCost: 15,
     rank: 'B',

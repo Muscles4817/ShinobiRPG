@@ -17,6 +17,7 @@ export const FINISHERS: readonly TechniqueDef[] = [
     // Nobody standing ready lets themselves be lifted: it waits for an opening.
     needsTarget: 'open',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 26 },
       { verb: 'knock', power: 6, to: 'mid' },
@@ -38,6 +39,7 @@ export const FINISHERS: readonly TechniqueDef[] = [
     lethal: true,
     accuracy: 'sure',
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 20 }],
     chakraCost: 14,
     rank: 'B',
@@ -53,6 +55,7 @@ export const FINISHERS: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     lethal: true,
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 26 }],
     chakraCost: 16,
     rank: 'A',
@@ -66,6 +69,7 @@ export const FINISHERS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     lethal: true,
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 24, scaling: { drive: ['ninjutsu', 'chakraControl'] } }],
     chakraCost: 18,
     rank: 'B',

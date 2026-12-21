@@ -13,6 +13,7 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close'],
     needs: { control: 'B', minReserves: 16 },
+    spread: 'single',
     effects: [
       { verb: 'break', power: 30, scaling: { drive: ['ninjutsu', 'chakraControl'] } },
       { verb: 'daze', power: 8 },
@@ -29,6 +30,7 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close'],
     needs: { control: 'B', minReserves: 20 },
+    spread: 'area',
     effects: [
       { verb: 'clone', power: 8 },
       { verb: 'area', power: 26, size: 'wide' },
@@ -45,6 +47,7 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close'],
     needs: { control: 'B', minReserves: 18 },
+    spread: 'single',
     effects: [
       { verb: 'break', power: 28, scaling: { drive: ['ninjutsu', 'chakraControl'] } },
       { verb: 'damage', power: 15, hits: 3 },
@@ -61,6 +64,7 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
     needs: { control: 'B', minReserves: 20 },
+    spread: 'area',
     effects: [{ verb: 'area', power: 26, size: 'wide' }],
     chakraCost: 26,
     rank: 'A',
@@ -75,6 +79,7 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     element: 'wind',
     reach: ['close'],
     needs: { nature: 'wind', control: 'B' },
+    spread: 'single',
     effects: [
       { verb: 'break', power: 28, scaling: { drive: ['ninjutsu', 'chakraControl'] } },
       { verb: 'afflict', power: 6, harm: 'bleed' },
@@ -92,6 +97,7 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     element: 'wind',
     reach: ['mid', 'far'],
     needs: { nature: 'wind', control: 'A' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 26 },
       { verb: 'afflict', power: 7, harm: 'bleed' },
@@ -110,6 +116,7 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     element: 'wind',
     reach: ['close'],
     needs: { nature: 'wind', control: 'A', minReserves: 22 },
+    spread: 'area',
     effects: [
       { verb: 'area', power: 32, size: 'wide' },
       { verb: 'afflict', power: 8, harm: 'bleed' },
@@ -128,6 +135,7 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close'],
     needs: { control: 'A', minReserves: 22 },
+    spread: 'single',
     effects: [
       { verb: 'break', power: 36, scaling: { drive: ['ninjutsu', 'chakraControl'] } },
       { verb: 'daze', power: 10 },
@@ -147,6 +155,7 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     element: 'wind',
     reach: ['close', 'mid', 'far'],
     needs: { nature: 'wind', control: 'A', minReserves: 24 },
+    spread: 'vast',
     effects: [
       { verb: 'area', power: 36, size: 'vast' },
       { verb: 'afflict', power: 8, harm: 'bleed' },
@@ -165,6 +174,7 @@ export const CANON_RASENGAN: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close'],
     needs: { control: 'B' },
+    spread: 'single',
     effects: [{ verb: 'break', power: 18, scaling: { drive: ['ninjutsu', 'chakraControl'] } }],
     chakraCost: 8,
     rank: 'B',

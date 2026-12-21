@@ -13,6 +13,7 @@ export const LEAF_CAST_ARMOUR: readonly TechniqueDef[] = [
     element: 'earth',
     needs: { nature: 'earth' },
     tags: { execution: { handSigns: true } },
+    spread: 'single',
     effects: [{ verb: 'shroud', power: 12, kind: 'earth' }],
     chakraCost: 12,
     rank: 'B',

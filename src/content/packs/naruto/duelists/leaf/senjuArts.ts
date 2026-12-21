@@ -15,6 +15,7 @@ export const SENJU_ARTS: readonly TechniqueDef[] = [
     description:
       'He stills himself, and the natural energy of the world comes to him without a toad to help. Red marks rise round his eyes.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -36,6 +37,7 @@ export const SENJU_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     needsOpen: PERFECT_SAGE,
     reach: ['close', 'mid', 'far'],
+    spread: 'vast',
     effects: [
       { verb: 'area', power: 40, size: 'vast' },
       { verb: 'pin', power: 16 },
@@ -52,6 +54,7 @@ export const SENJU_ARTS: readonly TechniqueDef[] = [
     description: 'A dragon of living wood coils round the enemy and drinks the chakra out of them.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 18 },
       { verb: 'pin', power: 20 },
@@ -69,6 +72,7 @@ export const SENJU_ARTS: readonly TechniqueDef[] = [
       'A wooden giant stands up out of the ground and brings its fist down on everything in front of it.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 30, size: 'wide' },
       { verb: 'daze', power: 10 },
@@ -85,6 +89,7 @@ export const SENJU_ARTS: readonly TechniqueDef[] = [
       'A forest bursts into flower, and its pollen puts whoever breathes it to sleep where they stand.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid', 'far'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 8, size: 'wide' },
       { verb: 'daze', power: 16 },
@@ -101,6 +106,7 @@ export const SENJU_ARTS: readonly TechniqueDef[] = [
       'A copy grown out of wood with a share of its maker’s chakra, and all of their techniques.',
     discipline: 'ninjutsu',
     // Solid, of no element: it fights as a shadow clone does (`rules/shadowClones.ts`).
+    spread: 'single',
     effects: [{ verb: 'clone', power: 10, strikes: true }],
     chakraCost: 14,
     rank: 'A',
@@ -111,6 +117,7 @@ export const SENJU_ARTS: readonly TechniqueDef[] = [
     name: 'Wood Release: Wood Locking Wall',
     description: 'Wooden beams curve up and lock over him in a dome before the blow arrives.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 14 }],
     chakraCost: 14,
     rank: 'A',
@@ -122,6 +129,7 @@ export const SENJU_ARTS: readonly TechniqueDef[] = [
     description: 'Thick wooden pillars burst up round the enemy and close into a cage.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid', 'far'],
+    spread: 'single',
     effects: [{ verb: 'pin', power: 18 }],
     chakraCost: 18,
     rank: 'A',
@@ -134,6 +142,7 @@ export const SENJU_ARTS: readonly TechniqueDef[] = [
     description: 'Branches shoot out of his arm or the ground, sharpened to spears as they come.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 20, hits: 2 }],
     chakraCost: 14,
     rank: 'A',
@@ -148,6 +157,7 @@ export const SENJU_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'water',
     reach: ['close', 'mid', 'far'],
+    spread: 'area',
     effects: [{ verb: 'area', power: 24, size: 'wide' }],
     chakraCost: 26,
     rank: 'S',

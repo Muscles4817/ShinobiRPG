@@ -12,6 +12,7 @@ export const CANON_JONIN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Mind Body Disturbance cast over a crowd: friend and foe turn on each other.',
     discipline: 'genjutsu',
     clan: 'yamanaka',
+    spread: 'single',
     effects: [
       { verb: 'confuse', power: 16 },
       { verb: 'daze', power: 6 },
@@ -28,6 +29,7 @@ export const CANON_JONIN_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     clan: 'nara',
     reach: ['close', 'mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 14 },
       { verb: 'knock', power: 6, to: 'close' },
@@ -44,6 +46,7 @@ export const CANON_JONIN_TECHNIQUES: readonly TechniqueDef[] = [
       'A giant split iron statue clamps shut round the target and sinks into the ground.',
     discipline: 'ninjutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 20 },
       { verb: 'pin', power: 12 },
@@ -59,6 +62,7 @@ export const CANON_JONIN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'An iron chamber that chains the target and boxes them in.',
     discipline: 'ninjutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 16 },
       { verb: 'seal', power: 8 },
@@ -78,6 +82,7 @@ export const CANON_JONIN_TECHNIQUES: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     // The dash carries it: it closes from mid as well as cutting up close.
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'move', power: 8, to: 'close' },
       { verb: 'damage', power: 20 },
@@ -91,6 +96,7 @@ export const CANON_JONIN_TECHNIQUES: readonly TechniqueDef[] = [
     name: 'Transparent Escape Technique',
     description: 'You turn invisible, to watch or to slip away unseen.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'conceal', power: 14, scaling: { drive: ['ninjutsu'] } }],
     chakraCost: 11,
     rank: 'C',
@@ -105,6 +111,7 @@ export const CANON_JONIN_TECHNIQUES: readonly TechniqueDef[] = [
     needs: { weapon: 'blade' },
     // The rush in behind the afterimages carries it to a foe at mid as well.
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'conceal', power: 8, scaling: { drive: ['kenjutsu', 'speed'] } },
       { verb: 'damage', power: 18 },

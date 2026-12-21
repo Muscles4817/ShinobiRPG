@@ -20,6 +20,7 @@ export const JIROBO_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'earth',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 14, channelled: true },
       { verb: 'drain', power: 14, absorb: true },
@@ -36,6 +37,7 @@ export const JIROBO_ARTS: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'earth',
     reach: ['mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 24 },
       { verb: 'break', power: 6 },
@@ -51,6 +53,7 @@ export const JIROBO_ARTS: readonly TechniqueDef[] = [
     description: 'A string of blows from a body the curse mark has made huge, each one a hammer.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 22, hits: 3 },
       { verb: 'knock', power: 6, to: 'mid' },

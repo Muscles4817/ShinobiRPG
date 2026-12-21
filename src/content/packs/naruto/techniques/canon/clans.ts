@@ -10,6 +10,7 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     moulded: true,
     clan: 'hyuga',
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 12 },
       { verb: 'daze', power: 6 },
@@ -25,6 +26,7 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Chakra wrapped round the body; you run and fight on all fours like a beast.',
     discipline: 'ninjutsu',
     clan: 'inuzuka',
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -43,6 +45,7 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Your ninken takes your shape and fights as a second you.',
     discipline: 'ninjutsu',
     clan: 'inuzuka',
+    spread: 'single',
     effects: [{ verb: 'clone', power: 7, strikes: true }],
     chakraCost: 8,
     rank: 'D',
@@ -54,6 +57,7 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'You and your ninken become one giant wolf with two heads.',
     discipline: 'ninjutsu',
     clan: 'inuzuka',
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -75,6 +79,7 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     reach: ['mid', 'far'],
     // A body spinning in, never something thrown.
     tags: { delivery: ['charge'] },
+    spread: 'single',
     effects: [{ verb: 'damage', power: 24, hits: 2 }],
     chakraCost: 15,
     rank: 'B',
@@ -86,6 +91,7 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'The swarm gathers into a copy of you that takes the blow and scatters.',
     discipline: 'ninjutsu',
     clan: 'aburame',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 9 }],
     chakraCost: 7,
     swarmCost: 20,
@@ -99,6 +105,7 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     moulded: true,
     clan: 'hyuga',
+    spread: 'area',
     effects: [
       { verb: 'damage', power: 10 },
       { verb: 'knock', power: 8, to: 'mid' },
@@ -117,6 +124,7 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     moulded: true,
     clan: 'hyuga',
+    spread: 'single',
     effects: [
       { verb: 'counter', power: 14 },
       { verb: 'damage', power: 12, hits: 3 },
@@ -132,6 +140,7 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'The swarm twists itself into a rope strong enough to hold a grown man.',
     discipline: 'ninjutsu',
     clan: 'aburame',
+    spread: 'single',
     effects: [{ verb: 'pin', power: 11 }],
     chakraCost: 7,
     swarmCost: 20,
@@ -145,6 +154,7 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'A wall of insects rises in front of you and your team and takes the blow.',
     discipline: 'ninjutsu',
     clan: 'aburame',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 12 }],
     chakraCost: 10,
     swarmCost: 25,
@@ -159,6 +169,7 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     moulded: true,
     clan: 'hyuga',
     reach: ['close', 'mid'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 14, size: 'wide' },
       { verb: 'knock', power: 8, to: 'mid' },
@@ -175,6 +186,7 @@ export const CANON_CLAN_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     clan: 'hyuga',
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 16, hits: 2 },
       { verb: 'drain', power: 12, absorb: true },

@@ -26,6 +26,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
       'With the two sage toads beside him he sits perfectly still and draws in the natural energy of the world. Warts and a toad’s nose come with it; he hates that part.',
     discipline: 'ninjutsu',
     needsCalls: SAGE_TOADS,
+    spread: 'single',
     effects: [
       {
         verb: 'empower',
@@ -46,6 +47,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
       'The ground under the enemy turns to a bottomless bog that swallows them to the waist.',
     discipline: 'ninjutsu',
     element: 'earth',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 14, size: 'wide' },
       { verb: 'pin', power: 14 },
@@ -62,6 +64,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
       'Not a toad but the inside of one. The walls of a great toad’s gullet close over the ground, and whoever is caught sinks into the flesh.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid', 'far'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 18 },
       { verb: 'afflict', power: 8, harm: 'poison' },
@@ -76,6 +79,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
     name: 'Ninja Art: Needle Jizō',
     description: 'His long white hair wraps round him and hardens into a ball of needles.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 10 }],
     chakraCost: 10,
     rank: 'B',
@@ -87,6 +91,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'His hair lashes out, wraps the foe and squeezes.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 10 },
       { verb: 'pin', power: 12 },
@@ -106,6 +111,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
     needsOpen: SAGE_MODE,
     reach: ['close', 'mid'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [{ verb: 'damage', power: 24 }],
     chakraCost: 12,
     rank: 'A',
@@ -119,6 +125,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     needsOpen: SAGE_MODE,
     reach: ['mid', 'far'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 28, hits: 5 }],
     chakraCost: 16,
     rank: 'A',
@@ -132,6 +139,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     needsOpen: SAGE_MODE,
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'break', power: 36, scaling: { drive: ['ninjutsu', 'chakraControl'] } },
       { verb: 'daze', power: 10 },
@@ -150,6 +158,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
     element: 'fire',
     needsOpen: SAGE_MODE,
     needsCalls: SAGE_TOADS,
+    spread: 'area',
     effects: [
       { verb: 'area', power: 30, size: 'wide' },
       { verb: 'afflict', power: 10, harm: 'burn' },
@@ -167,6 +176,7 @@ export const JIRAIYA_TECHNIQUES: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     needsOpen: SAGE_MODE,
     needsCalls: SAGE_TOADS,
+    spread: 'single',
     effects: [
       { verb: 'daze', power: 22 },
       { verb: 'seal', power: 14 },

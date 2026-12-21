@@ -11,6 +11,7 @@ export const CANON_SASUKE_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'Snakes pour from the sleeves and coil round the target to hold or crush them.',
     discipline: 'ninjutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 14 },
       { verb: 'damage', power: 8 },
@@ -28,6 +29,7 @@ export const CANON_SASUKE_TECHNIQUES: readonly TechniqueDef[] = [
     element: 'lightning',
     reach: ['close'],
     needs: { nature: 'lightning', control: 'B' },
+    spread: 'splash',
     effects: [
       { verb: 'area', power: 18 },
       { verb: 'daze', power: 8 },
@@ -46,6 +48,7 @@ export const CANON_SASUKE_TECHNIQUES: readonly TechniqueDef[] = [
     reach: ['close', 'mid'],
     accuracy: 'sure',
     needs: { nature: 'lightning', control: 'B' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 20, hits: 4 },
       { verb: 'daze', power: 6 },
@@ -64,6 +67,7 @@ export const CANON_SASUKE_TECHNIQUES: readonly TechniqueDef[] = [
     reach: ['close', 'mid'],
     accuracy: 'sure',
     needs: { nature: 'lightning', control: 'B' },
+    spread: 'single',
     effects: [{ verb: 'damage', power: 27 }],
     chakraCost: 20,
     rank: 'A',
@@ -78,6 +82,7 @@ export const CANON_SASUKE_TECHNIQUES: readonly TechniqueDef[] = [
     clan: 'uchiha',
     // Eyes met up close freeze the target for a moment; it does no harm to the body.
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'daze', power: 14 }],
     chakraCost: 15,
     rank: 'B',
@@ -95,6 +100,7 @@ export const CANON_SASUKE_TECHNIQUES: readonly TechniqueDef[] = [
     description: 'A torrent of illusory crows buries the victim, no meeting of eyes needed.',
     discipline: 'genjutsu',
     clan: 'uchiha',
+    spread: 'single',
     effects: [
       { verb: 'confuse', power: 16 },
       { verb: 'daze', power: 6 },
@@ -113,6 +119,7 @@ export const CANON_SASUKE_TECHNIQUES: readonly TechniqueDef[] = [
     reach: ['far'],
     accuracy: 'sure',
     needs: { nature: 'lightning', minReserves: 20 },
+    spread: 'single',
     effects: [{ verb: 'damage', power: 36 }],
     chakraCost: 30,
     rank: 'S',
@@ -126,6 +133,7 @@ export const CANON_SASUKE_TECHNIQUES: readonly TechniqueDef[] = [
     name: 'Orochimaru-Style Body Replacement Technique',
     description: 'Shed the wounded body like a snake’s skin and step out of it whole.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'substitute', power: 14 },
       { verb: 'heal', power: 8 },

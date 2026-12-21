@@ -18,6 +18,7 @@ export const ZAKU_ARTS: readonly TechniqueDef[] = [
       'Air and sound driven out of the tubes in his palms, hard enough to lift someone off their feet.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 10 },
       { verb: 'knock', power: 8, to: 'mid' },
@@ -34,6 +35,7 @@ export const ZAKU_ARTS: readonly TechniqueDef[] = [
       'Both palms at once, at full pressure. The blast tears up the ground and everything on it.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'splash',
     effects: [
       { verb: 'area', power: 16 },
       { verb: 'knock', power: 8, to: 'far' },

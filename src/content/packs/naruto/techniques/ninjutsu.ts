@@ -8,6 +8,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     description: 'A volley of small fireballs, each hiding a shuriken.',
     discipline: 'ninjutsu',
     element: 'fire',
+    spread: 'splash',
     effects: [{ verb: 'damage', power: 12, hits: 3 }],
     chakraCost: 8,
     rank: 'E',
@@ -19,6 +20,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     name: 'Substitution Jutsu',
     description: 'The blow lands on a log. You are already behind it.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 6 }],
     chakraCost: 5,
     rank: 'E',
@@ -29,6 +31,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     name: 'Mystical Palm Technique',
     description: 'The medical ninja’s green light, closing wounds from the inside.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'heal', power: 18 }],
     chakraCost: 12,
     rank: 'D',
@@ -41,6 +44,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     description: 'A gale blown from the lungs that flattens everything in front of you.',
     discipline: 'ninjutsu',
     element: 'wind',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 12, size: 'wide' },
       { verb: 'knock', power: 8, to: 'far' },
@@ -57,6 +61,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
       'Raise a thick mist over the field, as the Mist’s assassins do, and strike by sound alone.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [{ verb: 'field', field: 'mist', power: 10 }],
     chakraCost: 9,
     rank: 'D',
@@ -67,6 +72,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     name: 'Camouflage Concealment Technique',
     description: 'Throw a cloth painted like the wall behind you over yourself, and be gone.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'conceal', power: 10, scaling: { drive: ['ninjutsu'] } }],
     chakraCost: 8,
     rank: 'D',
@@ -77,6 +83,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     name: 'Body Flicker Technique',
     description: 'A burst of chakra through the legs, and you are simply somewhere else.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'move', power: 8 }],
     chakraCost: 5,
     rank: 'D',
@@ -87,6 +94,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     name: 'Chakra Sensing',
     description: 'Close your eyes and feel every chakra on the field, hidden or not.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'sense', power: 10 }],
     chakraCost: 7,
     rank: 'D',
@@ -98,6 +106,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     description:
       'Solid copies of yourself, each one able to fight, splitting your chakra between them.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'clone', power: 10, strikes: true }],
     chakraCost: 14,
     rank: 'D',
@@ -110,6 +119,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     description: 'Spit a pressurised ball of water hard enough to crack stone.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 20 },
       { verb: 'knock', power: 8, to: 'far' },
@@ -127,6 +137,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
       'Slam a palm down and a wall of packed earth rises to take the blow meant for you.',
     discipline: 'ninjutsu',
     element: 'earth',
+    spread: 'single',
     effects: [{ verb: 'substitute', power: 13 }],
     chakraCost: 13,
     rank: 'B',
@@ -140,6 +151,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
       'A hand bursts out of the ground, grabs an ankle and drags them in up to the neck.',
     discipline: 'ninjutsu',
     element: 'earth',
+    spread: 'single',
     effects: [
       { verb: 'daze', power: 12 },
       { verb: 'damage', power: 7 },
@@ -157,6 +169,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     accuracy: 'sure',
     element: 'lightning',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 16 },
       { verb: 'break', power: 10 },
@@ -173,6 +186,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     description: 'A sphere of heavy water closes around the target. One hand holds them inside it.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 14, channelled: true },
       { verb: 'seal', power: 6 },
@@ -189,6 +203,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     description:
       'A forbidden technique from the Scroll of Seals that makes not a handful of clones but a crowd.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'clone', power: 20, strikes: true }],
     chakraCost: 24,
     rank: 'A',
@@ -203,6 +218,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close'],
     lethal: true,
+    spread: 'single',
     effects: [
       {
         verb: 'break',
@@ -224,6 +240,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
     description: 'Forty-four hand signs, and the lake rears up as a dragon that falls on everyone.',
     discipline: 'ninjutsu',
     element: 'water',
+    spread: 'area',
     effects: [
       { verb: 'area', power: 18, size: 'wide' },
       { verb: 'daze', power: 6 },
@@ -241,6 +258,7 @@ export const NINJUTSU: readonly TechniqueDef[] = [
       'A wall of flame as wide as a battlefield. Nothing in front of you is left standing, or green.',
     discipline: 'ninjutsu',
     element: 'fire',
+    spread: 'vast',
     effects: [{ verb: 'area', power: 20, size: 'vast' }],
     chakraCost: 20,
     rank: 'B',

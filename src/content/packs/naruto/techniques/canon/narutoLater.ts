@@ -11,6 +11,7 @@ export const CANON_NARUTO_LATER: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['mid'],
     needs: { minReserves: 10 },
+    spread: 'single',
     effects: [
       { verb: 'clone', power: 8 },
       { verb: 'counter', power: 10 },
@@ -27,6 +28,7 @@ export const CANON_NARUTO_LATER: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     reach: ['close'],
     needs: { minReserves: 10 },
+    spread: 'single',
     effects: [
       { verb: 'clone', power: 6 },
       { verb: 'break', power: 18 },
@@ -42,6 +44,7 @@ export const CANON_NARUTO_LATER: readonly TechniqueDef[] = [
     description: 'The Harem Technique again, every clone a handsome young man.',
     discipline: 'ninjutsu',
     needs: { minReserves: 10 },
+    spread: 'single',
     effects: [
       { verb: 'daze', power: 10 },
       { verb: 'confuse', power: 8, scaling: { drive: ['ninjutsu'] } },
@@ -56,6 +59,7 @@ export const CANON_NARUTO_LATER: readonly TechniqueDef[] = [
     name: 'New Sexy Technique',
     description: 'The Sexy Technique, revised and improved, to the target’s cost.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'daze', power: 9 }],
     chakraCost: 6,
     rank: 'D',
@@ -68,6 +72,7 @@ export const CANON_NARUTO_LATER: readonly TechniqueDef[] = [
     description: 'A touch to the forehead and the target is a frog, for a while.',
     discipline: 'ninjutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'daze', power: 16 }],
     chakraCost: 12,
     rank: 'C',
@@ -82,6 +87,7 @@ export const CANON_NARUTO_LATER: readonly TechniqueDef[] = [
     element: 'wind',
     reach: ['mid', 'far'],
     needs: { nature: 'wind' },
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 20 },
       { verb: 'knock', power: 6, to: 'far' },
@@ -98,6 +104,7 @@ export const CANON_NARUTO_LATER: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'wind',
     needs: { nature: 'wind' },
+    spread: 'area',
     effects: [
       { verb: 'area', power: 14, size: 'wide' },
       { verb: 'pin', power: 10 },
@@ -114,6 +121,7 @@ export const CANON_NARUTO_LATER: readonly TechniqueDef[] = [
     discipline: 'ninjutsu',
     element: 'wind',
     needs: { nature: 'wind' },
+    spread: 'area',
     effects: [
       { verb: 'area', power: 20, size: 'wide' },
       { verb: 'afflict', power: 7, harm: 'burn' },

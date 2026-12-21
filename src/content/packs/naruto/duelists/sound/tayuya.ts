@@ -23,6 +23,7 @@ export const TAYUYA_ARTS: readonly TechniqueDef[] = [
     description:
       'Blood on the palm and the ground, and three bandaged ogres come up out of the smoke to wait for the flute.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [
       { verb: 'summon', power: 1, call: 'doki-first' },
       { verb: 'summon', power: 1, call: 'doki-second' },
@@ -39,6 +40,7 @@ export const TAYUYA_ARTS: readonly TechniqueDef[] = [
     description:
       'A tune from the second state. Whoever hears it is bound fast in their own head, and feels their flesh torn away strip by strip.',
     discipline: 'genjutsu',
+    spread: 'single',
     effects: [
       { verb: 'pin', power: 12 },
       { verb: 'damage', power: 14 },
@@ -55,6 +57,7 @@ export const TAYUYA_ARTS: readonly TechniqueDef[] = [
       'The bandages over a Doki’s mouth fall open and pale spirits pour out to feed on the chakra of whoever they reach.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'single',
     effects: [{ verb: 'drain', power: 16 }],
     chakraCost: 10,
     rank: 'B',
@@ -67,6 +70,7 @@ export const TAYUYA_ARTS: readonly TechniqueDef[] = [
     description: 'A blind ogre’s fist, swung where the flute says.',
     discipline: 'taijutsu',
     reach: ['close'],
+    spread: 'single',
     effects: [{ verb: 'damage', power: 20 }],
     chakraCost: 4,
     rank: 'C',

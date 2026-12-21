@@ -20,6 +20,7 @@ export const LANTERN_PUPPET_ARTS: readonly TechniqueDef[] = [
     description: 'A paper lantern unfolds out of a scroll into a doll as tall as you, lit inside.',
     discipline: 'ninjutsu',
     school: SCHOOL,
+    spread: 'single',
     effects: [{ verb: 'summon', power: 1, call: 'lantern-doll' }],
     chakraCost: 8,
     rank: 'D',
@@ -33,6 +34,7 @@ export const LANTERN_PUPPET_ARTS: readonly TechniqueDef[] = [
     school: SCHOOL,
     needs: { weapon: 'blade' },
     reach: ['close'],
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 12 },
       { verb: 'afflict', power: 4, harm: 'burn' },

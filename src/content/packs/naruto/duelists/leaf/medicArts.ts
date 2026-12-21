@@ -20,6 +20,7 @@ export const MEDIC_ARTS: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     moulded: true,
     accuracy: 'wild',
+    spread: 'splash',
     effects: [
       { verb: 'break', power: 30, scaling: { drive: ['strength', 'chakraControl'] } },
       { verb: 'area', power: 10 },
@@ -38,6 +39,7 @@ export const MEDIC_ARTS: readonly TechniqueDef[] = [
       'The diamond on her brow opens. Chakra stored a little every day for years floods out, and her body mends as fast as it is cut.',
     discipline: 'ninjutsu',
     needs: { control: 'S', minReserves: 30 },
+    spread: 'single',
     effects: [
       { verb: 'heal', power: 30 },
       {
@@ -57,6 +59,7 @@ export const MEDIC_ARTS: readonly TechniqueDef[] = [
     name: 'Summoning: Katsuyu',
     description: 'A palm on the ground, and the great slug of Shikkotsu Forest rises in the smoke.',
     discipline: 'ninjutsu',
+    spread: 'single',
     effects: [{ verb: 'summon', power: 1, call: KATSUYU }],
     chakraCost: 30,
     rank: 'A',
@@ -68,6 +71,7 @@ export const MEDIC_ARTS: readonly TechniqueDef[] = [
     description: 'Zesshi Nensan. The slug spits a flood of acid that eats through rock.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'area',
     effects: [
       { verb: 'area', power: 18, size: 'wide' },
       { verb: 'afflict', power: 8, harm: 'burn' },
@@ -83,6 +87,7 @@ export const MEDIC_ARTS: readonly TechniqueDef[] = [
     description: 'Shizune breathes out a cloud of poison that spreads before anyone can step back.',
     discipline: 'ninjutsu',
     reach: ['close', 'mid'],
+    spread: 'splash',
     effects: [
       { verb: 'area', power: 8 },
       { verb: 'afflict', power: 10, harm: 'poison' },
@@ -100,6 +105,7 @@ export const MEDIC_ARTS: readonly TechniqueDef[] = [
     discipline: 'taijutsu',
     reach: ['close', 'mid'],
     accuracy: 'sure',
+    spread: 'single',
     effects: [
       { verb: 'damage', power: 10, hits: 3 },
       { verb: 'afflict', power: 7, harm: 'poison' },
