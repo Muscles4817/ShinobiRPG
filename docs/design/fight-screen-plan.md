@@ -10,11 +10,12 @@ between" direction: the game's own materials, brighter and bolder).
 ## The reference
 
 `docs/design/fight-screen/` holds the approved mockups, each as a page and a picture, at phone
-width (390px):
+width (390px) and on a desktop (1440 by 900, the `desktop-` files):
 
 - `plan.html` / `plan.png`: planning a round.
 - `watch.html` / `watch.png`: watching it play.
 - `incoming.html` / `incoming.png`: the stop when something comes at you.
+- `desktop-plan`, `desktop-watch`, `desktop-incoming`: the same three on a wide window.
 
 Copy the look and the arrangement, not the sample content. The names (Haru, Rin, the Bandit Chief,
 Kiln Spark, Forge Cut), the kanji on the tiles, the numbers and the forest at dusk are
@@ -61,7 +62,11 @@ scene), never by changing the global tokens: the rest of the game looks exactly 
 - **The plan** is a list of wide rows, one per slot: the slot's number and a line in its kind's
   colour, the technique's name and a phrase, its cost on the right in its resource's colour, and
   the discipline's kanji faint behind. Dark fill, no wash of colour.
-- **Vitals** are panels with thick meters, bordered in the side's colour.
+- **Vitals** are panels with thick meters, always grouped by side: under a "Your side" heading
+  in your colour and a "Their side" heading in the foes' colour (two columns on a phone, rows on
+  a desktop plan screen). Each panel starts with a small tile of that fighter's seal kanji in their
+  side's colours, the same tile as in the scene, and is bordered in the side's colour; whoever is
+  acting or picked glows. Which team someone is on must never be left to the reader.
 - **The main button** is lantern gold with a pressed edge.
 
 ## Exceptions to `ui.md`, for fight scenes only
@@ -98,8 +103,13 @@ responses to choose from, but the round is already resolved when the watch stops
 defence answers on its own (`react.ts`). Choosing a response mid-round would be a new combat
 system; it is parked and needs MJ's say-so.
 
-**On a wide window** follow `.claude/rules/ui-wide.md`: the scene and the plan side by side (a
-`Pane`), and the lines told so far beside the watch, as today.
+**On a wide window** follow `.claude/rules/ui-wide.md` and the `desktop-` mockups. Planning: the
+scene with everyone's vitals under it on the left; the read (following the pointer), the plan,
+the ready defences, who plans and Fight the round on the right. Watching: the order, the scene,
+the narration and the controls on the left; the lines told so far and everyone's vitals on the
+right. Incoming: the paused scene on the left; the read, what meets it, Carry on and everyone's
+vitals on the right. Every control shows its key (1 to 4 for slots, Enter, Space, the arrows, F,
+S, Esc, L for the log, ? for the guide), from the keys the watch and plan screens already take.
 
 ## Done when
 
