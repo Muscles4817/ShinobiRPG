@@ -63,7 +63,13 @@ MJ on 20 December 2026 to be built in one unattended session. One pull request p
 let each be merged once CI is green, so each stage branches from main after the last merged.
 After it, back to step 3 of the genin growth plan.
 
-- Stage 1, state and coherence: done (`plan/groups.ts`, the group bench).
+- Stage 1, state and coherence: built and pushed, not yet green (`plan/groups.ts`, the group
+  bench). Still failing: the rows bench ("the front row takes the blows meant for the back":
+  in one line the archer now shares the player's patch, so the player takes more there; the
+  test reads only the player's health), the matrix pair puppeteer>counterer (a puppet makes it
+  two on one), and the App smoke test "forms a team, then talks to someone who is here" (not
+  yet looked at; may be load-flaky). One-on-one goldens unchanged; only a 4v2 mission golden
+  moved, read and right. A draft of stage 2 (`engagement.ts`) is not committed yet.
 - Stages 2 to 4: next, in order.
 - Stage 5, the screens: waits for MJ. Another session is adding design mockups to the plan
   for a combat UI redo; build the screens from them once that is merged.
