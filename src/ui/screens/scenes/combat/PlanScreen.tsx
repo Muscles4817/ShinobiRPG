@@ -239,6 +239,7 @@ export function PlanScreen(props: PlanScreenProps) {
       pulses={pulses}
       shared={fightMeters(view)}
       sightOf={sightOf}
+      lit={picked ? [picked.id] : []}
     />
   );
   const fighterRead = <FighterRead fighter={shown} read={shown ? reads[shown.id] : undefined} />;

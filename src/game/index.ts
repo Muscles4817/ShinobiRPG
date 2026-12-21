@@ -205,6 +205,8 @@ export {
   type FieldTag,
   type FightField,
 } from './views/fightField';
+/** The character on a fighter's name tag: the first sound of their name (`people/seal.ts`). */
+export { sealFor } from './people/seal';
 export { roundWhy, type WhyRow } from './views/roundWhy';
 export { roundAdvice } from './views/roundAdvice';
 export { noticed, withoutReads } from './views/noticed';

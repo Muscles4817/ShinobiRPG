@@ -1,5 +1,7 @@
 import type { CombatOption } from '@/game';
 
+import { TechniqueCard } from '../../../components/TechniqueCard';
+
 import { usePlanPreview } from './planPreview';
 
 type Pick = (option: CombatOption) => void;
@@ -112,8 +114,12 @@ function SlotRow({
           onPick(entry);
         }}
       >
-        <b>{entry.label}</b>
-        <small>{entry.detail}</small>
+        <TechniqueCard
+          row
+          name={entry.label}
+          detail={entry.detail}
+          discipline={entry.discipline ?? 'basic'}
+        />
       </button>
       {buttons.length > 0 && (
         <div className="plan-moves">
