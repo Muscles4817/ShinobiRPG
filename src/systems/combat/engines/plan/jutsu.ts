@@ -315,6 +315,8 @@ function single(round: Round, turn: Turn, t: CombatTechnique): Round {
   const free = stillFree(fitting.round, actor, { t, targets: fitting.targets });
   const met = metByCounters(free.round, turn, { t, targets: free.targets }); // `counter.ts`
   const targets = met.targets;
+  // Felled by a counter's answer, its maker's technique goes no further: nothing of it is told.
+  if (!turnGoesOn(met.round, actor.id)) return met.round;
   if (isHarmful(t) && targets.length === 0) return met.round;
   const edge = (foe: PlanFighter) =>
     reach.splashCentre !== undefined && foe.id !== reach.splashCentre;

@@ -3,6 +3,7 @@ import { isHarmful } from '../../rules/verbs';
 import { approachOf, tagsOf } from '../../rules/tags';
 import { techniqueIncoming } from './avoid';
 import { counterOn, type Coming } from './counter';
+import { turnGoesOn } from './turnGoesOn';
 import type { Turn } from './senses';
 import { fighterIn, type PlanFighter, type Round } from './state';
 
@@ -41,6 +42,8 @@ export function metByCounters(
   if (!isHarmful(t)) return { round, targets: [...targets] };
   return targets.reduce<{ round: Round; targets: PlanFighter[] }>(
     (acc, foe) => {
+      // Its maker felled by one counter's answer, the rest have nothing left to counter.
+      if (!turnGoesOn(acc.round, turn.actor.id)) return acc;
       if (foe.side === turn.actor.side || !foe.committed) {
         return { ...acc, targets: [...acc.targets, foe] };
       }
