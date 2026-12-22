@@ -22,6 +22,7 @@ import { movesFor } from './pairMoves';
 import { causeLine } from '../../rules/causes';
 import { stepCause } from './causes';
 import { stepChance } from './stepContest';
+import { respaced } from './movers';
 
 /**
  * A step: the fighter tries for the next distance in or out, contested by the foe's speed. A
@@ -62,7 +63,7 @@ function arrive(
   const line = shutOut(moves, { range: round.range, distances })
     ? tell(SHUT_OUT, { a: actor })
     : stepLine(momentOf(round, actor.id), told);
-  const stepped: Round = { ...say(round, line), distances };
+  const stepped = respaced(say(round, line), { range: round.range, distances });
   return keptUp.reduce((r, id) => {
     const foe = fighterIn(r, id);
     return foe ? say(r, causeLine(tell(KEPT_UP, { a: actor, b: foe }), 'kept-pace', actor.id)) : r;
