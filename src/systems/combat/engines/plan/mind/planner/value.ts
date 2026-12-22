@@ -4,11 +4,16 @@ import { goalOf } from '../../goal';
 import type { PlanFighter, PlanState } from '../../state';
 import type { Objective } from '../shape';
 import { healthLost } from './race';
+import { standingGained } from './standing';
+import { groundGained } from './ground';
+import { knowledgeGained } from './knowledge';
+import { threatGained } from './threats';
 
 /**
  * What an outcome is worth to the mind planning (`docs/design/combat-ai-plan.md` Parts 6–7): the
  * race (health dealt to the other side against health taken, a win or a fall weighed heavily),
- * body by body (`race.ts`), as the objective it holds weighs it. The objective never names a move; it only says what an
+ * body by body (`race.ts`), and where each side stands beyond it (`standing.ts`: what it has left
+ * to fight with and the state its bodies are in), as the objective it holds weighs it. The objective never names a move; it only says what an
  * outcome is worth, and the search finds the moves. Surviving minds their own hurt more;
  * recovering values chakra and breath come back (the experiment that found a dry caster does
  * better to gather, `prototypes/objectives/RESULTS.md`); keeping distance values ending at home;
@@ -78,5 +83,13 @@ export function worthOf(
   const taken = healthLost(start, end, enemy);
   const ended = endedWorth(end.result, enemy);
   const hurt = objective === 'survive' ? SURVIVING_HURT : 1;
-  return dealt - hurt * taken + ended + aimed(objective, start, end, selfId);
+  // What each side has left to fight with, and the state its bodies are in (`standing.ts`).
+  const standing = standingGained(start, end, enemy) - standingGained(start, end, !enemy);
+  // Where each side stands to hit (`ground.ts`) and what it can see and has shown (`knowledge.ts`).
+  const ground = groundGained(start, end, enemy) - groundGained(start, end, !enemy);
+  const known = knowledgeGained(start, end, enemy) - knowledgeGained(start, end, !enemy);
+  // Who has whom one blow from falling (`threats.ts`).
+  const threats = threatGained(start, end, enemy) - threatGained(start, end, !enemy);
+  const contests = standing + ground + known + threats;
+  return dealt - hurt * taken + ended + contests + aimed(objective, start, end, selfId);
 }
