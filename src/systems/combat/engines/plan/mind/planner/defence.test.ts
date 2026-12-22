@@ -101,11 +101,9 @@ describe('a thinking fighter looks at its defences between rounds', () => {
       looked.push(self.id);
       return [];
     };
-    const instinct = (f: PlanFighter): PlanFighter => ({ ...f, side: 'enemy' });
-    const fighters = [
-      ...state.fighters,
-      instinct({ ...foeOf(state), id: 'other', thinks: undefined }),
-    ];
+    // A second foe who doesn't think: reckons as before, never handed to the look.
+    const { thinks: _thinks, ...other }: PlanFighter = { ...foeOf(state), id: 'other' };
+    const fighters = [...state.fighters, other];
     betweenRounds(fighters, state.reads ?? {}, { look });
     expect(looked).toEqual(['foe']);
   });
