@@ -40,7 +40,7 @@ import type { Chosen, Play } from './slots';
 import { readsInTheMoment } from './judgement';
 import { noteAttack } from './reads';
 import { bestTarget } from './targeting';
-import { finisherTargets, needsOpenTarget } from './finishers';
+import { cardAim, finisherTargets } from './finishers';
 import { inSight, misfires, opponentsOf, search, startOfTurn, type Turn } from './senses';
 import { intercept } from './team';
 import { springTraps } from './traps';
@@ -101,18 +101,19 @@ function instinct(round: Round, actor: PlanFighter, rng: Rng): Chosen {
   const seen = opponentsOf(round.fighters, actor).filter((f) => inSight(actor, f));
   // A mind that reads the fight picks whom to go for; a dull one goes for whoever is there.
   const there = targetFor(seen, rng);
-  const foe = readsInTheMoment(actor) ? bestTarget(actor, seen) : there;
-  const moment = momentIn(round, actor, foe);
   const intended = intendedCard(actor, round.intents, bandOf(round, actor));
-  const choice: Choice =
-    intended && keepsTo(actor, intended, round)
-      ? { card: intended, why: 'announced' }
-      : chooseWhy(actor, moment, rng);
+  const kept = intended && keepsTo(actor, intended, round) ? intended : undefined;
+  // One that thought ahead goes for whom its look chose for the card it announced (`mind/planner/`).
+  const chosen = kept ? seen.find((f) => f.id === round.targets?.[actor.id]) : undefined;
+  const foe = chosen ?? (readsInTheMoment(actor) ? bestTarget(actor, seen) : there);
+  const choice: Choice = kept
+    ? { card: kept, why: 'announced' }
+    : chooseWhy(actor, momentIn(round, actor, foe), rng);
   const { card, why, odds } = choice;
   const told = { why, ...(odds ? { odds } : {}) };
   // A finisher that needs an opening goes for an open foe (`finishers.ts`).
+  const aim = cardAim(card, foe, seen);
   const open = finisherTargets(card, seen);
-  const aim = !needsOpenTarget(card) || (foe && open.includes(foe)) ? foe : open[0];
   // Only at a target the card reaches and can work on (`fitting.ts`).
   return { card, target: aimFitting(round, { actor, card, aim, open, rng }), ...told };
 }

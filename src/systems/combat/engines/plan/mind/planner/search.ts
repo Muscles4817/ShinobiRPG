@@ -5,7 +5,7 @@ import type { Objective } from '../shape';
 import { candidatesFor, type Candidate } from './candidates';
 import { asKnownTo } from './fair';
 import type { Fact } from './facts';
-import { forwardFrom, silent } from './forward';
+import { forwardFrom, silent, type Line } from './forward';
 import { HORIZON, TIERS } from './ladder';
 import { worthOf } from './value';
 
@@ -33,6 +33,8 @@ export interface PlanRequest {
 
 export interface Planned {
   readonly sequence: readonly CardId[];
+  /** Whom the first card goes for, when the look chose someone it wouldn't go for anyway. */
+  readonly target?: string;
   readonly value: number;
   readonly relies: readonly (readonly Fact[])[];
   /** Real exchanges it simulated. */
@@ -53,7 +55,10 @@ export interface Weighed {
   readonly tried: number;
 }
 
-const lookOf = (c: Scored): Looked => ({ card: c.sequence.join('>'), value: c.value });
+const lookOf = (c: Scored): Looked => ({
+  card: c.sequence.join('>') + (c.target === undefined ? '' : `@${c.target}`),
+  value: c.value,
+});
 
 /** A fixed fraction from a key: the same misjudgement every time this mind reads this foe. */
 function hash01(key: string): number {
@@ -96,19 +101,17 @@ export function planFor(request: PlanRequest): Planned | undefined {
   const forward = forwardFrom(view, request.selfId, request.seedBase);
   const objective: Objective | undefined = real.objective?.id;
   const mind = { selfId: request.selfId, objective };
-  const glancedAt = new Set<CardId>();
-  const rank = (first: readonly CardId[]) =>
-    glanced(first, request.budget, (id) => {
-      glancedAt.add(id);
-      return worthOf(view, forward.leaf([id], 1, 0), mind);
+  const glancedAt = new Set<string>();
+  const rank = (first: readonly Line[]) =>
+    glanced(first, request.budget, (line) => {
+      glancedAt.add(firstKey(line));
+      return worthOf(view, forward.leaf(line, 1, 0), mind);
     });
   const { candidates, all, usual } = candidatesFor(view, self, { tier, keep: request.keep, rank });
   if (candidates.length === 0) return undefined;
   // As many candidates as one seed each affords, then as many seeds as the budget allows.
   // A glanced card's first exchange on the first seed is already played, and the look reuses it.
-  const paid = new Set(
-    candidates.map((c) => c.sequence[0]).filter((id) => id !== undefined && glancedAt.has(id)),
-  ).size;
+  const paid = new Set(candidates.map(firstKey).filter((key) => glancedAt.has(key))).size;
   const room = Math.max(HORIZON, request.budget - forward.played() + paid);
   const affordable = candidates.slice(0, Math.max(1, Math.floor(room / HORIZON)));
   const rollouts = Math.max(
@@ -117,7 +120,7 @@ export function planFor(request: PlanRequest): Planned | undefined {
   );
   const score = (c: Candidate): Scored => {
     const values = Array.from({ length: rollouts }, (_, seed) => {
-      const end = forward.leaf(c.sequence, Math.max(HORIZON, c.sequence.length), seed);
+      const end = forward.leaf(c, Math.max(HORIZON, c.sequence.length), seed);
       return worthOf(view, end, mind);
     });
     return { ...c, value: values.reduce((s, v) => s + v, 0) / rollouts };
@@ -128,13 +131,15 @@ export function planFor(request: PlanRequest): Planned | undefined {
     : [];
   // The look decides: what it scores best is played. What they'd do anyway is one of the
   // candidates, and keeps a tie, so a plan held isn't dropped for an equal.
-  const isUsual = (c: Scored) => (c.sequence.length === 1 && c.sequence[0] === usual ? 1 : 0);
+  const anywayLine = (c: Scored) =>
+    c.sequence.length === 1 && c.sequence[0] === usual && c.target === undefined;
+  const isUsual = (c: Scored) => (anywayLine(c) ? 1 : 0);
   const ranked = [...scored, ...widened].sort(
     (a, b) => b.value - a.value || isUsual(b) - isUsual(a),
   );
   const best = ranked[0];
   if (!best) return undefined;
-  const anyway = ranked.find((c) => c.sequence.length === 1 && c.sequence[0] === usual);
+  const anyway = ranked.find(anywayLine);
   const weighed = {
     best: lookOf(best),
     ...(anyway ? { usual: lookOf(anyway) } : {}),
@@ -143,20 +148,20 @@ export function planFor(request: PlanRequest): Planned | undefined {
   return { ...best, simulated: forward.played(), weighed };
 }
 
+/** A line's first exchange, as the forward model keeps it: its first card and whom at. */
+const firstKey = (line: Line): string => `${line.target ?? ''}|${line.sequence[0] ?? ''}`;
+
 /**
- * The shortlist's one estimate: every card the fighter could play now, played one exchange ahead
- * on one seed and scored as the look scores (the full look reuses that exchange). Half the budget
- * at most goes on it; cards past that keep their order, after those glanced at.
+ * The shortlist's one estimate: every card the fighter could play now, at each foe it could go
+ * for, played one exchange ahead on one seed and scored as the look scores (the full look reuses
+ * that exchange). Half the budget at most goes on it; lines past that keep their order, after
+ * those glanced at.
  */
-export function glanced(
-  first: readonly CardId[],
-  budget: number,
-  glance: (id: CardId) => number,
-): CardId[] {
+export function glanced<T>(first: readonly T[], budget: number, glance: (line: T) => number): T[] {
   const room = Math.max(1, Math.floor(budget / 2));
-  const looked = first.slice(0, room).map((id) => ({ id, value: glance(id) }));
+  const looked = first.slice(0, room).map((line) => ({ line, value: glance(line) }));
   looked.sort((a, b) => b.value - a.value);
-  return [...looked.map((l) => l.id), ...first.slice(room)];
+  return [...looked.map((l) => l.line), ...first.slice(room)];
 }
 
 /** The best first card tried with every follow-up, while the budget lasts. */

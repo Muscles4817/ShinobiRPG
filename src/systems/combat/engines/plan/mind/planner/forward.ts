@@ -50,25 +50,43 @@ export function silent(state: PlanState): PlanState {
   return { ...rest, story: [] };
 }
 
+function withoutTargets(state: PlanState): PlanState {
+  const { targets: _went, ...rest } = state;
+  return rest;
+}
+
 /** One real exchange on a silent copy, then the round's end and the foes' next intents. */
 function exchange(state: PlanState, seed: number): PlanState {
   const rng = createRng(seed);
   const next = endOfRound(resolveExchange(state, rng));
-  return next.result ? next : { ...next, intents: rollIntents(next, rng) };
+  // Whom each went for was for this exchange (`announced` lets them go in the real fight).
+  const after = next.targets ? withoutTargets(next) : next;
+  return after.result ? after : { ...after, intents: rollIntents(after, rng) };
 }
 
 /** A forward model from one decision, counting what it plays. */
 export interface Forward {
-  /** The state after a sequence of steered cards then unsteered play, to `horizon`, on one seed. */
-  readonly leaf: (sequence: readonly CardId[], horizon: number, seed: number) => PlanState;
+  /**
+   * The state after a sequence of steered cards then unsteered play, to `horizon`, on one seed;
+   * the first card at `target` when the look chose whom it goes for.
+   */
+  readonly leaf: (line: Line, horizon: number, seed: number) => PlanState;
   readonly played: () => number;
 }
 
-export function forwardFrom(start: PlanState, selfId: string, seedBase: number): Forward {
+/** What the look steers: its cards in order, and whom the first goes for, if it chose. */
+export interface Line {
+  readonly sequence: readonly CardId[];
+  readonly target?: string;
+}
+
+export function forwardFrom(from: PlanState, selfId: string, seedBase: number): Forward {
+  // Whom anyone went for last is no one's choice now, and the others' aren't the mind's to know.
+  const start = from.targets ? withoutTargets(from) : from;
   const kept = new Map<string, PlanState>();
   let played = 0;
   const own = start.fighters.find((f) => f.id === selfId)?.loadout;
-  const play = (state: PlanState, card: CardId | null, seed: number, step: number) => {
+  const play = (state: PlanState, card: CardId | null, at: { seed: number; step: number }) => {
     if (state.result) return state;
     played += 1;
     const unforced =
@@ -78,25 +96,34 @@ export function forwardFrom(start: PlanState, selfId: string, seedBase: number):
             fighters: state.fighters.map((f) => (f.id === selfId ? { ...f, loadout: own } : f)),
           }
         : state;
-    return exchange(steered(unforced, selfId, card), (seedBase + seed) * SEED_STRIDE + step);
+    return exchange(steered(unforced, selfId, card), (seedBase + at.seed) * SEED_STRIDE + at.step);
   };
-  const prefix = (sequence: readonly CardId[], seed: number): PlanState => {
+  // The line's target goes in before its first exchange, which lets it go (`exchange`).
+  const aimedFrom = (target: string | undefined): PlanState =>
+    target === undefined ? start : { ...start, targets: { [selfId]: target } };
+  // The first card's target is part of the key: a line aimed elsewhere plays its own exchanges.
+  const prefix = ({ sequence, target }: Line, seed: number): PlanState => {
     if (sequence.length === 0) return start;
-    const key = `${seed}|${sequence.join('|')}`;
+    const step = sequence.length - 1;
+    const key = `${seed}|${target ?? ''}|${sequence.join('|')}`;
     const found = kept.get(key);
     if (found) return found;
-    const s = play(
-      prefix(sequence.slice(0, -1), seed),
-      sequence[sequence.length - 1] ?? null,
-      seed,
-      sequence.length - 1,
-    );
+    const before =
+      step === 0
+        ? aimedFrom(target)
+        : prefix(
+            { ...(target === undefined ? {} : { target }), sequence: sequence.slice(0, -1) },
+            seed,
+          );
+    const s = play(before, sequence[step] ?? null, { seed, step });
     kept.set(key, s);
     return s;
   };
-  const leaf = (sequence: readonly CardId[], horizon: number, seed: number) => {
-    let s = prefix(sequence, seed);
-    for (let k = sequence.length; k < horizon && !s.result; k++) s = play(s, null, seed, k);
+  const leaf = (line: Line, horizon: number, seed: number) => {
+    let s = prefix(line, seed);
+    for (let k = line.sequence.length; k < horizon && !s.result; k++) {
+      s = play(s, null, { seed, step: k });
+    }
     return s;
   };
   return { leaf, played: () => played };

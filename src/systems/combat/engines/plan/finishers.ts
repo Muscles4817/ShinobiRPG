@@ -31,3 +31,16 @@ export function openFoes(self: PlanFighter, fighters: readonly PlanFighter[]): P
 export function finisherTargets(card: Card, foes: readonly PlanFighter[]): PlanFighter[] {
   return needsOpenTarget(card) ? foes.filter(isOpen) : [...foes];
 }
+
+/**
+ * Whom a card goes for, from the foe sized up among those in sight: that foe, unless the card is
+ * a finisher that needs an opening they don't give, when it is the first open one.
+ */
+export function cardAim(
+  card: Card,
+  foe: PlanFighter | undefined,
+  seen: readonly PlanFighter[],
+): PlanFighter | undefined {
+  const open = finisherTargets(card, seen);
+  return !needsOpenTarget(card) || (foe && open.includes(foe)) ? foe : open[0];
+}

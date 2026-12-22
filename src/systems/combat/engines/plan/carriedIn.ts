@@ -2,7 +2,7 @@ import type { PlanState, Round } from './state';
 
 /**
  * What an exchange carries in from the fight as it stands (`round.ts`): what everyone has read,
- * the field, the ground, the marks, how it is fought, and the round's slot trace so far.
+ * the field, the ground, whom thinkers aim at, the marks, how it is fought, and the round's slot trace so far.
  */
 export function carriedIn(state: PlanState): Partial<Round> {
   return {
@@ -11,6 +11,7 @@ export function carriedIn(state: PlanState): Partial<Round> {
     ...(state.field ? { field: state.field } : {}),
     ...(state.ground ? { ground: state.ground } : {}),
     ...(state.occasion ? { occasion: state.occasion } : {}),
+    ...(state.targets ? { targets: state.targets } : {}),
     ...(state.mark ? { mark: state.mark } : {}),
     ...(state.foeMark ? { foeMark: state.foeMark } : {}),
     ...(state.watching ? { watching: true as const } : {}),

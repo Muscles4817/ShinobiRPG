@@ -64,3 +64,4 @@ reads facts), `event-stream-plan.md`, `range-per-foe-plan.md`, `sensei-generatio
 - `heaviest` (the best blow at a distance) living beside `attackWorthAt` in the fighter model, not in the instinct rules (`survival.ts`), since the planner's threats term reads it.
 - The knowledge term charging the same for every card shown; weigh a shown card by what it tells the other side, or drop the term until the guess at a foe's habits exists.
 - The score's test fixtures (`contests`, `standing`, `race`, `raceScale` tests) shared in `src/test/planFighters.ts`.
+- One check for "its maker has fallen" in a technique's steps (`jutsu.ts` `single`, counters, the hand-placed `turnGoesOn` calls), folded once rather than at each step.

@@ -43,6 +43,8 @@ export interface Decision {
 /** A foe's announcement for the next exchange, and the rule that chose it (`intent.ts`). */
 export interface Announcement {
   readonly card: string;
+  /** Whom a thinking fighter's look chose to go for with it (`mind/planner/`). */
+  readonly target?: string;
   readonly why: Why;
   readonly odds?: readonly Odds[];
   /** The plan a thinking foe now holds (`mind/planner/`); kept on the fighter. */

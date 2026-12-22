@@ -189,7 +189,14 @@ function checkOne(
   );
   const leavesAt = (steps: number) =>
     Array.from({ length: rollouts }, (_, seed) =>
-      forward.leaf(plan.sequence.slice(0, steps), steps, seed),
+      forward.leaf(
+        {
+          ...(plan.target === undefined ? {} : { target: plan.target }),
+          sequence: plan.sequence.slice(0, steps),
+        },
+        steps,
+        seed,
+      ),
     );
   const leaves = [leavesAt(1), leavesAt(2)];
   return {
