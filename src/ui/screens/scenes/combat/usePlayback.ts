@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import type { FightBeat } from '@/game';
 
@@ -74,9 +74,12 @@ export function usePlayback({ beats, youId, fresh, onDone }: PlaybackOptions) {
     };
   }, [at, beats, done, last, onDone, playing, speed, stopForYou, youId]);
 
+  const told = useMemo(() => beats.slice(0, at + 1), [beats, at]);
   return {
     at,
     beat: beats[at],
+    /** The beats told so far, this one last: all the screen may draw from, so it never reads ahead. */
+    told,
     /** Which arrival brought the beat shown, or null when it was reached going back or skipping. */
     arrival: position.arrived ? position.arrivals : null,
     done,

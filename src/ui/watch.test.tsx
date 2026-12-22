@@ -20,6 +20,7 @@ function beat(over: Partial<FightBeat>): FightBeat {
     pools: {},
     statuses: {},
     present: [],
+    turns: [],
     ...over,
   };
 }

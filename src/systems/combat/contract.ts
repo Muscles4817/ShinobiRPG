@@ -1,6 +1,6 @@
 import type { CombatSpacing } from './fieldContract';
 import type { CombatInspection } from './inspectionContract';
-import type { CombatSide, RangeBand } from './sides';
+import type { CombatSide, Effort, RangeBand } from './sides';
 
 export type { CombatSide } from './sides';
 import type { Grammar, Result, Rng } from '@/core';
@@ -455,6 +455,8 @@ export interface CombatOption {
   readonly techniqueId?: string;
   /** Points spent from a per-turn budget, for engines that have one. */
   readonly cost?: number;
+  /** What playing it costs from a pool (chakra, breath), shown apart from `detail`'s words. */
+  readonly effort?: Effort;
   /** Aimed at one enemy: the UI sends the chosen target with it. */
   readonly targeted?: boolean;
   /** Plans that are set up in parts (e.g. cards per range) say which part this belongs to. */

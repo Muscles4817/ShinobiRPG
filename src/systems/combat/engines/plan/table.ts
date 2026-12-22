@@ -12,7 +12,7 @@ import {
   type Card,
 } from './cards';
 import { editReadiness, readinessOptions } from './readinessTable';
-import { cardDetail, cardLabel } from './wording';
+import { cardDetail, cardEffort, cardLabel } from './wording';
 import {
   patch,
   playerOf,
@@ -168,10 +168,12 @@ function slotOptions(player: PlanFighter, band: RangeBand, team: boolean): Comba
     const id = cardId(card);
     const rank = rankOf(player, band, id);
     const blocker = rank >= 0 ? meansMissing(player, card) : slotBlocker(player, card, full);
+    const effort = cardEffort(card, player);
     return {
       id: entryId(band, id),
       label: cardLabel(card, player),
       detail: cardDetail(card, player),
+      ...(effort ? { effort } : {}),
       kind: 'plan',
       group: RANGE_LABEL[band],
       selected: rank >= 0,

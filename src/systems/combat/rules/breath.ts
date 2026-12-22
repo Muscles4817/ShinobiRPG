@@ -2,6 +2,7 @@ import { clamp } from '@/core';
 import type { Verb } from '@/systems/techniques';
 
 import type { CombatantSetup, CombatTechnique } from '../contract';
+import type { Effort } from '../sides';
 import { chakraCost } from './body';
 import { areaCostScale } from './chakra';
 import { isBodyArt, plainBodyArt, type BodyArt } from './bodyArts';
@@ -84,13 +85,7 @@ export function breathed(
   return Math.min(maxBreath(attributes), breath + back);
 }
 
-/** Which pool a technique draws on. */
-export type EffortPool = 'chakra' | 'breath';
-
-export interface Effort {
-  readonly pool: EffortPool;
-  readonly amount: number;
-}
+export type { Effort, EffortPool } from '../sides';
 
 /** What a technique costs this user, and from which pool: breath for a body move, else chakra. */
 export function effortOf(

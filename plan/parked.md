@@ -55,9 +55,12 @@ reads facts), `event-stream-plan.md`, `range-per-foe-plan.md`, `sensei-generatio
 - The fight view carrying your ready defences all round, not only at the card table, so the watch's stop needn't keep them from there (`useWatching`'s `stageStart`; a save loaded mid-round shows none).
 - A blow's told event saying which defence met it and from what distance, so the stop for a blow at you can show what answered rather than what was kept ready (needs MJ: combat contract).
 - One key table per screen that both binds the keys and labels the controls (`watchKeys.tsx` and the `KeyCap`s in `WatchControls`).
+- The shelved duel and deck engines still give costs in words; adopt `CombatOption.effort` if either is revived.
+- The Jutsu tab's cost ("for 12 chakra", `JutsuDetail`, `TechniqueSheet`) drawn with the fight's `EffortTag`, so a cost looks the same everywhere.
+- A told line's turn kept apart from its actor: a reaction told in someone else's turn carries the reactor as `actor`, so the acting order marks them done before their own turn comes (`views/actingOrder.ts`).
+- The watch screen's shared meters (`fightMeters(view)`, `Gauges`) drawn from the view as the exchange ends, not from the beat: check whether a shared meter shows its end value before the beats reach it, as the acting order did.
 - The planner's score terms counting the same thing more than once (a step into reach in ground and the outlook, a win in `ENDED` and the outlook, a body falling in the race, standing, threats and the outlook): make the outlook the one estimate where the look stops and the others its inputs, then measure (`mind/planner/`, review of 21 December 2026).
 - Summons recording what the race needs where they are written (`summons.ts`: health on arrival, the share kept on leaving), so `race.ts` stops working it out backwards from `calls`, `summonFates` and `summonShares`.
 - `heaviest` (the best blow at a distance) living beside `attackWorthAt` in the fighter model, not in the instinct rules (`survival.ts`), since the planner's threats term reads it.
 - The knowledge term charging the same for every card shown; weigh a shown card by what it tells the other side, or drop the term until the guess at a foe's habits exists.
 - The score's test fixtures (`contests`, `standing`, `race`, `raceScale` tests) shared in `src/test/planFighters.ts`.
-- The search's room left (`search.ts`, `room`) charging every shortlisted card a whole look per seed although the glance already played its first exchange on seed 0, so a mind plays slightly fewer seeds than its budget allows; and a low-tier mind's glance spending up to half its budget to keep three cards.

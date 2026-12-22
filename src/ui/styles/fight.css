@@ -286,6 +286,16 @@
 .plan-table .tcard.row .tdetail {
   color: var(--fight-quiet);
 }
+/* A card's cost in its pool's colour, under its words (on a wide window, at a row's right). */
+.effort-tag {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--fight-chakra);
+}
+.effort-tag.breath {
+  color: var(--fight-breath);
+}
+
 .plan-table .plan-rank {
   font-family: var(--font-story);
   font-size: 20px;
@@ -390,7 +400,7 @@ span.scene-tag {
   cursor: default;
 }
 
-/* The watch screen: the acting order as tags in each side's colour, struck through once done. */
+/* The watch screen: the acting order as tags in each side's colour, struck through once done or fallen. */
 .order-tag {
   padding: 1px 7px;
   font-size: 13px;
@@ -403,7 +413,8 @@ span.scene-tag {
   color: var(--side-ink);
   background: var(--side);
 }
-.order-tag.done {
+.order-tag.done,
+.order-tag.fallen {
   text-decoration: line-through;
   opacity: 0.6;
 }

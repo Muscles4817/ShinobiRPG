@@ -184,8 +184,11 @@ from the pairs standing close, capped per side.
    from there through the round's exchanges (`stageStart`). The stop says what was kept ready,
    not what met the blow, since `react.ts` decides that (a daze, a clone or a counter can come
    first) and the beat's line tells it; and it shows no chance, since the round is already
-   fought. **5e**: the plan screen on a wide window (the scene and vitals on the left; the read,
-   the plan and Fight on the right), and costs in their resource's colour as their own field.
+   fought. **5e, the plan screen on a wide window, and costs** (done): the scene, the field's
+   note and everyone's vitals on the left; the read (or the technique pointed at), your plan,
+   the ready defences, who plans and Fight the round (its key shown) on the right. A card's
+   cost is its own field (`CombatOption.effort`), shown in its pool's colour: chakra blue,
+   breath teal; no card's words carry it any more.
 
 ## How this is built
 

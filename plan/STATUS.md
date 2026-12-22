@@ -58,41 +58,35 @@ that added this page):
 
 ## Current task
 
-**Engagement groups**, all five stages of `docs/design/engagement-groups-plan.md`, approved by
-MJ on 20 December 2026 to be built in one unattended session. One pull request per stage; MJ
-let each be merged once CI is green, so each stage branches from main after the last merged.
-Stage 5 builds the new fight screens (`docs/design/fight-screen-plan.md`). Next, the design
-slice: an app-wide review of the UI and UX that sets a visual language and hierarchy and applies
-it (that plan's last section). Then back to step 3 of the genin growth plan.
+**Building the combat AI model**, `docs/design/combat-ai-plan.md` Part 2b, in the order of
+the pull requests listed on 21 December (seven stages). MJ said go on 21 December. Each step is
+its own pull request, stacked on the one before, so they merge in order. How each one changes
+thinking foes is measured locally with `npm run test:thinking` (never in the pipeline) and written
+in the pull request and `docs/design/research/thinking-foes-findings.md`.
 
-- Stage 1, state and coherence: done and merged (`plan/groups.ts`, the group bench). One-on-one
-  goldens unchanged; a 4v2 mission golden moved (the fourth teammate is left at the edge of
-  the press), read and right. The rows bench now reads the back row (the archer as player);
-  the matrix pair puppeteer>counterer is listed in `matrixOutliers.ts` (19 in 100 over 100
-  fights, 20 before; 1 of 8 on the matrix's eight).
-- Stage 2, turning your back: built (`plan/engagement.ts`); see the plan for what was decided.
-  Group bench rows within noise of stage 1; three matrix pairs with clones, summons or a doll
-  flip on the eight seeds only (unmoved over 100 fights), listed in `matrixOutliers.ts`.
-- Stage 3, distraction: built (`plan/engaged.ts`, `DISTRACTED_SLIPS` 0.7 from a bench sweep).
-- Stage 4, spread: built (`plan/spread.ts`, a `spread` declared on every technique).
-- Stage 4, walls: built (`plan/walls.ts`, a `wall` size declared on every wall).
-- Stage 5, the screens: from `docs/design/fight-screen-plan.md` and its mockups, in three pull
-  requests. 5a, the plan screen's scene (groups in rings, distances from whoever is picked, this
-  round's lines), the vitals by side and the plan as technique rows: built. 5b, the rest of the
-  plan screen (heading, the field's note, ready defences, the read on paper, kana seals): built.
-  5c, the watch screen on the scene: built. 5d, the incoming stop and the watch on a wide
-  window: built. 5e, the plan screen on a wide window, and costs in their resource's colour.
+- Stage 1, fixes and fairness: the race counted body by body, so a summon arriving or leaving
+  isn't counted as healing or harm (#397); the planner looking ahead with only what the
+  fighter could know (`mind/planner/fair.ts`).
+- Stage 2, the score: what each side has left and the state it's in (`standing.ts`), ground and
+  knowledge (`ground.ts`, `knowledge.ts`), threats in hand (`threats.ts`), objectives only
+  weighting the score (`proposals.ts` removed), the estimate of how the race ends where the look
+  stops (`outlook.ts`). Built and being measured. Purpose and appetite for risk wait for MJ's
+  answer on purposes (Part 14, question 9).
+- Stage 3, the search: a shortlist ordered by a glance in the engine instead of a fixed estimate
+  (built, being measured, done before removing `proposals.ts` so dry casters keep gathering);
+  then letting the search decide (loosening the hold of the move the fighter would make anyway),
+  then searching the rest of the turn.
+- Stages 4 to 7: predicting replies and commitment, temperament as weights, the team layer and
+  everyone thinking with one mind, then the player's controls.
+- Side track: clickable mockups of three levels of player control for MJ to try, and two check
+  benches (a sharp mind beats a dull one; how well foes predict).
 
-Before this, done: steps 1 and 2 of `docs/design/genin-growth-plan.md`. One of each genin's daily drills,
-and a teammate's weekly lesson, go to what they are judged on; your sensei sets your assignment
-from the same answer, a rounded sensei's lens choosing among the skills that close the gap.
-Next: **step 3**, fights teach the crew.
+Before this, done: engagement groups, all five stages of `docs/design/engagement-groups-plan.md`
+(merged). Before that, steps 1 and 2 of `docs/design/genin-growth-plan.md`; its **step 3**, fights
+teach the crew, is next on that road.
 
 ## Waiting for MJ
 
-- Merge step 1 (#378), then step 2. Step 1 also carries the genin growth plan itself: #377 was
-  merged into the report's branch after that branch had gone into main, so the plan never
-  reached main.
 - Confirm or change the goal above.
 - Decide on the three recommendations given on 17 December: benches nightly, no save migrations
   until real players, removing the Classic and Deck engines.
@@ -108,12 +102,10 @@ Next: **step 3**, fights teach the crew.
   from outside the group, and the minds choose a ready defence for themselves, so they never keep
   one up for a mate's sake (3 to 9 shelters in 60 fights, no bench row moved). Should a mind
   standing in a group with mates value a wall more? That would be a change to the minds.
-- Combat AI direction (docs only): merge #373 (fighters decide by playing it out, a structural
-  rule), then the pull request that adds Part 2b to `docs/design/combat-ai-plan.md` (what a fight
-  is fought over: purpose, five contests, threats, the team layer; research in
-  `docs/design/research/strategy-traditions.md`). Its Part 14 adds two questions (purposes,
-  composure). Nothing is built from it yet; the review's first step, fair information, waits for
-  your go-ahead.
+- Combat AI build: merge the stacked pull requests in order, starting with #397. Three
+  questions in `docs/design/combat-ai-plan.md` Part 14 hold later steps: what purposes a fighter
+  can fight for (question 9), what enables feints (question 2), and composure (question 10). The
+  control mockups, when they land, need your feel-test before the player's controls are built.
 - The out-of-date lines listed in #374: the roadmap in `CLAUDE.md`, README (gear adding to stats, a
   fight-style picker, Travel "coming soon", "S kage"), the two "Add a technique" recipes.
 
@@ -123,6 +115,12 @@ Next: **step 3**, fights teach the crew.
   began until its beats have played, with each beat's one distance stamped on its head. Left for
   later: the paper slip's ink tokens set on `.paper-sheet` itself rather than per slip in
   `fight.css`.
+- 21 December, Claude (stage 5e): a card's cost is a field of its own (`CombatOption.effort`,
+  `cardEffort`: a technique's chakra or breath, a dispel's chakra, the breath a defence commits),
+  and no card's words carry it any more (`cardDetail`); the plan rows, the cards you could add
+  and the defence pickers show it in its pool's colour (`EffortTag`). Numbered keys for the plan's slots
+  (the mockup's "1 to 4") were not added: the plan screen takes Enter only, and the fight-screen
+  plan asks only for the keys the screens already take.
 - 21 December, Claude (stage 5d): stage 5 grew a fifth part, 5e, for the plan screen on a wide
   window and costs as a field. The incoming stop shows your ready defence without a chance: the
   round is already fought, and its odds were never worked out for the screen.

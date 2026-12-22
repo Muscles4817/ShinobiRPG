@@ -1,4 +1,4 @@
-import type { Discipline, StatGrade } from '@/game';
+import type { Discipline, Effort, StatGrade } from '@/game';
 
 /** One kanji per discipline, printed faintly on each card. */
 const GLYPH: Readonly<Record<Discipline | 'basic', string>> = {
@@ -31,6 +31,8 @@ interface TechniqueCardProps {
    * phrase on the left, the discipline's kanji faint behind the right edge.
    */
   readonly row?: boolean;
+  /** What it costs from a pool, on the right of a row in the pool's colour ("12 chakra"). */
+  readonly effort?: Effort | undefined;
   /** A word stamped on the card in seal ink ("Chosen", "Clan art"). */
   readonly stamp?: string;
 }
@@ -50,6 +52,7 @@ export function TechniqueCard({
   inStyle = false,
   slip = false,
   row = false,
+  effort,
   stamp,
 }: TechniqueCardProps) {
   const kind = `${ghost ? ' ghost' : ''}${slip ? ' slip' : ''}${row ? ' row' : ''}`;
@@ -68,6 +71,16 @@ export function TechniqueCard({
       {inStyle && <span className="badge tstyle">Style</span>}
       {stamp && <span className="badge tstamp">{stamp}</span>}
       <span className="tdetail">{detail}</span>
+      {effort && <EffortTag effort={effort} />}
+    </span>
+  );
+}
+
+/** A cost from a pool, in the pool's colour ("12 chakra", "6 breath"). */
+export function EffortTag({ effort }: { readonly effort: Effort }) {
+  return (
+    <span className={`effort-tag ${effort.pool}`}>
+      {effort.amount} {effort.pool}
     </span>
   );
 }

@@ -6,6 +6,7 @@ import { findCard, type Card } from './cards';
 import type { CardId, PlanFighter, PlanState, Round } from './state';
 import { standingNow, statusesOf } from './storyLevel';
 import { bandOf, distanceBetween } from './distance';
+import { readyToAct } from './turnTaking';
 
 /**
  * Staging a turn for the screen. Each line a turn told is its maker's (`actor`), with the distance
@@ -49,15 +50,26 @@ export function turnForce(fighter: PlanFighter, id: CardId | undefined): Narrati
 type Standing = Pick<PlanState, 'fighters' | 'field' | 'mark' | 'foeMark'>;
 
 /**
- * Where everyone stands as an exchange opens, then its divider ("— Second exchange —"); the first
- * of a round says it opens the round.
+ * Where everyone stands as an exchange opens, then its divider ("— Second exchange —") carrying
+ * who is to act in it and in what order; the first of a round says it opens the round.
  */
-export function exchangeDivider(name: string, round: Standing, first: boolean): CombatEvent[] {
+export function exchangeDivider(
+  name: string,
+  round: Standing & Pick<Round, 'acted'>,
+  first: boolean,
+  order: readonly { readonly id: string }[],
+): CombatEvent[] {
+  // Only those who will be given a turn: a mind's source kept off the field never is.
+  const ready = order.filter(({ id }) => {
+    const fighter = round.fighters.find((f) => f.id === id);
+    return fighter !== undefined && readyToAct(round, fighter);
+  });
   const divider: ToldEvent = {
     kind: 'told',
     text: `— ${name} exchange —`,
     divider: true,
     ...(first ? { opensRound: true as const } : {}),
+    order: ready.map((o) => o.id),
   };
   return [...standingNow(round), divider];
 }

@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import type { CombatOption, Discipline } from '@/game';
 
-import { TechniqueCard } from '../../../components/TechniqueCard';
+import { EffortTag, TechniqueCard } from '../../../components/TechniqueCard';
 import { usePlanPreview } from './planPreview';
 import { PlanSlots } from './PlanSlots';
 
@@ -38,6 +38,7 @@ export function Hand({
           <TechniqueCard
             name={o.label}
             detail={o.disabledReason ?? o.detail}
+            effort={o.effort}
             discipline={cardDiscipline(o)}
           />
         </button>
@@ -87,6 +88,7 @@ function PlanChoice({
     >
       <b>{o.label}</b>
       <small>{reasonShown ? o.detail : (o.disabledReason ?? o.detail)}</small>
+      {o.effort && <EffortTag effort={o.effort} />}
     </button>
   );
 }
@@ -127,6 +129,7 @@ function RangeSettings({
               ))}
             </select>
             {current?.detail && <small>{current.detail}</small>}
+            {current?.effort && <EffortTag effort={current.effort} />}
           </label>
         );
       })}

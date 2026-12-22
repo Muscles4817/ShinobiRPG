@@ -1,6 +1,6 @@
 import { toldIn, type CombatEvent } from '@/systems/combat';
 import { act, ctx, newGame, withAllStats } from '@/test/gameFixtures';
-import { divider, health, said, stand } from '@/test/story';
+import { divider, health, orderedDivider, said, stand } from '@/test/story';
 
 import type { GameState } from '../state';
 import { fightReplay, storyEnd } from './fightReplay';
@@ -164,5 +164,50 @@ describe('the watch screen’s beats', () => {
       end = storyEnd(view);
     }
     expect(dropped).toBe(true);
+  });
+
+  it('names everyone acting in an exchange on its first beat, read from its divider', () => {
+    const before = begun();
+    const seen = storyEnd(combatScene(before, ctx)!);
+    const view = combatScene(act(before, { type: 'combatAct', optionId: 'next' }), ctx)!;
+    const beats = fightReplay(view, seen);
+    const opening = beats[0]!.turns.map((t) => t.id);
+    expect(opening.length).toBeGreaterThan(0);
+    expect(beats[0]!.turns.every((t) => t.state === 'waiting')).toBe(true);
+    for (const b of beats) if (b.actorId) expect(opening).toContain(b.actorId);
+  });
+
+  it('never gives away a fall before it is told: the fallen wait their turn until they fall', () => {
+    const view = told([
+      stand('player', { health: 100 }),
+      stand('person:kaen', { health: 10 }),
+      orderedDivider(['player', 'person:kaen']),
+      health('person:kaen', 0, 'player'),
+      said('Kaito strikes Kaen down.', 'player', { named: ['player', 'person:kaen'] }),
+      { kind: 'fall', who: 'person:kaen' },
+    ]);
+    const [opening, blow] = fightReplay(view, 0).map((b) => b.turns);
+    expect(opening).toEqual([
+      { id: 'player', state: 'waiting' },
+      { id: 'person:kaen', state: 'waiting' },
+    ]);
+    expect(blow).toEqual([
+      { id: 'player', state: 'now' },
+      { id: 'person:kaen', state: 'waiting' },
+    ]);
+  });
+
+  it('keeps the exchange’s order when its beats start partway through it', () => {
+    const view = told([
+      stand('player', { health: 100 }),
+      stand('person:kaen', { health: 100 }),
+      orderedDivider(['player', 'person:kaen']),
+      said('Kaito steps in.', 'player'),
+      said('Kaen answers.', 'person:kaen'),
+    ]);
+    expect(fightReplay(view, 4)[0]!.turns).toEqual([
+      { id: 'player', state: 'done' },
+      { id: 'person:kaen', state: 'now' },
+    ]);
   });
 });
