@@ -1,4 +1,11 @@
-import { keenRunsFor, matesReady, nominatedBy, SAVE_RUNS_MS, wholeTeams } from './teamsToExam';
+import {
+  keenRunsFor,
+  matesReady,
+  nominatedBy,
+  SAVE_RUNS_MS,
+  teamsWithSwaps,
+  wholeTeams,
+} from './teamsToExam';
 
 /**
  * The save of seed 22 on the road to the exam (`teamsToExam.ts`): eight keen runs. Here
@@ -14,6 +21,8 @@ const NOMINATED_BY_SECOND = 5;
 const MATES_READY_BY_SECOND = 8;
 /** Of the eight runs, at least this many with a whole team able to sit by the third exam. */
 const WHOLE_TEAMS_BY_THIRD = 0;
+/** Of the eight runs, at least this many able to sit by the third exam, swaps included. */
+const TEAMS_WITH_SWAPS_BY_THIRD = 5;
 
 describe('pacing: whole teams to the exam, seed 22', () => {
   it(
@@ -23,6 +32,7 @@ describe('pacing: whole teams to the exam, seed 22', () => {
       expect(nominatedBy(second)).toBeGreaterThanOrEqual(NOMINATED_BY_SECOND);
       expect(matesReady(second)).toBeGreaterThanOrEqual(MATES_READY_BY_SECOND);
       expect(wholeTeams(third)).toBeGreaterThanOrEqual(WHOLE_TEAMS_BY_THIRD);
+      expect(teamsWithSwaps(third)).toBeGreaterThanOrEqual(TEAMS_WITH_SWAPS_BY_THIRD);
     },
     SAVE_RUNS_MS,
   );

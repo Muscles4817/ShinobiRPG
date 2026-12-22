@@ -69,8 +69,9 @@ remains (below).
 ## Waiting for MJ
 
 - Merge step 3 of the genin growth plan (#380), then step 4.
-- Merge decision 6's first part (a fighter judged as a kind they can become) after step 4.
-  Its second part, the sensei's swap at the second exam for a teammate still far off, is next.
+- Merge decision 6: its first part (a fighter judged as a kind they can become, #386) after
+  step 4, then its second (a sensei who keeps a team together relents once it has been held back
+  from an exam, and finds a genin to sit in).
 - A keen player drilling an art their sensei's standard doesn't count (a blade under a sensei
   who wants a close fighter's way in) isn't nominated by the second exam (8 of 24 runs).
   Whether that reads clearly in play, or needs steering, is a play question.

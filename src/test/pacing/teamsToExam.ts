@@ -1,6 +1,11 @@
 import type { GameState } from '@/game';
 import { createNewGame } from '@/game';
-import { nominationBlocker, teammateBlocker } from '@/game/exam/entry';
+import {
+  mayBeReplaced,
+  nominationBlocker,
+  replacementCandidates,
+  teammateBlocker,
+} from '@/game/exam/entry';
 import { requirePerson } from '@/game/people/cast';
 import type { StatId } from '@/systems/stats';
 import { ctx, draft, formTeam } from '@/test/gameFixtures';
@@ -38,6 +43,8 @@ export const SAVE_RUNS_MS = benchTimeout(120_000);
 export interface ExamDayReading {
   readonly nominated: boolean;
   readonly matesReady: number;
+  /** Whether every teammate who can't sit it may be replaced, with a genin to sit in for each. */
+  readonly swapsCover: boolean;
 }
 
 /** What a save's eight keen runs reached by each exam. */
@@ -49,9 +56,13 @@ export interface SaveReadings {
 /** The notice's own rules, read even when you are away on a job and the board isn't shown. */
 function readExamDay(state: GameState): ExamDayReading {
   const mates = (state.people.team?.teammateIds ?? []).map((id) => requirePerson(state, ctx, id));
+  const out = mates.filter((p) => teammateBlocker(state, ctx, p) !== null);
   return {
     nominated: nominationBlocker(state, ctx) === null,
-    matesReady: mates.filter((p) => teammateBlocker(state, ctx, p) === null).length,
+    matesReady: mates.length - out.length,
+    swapsCover:
+      out.every((p) => mayBeReplaced(state, ctx, p)) &&
+      replacementCandidates(state, ctx).length >= out.length,
   };
 }
 
@@ -87,3 +98,10 @@ export const matesReady = (readings: readonly ExamDayReading[]): number =>
 /** How many runs had a whole team able to sit: you put forward and both teammates ready. */
 export const wholeTeams = (readings: readonly ExamDayReading[]): number =>
   readings.filter((r) => r.nominated && r.matesReady === 2).length;
+
+/**
+ * How many runs had a team able to sit, as it stands or with genin sitting in where your sensei
+ * allows (or, once the team has been held back, relents: decision 6).
+ */
+export const teamsWithSwaps = (readings: readonly ExamDayReading[]): number =>
+  readings.filter((r) => r.nominated && r.swapsCover).length;

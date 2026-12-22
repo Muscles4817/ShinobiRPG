@@ -15,7 +15,10 @@ import { yourShortfall } from './kitReadiness';
  * you ready (some grades at chūnin level, the rest of you not left behind), and you need a
  * record of jobs done. You sit as a team of three: a teammate who isn't ready or willing can be
  * replaced by another genin who is, but only if your sensei tolerates it, and the one left out
- * takes it hard.
+ * takes it hard. A sensei who keeps a team together relents once the team has been held back
+ * from an exam (`heldBack.ts`), for a teammate who still isn't ready: a team that has waited out
+ * one exam isn't made to wait another for one of its three. Then they find the genin to sit in
+ * themselves, any who is ready, where a sensei who allows it leaves you to bring a friend.
  */
 
 /** Your sensei must count you at least a friend before they put your name forward. */
@@ -94,19 +97,43 @@ export function teammateBlocker(
   return null;
 }
 
-/** Whether your sensei lets another genin sit in for a teammate. */
-export function toleratesReplacement(state: GameState, ctx: GameContext): boolean {
-  return senseiOf(state, ctx)?.sensei?.toleratesReplacement === true;
+/**
+ * What your sensei says to another genin sitting in at the coming exam: `allowed` for any
+ * teammate who can't or won't sit it; `relents` only for one who isn't ready, by a sensei who
+ * would rather keep the team but won't hold it back a second time; `refused`.
+ */
+export type ReplacementRule = 'allowed' | 'relents' | 'refused';
+
+export function replacementRule(state: GameState, ctx: GameContext): ReplacementRule {
+  const sensei = senseiOf(state, ctx);
+  if (sensei?.sensei?.toleratesReplacement === true) return 'allowed';
+  return sensei && state.exams.heldBack > 0 ? 'relents' : 'refused';
 }
 
-/** Genin who could sit in for a teammate: ready, friends with you, and not on your team. */
+/** Whether your sensei lets another genin sit in for this teammate at the coming exam. */
+export function mayBeReplaced(state: GameState, ctx: GameContext, person: PersonDef): boolean {
+  switch (replacementRule(state, ctx)) {
+    case 'allowed':
+      return teammateBlocker(state, ctx, person) !== null;
+    case 'relents':
+      return shortfallToday(state, ctx, person) !== null;
+    case 'refused':
+      return false;
+  }
+}
+
+/**
+ * Genin who could sit in for a teammate: ready by your sensei's standard, not on your team, and
+ * your friends, unless your sensei relents and finds them.
+ */
 export function replacementCandidates(state: GameState, ctx: GameContext): PersonDef[] {
   const team = new Set(state.people.team?.teammateIds ?? []);
+  const found = replacementRule(state, ctx) === 'relents';
   return villagers(state, ctx).filter(
     (p) =>
       p.role === 'genin' &&
       !team.has(p.id) &&
-      stageOf(bondOf(state, p.id).points) >= REPLACEMENT_STAGE &&
+      (found || stageOf(bondOf(state, p.id).points) >= REPLACEMENT_STAGE) &&
       shortfallToday(state, ctx, p, true) === null,
   );
 }
@@ -121,6 +148,9 @@ export function sittingTeam(state: GameState, replacements: readonly Replacement
 function replacementBlocker(state: GameState, ctx: GameContext, r: Replacement): string | null {
   const leaving = requirePerson(state, ctx, r.leaving);
   if (!teammateBlocker(state, ctx, leaving)) return `${leaving.name} is ready to sit it with you.`;
+  if (!mayBeReplaced(state, ctx, leaving)) {
+    return `${senseiOf(state, ctx)?.name ?? 'Your sensei'} won’t have ${leaving.name} left out for that.`;
+  }
   if (!replacementCandidates(state, ctx).some((p) => p.id === r.joining)) {
     const joining = findPerson(state, ctx, r.joining);
     return `${joining?.name ?? 'They'} can’t sit in for a teammate.`;
@@ -139,14 +169,17 @@ export function teamBlocker(
   if (new Set(replacements.map((r) => r.joining)).size < replacements.length) {
     return 'One genin can’t sit in for two.';
   }
-  if (replacements.length > 0 && !toleratesReplacement(state, ctx)) {
+  if (replacements.length > 0 && replacementRule(state, ctx) === 'refused') {
     return `${senseiOf(state, ctx)?.name ?? 'Your sensei'} won’t hear of it: a team is a team.`;
   }
   for (const r of replacements) {
     const blocker = replacementBlocker(state, ctx, r);
     if (blocker) return blocker;
   }
-  for (const id of sittingTeam(state, replacements)) {
+  // Those sitting in are vouched for above (`replacementCandidates`): ready by your sensei's
+  // standard, as a teammate is judged, and a friend or found by your sensei.
+  const staying = team.filter((id) => !replacements.some((r) => r.leaving === id));
+  for (const id of staying) {
     const blocker = teammateBlocker(state, ctx, requirePerson(state, ctx, id));
     if (blocker) return blocker;
   }

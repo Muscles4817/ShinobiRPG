@@ -15,6 +15,8 @@ export interface Exams {
   readonly watchedDay: number | null;
   /** True while the fight under way is the finals you are watching. */
   readonly spectating: boolean;
+  /** Exams your team was held back from, nominated but a teammate not able (`heldBack.ts`). */
+  readonly heldBack: number;
 }
 
 /**
@@ -47,4 +49,5 @@ export const NO_EXAMS: Exams = {
   promotionDay: null,
   watchedDay: null,
   spectating: false,
+  heldBack: 0,
 };

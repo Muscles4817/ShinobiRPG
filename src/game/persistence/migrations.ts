@@ -1,6 +1,6 @@
 import { v17ToV18 } from './aptitudeMigration';
 import { v27ToV28, v28ToV29, v29ToV30 } from './crewMigration';
-import { v23ToV24 } from './examMigration';
+import { v23ToV24, v76ToV77 } from './examMigration';
 import { v24ToV25 } from './standingMigration';
 import { v21ToV22 } from './gearMigration';
 import { v25ToV26, v26ToV27 } from './settingsMigration';
@@ -381,4 +381,5 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   73: v73ToV74,
   74: v74ToV75,
   75: v75ToV76,
+  76: v76ToV77,
 };
