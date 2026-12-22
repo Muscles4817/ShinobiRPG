@@ -100,6 +100,10 @@ describe('whom a thinking fighter goes for', () => {
     candidatesFor(start, foe(start), { tier: TIERS.S, rank });
     const aimed = offered.filter((l) => l.target !== undefined && l.sequence[0] === JAB);
     expect(aimed.map((l) => l.target)).toEqual(otherTargets(start, foe(start))(JAB));
+    // Every plain card is glanced before any aimed line, so aims never crowd a card out.
+    const plain = offered.map((l) => l.target === undefined);
+    expect(plain.lastIndexOf(true)).toBeLessThan(plain.indexOf(false));
+    expect(plain.filter(Boolean).length).toBeGreaterThan(1);
   });
 
   it('goes for whom it announced, not whom its judgement would pick', () => {

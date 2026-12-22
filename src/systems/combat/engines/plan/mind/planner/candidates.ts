@@ -102,12 +102,13 @@ export function candidatesFor(
   const all = actionsOf(self);
   const now = asRound(state);
   const first = all.filter((id) => fromSlot(self, now, { card: id }) !== null);
-  // Each card, and each at every other foe it could go for (`targets.ts`), ranked as one list.
+  // Each card, then each at every other foe it could go for (`targets.ts`), ranked as one list.
+  // The plain cards come first, so the aimed lines take only the glance's room left over.
   const others = otherTargets(state, self);
-  const lines = first.flatMap((id): Line[] => [
-    { sequence: [id] },
-    ...others(id).map((target) => ({ sequence: [id], target })),
-  ]);
+  const lines: Line[] = [
+    ...first.map((id) => ({ sequence: [id] })),
+    ...first.flatMap((id) => others(id).map((target) => ({ sequence: [id], target }))),
+  ];
   const singles = rank(lines)
     .slice(0, tier.firstK)
     .map((line): Candidate => ({ ...line, relies: [[]] }));

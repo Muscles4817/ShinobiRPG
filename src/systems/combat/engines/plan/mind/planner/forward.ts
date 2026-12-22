@@ -109,7 +109,12 @@ export function forwardFrom(from: PlanState, selfId: string, seedBase: number): 
     const found = kept.get(key);
     if (found) return found;
     const before =
-      step === 0 ? aimedFrom(target) : prefix({ sequence: sequence.slice(0, -1), target }, seed);
+      step === 0
+        ? aimedFrom(target)
+        : prefix(
+            { ...(target === undefined ? {} : { target }), sequence: sequence.slice(0, -1) },
+            seed,
+          );
     const s = play(before, sequence[step] ?? null, { seed, step });
     kept.set(key, s);
     return s;

@@ -8,7 +8,7 @@ import { candidatesFor } from './candidates';
 import { TIERS } from './ladder';
 
 /** First cards in the order the kit lists them (the search's glance is tested in `search.test.ts`). */
-const asIs = (first: readonly string[]) => [...first];
+const asIs = <T>(first: readonly T[]) => [...first];
 
 /** Foes who think ahead plan as a round begins and play their plan's steps (`think.ts`). */
 
