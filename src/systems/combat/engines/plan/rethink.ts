@@ -132,6 +132,14 @@ export interface DefencePick {
   readonly scores: readonly Valued[];
 }
 
+/** How a pick weighs a change: by how much one must win, and what beats keeping none. */
+interface Keeping {
+  readonly kept: string | null;
+  readonly margin: number;
+  /** With nothing kept, what a defence must score above to be kept (the table's 0: one that meets something). */
+  readonly bare?: number;
+}
+
 /**
  * The best of the scores, the one kept unless another beats it by more than `margin`; the
  * scores rounded for the log.
@@ -139,9 +147,9 @@ export interface DefencePick {
 export function bestKeeping(
   band: RangeBand,
   scores: readonly Valued[],
-  { kept, margin }: { kept: string | null; margin: number },
+  { kept, margin, bare = 0 }: Keeping,
 ): DefencePick {
-  const keptScore = (scores.find((s) => s.card === kept)?.v ?? 0) + (kept ? margin : 0);
+  const keptScore = kept ? (scores.find((s) => s.card === kept)?.v ?? 0) + margin : bare;
   const best = scores.reduce<Valued | null>(
     (top, s) => (s.v > (top?.v ?? keptScore) ? s : top),
     null,

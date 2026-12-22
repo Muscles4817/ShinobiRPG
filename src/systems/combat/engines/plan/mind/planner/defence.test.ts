@@ -2,7 +2,7 @@ import { createRng } from '@/core';
 
 import type { CombatantSetup, CombatTechnique } from '../../../../contract';
 import { createPlanEngine } from '../../engine';
-import { betweenRounds, type DefenceLook } from '../../rethink';
+import { bestKeeping, betweenRounds, type DefenceLook } from '../../rethink';
 import { endOfRound, ROUND_EXCHANGES } from '../../roundEnd';
 import { decode, type PlanFighter, type PlanState } from '../../state';
 import { defencesLooked } from './defence';
@@ -123,5 +123,23 @@ describe('a thinking fighter looks at its defences between rounds', () => {
     });
     expect(from).toHaveLength(1);
     expect(from[0]).toMatchObject({ exchange: 0, bout: state.bout + 1, intents: {} });
+  });
+
+  it('keeps the best defence when none is kept, though every one plays out badly', () => {
+    const scores = [
+      { card: 'guard', v: -12 },
+      { card: 'dodge', v: -4 },
+    ];
+    const pick = bestKeeping('mid', scores, { kept: null, margin: 3, bare: -Infinity });
+    expect(pick.id).toBe('dodge');
+  });
+
+  it('holds the defence it keeps against one only a little better', () => {
+    const scores = [
+      { card: 'guard', v: 3.1 },
+      { card: 'dodge', v: 3.2 },
+    ];
+    expect(bestKeeping('close', scores, { kept: 'guard', margin: 3 }).id).toBe('guard');
+    expect(bestKeeping('close', scores, { kept: 'guard', margin: 0 }).id).toBe('dodge');
   });
 });

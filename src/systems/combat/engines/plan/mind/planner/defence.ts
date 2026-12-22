@@ -23,6 +23,12 @@ import { worthOf } from './value';
  * what: the engine's own rules decide.
  */
 
+/**
+ * How much better, in health, another defence must play out before it replaces the one kept:
+ * about a light blow. A few seeds' scores wobble, and a change gives foes a new read.
+ */
+const CHANGE_MARGIN = 3;
+
 /** The fight with the thinker moved to this distance from every foe, as a step there would. */
 function placed(state: PlanState, self: PlanFighter, band: RangeBand): PlanState {
   const moves = opponentsOf(state.fighters, self).map((f) => ({
@@ -70,6 +76,7 @@ export function defencesLooked(opening: PlanState, real: PlanFighter): DefencePi
       );
       return { card, v };
     });
-    return bestKeeping(band, scores, { kept: keptId, margin: 0 });
+    // With none kept, the best is kept, whatever it scores: any defence is a choice made.
+    return bestKeeping(band, scores, { kept: keptId, margin: CHANGE_MARGIN, bare: -Infinity });
   });
 }
