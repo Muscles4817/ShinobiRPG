@@ -130,17 +130,22 @@ export function announced(
   const intents = Object.fromEntries(
     Object.entries(announcements).map(([id, { card }]) => [id, card]),
   );
-  const told = { ...state, intents, fighters: withPlans(state, announcements) };
+  const aims = Object.fromEntries(
+    Object.entries(announcements).flatMap(([id, { target }]) => (target ? [[id, target]] : [])),
+  );
+  const told = { ...state, intents, aims, fighters: withPlans(state, announcements) };
   if (!state.decisions) return told;
   const round = asRound(state);
-  const lines = Object.entries(announcements).map(([fighterId, { planned: _plan, ...noted }]) => {
-    const self = state.fighters.find((f) => f.id === fighterId);
-    const reasons = reasonsFor(self, round, noted);
-    return {
-      ...line({ round: state.round, phase: 'announce', fighterId }, { ...noted, reasons }),
-      ...aimOf(state.fighters, fighterId),
-    };
-  });
+  const lines = Object.entries(announcements).map(
+    ([fighterId, { planned: _plan, target: _target, ...noted }]) => {
+      const self = state.fighters.find((f) => f.id === fighterId);
+      const reasons = reasonsFor(self, round, noted);
+      return {
+        ...line({ round: state.round, phase: 'announce', fighterId }, { ...noted, reasons }),
+        ...aimOf(state.fighters, fighterId),
+      };
+    },
+  );
   return { ...told, decisions: [...state.decisions, ...lines] };
 }
 

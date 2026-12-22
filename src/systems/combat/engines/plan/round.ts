@@ -99,9 +99,11 @@ function targetFor(foes: readonly PlanFighter[], rng: Rng) {
  */
 function instinct(round: Round, actor: PlanFighter, rng: Rng): Chosen {
   const seen = opponentsOf(round.fighters, actor).filter((f) => inSight(actor, f));
-  // A mind that reads the fight picks whom to go for; a dull one goes for whoever is there.
+  // A mind that reads the fight picks whom to go for; a dull one goes for whoever is there. One
+  // that thought ahead goes for whom its look chose (`mind/planner/`).
   const there = targetFor(seen, rng);
-  const foe = readsInTheMoment(actor) ? bestTarget(actor, seen) : there;
+  const aimed = seen.find((f) => f.id === round.aims?.[actor.id]);
+  const foe = aimed ?? (readsInTheMoment(actor) ? bestTarget(actor, seen) : there);
   const moment = momentIn(round, actor, foe);
   const intended = intendedCard(actor, round.intents, bandOf(round, actor));
   const choice: Choice =

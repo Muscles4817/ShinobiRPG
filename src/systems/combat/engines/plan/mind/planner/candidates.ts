@@ -7,6 +7,7 @@ import { plannedPlay } from '../../priority';
 import { fromSlot } from '../../slots';
 import type { CardId, PlanFighter, PlanState } from '../../state';
 import { competenceOf, tierFor } from '../competence';
+import { otherAims } from './aims';
 import { enabledBy, holdsNow, makes, type Fact } from './facts';
 import { TIERS, type Tier } from './ladder';
 
@@ -22,6 +23,8 @@ export interface Candidate {
   readonly sequence: readonly CardId[];
   /** The facts each step relied on that earlier steps made (none for the first). */
   readonly relies: readonly (readonly Fact[])[];
+  /** Whom the first card goes for, when the look tries one the fighter wouldn't go for anyway. */
+  readonly aim?: string;
 }
 
 /** Every card the fighter could play somewhere (ready defences aside), by id. */
@@ -107,5 +110,10 @@ export function candidatesFor(
   const anyway = keep ?? cardId(plannedPlay(self, now).card);
   const usual = first.includes(anyway) ? anyway : undefined;
   if (usual !== undefined) withSingle(singles, usual);
-  return { candidates: [...singles, ...pairs(state, self, tier, { first, all })], all, usual };
+  // Each single also at every other foe it could go for, just after it (`aims.ts`).
+  const aimed = singles.flatMap((c) => [
+    c,
+    ...otherAims(state, self, c.sequence[0] ?? '').map((aim) => ({ ...c, aim })),
+  ]);
+  return { candidates: [...aimed, ...pairs(state, self, tier, { first, all })], all, usual };
 }

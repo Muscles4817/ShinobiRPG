@@ -73,7 +73,10 @@ function thought(
   const first = plan?.sequence[0];
   if (!plan || first === undefined) return intentOf(state, f, rng);
   const reasons = reasonsOf(state, f, plan.weighed);
-  const traced = reasons.length > 0 ? { reasons } : {};
+  const traced = {
+    ...(reasons.length > 0 ? { reasons } : {}),
+    ...(plan.aim === undefined ? {} : { target: plan.aim }),
+  };
   // The fresh look kept the step it held: the plan goes on.
   if (f.planned && step !== null && plan.sequence.length === 1 && first === step) {
     const planned = { ...f.planned, next: f.planned.next + 1 };
