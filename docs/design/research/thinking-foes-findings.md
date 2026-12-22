@@ -192,18 +192,18 @@ overall rate and rows that move by far more than that are read.
   stays down (45%, 64% by instinct); not yet looked into.
 - **The look chooses whom to go for** (`targets.ts`): each single card also tried at every other
   foe in sight it reaches (never a shadow clone on its own), the aimed lines ranked with the rest
-  by the glance. One-on-one it hardly matters: 50.0% against 49.8%, only rows with summons moved.
+  by the glance after every plain card, so aims never crowd a card out of it. One-on-one it hardly matters: 50.0% against 49.8%, only rows with summons moved.
   The group bench played thinking, before and after (60 fights a row; the player's side wins):
 
   | Group fight                    | Before | After |
   | ------------------------------ | ------ | ----- |
   | Team of three v raid (3v3)     | 27%    | 28%   |
   | Team of three v big raid (3v4) | 7%     | 5%    |
-  | 2v2 mirrored                   | 37%    | 37%   |
-  | 3v3 mirrored                   | 50%    | 47%   |
-  | 4v4 mirrored                   | 23%    | 37%   |
-  | Two pairs                      | 20%    | 28%   |
-  | Area caster team v crowd       | 37%    | 20%   |
+  | 2v2 mirrored                   | 37%    | 38%   |
+  | 3v3 mirrored                   | 50%    | 45%   |
+  | 4v4 mirrored                   | 23%    | 33%   |
+  | Two pairs                      | 20%    | 22%   |
+  | Area caster team v crowd       | 37%    | 13%   |
   | Sweeper team v crowd           | 0%     | 0%    |
   | Wall team v shooters           | 50%    | 53%   |
 
@@ -211,7 +211,6 @@ overall rate and rows that move by far more than that are read.
   foe does over the hits they take to fall) sent it at the versatile fighter, who fell first in 16
   of 20 fights and the caster in none; now the crowd's look goes for the caster, who falls first
   in most. Dropping the one whose areas hit all of you first is what a crowd should find. A first
-  version, which put the aimed lines after every plain card instead of ranking them, went further
-  (7%, fights in half the exchanges); ranking by the glance keeps the aimed line only where it
-  looks better, and the rest moved back into noise. It also found an engine bug: a splash whose
+  version, which never ranked the aimed lines, went further (7%, fights in half the exchanges);
+  one that ranked each card's aims beside it crowded later cards out of the glance (20%). It also found an engine bug: a splash whose
   maker a counter felled went on telling the others slipping it (fixed, `feltMidway.test.ts`).
