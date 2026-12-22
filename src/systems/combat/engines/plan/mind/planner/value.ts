@@ -8,6 +8,7 @@ import { standingGained } from './standing';
 import { groundGained } from './ground';
 import { knowledgeGained } from './knowledge';
 import { threatGained } from './threats';
+import { outlookGained } from './outlook';
 
 /**
  * What an outcome is worth to the mind planning (`docs/design/combat-ai-plan.md` Parts 6–7): the
@@ -90,6 +91,8 @@ export function worthOf(
   const known = knowledgeGained(start, end, enemy) - knowledgeGained(start, end, !enemy);
   // Who has whom one blow from falling (`threats.ts`).
   const threats = threatGained(start, end, enemy) - threatGained(start, end, !enemy);
-  const contests = standing + ground + known + threats;
+  // How the race would end from where the look stopped (`outlook.ts`). Already a difference.
+  const outlook = outlookGained(start, end, enemy);
+  const contests = standing + ground + known + threats + outlook;
   return dealt - hurt * taken + ended + contests + aimed(objective, start, end, selfId);
 }

@@ -2,9 +2,13 @@ import type { CombatantSetup } from '../../../../contract';
 import { initialFighters, type PlanFighter, type PlanState } from '../../state';
 import { groundGained } from './ground';
 import { knowledgeGained } from './knowledge';
+import { outlookGained } from './outlook';
 import { threatGained } from './threats';
 
-/** The ground (`ground.ts`), knowledge (`knowledge.ts`) and threats (`threats.ts`) terms. */
+/**
+ * The ground (`ground.ts`), knowledge (`knowledge.ts`), threats (`threats.ts`) and outlook
+ * (`outlook.ts`) terms.
+ */
 
 const attributes = {
   strength: 20,
@@ -92,5 +96,19 @@ describe('the ground and knowledge contests', () => {
     const start = at(state([hero, { ...foe, health: 8 }]), 'close');
     const gone = at(state([hero, { ...foe, health: 8, hidden: true }]), 'close');
     expect(threatGained(start, gone, PLAYER)).toBeLessThan(0);
+  });
+
+  it('reckons the race turning its way when the foe is worn down', () => {
+    const start = at(state([hero, foe]), 'close');
+    const worn = at(state([hero, { ...foe, health: 40 }]), 'close');
+    expect(outlookGained(start, worn, PLAYER)).toBeGreaterThan(0);
+    expect(outlookGained(start, worn, !PLAYER)).toBeLessThan(0);
+  });
+
+  it('counts a fight already won as the whole race', () => {
+    const start = at(state([hero, foe]), 'close');
+    const won: PlanState = { ...start, result: 'victory' };
+    const even = outlookGained(start, won, PLAYER);
+    expect(even).toBeCloseTo(150 * 0.5, 0);
   });
 });
