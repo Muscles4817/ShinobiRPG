@@ -9,11 +9,9 @@ import type { CardId, PlanFighter, PlanState } from '../../state';
 import { competenceOf, tierFor } from '../competence';
 import { enabledBy, holdsNow, makes, type Fact } from './facts';
 import { TIERS, type Tier } from './ladder';
-import { proposalsFor } from './proposals';
 
 /**
- * What the planner scores (`search.ts`): what the fighter's objective proposes (`proposals.ts`),
- * then single first cards in the order the search's glance puts them (`rank`: every card it could
+ * What the planner scores (`search.ts`): single first cards in the order the search's glance puts them (`rank`: every card it could
  * play, one exchange ahead in the real engine, so a step, a Gather or an Evade is weighed as an
  * attack is), as many as its tier looks at, and pairs where the first card makes true what the
  * second needs (`facts.ts`), proposed as deep as the mind sees: tactical intelligence, lifted by
@@ -105,12 +103,9 @@ export function candidatesFor(
     .slice(0, tier.firstK)
     .map((id): Candidate => ({ sequence: [id], relies: [[]] }));
   // The next step of a plan already held is what it would do anyway; else its plan of cards.
-  // What the objective proposes is tried, and the first it can play is what it would do anyway
-  // (a held plan's next step still comes first); else its plan of cards, as before.
-  const proposed = proposalsFor(state, self).filter((id) => first.includes(id));
-  const anyway = keep ?? proposed[0] ?? cardId(plannedPlay(self, now).card);
+  // An objective never proposes moves: it only weighs what the look finds (`value.ts`).
+  const anyway = keep ?? cardId(plannedPlay(self, now).card);
   const usual = first.includes(anyway) ? anyway : undefined;
-  for (const id of [...proposed].reverse()) withSingle(singles, id);
   if (usual !== undefined) withSingle(singles, usual);
   return { candidates: [...singles, ...pairs(state, self, tier, { first, all })], all, usual };
 }

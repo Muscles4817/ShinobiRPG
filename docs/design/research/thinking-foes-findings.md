@@ -155,3 +155,15 @@ overall rate and rows that move by far more than that are read.
   than chance easily explains, both down: the assassin 55% → 32% and the area caster 59% → 41%.
   Not looked into one fight at a time; the likely reading is that both timed their blows on the
   hero's real plan, which they had no way to know.
+- **The score beyond the race** (`standing.ts`, `ground.ts`, `knowledge.ts`, `threats.ts`):
+  47.7%.
+- **A fair shortlist** (`search.ts`, `glanced`): 46.9%.
+- **Proposals removed** (`proposals.ts`): 46.7%; the kits Recover helped kept it
+  (`objectives-choose.md`).
+- **Time a fight** isn't read from these runs: other thinking benches shared the machine during
+  some of them. Working out each state's terms once (every leaf shares its start) left the
+  decisions and the time the same, so the score terms aren't what costs.
+- **The counterer** slid step by step through these on one seed (64%, 64%, 55%, 50%, 41%; 73% by
+  instinct). Over four seeds it doesn't: 53 of 88 fights won with fair information, 54 of 88 with
+  proposals removed. What changed is its style: it waits in Still Water half as often (92 times
+  to 46) and wins as much.
