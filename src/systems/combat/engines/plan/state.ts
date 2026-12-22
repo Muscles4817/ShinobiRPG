@@ -306,6 +306,11 @@ export interface Round extends Pick<PlanState, 'decisions' | 'toTheLast'>, Excha
   readonly aimedAt?: string;
   /** The turn just taken was the player's and played off their plan, and why (`staging.ts`). */
   readonly offPlan?: NarrationOffPlan;
+  /**
+   * Everyone whose distance from a foe changed during the turn, as each move happened
+   * (`movers.ts`): a step undone by a spring back in the same turn still moved them.
+   */
+  readonly movers?: readonly string[];
   /** The story's last lines before this exchange, so words aren't picked twice running. */
   readonly recent?: readonly ToldEvent[];
   /** Everyone who has stood on the field this fight (`cast.ts`), so a clone's id isn't reused. */

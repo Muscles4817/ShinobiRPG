@@ -10,6 +10,7 @@ import { movesFor } from './pairMoves';
 import { isEntry } from './attacking';
 import { landsAt } from './goal';
 import { fighterIn, say, type PlanFighter, type Round } from './state';
+import { respaced } from './movers';
 
 /**
  * The teleport (the owner's decision in `docs/design/combat-ai-plan.md` Part 13b): a fighter with the `teleport` perk (the Flying
@@ -64,13 +65,14 @@ export function blinkInstead(round: Round, actor: PlanFighter, card: Card): Roun
   const at = bandOf(round, actor);
   const to = goalOf(actor, card, at);
   if (to === null || to === at) return null;
-  const moved: Round = {
+  const marked: Round = {
     ...round,
     fighters: round.fighters.map((f) =>
       f.id === actor.id ? { ...f, blinked: true as const, movedAt: round.number } : f,
     ),
-    distances: withMoves(round, movesFor(round, actor, foe, to)),
   };
+  const distances = withMoves(round, movesFor(round, actor, foe, to));
+  const moved = respaced(marked, { range: round.range, distances });
   return say(moved, causeLine(tell(BLINK_LINES[to], { a: actor, b: foe }), 'teleport', actor.id));
 }
 
