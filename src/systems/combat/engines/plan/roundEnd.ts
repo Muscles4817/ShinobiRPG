@@ -1,4 +1,4 @@
-import { betweenRounds } from './rethink';
+import { betweenRounds, type DefenceLook } from './rethink';
 import { rethoughtLog } from './decisionLog';
 import { closingLine } from './falls';
 import { foeMarkFor } from './foeTeam';
@@ -27,7 +27,10 @@ const nextRound = (watching: boolean) =>
   watching ? [dividerTold('— The next round begins —')] : [];
 
 /** When the round is over, back to the card table. */
-export function endOfRound(ended: PlanState): PlanState {
+export function endOfRound(
+  ended: PlanState,
+  lookFor?: (state: PlanState) => DefenceLook,
+): PlanState {
   if (ended.result || ended.exchange < ROUND_EXCHANGES) return ended;
   // A fight no one is winning ends in a stalemate (`tiring.ts`).
   const next = { ...ended, ...quietAfter(ended) };
@@ -35,7 +38,12 @@ export function endOfRound(ended: PlanState): PlanState {
     return { ...next, story: toldOn(next.story, closingLine(asRound(next), next.result)) };
   const watching = next.watching ?? false;
   const restanced = foesRestanced(next.fighters);
-  const { fighters, changes } = betweenRounds(restanced, next.reads, watching);
+  // A fighter who thinks ahead plays its defences out, in the real fight (never in a look).
+  const look = lookFor?.(next);
+  const { fighters, changes } = betweenRounds(restanced, next.reads, {
+    bothSides: watching,
+    ...(look ? { look } : {}),
+  });
   // At plan-then-edit or orders, the mind drafts the new round around your slots (`whoPlans.ts`).
   return draftedForRound({
     ...rethoughtLog(next, changes),

@@ -22,7 +22,8 @@ import type { AttackStyle, DefenceKind, PlanFighter, Reactions, Reads } from './
  * untried; a record grows louder the more it holds (`RECORD_WEIGHT`), and a defence is changed
  * only for one clearly better (`CHANGE_MARGIN`). So a Palm Rotation that
  * turned everything aside is kept, and a Guard that is broken every time is let go. A spin is
- * worth only as much as chakra keeps paying for it.
+ * worth only as much as chakra keeps paying for it. A fighter who thinks ahead plays its
+ * defences out instead (`DefenceLook`).
  */
 
 /** How well each defence meets each style of attack, by the rules in `react.ts`. */
@@ -151,20 +152,32 @@ function bestAt(self: PlanFighter, band: RangeBand, mix: Mix): Chosen {
   return { id: best?.card ?? keptId, scores: scores.map((s) => ({ ...s, v: rounded(s.v) })) };
 }
 
+/** The defence a fighter keeps at one distance, and how each it could keep was reckoned. */
+export interface DefencePick {
+  readonly band: RangeBand;
+  readonly id: string | null;
+  readonly scores: readonly Valued[];
+}
+
+/**
+ * A thinking fighter's own look at its defences, every distance played out in the engine
+ * (`mind/planner/defence.ts`); the engine hands it in, so this module never reaches the planner.
+ */
+export type DefenceLook = (
+  self: PlanFighter,
+  fighters: readonly PlanFighter[],
+) => readonly DefencePick[];
+
 /** A fighter's defences rethought, and what changed (for the decision log). */
 interface Rethink {
   readonly fighter: PlanFighter;
   readonly changes: readonly Rethought[];
 }
 
-function rethink(self: PlanFighter, fighters: readonly PlanFighter[], reads: Reads): Rethink {
-  const attacks = seenAttacks(fighters, self, reads);
-  const total = Object.values(attacks).reduce((sum, n) => sum + n, 0);
-  if (total < adaptsAfter(self)) return { fighter: self, changes: [] };
-  const mix = { attacks, total, reads };
-  const picks = RANGE_BANDS.map((band) => ({ band, ...bestAt(self, band, mix) }));
-  const [close = null, mid = null, far = null] = picks.map((p) => p.id);
-  const reactions: Reactions = { close, mid, far };
+/** The defences picked, kept, and each change noted. */
+function keeping(self: PlanFighter, picks: readonly DefencePick[]): Rethink {
+  const at = (band: RangeBand) => picks.find((p) => p.band === band)?.id ?? null;
+  const reactions: Reactions = { close: at('close'), mid: at('mid'), far: at('far') };
   const changes = picks.flatMap(({ band, id, scores }): Rethought[] => {
     const was = reactionAt(self, band);
     const from = was ? cardId(was) : null;
@@ -174,29 +187,49 @@ function rethink(self: PlanFighter, fighters: readonly PlanFighter[], reads: Rea
   return { fighter: { ...self, reactions }, changes };
 }
 
+function rethink(self: PlanFighter, fighters: readonly PlanFighter[], reads: Reads): Rethink {
+  const attacks = seenAttacks(fighters, self, reads);
+  const total = Object.values(attacks).reduce((sum, n) => sum + n, 0);
+  if (total < adaptsAfter(self)) return { fighter: self, changes: [] };
+  const mix = { attacks, total, reads };
+  return keeping(
+    self,
+    RANGE_BANDS.map((band) => ({ band, ...bestAt(self, band, mix) })),
+  );
+}
+
 /** Everyone after the round's end: substitutions ready again and defences rethought. */
 export interface BetweenRounds {
   readonly fighters: PlanFighter[];
   readonly changes: readonly Rethought[];
 }
 
+interface HowRethought {
+  /** In a fight that is only watched, both sides rethink: no one is planning for yours. */
+  readonly bothSides?: boolean;
+  /** How a fighter who thinks ahead looks at its defences; without it, they reckon as anyone. */
+  readonly look?: DefenceLook;
+}
+
 /**
- * Between rounds: substitutions are ready again, and foes rethink their defences (in a fight
- * that is only watched, both sides do: no one is planning for yours).
+ * Between rounds: substitutions are ready again, and foes rethink their defences. A fighter who
+ * thinks ahead plays each out (`look`); anyone else reckons from what was thrown (`rethink`).
  */
 export function betweenRounds(
   fighters: readonly PlanFighter[],
   reads: Reads | undefined,
-  bothSides = false,
+  { bothSides = false, look }: HowRethought = {},
 ): BetweenRounds {
   const ready = substitutionsReady(fighters);
   if (!reads) return { fighters: ready, changes: [] };
   // Foresight reads what comes at it as a foe does, on either side.
   const rethinks = (f: PlanFighter) =>
     alive(f) && (bothSides || f.side === 'enemy' || hasPerk(f, 'foresight'));
-  const done = ready.map((f) => (rethinks(f) ? rethink(f, ready, reads) : { fighter: f }));
+  const thought = (f: PlanFighter): Rethink =>
+    look && f.thinks ? keeping(f, look(f, ready)) : rethink(f, ready, reads);
+  const done = ready.map((f) => (rethinks(f) ? thought(f) : { fighter: f, changes: [] }));
   return {
     fighters: done.map((d) => d.fighter),
-    changes: done.flatMap((d) => ('changes' in d ? d.changes : [])),
+    changes: done.flatMap((d) => d.changes),
   };
 }

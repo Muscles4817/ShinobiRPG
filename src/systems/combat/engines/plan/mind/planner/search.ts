@@ -70,7 +70,7 @@ function hash01(key: string): number {
 }
 
 /** The fight as this mind believes it: the others' attributes off by its tier's blur, fixed for the fight. */
-function believed(state: PlanState, selfId: string, blur: number): PlanState {
+export function believed(state: PlanState, selfId: string, blur: number): PlanState {
   if (blur === 0) return state;
   const off = (fighter: string, stat: string, v: number) =>
     Math.max(0, v * (1 + blur * (2 * hash01(`${selfId}/${fighter}/${stat}`) - 1)));

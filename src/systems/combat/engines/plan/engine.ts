@@ -22,6 +22,7 @@ import { endOfRound } from './roundEnd';
 import { CALLED_FOR, calledBack, callOwn } from './roundCalls';
 import { asRound } from './intent';
 import { foresee, withThinking } from './mind/planner/think';
+import { defenceLook } from './mind/planner/defence';
 import { objectivesAfter } from './mind';
 import { announced } from './decisionLog';
 import { upgradeLegacy, withIntents, withKits, withRows, withSetUps, withSlots } from './legacy';
@@ -123,7 +124,7 @@ function fleeChance(state: PlanState): number {
 
 /** Fights an exchange, then foes announce their next move. */
 function exchange(state: PlanState, rng: Rng): PlanState {
-  const next = endOfRound(resolveExchange(state, rng));
+  const next = endOfRound(resolveExchange(state, rng), defenceLook);
   const told = next.result ? next : announced(next, foresee(next, rng));
   // Something the player would want to answer stops the round (`roundCalls.ts`).
   return calledBack(state, told);
