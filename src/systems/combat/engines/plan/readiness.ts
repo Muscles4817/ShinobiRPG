@@ -46,6 +46,19 @@ export function reactionChoices(fighter: Ready, band: RangeBand): Card[] {
   return reactionsFor(fighter, band);
 }
 
+/** Every defence a fighter could keep at a distance, the one kept now first, each once. */
+export function defenceOptions(fighter: Ready, band: RangeBand): Card[] {
+  const kept = reactionAt(fighter, band);
+  const all = [...(kept ? [kept] : []), ...reactionChoices(fighter, band)];
+  return all.filter((card, i) => all.findIndex((c) => cardId(c) === cardId(card)) === i);
+}
+
+/** A fighter keeping this defence at a distance, the others as they keep them now. */
+export function withReaction<F extends PlanFighter>(fighter: F, band: RangeBand, id: CardId): F {
+  const reactions = { ...(fighter.reactions ?? defaultReactions(fighter)), [band]: id };
+  return { ...fighter, reactions };
+}
+
 /**
  * The defence a plan keeps ready by default: a substitution when the kit has one (a spin
  * first), then a Guard, then a Dodge. A plain swap escapes one hit a round and is spent on the

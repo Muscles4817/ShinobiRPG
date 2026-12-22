@@ -20,7 +20,9 @@ import {
  * engine would really do. A fighter is steered one card at a time: a foe by the card it
  * announces, one of the player's side by a plan of that one card; left unsteered, each plays as
  * it would (the default plan playing on past the searched cards). Simulated states after each
- * prefix are kept per seed, so candidates sharing a first card play it once.
+ * prefix are kept per seed, so candidates sharing a first card play it once. A round that ends
+ * in the copy is ended as anyone's is: defences rethought by their reckoning, never by a look
+ * of their own (`defence.ts`), so no look ever nests inside another.
  */
 
 const SEED_STRIDE = 7919;

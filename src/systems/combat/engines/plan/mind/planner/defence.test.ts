@@ -3,8 +3,9 @@ import { createRng } from '@/core';
 import type { CombatantSetup, CombatTechnique } from '../../../../contract';
 import { createPlanEngine } from '../../engine';
 import { betweenRounds, type DefenceLook } from '../../rethink';
+import { endOfRound, ROUND_EXCHANGES } from '../../roundEnd';
 import { decode, type PlanFighter, type PlanState } from '../../state';
-import { defenceLook } from './defence';
+import { defencesLooked } from './defence';
 
 /**
  * A thinking fighter's defences between rounds, played out in the engine (`defence.ts`), and
@@ -73,19 +74,19 @@ function opening(seenSmash: boolean): PlanState {
 }
 
 const foeOf = (s: PlanState) => s.fighters.find((f) => f.id === 'foe')!;
-const keptAt = (picks: ReturnType<DefenceLook>, band: string) =>
+const keptAt = (picks: ReturnType<typeof defencesLooked>, band: string) =>
   picks.find((p) => p.band === band)?.id;
 
 describe('a thinking fighter looks at its defences between rounds', () => {
   it('keeps its Guard while it has seen nothing that breaks one', () => {
     const state = opening(false);
-    const picks = defenceLook(state)(foeOf(state), state.fighters);
+    const picks = defencesLooked(state, foeOf(state));
     expect(keptAt(picks, 'close')).toBe('guard');
   });
 
   it('lets the Guard go up close once it has seen a blow that smashes guards', () => {
     const state = opening(true);
-    const picks = defenceLook(state)(foeOf(state), state.fighters);
+    const picks = defencesLooked(state, foeOf(state));
     const close = picks.find((p) => p.band === 'close')!;
     expect(close.id).not.toBe('guard');
     // Every defence it could keep there was played out and scored.
@@ -107,5 +108,22 @@ describe('a thinking fighter looks at its defences between rounds', () => {
     ];
     betweenRounds(fighters, state.reads ?? {}, { look });
     expect(looked).toEqual(['foe']);
+  });
+
+  it("looks from the new round's opening, with nothing yet announced", () => {
+    const state = opening(true);
+    const ended = {
+      ...state,
+      reads: state.reads ?? {},
+      exchange: ROUND_EXCHANGES,
+      intents: { foe: 'guard', hero: 'jutsu:smash' },
+    };
+    const from: PlanState[] = [];
+    endOfRound(ended, (start) => {
+      from.push(start);
+      return [];
+    });
+    expect(from).toHaveLength(1);
+    expect(from[0]).toMatchObject({ exchange: 0, bout: state.bout + 1, intents: {} });
   });
 });

@@ -93,9 +93,10 @@ function thought(
 export function budgetShares(
   state: PlanState,
   choosing: readonly PlanFighter[],
+  share = 1,
 ): (f: PlanFighter) => number {
   const weights = choosing.filter((f) => f.thinks).reduce((sum, f) => sum + tierOf(f).weight, 0);
-  const budget = roundBudget(state.fighters.filter(alive).length);
+  const budget = roundBudget(state.fighters.filter(alive).length) * share;
   return (f) => Math.max(1, Math.floor((budget * tierOf(f).weight) / Math.max(1, weights)));
 }
 

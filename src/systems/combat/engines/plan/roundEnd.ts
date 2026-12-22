@@ -1,11 +1,12 @@
-import { betweenRounds, type DefenceLook } from './rethink';
+import { betweenRounds, type DefencePick } from './rethink';
+import { substitutionsReady } from './footwork';
 import { rethoughtLog } from './decisionLog';
 import { closingLine } from './falls';
 import { foeMarkFor } from './foeTeam';
 import { asRound } from './intent';
 import { adaptLines } from './learned';
 import { foesRestanced } from './restance';
-import { playerOf, type PlanState } from './state';
+import { playerOf, type PlanFighter, type PlanState } from './state';
 import { healthNow } from './roundOpened';
 import { roundReads } from './roundReads';
 import { quietAfter } from './tiring';
@@ -26,11 +27,11 @@ import { ROUND_EXCHANGES } from './keepTryingShape';
 const nextRound = (watching: boolean) =>
   watching ? [dividerTold('— The next round begins —')] : [];
 
+/** A thinking fighter's look at its defences from the fight as a round opens (`defence.ts`). */
+export type LookAtDefences = (opening: PlanState, self: PlanFighter) => readonly DefencePick[];
+
 /** When the round is over, back to the card table. */
-export function endOfRound(
-  ended: PlanState,
-  lookFor?: (state: PlanState) => DefenceLook,
-): PlanState {
+export function endOfRound(ended: PlanState, look?: LookAtDefences): PlanState {
   if (ended.result || ended.exchange < ROUND_EXCHANGES) return ended;
   // A fight no one is winning ends in a stalemate (`tiring.ts`).
   const next = { ...ended, ...quietAfter(ended) };
@@ -38,11 +39,18 @@ export function endOfRound(
     return { ...next, story: toldOn(next.story, closingLine(asRound(next), next.result)) };
   const watching = next.watching ?? false;
   const restanced = foesRestanced(next.fighters);
-  // A fighter who thinks ahead plays its defences out, in the real fight (never in a look).
-  const look = lookFor?.(next);
+  // A fighter who thinks ahead plays its defences out from the new round's start, nothing yet
+  // announced (only in the real fight: a look's own round ends reckon as anyone does).
+  const opening = {
+    ...next,
+    bout: next.bout + 1,
+    exchange: 0,
+    intents: {},
+    fighters: substitutionsReady(restanced),
+  };
   const { fighters, changes } = betweenRounds(restanced, next.reads, {
     bothSides: watching,
-    ...(look ? { look } : {}),
+    look: look && ((self) => look(opening, self)),
   });
   // At plan-then-edit or orders, the mind drafts the new round around your slots (`whoPlans.ts`).
   return draftedForRound({
