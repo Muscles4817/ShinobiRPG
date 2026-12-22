@@ -75,7 +75,7 @@ function thought(
   const reasons = reasonsOf(state, f, plan.weighed);
   const traced = {
     ...(reasons.length > 0 ? { reasons } : {}),
-    ...(plan.aim === undefined ? {} : { target: plan.aim }),
+    ...(plan.target === undefined ? {} : { target: plan.target }),
   };
   // The fresh look kept the step it held: the plan goes on.
   if (f.planned && step !== null && plan.sequence.length === 1 && first === step) {

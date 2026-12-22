@@ -93,7 +93,7 @@ function reasonsFor(self: PlanFighter | undefined, round: Round, pick: Picked): 
 }
 
 /** The objective a fighter held as they chose, for the log. */
-function aimOf(fighters: readonly PlanFighter[], id: string): Pick<Decision, 'objective'> {
+function objectiveOf(fighters: readonly PlanFighter[], id: string): Pick<Decision, 'objective'> {
   const objective = fighters.find((f) => f.id === id)?.objective?.id;
   return objective ? { objective } : {};
 }
@@ -117,7 +117,7 @@ export function decided(
         };
   const turn = {
     ...line({ round: round.number, phase: 'turn', fighterId: actor.id }, noted),
-    ...aimOf(round.fighters, actor.id),
+    ...objectiveOf(round.fighters, actor.id),
   };
   return { ...round, decisions: [...round.decisions, turn] };
 }
@@ -130,10 +130,17 @@ export function announced(
   const intents = Object.fromEntries(
     Object.entries(announcements).map(([id, { card }]) => [id, card]),
   );
-  const aims = Object.fromEntries(
+  const targets = Object.fromEntries(
     Object.entries(announcements).flatMap(([id, { target }]) => (target ? [[id, target]] : [])),
   );
-  const told = { ...state, intents, aims, fighters: withPlans(state, announcements) };
+  // Whom each goes for is this announcement's alone: last exchange's are let go.
+  const { targets: _last, ...rest } = state;
+  const told = {
+    ...rest,
+    intents,
+    ...(Object.keys(targets).length > 0 ? { targets } : {}),
+    fighters: withPlans(state, announcements),
+  };
   if (!state.decisions) return told;
   const round = asRound(state);
   const lines = Object.entries(announcements).map(
@@ -142,7 +149,7 @@ export function announced(
       const reasons = reasonsFor(self, round, noted);
       return {
         ...line({ round: state.round, phase: 'announce', fighterId }, { ...noted, reasons }),
-        ...aimOf(state.fighters, fighterId),
+        ...objectiveOf(state.fighters, fighterId),
       };
     },
   );
@@ -167,7 +174,7 @@ export function rethoughtLog(state: PlanState, changes: readonly Rethought[]): P
     why: 'rethink',
     card: to ?? 'none',
     reasons: [reason],
-    ...aimOf(state.fighters, fighterId),
+    ...objectiveOf(state.fighters, fighterId),
   }));
   return { ...state, decisions: [...state.decisions, ...lines] };
 }

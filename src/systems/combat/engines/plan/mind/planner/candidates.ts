@@ -7,9 +7,10 @@ import { plannedPlay } from '../../priority';
 import { fromSlot } from '../../slots';
 import type { CardId, PlanFighter, PlanState } from '../../state';
 import { competenceOf, tierFor } from '../competence';
-import { otherAims } from './aims';
 import { enabledBy, holdsNow, makes, type Fact } from './facts';
+import type { Line } from './forward';
 import { TIERS, type Tier } from './ladder';
+import { otherTargets } from './targets';
 
 /**
  * What the planner scores (`search.ts`): single first cards in the order the search's glance puts them (`rank`: every card it could
@@ -19,12 +20,10 @@ import { TIERS, type Tier } from './ladder';
  * expertise for a pair inside one art.
  */
 
-export interface Candidate {
-  readonly sequence: readonly CardId[];
+/** A line of cards (`forward.ts`), the first at someone the fighter wouldn't go for anyway or not. */
+export interface Candidate extends Line {
   /** The facts each step relied on that earlier steps made (none for the first). */
   readonly relies: readonly (readonly Fact[])[];
-  /** Whom the first card goes for, when the look tries one the fighter wouldn't go for anyway. */
-  readonly aim?: string;
 }
 
 /** Every card the fighter could play somewhere (ready defences aside), by id. */
@@ -74,7 +73,8 @@ function pairs(
 
 /** A single first card at the front, if it isn't among the singles already. */
 function withSingle(singles: Candidate[], id: CardId): void {
-  if (!singles.some((c) => c.sequence.length === 1 && c.sequence[0] === id)) {
+  const plain = (c: Candidate) => c.sequence.length === 1 && c.target === undefined;
+  if (!singles.some((c) => plain(c) && c.sequence[0] === id)) {
     singles.unshift({ sequence: [id], relies: [[]] });
   }
 }
@@ -90,8 +90,8 @@ export function candidatesFor(
   }: {
     readonly tier: Tier;
     readonly keep?: CardId | undefined;
-    /** The first cards best first, by the search's glance. */
-    readonly rank: (first: readonly CardId[]) => CardId[];
+    /** The first lines best first, by the search's glance. */
+    readonly rank: (first: readonly Line[]) => Line[];
   },
 ): {
   readonly candidates: Candidate[];
@@ -102,18 +102,19 @@ export function candidatesFor(
   const all = actionsOf(self);
   const now = asRound(state);
   const first = all.filter((id) => fromSlot(self, now, { card: id }) !== null);
-  const singles = rank(first)
+  // Each card, and each at every other foe it could go for (`targets.ts`), ranked as one list.
+  const others = otherTargets(state, self);
+  const lines = first.flatMap((id): Line[] => [
+    { sequence: [id] },
+    ...others(id).map((target) => ({ sequence: [id], target })),
+  ]);
+  const singles = rank(lines)
     .slice(0, tier.firstK)
-    .map((id): Candidate => ({ sequence: [id], relies: [[]] }));
+    .map((line): Candidate => ({ ...line, relies: [[]] }));
   // The next step of a plan already held is what it would do anyway; else its plan of cards.
   // An objective never proposes moves: it only weighs what the look finds (`value.ts`).
   const anyway = keep ?? cardId(plannedPlay(self, now).card);
   const usual = first.includes(anyway) ? anyway : undefined;
   if (usual !== undefined) withSingle(singles, usual);
-  // Each single also at every other foe it could go for, just after it (`aims.ts`).
-  const aimed = singles.flatMap((c) => [
-    c,
-    ...otherAims(state, self, c.sequence[0] ?? '').map((aim) => ({ ...c, aim })),
-  ]);
-  return { candidates: [...aimed, ...pairs(state, self, tier, { first, all })], all, usual };
+  return { candidates: [...singles, ...pairs(state, self, tier, { first, all })], all, usual };
 }

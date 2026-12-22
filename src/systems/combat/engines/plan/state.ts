@@ -227,7 +227,7 @@ export interface PlanState extends RoundOpened, Engagements {
   /** The card each foe has announced for the next exchange (see `intent.ts`). */
   readonly intents: Readonly<Record<string, CardId>>;
   /** Whom a fighter who thought ahead goes for with that card; absent, their judgement picks. */
-  readonly aims?: Readonly<Record<string, string>>;
+  readonly targets?: Readonly<Record<string, string>>;
   /** The story so far, as events (`storyContract.ts`), trimmed as an act begins (`cast.ts`). */
   readonly story: readonly CombatEvent[];
   /** Events let go from the front of `story` as it was trimmed (absent: none). */
@@ -287,7 +287,7 @@ export interface Round extends Pick<PlanState, 'decisions' | 'toTheLast'>, Excha
   readonly story: readonly CombatEvent[];
   readonly seen: PlanState['seen'];
   readonly intents: PlanState['intents'];
-  readonly aims?: PlanState['aims'];
+  readonly targets?: PlanState['targets'];
   readonly field?: ActiveField;
   readonly ground?: CombatGround;
   readonly occasion?: CombatOccasion;

@@ -35,7 +35,7 @@ export function standsFor(f: Pick<PlanFighter, 'id' | 'shadowOf'>): string {
 }
 
 /** Shadow clones crowd round their maker and take no place of their own (`shadows.ts`). */
-function takesPlace(f: PlanFighter): boolean {
+export function takesPlace(f: Pick<PlanFighter, 'shadowOf'>): boolean {
   return f.shadowOf === undefined;
 }
 
