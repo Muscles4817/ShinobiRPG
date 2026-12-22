@@ -138,3 +138,20 @@ passed, and only two failed. Both were looked into.
   beaten 20.8% by instinct and 20.0% thinking (target 18%) and the wandering sword saint 24.2%
   and 20.8% (target 20%). Neither mends, so the bear's cause isn't theirs: they sit near the line
   by instinct too.
+
+## Building the model of `combat-ai-plan.md` Part 2b (December 2026)
+
+Each step of the build is measured the same way: the planner bench's report
+(`VITE_BENCH_REPORT=true VITE_PLANNER_SEEDS=1 npm run test:thinking -- src/test/bench/planner.test.ts --silent=false`),
+484 fights, 22 against each foe, so one foe's row moves about ten points by chance alone. Only the
+overall rate and rows that move by far more than that are read.
+
+- **The race body by body** (`planner/race.ts`): foes win 47.5% thinking (46.1% by instinct). The
+  fix stops a summon leaving or arriving from counting as healing or harm. There's no thinking
+  baseline from before it on the same bench to set it against.
+- **Fair information** (`planner/fair.ts`): 46.7%, the same within noise. The look now plays each
+  opponent with only the cards the thinker has seen (all of them with Insight), on the plan a
+  fighter of their kind would make, instead of their real kit and real plan. Two rows moved more
+  than chance easily explains, both down: the assassin 55% → 32% and the area caster 59% → 41%.
+  Not looked into one fight at a time; the likely reading is that both timed their blows on the
+  hero's real plan, which they had no way to know.
