@@ -4,6 +4,7 @@ import { alive } from '../../../../rules/body';
 import { maxBreath } from '../../../../rules/breath';
 import { isOpen } from '../../finishers';
 import type { PlanFighter, PlanState } from '../../state';
+import { bodiesOf } from './sides';
 
 /**
  * Where a side stands beyond the race (`docs/design/combat-ai-plan.md` Part 2b, the resources
@@ -26,15 +27,21 @@ const SEALED_WORTH = 10;
 /** A body gathering: open to anything until its next turn. */
 const GATHERING_WORTH = 5;
 
+/** A pool's fill, 0 to 1: nothing when there's no pool to draw on. */
 const share = (n: number, of: number) => (of > 0 ? Math.min(1, Math.max(0, n / of)) : 0);
 
 /** What one standing body is worth to its side. */
+/** How full a body's chakra and breath are, each 0 to 1. */
+export function poolShares(f: PlanFighter): { chakra: number; breath: number } {
+  const top = maxBreath(f.attributes);
+  return { chakra: share(f.chakra, f.maxChakra), breath: share(f.breath ?? top, top) };
+}
+
 function bodyWorth(f: PlanFighter): number {
   if (!alive(f)) return 0;
-  const top = maxBreath(f.attributes);
   const size = Math.min(1, f.maxHealth / MAX_HEALTH);
-  const pools =
-    CHAKRA_WORTH * share(f.chakra, f.maxChakra) + BREATH_WORTH * share(f.breath ?? top, top);
+  const { chakra, breath } = poolShares(f);
+  const pools = CHAKRA_WORTH * chakra + BREATH_WORTH * breath;
   const harmed =
     (isOpen(f) ? OPEN_WORTH : 0) +
     (f.sealed > 0 ? SEALED_WORTH : 0) +
@@ -44,9 +51,7 @@ function bodyWorth(f: PlanFighter): number {
 
 /** Shadow clones are their maker's chakra, not bodies of their own (`rules/shadowClones.ts`). */
 function sideWorth(state: PlanState, enemy: boolean): number {
-  return state.fighters
-    .filter((f) => (f.side === 'enemy') === enemy && f.shadowOf === undefined)
-    .reduce((sum, f) => sum + bodyWorth(f), 0);
+  return bodiesOf(state, enemy).reduce((sum, f) => sum + bodyWorth(f), 0);
 }
 
 /** What one side's standing gained from `start` to `end`, in health. */

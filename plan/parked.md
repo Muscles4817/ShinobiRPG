@@ -59,3 +59,8 @@ reads facts), `event-stream-plan.md`, `range-per-foe-plan.md`, `sensei-generatio
 - The Jutsu tab's cost ("for 12 chakra", `JutsuDetail`, `TechniqueSheet`) drawn with the fight's `EffortTag`, so a cost looks the same everywhere.
 - A told line's turn kept apart from its actor: a reaction told in someone else's turn carries the reactor as `actor`, so the acting order marks them done before their own turn comes (`views/actingOrder.ts`).
 - The watch screen's shared meters (`fightMeters(view)`, `Gauges`) drawn from the view as the exchange ends, not from the beat: check whether a shared meter shows its end value before the beats reach it, as the acting order did.
+- The planner's score terms counting the same thing more than once (a step into reach in ground and the outlook, a win in `ENDED` and the outlook, a body falling in the race, standing, threats and the outlook): make the outlook the one estimate where the look stops and the others its inputs, then measure (`mind/planner/`, review of 21 December 2026).
+- Summons recording what the race needs where they are written (`summons.ts`: health on arrival, the share kept on leaving), so `race.ts` stops working it out backwards from `calls`, `summonFates` and `summonShares`.
+- `heaviest` (the best blow at a distance) living beside `attackWorthAt` in the fighter model, not in the instinct rules (`survival.ts`), since the planner's threats term reads it.
+- The knowledge term charging the same for every card shown; weigh a shown card by what it tells the other side, or drop the term until the guess at a foe's habits exists.
+- The score's test fixtures (`contests`, `standing`, `race`, `raceScale` tests) shared in `src/test/planFighters.ts`.

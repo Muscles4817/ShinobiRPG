@@ -95,6 +95,18 @@ describe('the fight as a thinking fighter could know it', () => {
     expect(ids(known.fighters.find((f) => f.id === 'foe')!)).toEqual(['jab', 'stun']);
   });
 
+  it('keeps the card an opponent announced, seen or not', () => {
+    const start = { ...opening([jab, hidden]), intents: { hero: 'jutsu:hidden' } };
+    expect(ids(hero(asKnownTo(start, 'foe')))).toEqual(['hidden']);
+  });
+
+  it('keeps what an opponent’s effect in play runs on, so it still works in the look', () => {
+    const start = withHero(opening([jab, hidden]), {
+      meditating: { techniqueId: 'hidden', health: 50 },
+    });
+    expect(ids(hero(asKnownTo(start, 'foe')))).toEqual(['hidden']);
+  });
+
   it('reads every card with insight', () => {
     const known = asKnownTo(opening([jab, hidden], ['insight']), 'foe');
     expect(ids(hero(known))).toEqual(['jab', 'hidden']);
@@ -118,5 +130,23 @@ describe('the fight as a thinking fighter could know it', () => {
     const b = decide(other);
     expect(b?.sequence).toEqual(a?.sequence);
     expect(b?.value).toBeCloseTo(a?.value ?? Number.NaN, 6);
+  });
+});
+
+describe('the look decides', () => {
+  it('plays what it scored best, whatever the fighter would have done anyway', () => {
+    for (const kit of [[jab], [jab, stun]]) {
+      for (let seedBase = 0; seedBase < 12; seedBase++) {
+        const plan = planFor({ state: opening(kit), selfId: 'foe', budget: 40, seedBase });
+        expect(plan?.weighed.best.card).toBe(plan?.sequence.join('>'));
+      }
+    }
+  });
+
+  it('counts the glance as paid, so a small budget still scores as many plans as it affords', () => {
+    for (const budget of [8, 12]) {
+      const plan = planFor({ state: opening([jab]), selfId: 'foe', budget, seedBase: 1 });
+      expect(plan?.weighed.tried).toBeGreaterThanOrEqual(budget / 2);
+    }
   });
 });

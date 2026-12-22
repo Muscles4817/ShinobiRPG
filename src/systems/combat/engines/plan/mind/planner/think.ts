@@ -17,8 +17,8 @@ import { planFor, type Weighed } from './search';
 /**
  * Foes who think ahead, and when they do it (`docs/design/combat-ai-plan.md` Part 8): a mind
  * thinks before every exchange, playing its options out in the engine. A plan it already holds
- * (a combination: hide, then strike) is not thrown away for a near tie: its next step is what it
- * would do anyway, kept unless a fresh look beats it clearly (`search.ts`). A step that can no
+ * (a combination: hide, then strike) is tried again: its next step is what it would do anyway,
+ * kept unless a fresh look scores something better (`search.ts`). A step that can no
  * longer be played, or that relied on something that didn't come true, is let go. Foes who
  * don't think announce as they always have (`intentOf`).
  */

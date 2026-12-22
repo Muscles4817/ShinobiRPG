@@ -1,4 +1,5 @@
 import { hasPerk } from '../../../../rules/body';
+import { cardId } from '../../cards';
 import { defaultLoadout, defaultReadiness } from '../../defaults';
 import type { PlanFighter, PlanState } from '../../state';
 
@@ -13,16 +14,31 @@ import type { PlanFighter, PlanState } from '../../state';
  * announcement is told to everyone it faces (`intent.ts`).
  */
 
-const JUTSU = 'jutsu:';
-const ITEM = 'item:';
+/**
+ * The techniques a foe's effects in play run on, though never seen played: a trap set, clones
+ * standing, an empower, a meditation, a second stage waiting to close on someone. The engine looks
+ * each up in their kit, so cutting it would break the effect in the look.
+ */
+function running(state: PlanState, foe: PlanFighter): Set<string> {
+  const closing = state.fighters.map((f) => (f.closing?.by === foe.id ? f.closing : undefined));
+  const effects = [foe.trap, foe.clones, foe.empowered, foe.meditating, ...closing];
+  return new Set(effects.flatMap((e) => (e ? [e.techniqueId] : [])));
+}
 
-/** An opponent cut down to what the thinker knows of their kit. */
-function knownOf(foe: PlanFighter, seen: readonly string[]): PlanFighter {
-  const known = new Set(seen);
+/**
+ * An opponent cut down to what the thinker knows of their kit: what it has seen them play, the
+ * card they announced, and what their effects in play run on.
+ */
+function knownOf(state: PlanState, foe: PlanFighter): PlanFighter {
+  const announced = state.intents[foe.id];
+  const known = new Set([...(state.seen[foe.id] ?? []), ...(announced ? [announced] : [])]);
+  const inPlay = running(state, foe);
   return {
     ...foe,
-    techniques: foe.techniques.filter((t) => known.has(`${JUTSU}${t.id}`)),
-    items: foe.items.filter((i) => known.has(`${ITEM}${i.id}`)),
+    techniques: foe.techniques.filter(
+      (t) => inPlay.has(t.id) || known.has(cardId({ kind: 'jutsu', technique: t })),
+    ),
+    items: foe.items.filter((i) => known.has(cardId({ kind: 'item', item: i }))),
   };
 }
 
@@ -39,9 +55,7 @@ export function asKnownTo(state: PlanState, selfId: string): PlanState {
   if (!self) return state;
   const insight = hasPerk(self, 'insight');
   const opposed = (f: PlanFighter) => f.side !== self.side;
-  const cut = state.fighters.map((f) =>
-    opposed(f) && !insight ? knownOf(f, state.seen[f.id] ?? []) : f,
-  );
+  const cut = state.fighters.map((f) => (opposed(f) && !insight ? knownOf(state, f) : f));
   const fighters = cut.map((f) => (opposed(f) ? guessed(f, cut) : f));
   return { ...state, fighters };
 }

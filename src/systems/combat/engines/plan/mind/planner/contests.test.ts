@@ -3,6 +3,7 @@ import { initialFighters, type PlanFighter, type PlanState } from '../../state';
 import { groundGained } from './ground';
 import { knowledgeGained } from './knowledge';
 import { outlookGained } from './outlook';
+import { ENDED } from './sides';
 import { threatGained } from './threats';
 
 /**
@@ -109,6 +110,6 @@ describe('the ground and knowledge contests', () => {
     const start = at(state([hero, foe]), 'close');
     const won: PlanState = { ...start, result: 'victory' };
     const even = outlookGained(start, won, PLAYER);
-    expect(even).toBeCloseTo(150 * 0.5, 0);
+    expect(even).toBeCloseTo(ENDED * 0.5, 0);
   });
 });

@@ -27,7 +27,7 @@ export interface PlanRequest {
   readonly budget: number;
   /** Where its own seeds start (from the fight, never its Rng). */
   readonly seedBase: number;
-  /** The next step of a plan it already holds: what it would do anyway, unless beaten clearly. */
+  /** The next step of a plan it already holds: what it would do anyway, kept unless beaten. */
   readonly keep?: CardId;
 }
 
@@ -81,38 +81,8 @@ function believed(state: PlanState, selfId: string, blur: number): PlanState {
 }
 
 interface Scored extends Candidate {
+  /** Its worth over the seeds: every candidate is played on the same seeds. */
   readonly value: number;
-  /** Its worth on each seed: every candidate is played on the same seeds, so they compare pair by pair. */
-  readonly values: readonly number[];
-}
-
-/**
- * How clearly a plan must beat what the fighter would do anyway before it is played instead: its
- * edge on the same seeds, in standard errors. What they'd do anyway carries the long-run sense the
- * two-exchange look can't see (slot order, what the kit is built around), and the look's few seeds
- * can't tell a near tie from luck (`docs/design/research/planner-foes.md`). A plan worth playing
- * wins by far more than this.
- */
-const CLEAR_EDGE = 1.5;
-/** With a single seed there's no spread to read: an edge this large in worth is clear. */
-const ONE_SEED_EDGE = 20;
-
-/** Whether `best` beats `usual` clearly, seed by seed. */
-function clearlyBetter(best: Scored, usual: Scored): boolean {
-  const diffs = best.values.map((v, i) => v - (usual.values[i] ?? 0));
-  const n = diffs.length;
-  const mean = diffs.reduce((s, d) => s + d, 0) / Math.max(1, n);
-  if (n < 2) return mean > ONE_SEED_EDGE;
-  const variance = diffs.reduce((s, d) => s + (d - mean) ** 2, 0) / (n - 1);
-  return mean > CLEAR_EDGE * Math.sqrt(variance / n);
-}
-
-/** The best plan, unless what they'd do anyway is about as good. */
-function chosen(ranked: readonly Scored[], usual: CardId | undefined): Scored | undefined {
-  const best = ranked[0];
-  const anyway = ranked.find((c) => c.sequence.length === 1 && c.sequence[0] === usual);
-  if (!best || !anyway || best === anyway) return best;
-  return clearlyBetter(best, anyway) ? best : anyway;
 }
 
 export function planFor(request: PlanRequest): Planned | undefined {
@@ -126,12 +96,20 @@ export function planFor(request: PlanRequest): Planned | undefined {
   const forward = forwardFrom(view, request.selfId, request.seedBase);
   const objective: Objective | undefined = real.objective?.id;
   const mind = { selfId: request.selfId, objective };
+  const glancedAt = new Set<CardId>();
   const rank = (first: readonly CardId[]) =>
-    glanced(first, request.budget, (id) => worthOf(view, forward.leaf([id], 1, 0), mind));
+    glanced(first, request.budget, (id) => {
+      glancedAt.add(id);
+      return worthOf(view, forward.leaf([id], 1, 0), mind);
+    });
   const { candidates, all, usual } = candidatesFor(view, self, { tier, keep: request.keep, rank });
   if (candidates.length === 0) return undefined;
   // As many candidates as one seed each affords, then as many seeds as the budget allows.
-  const room = Math.max(HORIZON, request.budget - forward.played());
+  // A glanced card's first exchange on the first seed is already played, and the look reuses it.
+  const paid = new Set(
+    candidates.map((c) => c.sequence[0]).filter((id) => id !== undefined && glancedAt.has(id)),
+  ).size;
+  const room = Math.max(HORIZON, request.budget - forward.played() + paid);
   const affordable = candidates.slice(0, Math.max(1, Math.floor(room / HORIZON)));
   const rollouts = Math.max(
     1,
@@ -142,19 +120,23 @@ export function planFor(request: PlanRequest): Planned | undefined {
       const end = forward.leaf(c.sequence, Math.max(HORIZON, c.sequence.length), seed);
       return worthOf(view, end, mind);
     });
-    return { ...c, values, value: values.reduce((s, v) => s + v, 0) / rollouts };
+    return { ...c, value: values.reduce((s, v) => s + v, 0) / rollouts };
   };
   const scored = affordable.map(score);
   const widened = tier.widthOne
     ? widen(scored, all, { score, room: request.budget - forward.played() })
     : [];
-  const ranked = [...scored, ...widened].sort((a, b) => b.value - a.value);
-  const best = chosen(ranked, usual);
-  const top = ranked[0];
-  if (!best || !top) return undefined;
+  // The look decides: what it scores best is played. What they'd do anyway is one of the
+  // candidates, and keeps a tie, so a plan held isn't dropped for an equal.
+  const isUsual = (c: Scored) => (c.sequence.length === 1 && c.sequence[0] === usual ? 1 : 0);
+  const ranked = [...scored, ...widened].sort(
+    (a, b) => b.value - a.value || isUsual(b) - isUsual(a),
+  );
+  const best = ranked[0];
+  if (!best) return undefined;
   const anyway = ranked.find((c) => c.sequence.length === 1 && c.sequence[0] === usual);
   const weighed = {
-    best: lookOf(top),
+    best: lookOf(best),
     ...(anyway ? { usual: lookOf(anyway) } : {}),
     tried: ranked.length,
   };

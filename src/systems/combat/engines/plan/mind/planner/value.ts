@@ -1,10 +1,10 @@
-import { maxBreath } from '../../../../rules/breath';
 import { bandOf } from '../../distance';
 import { goalOf } from '../../goal';
 import type { PlanFighter, PlanState } from '../../state';
 import type { Objective } from '../shape';
 import { healthLost } from './race';
-import { standingGained } from './standing';
+import { ENDED, isEnemy } from './sides';
+import { poolShares, standingGained } from './standing';
 import { groundGained } from './ground';
 import { knowledgeGained } from './knowledge';
 import { threatGained } from './threats';
@@ -21,8 +21,6 @@ import { outlookGained } from './outlook';
  * finding values no foe left hidden.
  */
 
-/** A win or a fall, against health (`MAX_HEALTH` a body). */
-const ENDED = 150;
 /** How much more a surviving mind minds its own hurt. */
 const SURVIVING_HURT = 2;
 /** A whole pool regained, for a mind recovering: worth this much health. */
@@ -32,12 +30,9 @@ const HOME_WORTH = 15;
 /** No foe left hidden, for a mind looking for one. */
 const FOUND_WORTH = 25;
 
-const isEnemy = (f: PlanFighter) => f.side === 'enemy';
-
 function pools(f: PlanFighter): number {
-  const chakra = f.maxChakra > 0 ? f.chakra / f.maxChakra : 1;
-  const top = maxBreath(f.attributes);
-  return chakra + (f.breath ?? top) / top;
+  const { chakra, breath } = poolShares(f);
+  return chakra + breath;
 }
 
 /** What the objective adds for the planner's own state at the end. */
