@@ -53,3 +53,4 @@ reads facts), `event-stream-plan.md`, `range-per-foe-plan.md`, `sensei-generatio
 - One `scaleDelta(delta, factor)` for a stat change times a number: written out by hand six times
   (`growth.ts`, `senseiSession.ts`, `rival/drive.ts`, `sensei/teamDays.ts`, `fightGrowth.ts`,
   `people/progress.ts`), found reviewing genin growth step 4 (20 December 2026).
+- Judge each exam day the team was held back from as time passes (`TIME_PASSING`, day by day), not only after an action that started on it: needs the state as each day ended and the readiness rules out of the `ops` import cycle.

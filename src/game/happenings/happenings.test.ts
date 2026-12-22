@@ -33,6 +33,7 @@ describe('the order things happen in', () => {
       'new-moves',
       'arrived',
       'day-ended',
+      'exam-held-back',
       'fight-recorded',
     ]);
     expect(TIME_PASSING.map((h) => `${h.id}:${h.every}`)).toEqual([

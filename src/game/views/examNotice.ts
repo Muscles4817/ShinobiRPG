@@ -4,11 +4,13 @@ import type { GameContext } from '../context';
 import { examAnnounced } from '../exam/calendar';
 import {
   nominationBlocker,
+  mayBeReplaced,
   replacementCandidates,
+  replacementRule,
   senseiOf,
   teammateBlocker,
-  toleratesReplacement,
   type Replacement,
+  type ReplacementRule,
 } from '../exam/entry';
 import { requirePerson } from '../people/cast';
 import { fillNames } from '../people/talk';
@@ -63,8 +65,8 @@ function whenText(days: number): string {
 }
 
 function replacementSets(state: GameState, ctx: GameContext): Replacement[][] {
-  const blocked = (state.people.team?.teammateIds ?? []).filter(
-    (id) => teammateBlocker(state, ctx, requirePerson(state, ctx, id)) !== null,
+  const blocked = (state.people.team?.teammateIds ?? []).filter((id) =>
+    mayBeReplaced(state, ctx, requirePerson(state, ctx, id)),
   );
   const candidates = replacementCandidates(state, ctx).slice(0, MAX_CANDIDATES);
   const [first, second] = blocked;
@@ -83,7 +85,7 @@ function replacementSets(state: GameState, ctx: GameContext): Replacement[][] {
 
 function entries(state: GameState, ctx: GameContext): ExamEntry[] {
   const plain = { label: 'Sign up as a team', ...choice(state, ctx, { type: 'enterExam' }) };
-  if (!toleratesReplacement(state, ctx)) return [plain];
+  if (replacementRule(state, ctx) === 'refused') return [plain];
   const swaps = replacementSets(state, ctx).map((replacements) => ({
     label: `Sit it with ${listed(replacements.map((r) => requirePerson(state, ctx, r.joining).name))}`,
     ...choice(state, ctx, { type: 'enterExam', replacements }),
@@ -97,6 +99,17 @@ function senseiWords(state: GameState, ctx: GameContext, announcement: string) {
   const blocker = nominationBlocker(state, ctx);
   const words = blocker ?? fillNames(announcement, { you: state.character.name, them: sensei });
   return { name: sensei.name, words, nominated: blocker === null };
+}
+
+function ruleWords(sensei: string, rule: ReplacementRule): string {
+  switch (rule) {
+    case 'allowed':
+      return `${sensei} will let another genin sit in, but the one left out will take it hard.`;
+    case 'relents':
+      return `${sensei} would rather keep the team together, but won’t hold it back a second time: they will find a genin to sit in for a teammate who isn’t ready, though the one left out will take it hard.`;
+    case 'refused':
+      return `${sensei} won’t hear of a replacement: a team is a team.`;
+  }
 }
 
 export function examNotice(state: GameState, ctx: GameContext): ExamNotice | null {
@@ -117,11 +130,7 @@ export function examNotice(state: GameState, ctx: GameContext): ExamNotice | nul
     sensei: senseiWords(state, ctx, coming.exam.announcement),
     team,
     replacementRule:
-      someoneOut && sensei
-        ? toleratesReplacement(state, ctx)
-          ? `${sensei.name} will let another genin sit in, but the one left out will take it hard.`
-          : `${sensei.name} won’t hear of a replacement: a team is a team.`
-        : null,
+      someoneOut && sensei ? ruleWords(sensei.name, replacementRule(state, ctx)) : null,
     entries: coming.daysAway === 0 ? entries(state, ctx) : [],
   };
 }

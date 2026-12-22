@@ -15,8 +15,10 @@ paths:
 20. **Ranks are earned in scenes.** The chūnin exam (`ExamDef`, `systems/exams`) is held on its
     calendar dates (twice a year; rumours and the sensei's word the week before) and entered at
     the mission hall with the sensei's nomination (bond, their judgement of your grades, a
-    record of jobs) and a team of three (`game/exam/entry.ts`; a replacement only if the
-    sensei's `toleratesReplacement`). The run (`exams.run`) is a scene with a `busyReason`; its
+    record of jobs) and a team of three (`game/exam/entry.ts`; a replacement, a friend who is ready, only if the
+    sensei's `toleratesReplacement`; a sensei who won't relents once the team has been held back
+    from an exam (`exams.heldBack`, `exam/heldBack.ts`), finding a ready genin to sit in for a
+    teammate who isn't ready: `replacementRule`). The run (`exams.run`) is a scene with a `busyReason`; its
     stages are a discriminated union (`mind`, `survival`, `tournament`): the forest is an
     `examOnly` team mission of encounters whose ends come back to the exam, the tournament is
     bouts against rivals generated from the seed. Every stage records conduct marks

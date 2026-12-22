@@ -1,5 +1,6 @@
 import { noteArrival } from '../atlas';
 import { noteDayEnd } from '../daybook/record';
+import { noteHeldBack } from '../exam/heldBack';
 import { promotionsEarned } from '../exam/promotion';
 import { promotionHeld, promotionMissed } from '../exam/promotionDay';
 import { noteFieldBook } from '../fieldBook/rewards';
@@ -90,6 +91,12 @@ export const AFTER_ACTION: readonly ActionHappening[] = [
   { id: 'new-moves', needs: [], run: ({ before, now, ctx }) => noteNewMoves(before, now, ctx) },
   { id: 'arrived', needs: [], run: ({ before, now, ctx }) => noteArrival(before, now, ctx) },
   { id: 'day-ended', needs: [], run: ({ before, now, action }) => noteDayEnd(before, now, action) },
+  // The exam day is judged as it stood before the action. It reaches nobody.
+  {
+    id: 'exam-held-back',
+    needs: [],
+    run: ({ before, now, ctx }) => noteHeldBack(before, now, ctx),
+  },
   {
     id: 'fight-recorded',
     needs: [],

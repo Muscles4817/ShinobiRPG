@@ -38,8 +38,8 @@ function teammateNotReady(state: GameState): { state: GameState; id: string } {
   return { state: { ...state, people: { ...state.people, progress } }, id };
 }
 
-/** Another genin who is your friend and ready. */
-function friendReady(state: GameState): { state: GameState; id: string } {
+/** Another genin who is ready, and your friend unless told how well they know you. */
+function friendReady(state: GameState, points = 35): { state: GameState; id: string } {
   const team = new Set(state.people.team?.teammateIds ?? []);
   const friend = ctx.content.people.all.find((p) => p.role === 'genin' && !team.has(p.id));
   const id = friend?.id ?? '';
@@ -49,7 +49,7 @@ function friendReady(state: GameState): { state: GameState; id: string } {
       ...state.people.progress,
       [id]: { stats: createStats(14), lastGrownDay: EXAM_DAY },
     },
-    bonds: { ...state.people.bonds, [id]: { points: 35, lastTalkDay: null, heard: [] } },
+    bonds: { ...state.people.bonds, [id]: { points, lastTalkDay: null, heard: [] } },
   };
   return { state: { ...state, people }, id };
 }
@@ -168,6 +168,48 @@ describe('a team of three', () => {
     expect(examNotice(friend.state, ctx)?.entries.map((e) => e.label)).toContain(
       `Sit it with ${ctx.content.people.require(friend.id).name}`,
     );
+  });
+
+  it('counts an exam the team was held back from, nominated but a teammate not ready', () => {
+    const held = teammateNotReady(examDay());
+    expect(act(held.state, { type: 'sleep' }).exams.heldBack).toBe(1);
+    // Not when the team sat it, nor when you weren't nominated.
+    expect(act(examDay(), { type: 'sleep' }).exams.heldBack).toBe(0);
+    const unproven = { ...held.state, mentor: { ...held.state.mentor, regard: 0 } };
+    expect(act(unproven, { type: 'sleep' }).exams.heldBack).toBe(0);
+    // Nor when a teammate is ready but won't sit it: that is yours to mend.
+    const ready = examDay();
+    const mate = ready.people.team?.teammateIds[0] ?? '';
+    const cold = { ...ready.people.bonds, [mate]: { points: 0, lastTalkDay: null, heard: [] } };
+    const unwilling = { ...ready, people: { ...ready.people, bonds: cold } };
+    expect(act(unwilling, { type: 'sleep' }).exams.heldBack).toBe(0);
+  });
+
+  it('relents once the team has been held back, for a teammate who still isn’t ready', () => {
+    const base = examDay();
+    const second = { ...base, exams: { ...base.exams, heldBack: 1 } };
+    const held = teammateNotReady(withSensei(second, 'goran'));
+    // Your sensei finds them: no friend of yours needed.
+    const friend = friendReady(held.state, 0);
+    const swap = {
+      type: 'enterExam',
+      replacements: [{ leaving: held.id, joining: friend.id }],
+    } as const;
+    expect(examNotice(friend.state, ctx)?.replacementRule).toMatch(/won’t hold it back/);
+    expect(blockerFor(friend.state, swap, ctx)).toBeNull();
+    expect(act(friend.state, swap).exams.run?.teamIds).toContain(friend.id);
+    // Not for one who is ready but won't sit it: that is yours to mend.
+    const mate = second.people.team?.teammateIds[1] ?? '';
+    const cold = {
+      ...friend.state.people.bonds,
+      [mate]: { points: 0, lastTalkDay: null, heard: [] },
+    };
+    const unwilling = { ...friend.state, people: { ...friend.state.people, bonds: cold } };
+    const leaveOut = {
+      type: 'enterExam',
+      replacements: [{ leaving: mate, joining: friend.id }],
+    } as const;
+    expect(blockerFor(unwilling, leaveOut, ctx)).toMatch(/won’t have .+ left out/);
   });
 
   it('won’t replace a teammate who is ready', () => {

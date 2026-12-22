@@ -1,7 +1,6 @@
 # How genin train and grow
 
-**Status:** planned 18 December 2026 from six decisions agreed with MJ. All four steps built, and the first part of
-decision 6. Where a step had to differ from the plan, the text below says so ("Built:").
+**Status:** planned 18 December 2026 from six decisions agreed with MJ. All four steps built, and decision 6. Where a step had to differ from the plan, the text below says so ("Built:").
 
 Your teammates, your rival and every other genin grow on their own (decision 15,
 `.claude/rules/people.md`): daily drills in their specialty, its support stat and a body stat,
@@ -155,6 +154,15 @@ reruns the pace tests and updates the goldens.
    and both senseis, teammates ready by days 119, 175 and 231 stay 18 of 24 each; the three
    who never got ready (each under both senseis) are ready at days 246 to 288, past the third
    exam, since their new goals start at E.
-6. **The swap at the second exam (decision 6, second part).** Next.
+6. **The swap once held back (decision 6, second part; built).** "The second exam" counts
+   from the team's own story, not the calendar (the original pack also holds one a week after
+   graduation): an exam day that passes while your sensei had put you forward and a teammate
+   couldn't sit is remembered (`exams.heldBack`), and from then on a sensei who won't otherwise
+   hear of a replacement relents for a teammate who isn't ready, never for one who is ready but
+   unwilling (that is yours to mend). They find the genin to sit in themselves, any who is
+   ready: the keen player of the bench makes no friends among other genin, so a swap that
+   waited on one never came. Over six saves, both senseis and four focuses (48 runs), a team
+   able to sit, as it stands or with a swap: day 119, 12 to 18; day 175, 18 to 34; day 231,
+   20 to 37. The rest are players not yet put forward, or put forward for the first time.
 
 Left for later: the village changing over the years (`plan/parked.md`).
