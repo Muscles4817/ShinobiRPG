@@ -6,6 +6,7 @@ import { findCard, type Card } from './cards';
 import type { CardId, PlanFighter, PlanState, Round } from './state';
 import { standingNow, statusesOf } from './storyLevel';
 import { bandOf, distanceBetween } from './distance';
+import { pairsChanged } from './movers';
 import { readyToAct } from './turnTaking';
 
 /**
@@ -97,17 +98,11 @@ function standing(round: Round, id: string, aimedAt: string | undefined): RangeB
 }
 
 /** Those whose distance from a foe the turn changed, by id. */
+/** Everyone whose distance from a foe changed in the turn: as it ended, or at any move in it. */
 function whoMoved(before: Round, after: Round): string[] {
-  const moved = new Set<string>();
-  for (const a of after.fighters) {
-    for (const b of after.fighters) {
-      if (a.side === b.side || a.id > b.id) continue;
-      if (distanceBetween(before, a.id, b.id) === distanceBetween(after, a.id, b.id)) continue;
-      moved.add(a.id);
-      moved.add(b.id);
-    }
-  }
-  return [...moved];
+  const earlier = new Set(before.movers);
+  const during = (after.movers ?? []).filter((id) => !earlier.has(id));
+  return [...new Set([...pairsChanged(before, after), ...during])];
 }
 
 interface TurnTags {
@@ -142,13 +137,13 @@ function tagged(e: ToldEvent, i: number, tags: TurnTags): ToldEvent {
  * the turn plays exactly as untagged.
  */
 export function staged(before: Round, after: Round, id: string): Round {
-  const { played, offPlan, aimedAt, ...turn } = after;
+  const { played, offPlan, aimedAt, movers: _movers, ...turn } = after;
   const actor = turn.fighters.find((f) => f.id === id);
   const added = turn.story.slice(before.story.length);
   const told = added.flatMap((e, i) => (e.kind === 'told' ? [i] : []));
   const tags: TurnTags = {
     id,
-    moved: whoMoved(before, turn),
+    moved: whoMoved(before, after),
     force: actor ? turnForce(actor, played) : null,
     first: told[0] ?? -1,
     last: told.at(-1) ?? -1,

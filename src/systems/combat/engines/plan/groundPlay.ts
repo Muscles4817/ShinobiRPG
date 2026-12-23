@@ -8,6 +8,7 @@ import { say, type PlanFighter, type Round } from './state';
 import { tell } from '../../rules/telling';
 import { bandOf, distanceBetween, type PairMove } from './distance';
 import { SHUT_OUT, shutOut, withMoves } from './groups';
+import { respaced } from './movers';
 
 /**
  * The ground in a planned fight (`rules/ground.ts`): the opening line that names it, and the
@@ -46,8 +47,7 @@ function walls(to: RangeBand): string {
  */
 export function movedTo(round: Round, to: RangeBand, line: string): Round {
   const at = withinGround(round.ground, to);
-  const { distances: _pairs, ...everyone } = round;
-  return { ...say(everyone, at === to ? line : walls(to)), range: at };
+  return respaced(say(round, at === to ? line : walls(to)), { range: at });
 }
 
 /**
@@ -71,5 +71,5 @@ export function pairsMoved(
   const out = shutOut(changed, { range: round.range, distances });
   const kept = out && round.fighters.find((f) => f.id === out.mover);
   const said = kept ? tell(SHUT_OUT, { a: kept }) : short ? walls(short.to) : line;
-  return { ...say(round, said), distances };
+  return respaced(say(round, said), { range: round.range, distances });
 }
