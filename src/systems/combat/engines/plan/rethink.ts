@@ -174,6 +174,7 @@ function bestAt(self: PlanFighter, band: RangeBand, mix: Mix): ReadyPick {
     v: reckoned(self, card, weighing),
   }));
   // A change must be clearly better: the reckoning is noisy, and a change gives foes a new read.
+  // The defence kept is always first among the options (`defenceOptions`), so it is scored.
   return bestKeeping(band, scores, { kept: READY.defence.kept(self, band), margin: CHANGE_MARGIN });
 }
 
@@ -193,17 +194,18 @@ interface Rethink {
   readonly changes: readonly Rethought[];
 }
 
-/** Every pick kept, through each kind's own writer, and each change from what was kept noted. */
+/** Every pick that changes what is kept, written through its kind's own writer and noted. */
 function keeping(self: PlanFighter, readied: Readied): Rethink {
   let fighter = self;
   const changes: Rethought[] = [];
   for (const k of READY_KINDS) {
     const { kept, keep } = READY[k];
     for (const { band, id, scores } of readied[k] ?? []) {
+      // Only a change is written, so nothing changes that the log doesn't note.
       const from = kept(self, band);
+      if (from === id) continue;
       fighter = keep(fighter, band, id);
-      if (from !== id)
-        changes.push({ fighterId: self.id, to: id, reason: { k, band, from, scores } });
+      changes.push({ fighterId: self.id, to: id, reason: { k, band, from, scores } });
     }
   }
   return { fighter, changes };

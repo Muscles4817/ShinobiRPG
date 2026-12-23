@@ -130,6 +130,28 @@ describe('a thinking fighter looks at what it holds foes off with', () => {
     expect(logged?.[0]).toMatchObject({ why: 'rethink-hold', card: 'none' });
   });
 
+  it('lets go of an emptied pouch of shuriken, though it plays out no better', () => {
+    const state = opening();
+    const empty = { id: 'shuriken', name: 'Shuriken', effect: 'volley' as const, count: 0 };
+    const foe = foeOf(state);
+    // At mid every choice plays out worse than where the round starts: none beats a bare 0.
+    const holdOff = { close: null, mid: 'item:shuriken', far: null };
+    const holding = { ...foe, items: [empty], holdOff };
+    const held = { ...state, fighters: state.fighters.map((f) => (f.id === 'foe' ? holding : f)) };
+    const mid = holdOffsLooked(held, holding).find((p) => p.band === 'mid')!;
+    expect(mid.scores.map((s) => s.card)).not.toContain('item:shuriken');
+    expect(mid.id).not.toBe('item:shuriken');
+  });
+
+  it('writes nothing it does not note: a hold-off it cannot use stays as it was', () => {
+    const state = opening();
+    const foe = { ...foeOf(state), holdOff: { close: null, mid: null, far: 'jutsu:nowhere' } };
+    const look: ReadinessLook = () => ({ holdOff: [{ band: 'far', id: null, scores: [] }] });
+    const { fighters, changes } = betweenRounds([foe], state.reads ?? {}, { look });
+    expect(changes).toEqual([]);
+    expect(fighters[0]?.holdOff).toEqual(foe.holdOff);
+  });
+
   it('leaves the hold-offs of anyone who does not think as they were', () => {
     const state = opening();
     const { thinks: _thinks, ...plain } = foeOf(state);

@@ -95,7 +95,9 @@ export function looked({ opening, real, seen }: Looking, what: Readiness): Ready
   );
   const seeds = seedBase(opening, real.id);
   return options.map(({ band, ids }): ReadyPick => {
-    const kept = keptAt(self, band);
+    // What is kept counts only while it is still a choice: an emptied pouch is kept no longer.
+    const held = keptAt(self, band);
+    const kept = ids.includes(held) ? held : null;
     const [only = kept] = ids;
     if (ids.length <= 1) return { band, id: only, scores: [] };
     const start = placed(view, self, band);
