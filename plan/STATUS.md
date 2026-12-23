@@ -75,7 +75,8 @@ in the pull request and `docs/design/research/thinking-foes-findings.md`.
 - Stage 3, the search: a shortlist ordered by a glance in the engine instead of a fixed estimate
   (built, being measured, done before removing `proposals.ts` so dry casters keep gathering);
   then letting the search decide (loosening the hold of the move the fighter would make anyway),
-  then searching the rest of the turn.
+  then searching the rest of the turn: the target, then the ready defence and the hold-off kept
+  between rounds (all three built; the hold-off is the last).
 - Stages 4 to 7: predicting replies and commitment, temperament as weights, the team layer and
   everyone thinking with one mind, then the player's controls.
 - Side track: clickable mockups of three levels of player control for MJ to try, and two check
