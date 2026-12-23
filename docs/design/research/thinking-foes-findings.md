@@ -214,3 +214,28 @@ overall rate and rows that move by far more than that are read.
   version, which never ranked the aimed lines, went further (7%, fights in half the exchanges);
   one that ranked each card's aims beside it crowded later cards out of the glance (20%). It also found an engine bug: a splash whose
   maker a counter felled went on telling the others slipping it (fixed, `feltMidway.test.ts`).
+
+- **The look chooses the ready defence** (`defence.ts`): between rounds, a thinker plays every
+  defence it could keep at each distance two exchanges ahead from the new round's start, and
+  keeps the best, in place of the table and the wait for enough attacks. A change must beat the
+  defence held by about a light blow (3 health), so noise in a short look doesn't flip it.
+  One-on-one, foes won 54.5% against 50.0% before it, within the bench's noise (about ±2 points
+  overall, ±10 a row); the rusher row fell (68% to 55%), as foes now keep the springing dodge up
+  close against one. A fight takes about a third as long again to think (2.3 s against 1.8 s), the
+  look spending a quarter of a round's budget on top of the first exchange's. The group bench
+  (60 fights a row; the player's side wins), before and after:
+
+  | Group fight                    | Before | After |
+  | ------------------------------ | ------ | ----- |
+  | Team of three v raid (3v3)     | 28%    | 37%   |
+  | Team of three v big raid (3v4) | 5%     | 3%    |
+  | 2v2 mirrored                   | 38%    | 45%   |
+  | 3v3 mirrored                   | 45%    | 38%   |
+  | 4v4 mirrored                   | 33%    | 32%   |
+  | Two pairs                      | 22%    | 28%   |
+  | Area caster team v crowd       | 13%    | 18%   |
+  | Sweeper team v crowd           | 0%     | 0%    |
+  | Wall team v shooters           | 53%    | 57%   |
+
+  Nothing moved beyond noise. It did find an engine bug: a step undone by a spring back in the
+  same turn was told as a move the turn's lines then denied (fixed, `movers.ts`).

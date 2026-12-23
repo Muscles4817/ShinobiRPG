@@ -1,12 +1,9 @@
-import { statTier } from '@/systems/stats';
-
 import type { CardId, PlanState } from '../../state';
-import type { Objective } from '../shape';
 import { candidatesFor, type Candidate } from './candidates';
-import { asKnownTo } from './fair';
 import type { Fact } from './facts';
-import { forwardFrom, silent, type Line } from './forward';
-import { HORIZON, TIERS } from './ladder';
+import { forwardFrom, type Line } from './forward';
+import { meanOver, mindView } from './mindView';
+import { HORIZON } from './ladder';
 import { worthOf } from './value';
 
 /**
@@ -60,47 +57,16 @@ const lookOf = (c: Scored): Looked => ({
   value: c.value,
 });
 
-/** A fixed fraction from a key: the same misjudgement every time this mind reads this foe. */
-function hash01(key: string): number {
-  let h = 2166136261;
-  for (const ch of key) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
-  h ^= h >>> 13;
-  h = Math.imul(h, 0x5bd1e995);
-  return ((h ^ (h >>> 15)) >>> 0) / 4294967296;
-}
-
-/** The fight as this mind believes it: the others' attributes off by its tier's blur, fixed for the fight. */
-function believed(state: PlanState, selfId: string, blur: number): PlanState {
-  if (blur === 0) return state;
-  const off = (fighter: string, stat: string, v: number) =>
-    Math.max(0, v * (1 + blur * (2 * hash01(`${selfId}/${fighter}/${stat}`) - 1)));
-  const fighters = state.fighters.map((f) => {
-    if (f.id === selfId) return f;
-    const a = f.attributes;
-    const attributes = Object.fromEntries(
-      Object.entries(a).map(([k, v]) => [k, off(f.id, k, v)]),
-    ) as typeof a; // the same keys back, each a number: what was read in
-    return { ...f, attributes };
-  });
-  return { ...state, fighters };
-}
-
 interface Scored extends Candidate {
   /** Its worth over the seeds: every candidate is played on the same seeds. */
   readonly value: number;
 }
 
 export function planFor(request: PlanRequest): Planned | undefined {
-  const real = request.state.fighters.find((f) => f.id === request.selfId);
-  if (!real) return undefined;
-  const tier = TIERS[statTier(real.attributes.intellect).grade];
-  const known = asKnownTo(request.state, request.selfId);
-  const view = silent(believed(known, request.selfId, tier.blur));
-  const self = view.fighters.find((f) => f.id === request.selfId);
-  if (!self) return undefined;
+  const seen = mindView(request.state, request.selfId);
+  if (!seen) return undefined;
+  const { tier, view, self, mind } = seen;
   const forward = forwardFrom(view, request.selfId, request.seedBase);
-  const objective: Objective | undefined = real.objective?.id;
-  const mind = { selfId: request.selfId, objective };
   const glancedAt = new Set<string>();
   const rank = (first: readonly Line[]) =>
     glanced(first, request.budget, (line) => {
@@ -118,13 +84,12 @@ export function planFor(request: PlanRequest): Planned | undefined {
     1,
     Math.min(tier.rollouts, Math.floor(room / (affordable.length * HORIZON))),
   );
-  const score = (c: Candidate): Scored => {
-    const values = Array.from({ length: rollouts }, (_, seed) => {
-      const end = forward.leaf(c, Math.max(HORIZON, c.sequence.length), seed);
-      return worthOf(view, end, mind);
-    });
-    return { ...c, value: values.reduce((s, v) => s + v, 0) / rollouts };
-  };
+  const score = (c: Candidate): Scored => ({
+    ...c,
+    value: meanOver(rollouts, (seed) =>
+      worthOf(view, forward.leaf(c, Math.max(HORIZON, c.sequence.length), seed), mind),
+    ),
+  });
   const scored = affordable.map(score);
   const widened = tier.widthOne
     ? widen(scored, all, { score, room: request.budget - forward.played() })

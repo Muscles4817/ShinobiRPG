@@ -35,6 +35,12 @@ export const TIERS: Readonly<Record<StatGrade, Tier>> = {
 /** Exchanges each candidate is played over: two (longer horizons kite, and cost). */
 export const HORIZON = 2;
 
+/**
+ * The share of the round's budget the look at a mind's defences may spend between rounds: it
+ * comes on top of the look before the round's first exchange, so it is kept to a quarter.
+ */
+export const DEFENCE_LOOK_SHARE = 0.25;
+
 /** Simulated exchanges each look (before every exchange) may spend, fight-wide, by how many are fighting. */
 export function roundBudget(fighting: number): number {
   if (fighting <= 2) return 900;

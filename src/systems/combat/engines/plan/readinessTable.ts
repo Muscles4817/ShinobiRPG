@@ -1,7 +1,7 @@
 import type { CombatOption, RangeBand } from '../../contract';
 import { RANGE_BANDS, RANGE_LABEL } from '../../rules/range';
 import { cardId } from './cards';
-import { defaultReactions, reactionAt, reactionChoices } from './readiness';
+import { reactionAt, reactionChoices, withReaction } from './readiness';
 import type { PlanFighter, PlanState } from './state';
 import { cardDetail, cardEffort, cardLabel } from './wording';
 import { keepTryingOptions, withKeepTrying } from './keepTryingTable';
@@ -118,11 +118,6 @@ function withKeepAt(fighter: PlanFighter, value: string): PlanFighter {
 function withHoldOff(fighter: PlanFighter, band: RangeBand, id: string): PlanFighter {
   const holdOff = { ...(fighter.holdOff ?? NO_HOLD_OFF), [band]: id === NOTHING ? null : id };
   return { ...fighter, holdOff };
-}
-
-function withReaction(fighter: PlanFighter, band: RangeBand, id: string): PlanFighter {
-  const reactions = { ...(fighter.reactions ?? defaultReactions(fighter)), [band]: id };
-  return { ...fighter, reactions };
 }
 
 /** Applies a settings option to a fighter, or null when the option isn't one. */

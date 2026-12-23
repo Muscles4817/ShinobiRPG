@@ -24,7 +24,7 @@ import { planFor, type Weighed } from './search';
  */
 
 /** The seeds a mind plans with, from the fight's exchange and who it is, never the fight's Rng. */
-function seedBase(state: PlanState, id: string): number {
+export function seedBase(state: PlanState, id: string): number {
   let h = (state.round * 8 + state.exchange) * 2654435761;
   for (const ch of id) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
   return (h >>> 0) % 1_000_000;
@@ -87,16 +87,26 @@ function thought(
 }
 
 /**
+ * The exchanges each thinker among those who choose may simulate: the round's budget shared by
+ * how much each mind takes in (`ladder.ts`).
+ */
+export function budgetShares(
+  state: PlanState,
+  choosing: readonly PlanFighter[],
+  share = 1,
+): (f: PlanFighter) => number {
+  const weights = choosing.filter((f) => f.thinks).reduce((sum, f) => sum + tierOf(f).weight, 0);
+  const budget = roundBudget(state.fighters.filter(alive).length) * share;
+  return (f) => Math.max(1, Math.floor((budget * tierOf(f).weight) / Math.max(1, weights)));
+}
+
+/**
  * What every standing foe (and, in a bout only watched, everyone who thinks) means to do next
  * exchange, thinking fighters by their plans.
  */
 export function foresee(state: PlanState, rng: Rng): Readonly<Record<string, Announcement>> {
   const foes = state.fighters.filter((f) => byIntent(f) && alive(f) && f.stunned === 0);
-  const thinkers = foes.filter((f) => f.thinks);
-  const weights = thinkers.reduce((sum, f) => sum + tierOf(f).weight, 0);
-  const budget = roundBudget(state.fighters.filter(alive).length);
-  const shareOf = (f: PlanFighter) =>
-    Math.max(1, Math.floor((budget * tierOf(f).weight) / Math.max(1, weights)));
+  const shareOf = budgetShares(state, foes);
   return Object.fromEntries(
     foes.map((f) => [
       f.id,
