@@ -9,7 +9,9 @@ import {
   sourceOf,
   type Announcement,
   type Decision,
-  type DefenceReason,
+  NOTHING_KEPT,
+  type ReadyReason,
+  RETHINK_WHY,
   rounded,
   type Reason,
   type Why,
@@ -156,11 +158,11 @@ export function announced(
   return { ...told, decisions: [...state.decisions, ...lines] };
 }
 
-/** A fighter's defence at one distance changed between rounds (`rethink.ts`), and why. */
+/** A fighter's defence or hold-off at one distance changed between rounds (`rethink.ts`), and why. */
 export interface Rethought {
   readonly fighterId: string;
   readonly to: CardId | null;
-  readonly reason: DefenceReason;
+  readonly reason: ReadyReason;
 }
 
 /** The defences rethought between rounds, noted when the fight is traced. */
@@ -171,8 +173,8 @@ export function rethoughtLog(state: PlanState, changes: readonly Rethought[]): P
     phase: 'between',
     fighterId,
     source: 'between',
-    why: 'rethink',
-    card: to ?? 'none',
+    why: RETHINK_WHY[reason.k],
+    card: to ?? NOTHING_KEPT,
     reasons: [reason],
     ...objectiveOf(state.fighters, fighterId),
   }));

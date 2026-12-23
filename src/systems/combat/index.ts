@@ -167,6 +167,8 @@ export {
   BETWEEN_WHYS,
   INSTINCT_WHYS,
   PLAN_WHYS,
+  READY_KINDS,
+  RETHINK_WHY,
   TURN_WHYS,
   type Decision,
   type Odds,

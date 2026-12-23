@@ -239,3 +239,32 @@ overall rate and rows that move by far more than that are read.
 
   Nothing moved beyond noise. It did find an engine bug: a step undone by a spring back in the
   same turn was told as a move the turn's lines then denied (fixed, `movers.ts`).
+
+- **The look chooses the hold-off too** (`holdOff.ts`, `readying.ts`): after the defence look, a
+  thinker plays every hold-off it could keep at mid and far range, holding nothing among them, two
+  exchanges ahead on its own quarter of a round's budget, and keeps the best by the same margin.
+  Up close nothing is held, so there is nothing to weigh. One-on-one, foes won 53.5% against 54.5%
+  before it, within noise; the rusher row rose back (55% to 68%). A fight takes 2.5 s to think
+  against 2.3 s. Over 176 fights (every foe against eight players), thinking foes let a hold-off go
+  60 times and changed to another 97 times: dropping it is common but not the rule, most of all
+  for the summoner, the illusionist and the dust user. The group bench, before and after:
+
+  | Group fight                    | Before | After |
+  | ------------------------------ | ------ | ----- |
+  | Team of three v raid (3v3)     | 37%    | 40%   |
+  | Team of three v big raid (3v4) | 3%     | 3%    |
+  | 2v2 mirrored                   | 45%    | 30%   |
+  | 3v3 mirrored                   | 38%    | 37%   |
+  | 4v4 mirrored                   | 32%    | 33%   |
+  | Two pairs                      | 28%    | 30%   |
+  | Area caster team v crowd       | 18%    | 17%   |
+  | Sweeper team v crowd           | 0%     | 2%    |
+  | Wall team v shooters           | 57%    | 65%   |
+
+  Only the 2v2 row moved past a row's noise, and that by little more. Why a hold-off is often let
+  go is the engine's own rules: without one, a foe stepped in on still cuts off the step (its own
+  contest) and casts its turn; with one, the shot takes the place of that contest and spends the
+  turn, and unless it hurts by about a sixth of health, holds or dazes, the closer arrives the
+  next exchange anyway. A caster with a 12-damage gust against a brawler scored about 60 health
+  better over two exchanges holding nothing. So the hold-off may be weak against cutting off;
+  whether that is right is a design question for the hold-off, not something for the search.

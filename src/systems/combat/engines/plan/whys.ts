@@ -75,7 +75,19 @@ export const TURN_WHYS = [
 export const BETWEEN_WHYS = [
   /** The defence kept at a distance, rethought from what was thrown and how it fared (`rethink.ts`). */
   'rethink',
+  /** What a thinker holds foes off with at a distance, played out (`mind/planner/holdOff.ts`). */
+  'rethink-hold',
 ] as const;
+
+/** What a fighter keeps ready at each distance, kind by kind (`readyKinds.ts`). */
+export const READY_KINDS = ['defence', 'holdOff'] as const;
+export type ReadyKind = (typeof READY_KINDS)[number];
+
+/** How the log names a change to each kind of readiness between rounds. */
+export const RETHINK_WHY: Readonly<Record<ReadyKind, (typeof BETWEEN_WHYS)[number]>> = {
+  defence: 'rethink',
+  holdOff: 'rethink-hold',
+};
 
 export type PlanWhy = (typeof PLAN_WHYS)[number];
 export type InstinctWhy = (typeof INSTINCT_WHYS)[number];

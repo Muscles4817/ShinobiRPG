@@ -1,6 +1,6 @@
 import type { RangeBand } from '../../contract';
 import type { TraceReason } from './traceShape';
-import type { Why } from './whys';
+import type { ReadyKind, Why } from './whys';
 
 /**
  * What a choice weighed: compact numbers and ids, never prose, so a traced bout stays cheap to
@@ -73,16 +73,22 @@ export interface SavingReason {
   readonly reserve: number;
 }
 
-/** Between rounds, the defence kept at a distance changed (`rethink.ts`), every candidate scored. */
-export interface DefenceReason {
-  readonly k: 'defence';
+/** How the log names keeping nothing, as a decision's `card` and a rethink's scores do. */
+export const NOTHING_KEPT = 'none';
+
+/**
+ * Between rounds, what a fighter keeps ready at a distance changed (`rethink.ts`): its defence,
+ * or what a thinker holds foes off with. Every candidate scored.
+ */
+export interface ReadyReason {
+  readonly k: ReadyKind;
   readonly band: RangeBand;
   readonly from: string | null;
   readonly scores: readonly Valued[];
 }
 
 export type Reason =
-  RuleReason | SlotsReason | PlannerReason | CrowdReason | SavingReason | DefenceReason;
+  RuleReason | SlotsReason | PlannerReason | CrowdReason | SavingReason | ReadyReason;
 
 /** A value as the log keeps it: two places are plenty to read a choice by. */
 export function rounded(v: number): number {

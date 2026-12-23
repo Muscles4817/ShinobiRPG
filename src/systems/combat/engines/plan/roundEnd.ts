@@ -1,4 +1,4 @@
-import { betweenRounds, type DefencePick } from './rethink';
+import { betweenRounds, type Readied } from './rethink';
 import { substitutionsReady } from './footwork';
 import { rethoughtLog } from './decisionLog';
 import { closingLine } from './falls';
@@ -27,11 +27,11 @@ import { ROUND_EXCHANGES } from './keepTryingShape';
 const nextRound = (watching: boolean) =>
   watching ? [dividerTold('— The next round begins —')] : [];
 
-/** A thinking fighter's look at its defences from the fight as a round opens (`defence.ts`). */
-export type LookAtDefences = (opening: PlanState, self: PlanFighter) => readonly DefencePick[];
+/** A thinking fighter's look at what it keeps ready, from the fight as a round opens (`between.ts`). */
+export type LookAtReadiness = (opening: PlanState, self: PlanFighter) => Readied;
 
 /** When the round is over, back to the card table. */
-export function endOfRound(ended: PlanState, look?: LookAtDefences): PlanState {
+export function endOfRound(ended: PlanState, look?: LookAtReadiness): PlanState {
   if (ended.result || ended.exchange < ROUND_EXCHANGES) return ended;
   // A fight no one is winning ends in a stalemate (`tiring.ts`).
   const next = { ...ended, ...quietAfter(ended) };
@@ -39,7 +39,7 @@ export function endOfRound(ended: PlanState, look?: LookAtDefences): PlanState {
     return { ...next, story: toldOn(next.story, closingLine(asRound(next), next.result)) };
   const watching = next.watching ?? false;
   const restanced = foesRestanced(next.fighters);
-  // A fighter who thinks ahead plays its defences out from the new round's start, nothing yet
+  // A fighter who thinks ahead plays its defences and hold-offs out from the new round's start, nothing yet
   // announced (only in the real fight: a look's own round ends reckon as anyone does).
   const opening = {
     ...next,

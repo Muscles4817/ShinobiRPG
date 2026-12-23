@@ -5,7 +5,8 @@ import { reactionAt, reactionChoices, withReaction } from './readiness';
 import type { PlanFighter, PlanState } from './state';
 import { cardDetail, cardEffort, cardLabel } from './wording';
 import { keepTryingOptions, withKeepTrying } from './keepTryingTable';
-import { holdOffAt, holdOffChoices, NO_HOLD_OFF } from './zoning';
+import { holdOffAt, holdOffChoices, withHoldOff } from './zoning';
+import { NOTHING_KEPT } from './whyShape';
 
 /**
  * The card table's settings for each distance that aren't slots: the defence kept ready
@@ -18,7 +19,6 @@ const READY_PREFIX = 'ready:';
 const KEEP_PREFIX = 'keep:';
 const HOLD_PREFIX = 'hold:';
 const ANYWHERE = 'any';
-const NOTHING = 'none';
 
 export const REACTION_SETTING = 'Defence';
 export const KEEP_SETTING = 'Fight at';
@@ -74,7 +74,7 @@ function holdOptions(fighter: PlanFighter, band: RangeBand): CombatOption[] {
   if (choices.length === 0) return [];
   const current = holdOffAt(fighter, band);
   const none: CombatOption = {
-    id: `${HOLD_PREFIX}${band}:${NOTHING}`,
+    id: `${HOLD_PREFIX}${band}:${NOTHING_KEPT}`,
     label: 'Nothing',
     detail: 'Let them come',
     kind: 'plan',
@@ -115,11 +115,6 @@ function withKeepAt(fighter: PlanFighter, value: string): PlanFighter {
   return isBand(value) ? { ...rest, keepAt: value } : rest;
 }
 
-function withHoldOff(fighter: PlanFighter, band: RangeBand, id: string): PlanFighter {
-  const holdOff = { ...(fighter.holdOff ?? NO_HOLD_OFF), [band]: id === NOTHING ? null : id };
-  return { ...fighter, holdOff };
-}
-
 /** Applies a settings option to a fighter, or null when the option isn't one. */
 export function editReadiness<S extends Pick<PlanState, 'fighters'>>(
   state: S,
@@ -140,7 +135,7 @@ export function editReadiness<S extends Pick<PlanState, 'fighters'>>(
     prefix === KEEP_PREFIX
       ? withKeepAt(fighter, value)
       : prefix === HOLD_PREFIX
-        ? withHoldOff(fighter, band, value)
+        ? withHoldOff(fighter, band, value === NOTHING_KEPT ? null : value)
         : withReaction(fighter, band, value);
   return { ...state, fighters: state.fighters.map((f) => (f.id === fighter.id ? changed : f)) };
 }

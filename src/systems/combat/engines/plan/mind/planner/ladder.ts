@@ -41,6 +41,9 @@ export const HORIZON = 2;
  */
 export const DEFENCE_LOOK_SHARE = 0.25;
 
+/** The share the look at what a mind holds foes off with may spend, on top of the defences'. */
+export const HOLD_OFF_LOOK_SHARE = 0.25;
+
 /** Simulated exchanges each look (before every exchange) may spend, fight-wide, by how many are fighting. */
 export function roundBudget(fighting: number): number {
   if (fighting <= 2) return 900;
