@@ -75,6 +75,8 @@ export const TURN_WHYS = [
 export const BETWEEN_WHYS = [
   /** The defence kept at a distance, rethought from what was thrown and how it fared (`rethink.ts`). */
   'rethink',
+  /** What a thinker holds foes off with at a distance, played out (`mind/planner/holdOff.ts`). */
+  'rethink-hold',
 ] as const;
 
 export type PlanWhy = (typeof PLAN_WHYS)[number];

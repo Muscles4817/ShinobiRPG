@@ -81,8 +81,22 @@ export interface DefenceReason {
   readonly scores: readonly Valued[];
 }
 
+/** Between rounds, what a thinker holds foes off with at a distance changed (`rethink.ts`). */
+export interface HoldOffReason {
+  readonly k: 'holdOff';
+  readonly band: RangeBand;
+  readonly from: string | null;
+  readonly scores: readonly Valued[];
+}
+
 export type Reason =
-  RuleReason | SlotsReason | PlannerReason | CrowdReason | SavingReason | DefenceReason;
+  | RuleReason
+  | SlotsReason
+  | PlannerReason
+  | CrowdReason
+  | SavingReason
+  | DefenceReason
+  | HoldOffReason;
 
 /** A value as the log keeps it: two places are plenty to read a choice by. */
 export function rounded(v: number): number {
