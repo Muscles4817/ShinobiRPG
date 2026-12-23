@@ -5,11 +5,12 @@ import { cardId, type Card } from './cards';
 import type { Rethought } from './decisionLog';
 import { substitutionsReady } from './footwork';
 import { adaptsAfter } from './judgement';
-import { defenceOptions, reactionAt } from './readiness';
-import { rounded, type Valued } from './whyShape';
+import { defenceOptions } from './readiness';
+import { READY } from './readyKinds';
+import { NOTHING_KEPT, READY_KINDS, rounded, type ReadyKind, type Valued } from './whyShape';
 import { defenceKind as kindOf, readOf } from './reads';
 import type { Fared } from './readShape';
-import type { AttackStyle, DefenceKind, PlanFighter, Reactions, Reads } from './state';
+import type { AttackStyle, DefenceKind, PlanFighter, Reads } from './state';
 
 /**
  * Between rounds, once they've seen enough of what is thrown at them (more for a duller mind,
@@ -125,8 +126,8 @@ function reckoned(self: PlanFighter, card: Card, w: Weighing): number {
   return kind === 'spin' ? blended * affordable(self, card) : blended;
 }
 
-/** The defence a fighter keeps at one distance, and how each it could keep was reckoned. */
-export interface DefencePick {
+/** What a fighter keeps at one distance, and how each it could keep was reckoned. */
+export interface ReadyPick {
   readonly band: RangeBand;
   readonly id: string | null;
   readonly scores: readonly Valued[];
@@ -146,9 +147,6 @@ interface Keeping {
   readonly bare?: number;
 }
 
-/** How the log names keeping nothing (as a decision's `card` does). */
-const NOTHING = 'none';
-
 /**
  * The best of the scores, the one kept unless another beats it by more than `margin`; the
  * scores rounded for the log.
@@ -157,34 +155,30 @@ export function bestKeeping(
   band: RangeBand,
   scores: readonly Scored[],
   { kept, margin, bare = 0 }: Keeping,
-): DefencePick {
+): ReadyPick {
   const held = scores.find((s) => s.id === kept);
   const keptScore = held ? held.v + margin : bare;
   const best = scores.reduce<Scored | null>(
     (top, s) => (s.v > (top?.v ?? keptScore) ? s : top),
     null,
   );
-  const logged = scores.map((s) => ({ card: s.id ?? NOTHING, v: rounded(s.v) }));
+  const logged = scores.map((s) => ({ card: s.id ?? NOTHING_KEPT, v: rounded(s.v) }));
   return { band, id: best ? best.id : kept, scores: logged };
 }
 
 /** The defence that best meets what has been thrown; the one kept, unless another is better. */
-function bestAt(self: PlanFighter, band: RangeBand, mix: Mix): DefencePick {
-  const kept = reactionAt(self, band);
+function bestAt(self: PlanFighter, band: RangeBand, mix: Mix): ReadyPick {
   const weighing = weighingAt(self, band, mix);
   const scores = defenceOptions(self, band).map((card): Scored => ({
     id: cardId(card),
     v: reckoned(self, card, weighing),
   }));
   // A change must be clearly better: the reckoning is noisy, and a change gives foes a new read.
-  return bestKeeping(band, scores, { kept: kept ? cardId(kept) : null, margin: CHANGE_MARGIN });
+  return bestKeeping(band, scores, { kept: READY.defence.kept(self, band), margin: CHANGE_MARGIN });
 }
 
-/** What a fighter keeps ready at each distance, as a look chose it: defences and hold-offs. */
-export interface Readied {
-  readonly defences: readonly DefencePick[];
-  readonly holdOffs: readonly DefencePick[];
-}
+/** What a fighter keeps ready at each distance, kind by kind, as a look chose it. */
+export type Readied = Readonly<Partial<Record<ReadyKind, readonly ReadyPick[]>>>;
 
 /**
  * A thinking fighter's own look at what it keeps ready, every distance played out in the engine
@@ -193,51 +187,26 @@ export interface Readied {
  */
 export type ReadinessLook = (self: PlanFighter) => Readied;
 
-/** A fighter's defences rethought, and what changed (for the decision log). */
+/** A fighter's readiness rethought, and what changed (for the decision log). */
 interface Rethink {
   readonly fighter: PlanFighter;
   readonly changes: readonly Rethought[];
 }
 
-/** Each pick that differs from what was kept, as the log notes it. */
-function changed(
-  self: PlanFighter,
-  picks: readonly DefencePick[],
-  { k, was }: { k: 'defence' | 'holdOff'; was: (band: RangeBand) => string | null },
-): Rethought[] {
-  return picks.flatMap(({ band, id, scores }): Rethought[] => {
-    const from = was(band);
-    if (from === id) return [];
-    return [{ fighterId: self.id, to: id, reason: { k, band, from, scores } }];
-  });
-}
-
-/** What is picked at each distance; with no pick there, what was kept. */
-function pickedOr(
-  picks: readonly DefencePick[],
-  was: (band: RangeBand) => string | null,
-): Record<RangeBand, string | null> {
-  const at = (band: RangeBand) => {
-    const pick = picks.find((p) => p.band === band);
-    return pick ? pick.id : was(band);
-  };
-  return { close: at('close'), mid: at('mid'), far: at('far') };
-}
-
-/** The defences and hold-offs picked, kept, and each change noted. */
-function keeping(self: PlanFighter, { defences, holdOffs }: Readied): Rethink {
-  const defence = (band: RangeBand) => {
-    const was = reactionAt(self, band);
-    return was ? cardId(was) : null;
-  };
-  const holdOff = (band: RangeBand) => self.holdOff?.[band] ?? null;
-  const reactions: Reactions = pickedOr(defences, () => null);
-  const changes = [
-    ...changed(self, defences, { k: 'defence', was: defence }),
-    ...changed(self, holdOffs, { k: 'holdOff', was: holdOff }),
-  ];
-  const held = holdOffs.length > 0 ? { holdOff: pickedOr(holdOffs, holdOff) } : {};
-  return { fighter: { ...self, reactions, ...held }, changes };
+/** Every pick kept, through each kind's own writer, and each change from what was kept noted. */
+function keeping(self: PlanFighter, readied: Readied): Rethink {
+  let fighter = self;
+  const changes: Rethought[] = [];
+  for (const k of READY_KINDS) {
+    const { kept, keep } = READY[k];
+    for (const { band, id, scores } of readied[k] ?? []) {
+      const from = kept(self, band);
+      fighter = keep(fighter, band, id);
+      if (from !== id)
+        changes.push({ fighterId: self.id, to: id, reason: { k, band, from, scores } });
+    }
+  }
+  return { fighter, changes };
 }
 
 /** The fighter keeping what a look chose. */
@@ -250,10 +219,7 @@ function rethink(self: PlanFighter, fighters: readonly PlanFighter[], reads: Rea
   const total = Object.values(attacks).reduce((sum, n) => sum + n, 0);
   if (total < adaptsAfter(self)) return { fighter: self, changes: [] };
   const mix = { attacks, total, reads };
-  return keeping(self, {
-    defences: RANGE_BANDS.map((band) => bestAt(self, band, mix)),
-    holdOffs: [],
-  });
+  return keeping(self, { defence: RANGE_BANDS.map((band) => bestAt(self, band, mix)) });
 }
 
 /** Everyone after the round's end: substitutions ready again and defences rethought. */

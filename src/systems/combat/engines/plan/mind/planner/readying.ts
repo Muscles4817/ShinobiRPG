@@ -2,12 +2,14 @@ import type { RangeBand } from '../../../../contract';
 import { alive } from '../../../../rules/body';
 import { RANGE_BANDS } from '../../../../rules/range';
 import { withMoves } from '../../groups';
-import { bestKeeping, type DefencePick, type Scored } from '../../rethink';
+import { READY } from '../../readyKinds';
+import { bestKeeping, type ReadyPick, type Scored, withReadied } from '../../rethink';
 import { opponentsOf } from '../../senses';
 import type { CardId, PlanFighter, PlanState } from '../../state';
+import type { ReadyKind } from '../../whys';
 import { forwardFrom } from './forward';
 import { HORIZON } from './ladder';
-import { meanOver, mindView } from './mindView';
+import { meanOver, mindView, type MindView } from './mindView';
 import { budgetShares, seedBase } from './think';
 import { worthOf } from './value';
 
@@ -28,18 +30,36 @@ import { worthOf } from './value';
  */
 const CHANGE_MARGIN = 3;
 
-/** One thing a fighter keeps ready at each distance, as the look tries it. */
+/** One kind of thing a fighter keeps ready at each distance, as the look tries it. */
 export interface Readiness {
+  /** Which kind: how it is read and kept (`readyKinds.ts`). */
+  readonly kind: ReadyKind;
   /** The share of a round's budget this look may spend (`ladder.ts`). */
   readonly share: number;
   /** Everything it could keep at this distance; `null` is keeping nothing. */
   readonly options: (self: PlanFighter, band: RangeBand) => readonly (CardId | null)[];
-  /** What it keeps there now. */
-  readonly kept: (self: PlanFighter, band: RangeBand) => CardId | null;
-  /** The fighter keeping `id` there instead. */
-  readonly keep: (self: PlanFighter, band: RangeBand, id: CardId | null) => PlanFighter;
   /** With what is kept not among the options, what a choice must score above (`bestKeeping`). */
   readonly bare: number;
+}
+
+/** The fight as the thinker sees it as the round opens, built once for every look. */
+export interface Looking {
+  readonly opening: PlanState;
+  readonly real: PlanFighter;
+  readonly seen: MindView;
+}
+
+export function lookingFrom(opening: PlanState, real: PlanFighter): Looking | undefined {
+  const seen = mindView(opening, real.id);
+  return seen && { opening, real, seen };
+}
+
+/** The same look with the thinker keeping what one look just chose. */
+export function keptIn(looking: Looking, kind: ReadyKind, picks: readonly ReadyPick[]): Looking {
+  const { seen } = looking;
+  const keep = (f: PlanFighter) => withReadied(f, { [kind]: picks });
+  const view = withSelf(seen.view, seen.self.id, keep);
+  return { ...looking, seen: { ...seen, view, self: keep(seen.self) } };
 }
 
 /** The fight with the thinker moved to this distance from every foe, as a step there would. */
@@ -53,15 +73,18 @@ function placed(state: PlanState, self: PlanFighter, band: RangeBand): PlanState
 }
 
 /** The fight with the thinker as `keep` makes them. */
-function withSelf(state: PlanState, selfId: string, keep: (f: PlanFighter) => PlanFighter) {
+export function withSelf(
+  state: PlanState,
+  selfId: string,
+  keep: (f: PlanFighter) => PlanFighter,
+): PlanState {
   return { ...state, fighters: state.fighters.map((f) => (f.id === selfId ? keep(f) : f)) };
 }
 
 /** Every distance's choice, played out within the exchanges this look may spend. */
-export function looked(opening: PlanState, real: PlanFighter, what: Readiness): DefencePick[] {
-  const seen = mindView(opening, real.id);
-  if (!seen) return [];
+export function looked({ opening, real, seen }: Looking, what: Readiness): ReadyPick[] {
   const { tier, view, self, mind } = seen;
+  const { kept: keptAt, keep } = READY[what.kind];
   const budget = budgetShares(opening, opening.fighters.filter(alive), what.share)(real);
   const options = RANGE_BANDS.map((band) => ({ band, ids: what.options(self, band) }));
   // A distance with nothing to choose between needs no look.
@@ -71,13 +94,13 @@ export function looked(opening: PlanState, real: PlanFighter, what: Readiness): 
     Math.min(tier.rollouts, Math.floor(budget / Math.max(1, tries * HORIZON))),
   );
   const seeds = seedBase(opening, real.id);
-  return options.map(({ band, ids }): DefencePick => {
-    const kept = what.kept(self, band);
-    const only = ids.length === 1 ? ids.at(0) : undefined;
-    if (ids.length <= 1) return { band, id: only === undefined ? kept : only, scores: [] };
+  return options.map(({ band, ids }): ReadyPick => {
+    const kept = keptAt(self, band);
+    const [only = kept] = ids;
+    if (ids.length <= 1) return { band, id: only, scores: [] };
     const start = placed(view, self, band);
     const scores = ids.map((id): Scored => {
-      const keeping = withSelf(start, self.id, (f) => what.keep(f, band, id));
+      const keeping = withSelf(start, self.id, (f) => keep(f, band, id));
       const forward = forwardFrom(keeping, self.id, seeds);
       const v = meanOver(rollouts, (seed) =>
         worthOf(start, forward.leaf({ sequence: [] }, HORIZON, seed), mind),

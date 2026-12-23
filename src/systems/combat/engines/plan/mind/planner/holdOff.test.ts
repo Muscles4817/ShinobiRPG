@@ -4,9 +4,10 @@ import type { CombatantSetup, CombatTechnique } from '../../../../contract';
 import { rethoughtLog } from '../../decisionLog';
 import { createPlanEngine } from '../../engine';
 import { betweenRounds, type ReadinessLook } from '../../rethink';
-import { decode, type PlanState } from '../../state';
+import { decode, type PlanFighter, type PlanState } from '../../state';
 import { readinessLooked } from './between';
-import { holdOffsLooked } from './holdOff';
+import { HOLD_OFFS } from './holdOff';
+import { looked, lookingFrom } from './readying';
 
 /**
  * What a thinking fighter holds foes off with between rounds, played out (`holdOff.ts`): nothing
@@ -82,6 +83,8 @@ function opening(): PlanState {
 }
 
 const foeOf = (s: PlanState) => s.fighters.find((f) => f.id === 'foe')!;
+const holdOffsLooked = (s: PlanState, real: PlanFighter) =>
+  looked(lookingFrom(s, real)!, HOLD_OFFS);
 
 describe('a thinking fighter looks at what it holds foes off with', () => {
   it('weighs holding off with nothing beside everything it could hold off with', () => {
@@ -101,18 +104,15 @@ describe('a thinking fighter looks at what it holds foes off with', () => {
 
   it('looks at its defences and its hold-offs both', () => {
     const state = opening();
-    const { defences, holdOffs } = readinessLooked(state, foeOf(state));
-    expect(defences.map((p) => p.band)).toEqual(['close', 'mid', 'far']);
-    expect(holdOffs.map((p) => p.band)).toEqual(['close', 'mid', 'far']);
+    const { defence, holdOff } = readinessLooked(state, foeOf(state));
+    expect(defence?.map((p) => p.band)).toEqual(['close', 'mid', 'far']);
+    expect(holdOff?.map((p) => p.band)).toEqual(['close', 'mid', 'far']);
   });
 
   it('keeps the hold-off the look picked, and notes the change as a hold-off rethought', () => {
     const state = opening();
     const scores = [{ card: 'none', v: 1 }];
-    const look: ReadinessLook = () => ({
-      defences: [],
-      holdOffs: [{ band: 'mid', id: null, scores }],
-    });
+    const look: ReadinessLook = () => ({ holdOff: [{ band: 'mid', id: null, scores }] });
     const { fighters, changes } = betweenRounds(state.fighters, state.reads ?? {}, { look });
     expect(foeOf({ ...state, fighters }).holdOff).toEqual({
       close: null,
@@ -134,7 +134,7 @@ describe('a thinking fighter looks at what it holds foes off with', () => {
     const state = opening();
     const { thinks: _thinks, ...plain } = foeOf(state);
     const fighters = state.fighters.map((f) => (f.id === 'foe' ? plain : f));
-    const look: ReadinessLook = () => ({ defences: [], holdOffs: [] });
+    const look: ReadinessLook = () => ({});
     const after = betweenRounds(fighters, state.reads ?? {}, { look }).fighters;
     expect(after.find((f) => f.id === 'foe')?.holdOff).toEqual(plain.holdOff);
   });

@@ -1,4 +1,4 @@
-import type { Decision, Reason } from '@/systems/combat';
+import { READY_KINDS, RETHINK_WHY, type Decision, type Reason } from '@/systems/combat';
 
 /**
  * The decision log's invariant (`whyShape.ts`): every choice a traced fight makes says what it
@@ -13,7 +13,7 @@ type Kind = Reason['k'];
 
 /** The kinds of reason a decision must carry, by how it was made. */
 export function kindsNeeded(d: Decision): readonly Kind[] {
-  if (d.phase === 'between') return d.why === 'rethink-hold' ? ['holdOff'] : ['defence'];
+  if (d.phase === 'between') return READY_KINDS.filter((k) => RETHINK_WHY[k] === d.why);
   if (d.why === 'planned' || d.why === 'plan-step') return ['rule', 'planner', 'slots'];
   if (d.why === 'crowded') return ['crowd'];
   return d.source === 'plan' ? ['slots'] : [];

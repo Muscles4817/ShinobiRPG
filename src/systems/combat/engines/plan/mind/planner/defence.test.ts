@@ -5,7 +5,8 @@ import { createPlanEngine } from '../../engine';
 import { bestKeeping, betweenRounds, type ReadinessLook } from '../../rethink';
 import { endOfRound, ROUND_EXCHANGES } from '../../roundEnd';
 import { decode, type PlanFighter, type PlanState } from '../../state';
-import { defencesLooked } from './defence';
+import { DEFENCES } from './defence';
+import { looked, lookingFrom } from './readying';
 
 /**
  * A thinking fighter's defences between rounds, played out in the engine (`defence.ts`), and
@@ -74,6 +75,7 @@ function opening(seenSmash: boolean): PlanState {
 }
 
 const foeOf = (s: PlanState) => s.fighters.find((f) => f.id === 'foe')!;
+const defencesLooked = (s: PlanState, real: PlanFighter) => looked(lookingFrom(s, real)!, DEFENCES);
 const keptAt = (picks: ReturnType<typeof defencesLooked>, band: string) =>
   picks.find((p) => p.band === band)?.id;
 
@@ -99,7 +101,7 @@ describe('a thinking fighter looks at its defences between rounds', () => {
     const looked: string[] = [];
     const look: ReadinessLook = (self) => {
       looked.push(self.id);
-      return { defences: [], holdOffs: [] };
+      return {};
     };
     // A second foe who doesn't think: reckons as before, never handed to the look.
     const { thinks: _thinks, ...other }: PlanFighter = { ...foeOf(state), id: 'other' };
@@ -119,7 +121,7 @@ describe('a thinking fighter looks at its defences between rounds', () => {
     const from: PlanState[] = [];
     endOfRound(ended, (start) => {
       from.push(start);
-      return { defences: [], holdOffs: [] };
+      return {};
     });
     expect(from).toHaveLength(1);
     expect(from[0]).toMatchObject({ exchange: 0, bout: state.bout + 1, intents: {} });

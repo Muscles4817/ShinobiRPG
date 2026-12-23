@@ -46,6 +46,11 @@ export function holdOffChoices(fighter: PlanFighter, band: RangeBand): Card[] {
   );
 }
 
+/** A fighter holding off with this at a distance (`null`: nothing), the others as they are. */
+export function withHoldOff(fighter: PlanFighter, band: RangeBand, id: string | null): PlanFighter {
+  return { ...fighter, holdOff: { ...(fighter.holdOff ?? NO_HOLD_OFF), [band]: id } };
+}
+
 /** What this fighter holds off with at this distance, if anything. */
 export function holdOffAt(fighter: PlanFighter, band: RangeBand): Card | null {
   const id = fighter.holdOff?.[band] ?? null;

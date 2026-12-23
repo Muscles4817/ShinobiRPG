@@ -53,8 +53,12 @@ export function defenceOptions(fighter: Ready, band: RangeBand): Card[] {
   return all.filter((card, i) => all.findIndex((c) => cardId(c) === cardId(card)) === i);
 }
 
-/** A fighter keeping this defence at a distance, the others as they keep them now. */
-export function withReaction<F extends PlanFighter>(fighter: F, band: RangeBand, id: CardId): F {
+/** A fighter keeping this defence at a distance (`null`: none), the others as they keep them now. */
+export function withReaction<F extends PlanFighter>(
+  fighter: F,
+  band: RangeBand,
+  id: CardId | null,
+): F {
   const reactions = { ...(fighter.reactions ?? defaultReactions(fighter)), [band]: id };
   return { ...fighter, reactions };
 }
